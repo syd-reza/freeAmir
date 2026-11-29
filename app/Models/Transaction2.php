@@ -26,6 +26,14 @@ class Transaction2 extends Model
         'activated',
     ];
 
+    protected $casts = [
+        'addition' => 'decimal:2',
+        'subtraction' => 'decimal:2',
+        'tax' => 'decimal:2',
+        'payable_amount' => 'decimal:2',
+        'cash_payment' => 'decimal:2',
+    ];
+
     public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class, 'customer');

@@ -29,6 +29,11 @@ class ProfitSettlementService
     /**
      * Split a weekly profit between the team and the investor and add VAT.
      *
+     * The team share is settled in whole currency units (the Rial has no subunit),
+     * so it is rounded to the nearest unit. The investor share takes the remainder of
+     * the exact profit, which means both shares always add up to the settled profit
+     * instead of losing or inventing a fractional cent.
+     *
      * @return array{team_share: float, investor_share: float, team_vat: float, investor_vat: float}
      */
     public static function split(float $profit, float $teamPercent, float $vatPercent): array
@@ -37,7 +42,7 @@ class ProfitSettlementService
         $teamPercent = max(0, min(100, $teamPercent));
         $vatPercent = max(0, $vatPercent);
 
-        $teamShare = round($profit * $teamPercent / 100, 2);
+        $teamShare = (float) round($profit * $teamPercent / 100);
         $investorShare = round($profit - $teamShare, 2);
 
         return [

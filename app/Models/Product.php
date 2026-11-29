@@ -47,7 +47,9 @@ class Product extends Model
         'selling_price' => 'decimal:2',
         'purchase_price' => 'decimal:2',
         'website_price' => 'decimal:2',
-        'website_stock' => 'float',
+        'quantity' => 'decimal:2',
+        'quantity_warning' => 'decimal:2',
+        'website_stock' => 'decimal:2',
         'website_synced_at' => 'datetime',
         'vat' => 'decimal:2',
     ];
