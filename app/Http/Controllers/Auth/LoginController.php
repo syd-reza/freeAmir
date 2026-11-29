@@ -41,15 +41,15 @@ class LoginController extends Controller
             return redirect()->route('verification.notice')->with('error', __('Please verify your account before continuing.'));
         }
 
+        if ($user->fiscalYears()->exists()) {
+            return redirect()->intended(route('home'));
+        }
+
         if ($user->can('access-super-admin-panel')) {
             return redirect()->intended(route('management.dashboard'));
         }
 
-        if (! $user->fiscalYears()->exists()) {
-            return redirect()->route('registered-user.company.create');
-        }
-
-        return redirect()->intended('/');
+        return redirect()->route('registered-user.company.create');
     }
 
     public function logout(Request $request)

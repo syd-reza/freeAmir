@@ -595,6 +595,21 @@ class AuthLifecycleTest extends TestCase
         $this->assertAuthenticatedAs($user);
     }
 
+    public function test_super_admin_with_a_company_is_redirected_to_home_after_login(): void
+    {
+        $user = User::factory()->create();
+        $user->assignRole(Role::create(['name' => 'Super-Admin']));
+        $user->fiscalYears()->attach($this->fiscalYear(1405));
+
+        $response = $this->post(route('login'), [
+            'email' => $user->email,
+            'password' => 'password',
+        ]);
+
+        $response->assertRedirect(route('home'));
+        $this->assertAuthenticatedAs($user);
+    }
+
     public function test_login_form_displays_a_remember_me_checkbox(): void
     {
         $this->get(route('login'))
