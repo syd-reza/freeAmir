@@ -7,6 +7,7 @@
 
 @import '@majidh1/jalalidatepicker/dist/jalalidatepicker.css' layer(base);
 @import './style.scss' layer(base);
+@import './branched-menu.css';
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
