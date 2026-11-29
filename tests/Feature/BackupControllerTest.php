@@ -116,8 +116,9 @@ class BackupControllerTest extends TestCase
 
     public function test_create_lists_only_fiscal_years_accessible_to_user(): void
     {
-        $accessibleFiscalYear = FiscalYear::factory()->create(['id' => 1]);
-        $inaccessibleFiscalYear = FiscalYear::factory()->create(['id' => 2]);
+        // setUp() already owns fiscal year id 1, so pick ids that cannot collide with it.
+        $accessibleFiscalYear = FiscalYear::factory()->create(['id' => 101]);
+        $inaccessibleFiscalYear = FiscalYear::factory()->create(['id' => 102]);
         $accessibleFiscalYear->users()->syncWithoutDetaching([$this->user->id]);
         $inaccessibleFiscalYear->users()->detach($this->user->id);
 
@@ -1501,6 +1502,26 @@ class BackupControllerTest extends TestCase
                 ],
             ],
         ]);
+
+        // The payload carries payroll id 1, so the target table needs an existing row.
+        // Without it SQLite would hand the imported payroll id 1 as well and the
+        // remapping would be indistinguishable from an id-preserving import.
+        $existingWorkSite = WorkSite::factory()->create(['fiscal_year_id' => $this->fiscalYear->id]);
+        $existingWorkShift = WorkShift::factory()->create(['fiscal_year_id' => $this->fiscalYear->id]);
+        $existingEmployee = Employee::factory()->create([
+            'fiscal_year_id' => $this->fiscalYear->id,
+            'work_site_id' => $existingWorkSite->id,
+            'work_shift_id' => $existingWorkShift->id,
+        ]);
+        $existingPayroll = Payroll::withoutGlobalScopes()->create([
+            'fiscal_year_id' => $this->fiscalYear->id,
+            'employee_id' => $existingEmployee->id,
+            'year' => 1403, 'month' => 12,
+            'total_earnings' => 1_000_000, 'total_deductions' => 100_000, 'net_payment' => 900_000,
+            'employer_insurance' => 200_000, 'tax_base_amount' => 900_000, 'income_tax_amount' => 50_000,
+            'status' => PayrollStatus::Draft,
+        ]);
+        $this->assertSame(1, $existingPayroll->id, 'The pre-existing payroll must occupy id 1');
 
         $newFiscalYear = FiscalYearService::importData($payload, ['name' => 'PSH Remap Co', 'fiscal_year' => 1404]);
 

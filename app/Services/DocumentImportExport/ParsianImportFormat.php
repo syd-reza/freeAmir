@@ -128,7 +128,9 @@ class ParsianImportFormat extends DocumentImportFormat
 
         $date = jalali_to_gregorian_date($jalaliDate, '-');
 
-        if ($date === '' || Document::where('number', $number)->where('date', $date)->exists()) {
+        // Document date is cast to a full datetime in storage, so the duplicate key
+        // (number + calendar day) has to be matched with a day comparison.
+        if ($date === '' || Document::where('number', $number)->whereDate('date', $date)->exists()) {
             $this->result['documents_skipped']++;
 
             return;
