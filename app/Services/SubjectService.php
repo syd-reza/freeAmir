@@ -119,10 +119,14 @@ class SubjectService
             $startDate = jalali_to_gregorian($year, $month, $startDay, '-');
             $endDate = jalali_to_gregorian($year, $month, $endDay, '-');
 
+            // A DATE column is stored as a full datetime on SQLite, so comparing it with a
+            // date string drops every row dated on the last day of the range. whereDate keeps
+            // the boundary inclusive (this is what hid leap-year Esfand 30).
             $transactions = (clone $transactionQuery)
                 ->join('documents', 'documents.id', '=', 'transactions.document_id')
                 ->when($approvedOnly, fn ($query) => $query->whereNotNull('documents.approved_at'))
-                ->whereBetween('documents.date', [$startDate, $endDate])
+                ->whereDate('documents.date', '>=', $startDate)
+                ->whereDate('documents.date', '<=', $endDate)
                 ->selectRaw('DATE(documents.date) as date, SUM(transactions.value) as total')
                 ->groupBy('date')
                 ->orderBy('date')
