@@ -1,16 +1,19 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "jooyeshgar/free-amir",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
+    "description": "FreeAmir: Persian-first, open-source accounting, invoicing and inventory application for Iranian businesses (Laravel).",
     "keywords": [
+        "accounting",
+        "invoicing",
+        "inventory",
         "laravel",
-        "framework"
+        "persian",
+        "jalali",
+        "free-amir"
     ],
-    "license": "MIT",
+    "license": "GPL-3.0-or-later",
     "require": {
-        "php": "^8.2",
-        "barryvdh/laravel-debugbar": "^3.13",
         "carlos-meneses/laravel-mpdf": "^2.1",
         "doctrine/dbal": "^3.10",
         "fakerphp/faker": "^1.9.1",
@@ -20,16 +23,18 @@
         "lab404/laravel-impersonate": "^1.7",
         "laravel/framework": "^12.0",
         "laravel/sanctum": "^4.2",
-        "laravel/tinker": "^2.10",
         "nativephp/desktop": "^2.2",
+        "php": "^8.2",
         "spatie/laravel-activitylog": "^4.10",
         "spatie/laravel-permission": "^6.4"
     },
     "require-dev": {
+        "barryvdh/laravel-debugbar": "^3.13",
         "barryvdh/laravel-translation-manager": "*",
         "laravel/envoy": "^2.9",
         "laravel/pint": "^1.0",
         "laravel/sail": "^1.44",
+        "laravel/tinker": "^2.10",
         "mockery/mockery": "^1.4.4",
         "nunomaduro/collision": "^8.8",
         "phpunit/phpunit": "^11.5.3",

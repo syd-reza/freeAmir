@@ -12,8 +12,10 @@ use Illuminate\Auth\Events\Verified;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\ValidationException;
 use Lab404\Impersonate\Services\ImpersonateManager;
 use Spatie\Permission\Models\Role;
@@ -80,8 +82,8 @@ class UserController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
-            'password' => 'required|string|min:8|confirmed',
-            'password_confirmation' => 'required|string|min:8',
+            'password' => ['required', 'string', Password::min(8)->letters()->numbers(), 'confirmed'],
+            'password_confirmation' => ['required', 'string', 'min:8'],
             'role' => 'required|array|min:1',
             'role.*' => 'required|string|exists:roles,name',
             'fiscal_year' => 'required|array|min:1',
@@ -96,7 +98,7 @@ class UserController extends Controller
             $user = new User;
             $user->name = $request->input('name');
             $user->email = $request->input('email');
-            $user->password = bcrypt($request->input('password'));
+            $user->password = Hash::make($request->input('password'));
             $user->save();
 
             $user->syncRoles($role);
@@ -156,8 +158,8 @@ class UserController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users,email,'.$user->id,
-            'password' => 'nullable|string|min:8|confirmed',
-            'password_confirmation' => 'nullable|string|min:8',
+            'password' => ['nullable', 'string', Password::min(8)->letters()->numbers(), 'confirmed'],
+            'password_confirmation' => ['nullable', 'string', 'min:8'],
             'employee_id' => 'nullable|exists:employees,id',
             'role' => 'required|array|min:1',
             'role.*' => 'required|string|exists:roles,name',
@@ -186,7 +188,7 @@ class UserController extends Controller
             $fiscalYear = array_values($request->fiscal_year);
 
             if ($request->input('password')) {
-                $user->password = bcrypt($request->input('password'));
+                $user->password = Hash::make($request->input('password'));
             }
 
             $user->save();

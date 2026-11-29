@@ -17,6 +17,8 @@ use App\Services\FiscalYearMutationGuard;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
@@ -106,7 +108,7 @@ class EmployeePortalController extends Controller
             'first_name' => ['required', 'string', 'max:255'],
             'last_name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email,'.$employee->user->id],
-            'password' => ['nullable', 'string', 'min:8', 'confirmed'],
+            'password' => ['nullable', 'string', Password::min(8)->letters()->numbers(), 'confirmed'],
         ]);
 
         $employee->update([
@@ -120,7 +122,7 @@ class EmployeePortalController extends Controller
         ];
 
         if (! empty($validated['password'])) {
-            $userData['password'] = bcrypt($validated['password']);
+            $userData['password'] = Hash::make($validated['password']);
         }
 
         $employee->user->update($userData);
