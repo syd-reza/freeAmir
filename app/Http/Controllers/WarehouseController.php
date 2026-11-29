@@ -30,8 +30,10 @@ class WarehouseController extends Controller
             ->when($request->filled('name'), fn ($query) => $query->where('name', 'like', '%'.$request->input('name').'%'))
             ->when($request->filled('code'), fn ($query) => $query->where('code', 'like', '%'.$request->input('code').'%'))
             ->when(is_numeric($inventory), function ($query) use ($inventory) {
+                // The bound value arrives as a string, and comparing it with the
+                // numeric SUM would be a text-to-number comparison without the cast.
                 $query->whereRaw(
-                    '(SELECT COALESCE(SUM(quantity), 0) FROM warehouse_product_stocks WHERE warehouse_product_stocks.warehouse_id = warehouses.id) = ?',
+                    '(SELECT COALESCE(SUM(quantity), 0) FROM warehouse_product_stocks WHERE warehouse_product_stocks.warehouse_id = warehouses.id) = CAST(? AS DECIMAL(18, 2))',
                     [(float) $inventory]
                 );
             });

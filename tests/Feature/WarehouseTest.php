@@ -361,16 +361,33 @@ class WarehouseTest extends TestCase
         ]);
 
         $queries = [];
-        DB::listen(function ($query) use (&$queries) {
-            $queries[] = strtolower($query->sql);
+        $stockQueryTransactionLevel = null;
+        DB::listen(function ($query) use (&$queries, &$stockQueryTransactionLevel) {
+            $sql = strtolower($query->sql);
+            $queries[] = $sql;
+
+            if (str_contains($sql, 'warehouse_product_stocks') && str_contains($sql, 'select')) {
+                $stockQueryTransactionLevel = DB::transactionLevel();
+            }
         });
 
         app(WarehouseService::class)->transfer($product, $source, $destination, 4);
 
-        $lockingQuery = collect($queries)->first(fn ($sql) => str_contains($sql, 'warehouse_product_stocks') && str_contains($sql, 'for update'));
-        $this->assertNotNull($lockingQuery);
-        $this->assertStringContainsString('warehouse_id', $lockingQuery);
-        $this->assertStringContainsString('order by', $lockingQuery);
+        // SQLite (the test driver) has no row locks, so Laravel never emits "for update"
+        // there. Assert the portable guarantees instead: the stock rows are read inside
+        // the transfer transaction and in a deterministic order.
+        $stockQuery = collect($queries)->first(fn ($sql) => str_contains($sql, 'warehouse_product_stocks')
+            && str_contains($sql, 'order by')
+            && str_contains($sql, 'in ('));
+        $this->assertNotNull($stockQuery, 'Both stock rows must be read in one ordered query.');
+        $this->assertGreaterThan(0, $stockQueryTransactionLevel, 'Stock must be read inside the transfer transaction.');
+        $this->assertStringContainsString('warehouse_id', $stockQuery);
+        $this->assertStringContainsString('order by', $stockQuery);
+
+        if (DB::getDriverName() !== 'sqlite') {
+            $lockingQuery = collect($queries)->first(fn ($sql) => str_contains($sql, 'warehouse_product_stocks') && str_contains($sql, 'for update'));
+            $this->assertNotNull($lockingQuery, 'Stock rows must be locked with FOR UPDATE on lock-capable databases.');
+        }
 
         try {
             app(WarehouseService::class)->transfer($product, $source, $destination, 2);
@@ -417,5 +434,51 @@ class WarehouseTest extends TestCase
         $this->assertArrayHasKey('warehouses', $export);
         $this->assertArrayNotHasKey('warehouse_product_stocks', $export);
         $this->assertArrayNotHasKey('warehouse_transfers', $export);
+    }
+
+    /**
+     * A rejected transfer must leave both balances and the transfer log untouched, so
+     * warehouse stock can never become negative.
+     */
+    public function test_rejected_transfer_leaves_source_destination_and_log_untouched(): void
+    {
+        $source = $this->makeWarehouse();
+        $destination = $this->makeWarehouse();
+        $product = Product::factory()->create(['fiscal_year_id' => $this->fiscalYearId]);
+
+        WarehouseProductStock::create([
+            'warehouse_id' => $source->id,
+            'product_id' => $product->id,
+            'quantity' => 3,
+            'average_cost' => 100,
+        ]);
+
+        try {
+            app(WarehouseService::class)->transfer($product, $source, $destination, 4);
+            $this->fail('Transferring more than the source balance must fail.');
+        } catch (ValidationException) {
+            // expected
+        }
+
+        $this->assertDatabaseHas('warehouse_product_stocks', [
+            'warehouse_id' => $source->id,
+            'product_id' => $product->id,
+            'quantity' => 3,
+        ]);
+        $this->assertSame(0, WarehouseProductStock::where('warehouse_id', $destination->id)->count());
+        $this->assertSame(0, WarehouseTransfer::where('product_id', $product->id)->count());
+
+        try {
+            app(WarehouseService::class)->transfer($product, $source, $destination, -1);
+            $this->fail('A negative transfer quantity must fail.');
+        } catch (ValidationException) {
+            // expected
+        }
+
+        $this->assertDatabaseHas('warehouse_product_stocks', [
+            'warehouse_id' => $source->id,
+            'product_id' => $product->id,
+            'quantity' => 3,
+        ]);
     }
 }
