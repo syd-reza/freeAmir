@@ -3,11 +3,14 @@
 namespace App\View\Components;
 
 use Illuminate\View\Component;
+use Illuminate\View\View;
 
 class ReportLayout extends Component
 {
     public $title;
+
     public $header;
+
     public $footer;
 
     /**
@@ -23,7 +26,7 @@ class ReportLayout extends Component
     /**
      * Get the view / contents that represent the component.
      *
-     * @return \Illuminate\View\View|string
+     * @return View|string
      */
     public function render()
     {

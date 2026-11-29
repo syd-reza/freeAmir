@@ -78,7 +78,12 @@ test:
     - php artisan migrate:fresh --seed
 
   script:
+    - ./vendor/bin/pint --test
     - php artisan test --colors=never
+
+# Style is checked inside the same job as the tests on purpose: it already owns
+# the image, the composer cache and the vendor/ directory, so a separate job
+# would pay a full composer install just to run Pint.
 
 
 deploy_develop:

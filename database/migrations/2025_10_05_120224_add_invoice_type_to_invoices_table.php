@@ -2,8 +2,8 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
@@ -15,8 +15,8 @@ return new class extends Migration
         Schema::table('invoices', function (Blueprint $table) {
             // Add invoice_type column as enum with default value
             $table->enum('invoice_type', ['buy', 'sell', 'return_buy', 'return_sell'])
-                  ->default('sell')
-                  ->after('is_sell');
+                ->default('sell')
+                ->after('is_sell');
         });
 
         // Migrate existing data from is_sell to invoice_type

@@ -22,7 +22,6 @@ class Transaction extends Model
         'value',
     ];
 
-
     public function subject()
     {
         return $this->belongsTo(Subject::class);

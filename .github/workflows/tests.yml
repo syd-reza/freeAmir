@@ -1,0 +1,97 @@
+name: Tests
+
+# The GitHub repository is a mirror: without this workflow every push there was
+# published with no verification at all.
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: ['**']
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: PHP ${{ matrix.php }} / MariaDB
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.3']
+
+    services:
+      mariadb:
+        image: mariadb:11
+        env:
+          MARIADB_DATABASE: testing_db
+          MARIADB_USER: test_user
+          MARIADB_PASSWORD: test_password
+          MARIADB_ROOT_PASSWORD: root_password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    env:
+      DB_CONNECTION: mysql
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_DATABASE: testing_db
+      DB_USERNAME: test_user
+      DB_PASSWORD: test_password
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: bcmath, ctype, curl, dom, fileinfo, gd, intl, mbstring, openssl, pdo_mysql, tokenizer, xml, zip
+          coverage: none
+
+      - name: Cache Composer packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/composer
+          key: composer-${{ matrix.php }}-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-${{ matrix.php }}-
+
+      - name: Install dependencies
+        run: composer install --no-scripts --no-interaction --prefer-dist --ignore-platform-reqs
+
+      - name: Prepare environment
+        run: |
+          cp .env.ci .env
+          mkdir -p public/build
+          cat > public/build/manifest.json <<'JSON'
+          {
+            "resources/css/app.css": { "file": "app.css", "src": "resources/css/app.css" },
+            "resources/js/app.js": { "file": "app.js", "src": "resources/js/app.js" }
+          }
+          JSON
+          php artisan key:generate || true
+
+      - name: Wait for MariaDB
+        run: |
+          for i in $(seq 1 30); do
+            if php -r "try { new PDO('mysql:host=127.0.0.1;port=3306', 'test_user', 'test_password'); echo 'OK'; exit(0); } catch (Exception \$e) { exit(1); }" 2>/dev/null; then
+              echo "MariaDB is ready!"
+              break
+            fi
+            echo "Attempt $i: waiting..."
+            sleep 2
+          done
+
+      - name: Check code style
+        run: ./vendor/bin/pint --test
+
+      - name: Run tests
+        run: php artisan test --colors=never

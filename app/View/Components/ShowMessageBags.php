@@ -3,14 +3,14 @@
 namespace App\View\Components;
 
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\ViewErrorBag;
 use Illuminate\View\Component;
 
 class ShowMessageBags extends Component
 {
     public function __construct(
         public string $type = 'errors'
-    ) {
-    }
+    ) {}
 
     public function render()
     {
@@ -23,7 +23,7 @@ class ShowMessageBags extends Component
             $messages = Session::get($type);
             if ($messages) {
                 // Handle MessageBag
-                if ($messages instanceof \Illuminate\Support\ViewErrorBag) {
+                if ($messages instanceof ViewErrorBag) {
                     $messages = collect($messages->getMessages())->flatten()->all();
                 }
 

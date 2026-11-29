@@ -1,14 +1,14 @@
 <?php
 
-use Illuminate\Database\Migrations\Migration;
 use App\Support\SqliteSchemaHelper;
+use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 
 return new class extends Migration
 {
     public function up(): void
     {
-         if (Schema::getConnection()->getDriverName() === 'sqlite') {
+        if (Schema::getConnection()->getDriverName() === 'sqlite') {
             SqliteSchemaHelper::dropFkColumn('transactions', 'transactions_subject_id_foreign');
             SqliteSchemaHelper::dropFkColumn('transactions', 'transactions_document_id_foreign');
         } else {

@@ -1,6 +1,6 @@
 <?php
 
-return array (
-  'next' => 'بعدی »',
-  'previous' => '«قبلی',
-);
+return [
+    'next' => 'بعدی »',
+    'previous' => '«قبلی',
+];

@@ -11,9 +11,7 @@ class Checkbox extends Component
     /**
      * Create a new component instance.
      */
-    public function __construct(public string $name, public string $title = '', public string $checked = '0', public $value = '0')
-    {
-    }
+    public function __construct(public string $name, public string $title = '', public string $checked = '0', public $value = '0') {}
 
     /**
      * Get the view / contents that represent the component.

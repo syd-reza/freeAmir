@@ -2,14 +2,20 @@
 
 namespace Tests\Feature\Extensions;
 
-use App\Extensions\ViewSlotRegistry;
-use App\Enums\InvoiceType;
 use App\Enums\InvoiceStatus;
-use App\Models\Invoice;
+use App\Enums\InvoiceType;
+use App\Extensions\Contracts\ModelExtension;
+use App\Extensions\InvoiceExtensionRegistry;
+use App\Extensions\ViewSlotRegistry;
 use App\Models\FiscalYear;
+use App\Models\Invoice;
 use App\Models\User;
+use App\Services\ReportExportService;
 use App\View\Components\ExtensionSlot;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ViewErrorBag;
 use Tests\TestCase;
@@ -119,22 +125,37 @@ class InvoiceExtensionSlotTest extends TestCase
             'fiscal_year_id' => $year->id,
         ]);
 
-        $extension = new class implements \App\Extensions\Contracts\ModelExtension {
-            public function validate(array $input, ?\Illuminate\Database\Eloquent\Model $invoice = null): array { return []; }
-            public function persist(\Illuminate\Database\Eloquent\Model $invoice, array $data): void {}
-            public function extendQuery(\Illuminate\Database\Eloquent\Builder $query, \Illuminate\Http\Request $request): void {
+        $extension = new class implements ModelExtension
+        {
+            public function validate(array $input, ?Model $invoice = null): array
+            {
+                return [];
+            }
+
+            public function persist(Model $invoice, array $data): void {}
+
+            public function extendQuery(Builder $query, Request $request): void
+            {
                 if ($request->input('filter_key') === 'only_9001') {
                     $query->where('number', 9001);
                 }
             }
-            public function csvHeaders(): array { return ['Tag']; }
-            public function csvRow(\Illuminate\Database\Eloquent\Model $invoice): array { return ['vip-tag']; }
+
+            public function csvHeaders(): array
+            {
+                return ['Tag'];
+            }
+
+            public function csvRow(Model $invoice): array
+            {
+                return ['vip-tag'];
+            }
         };
 
         $this->app->instance(get_class($extension), $extension);
-        app(\App\Extensions\InvoiceExtensionRegistry::class)->register('test_filter', get_class($extension));
+        app(InvoiceExtensionRegistry::class)->register('test_filter', get_class($extension));
 
-        $exportService = app(\App\Services\ReportExportService::class);
+        $exportService = app(ReportExportService::class);
         $result = $exportService->generate('invoices_csv', ['filter_key' => 'only_9001']);
 
         self::assertArrayHasKey('content', $result);
