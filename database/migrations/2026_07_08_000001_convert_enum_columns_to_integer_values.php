@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
@@ -8,10 +9,6 @@ return new class extends Migration
 {
     public function up(): void
     {
-        if ($this->isSqlite()) {
-            return;
-        }
-
         foreach ($this->schemaChanges() as $table => $columns) {
             foreach ($columns as $column => $definition) {
                 $this->convertToTinyInteger($table, $column, $definition['map'], $definition['integer_default'], $definition['nullable'] ?? false);
@@ -21,10 +18,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        if ($this->isSqlite()) {
-            return;
-        }
-
         foreach ($this->schemaChanges() as $table => $columns) {
             foreach ($columns as $column => $definition) {
                 $this->restoreToString($table, $column, $definition['map'], $definition['string_default'], $definition['nullable'] ?? false);
@@ -219,11 +212,13 @@ return new class extends Migration
 
     private function convertToTinyInteger(string $table, string $column, array $map, ?int $default, bool $nullable = false): void
     {
-        if ($this->isSqlite()) {
+        if (! Schema::hasTable($table)) {
             return;
         }
 
-        if (! Schema::hasTable($table)) {
+        if ($this->isSqlite()) {
+            $this->convertSqliteColumn($table, $column, $map, $default, $nullable, true);
+
             return;
         }
 
@@ -263,11 +258,13 @@ return new class extends Migration
 
     private function restoreToString(string $table, string $column, array $map, ?string $default, bool $nullable = false): void
     {
-        if ($this->isSqlite()) {
+        if (! Schema::hasTable($table)) {
             return;
         }
 
-        if (! Schema::hasTable($table)) {
+        if ($this->isSqlite()) {
+            $this->convertSqliteColumn($table, $column, array_flip($map), $default, $nullable, false);
+
             return;
         }
 
@@ -295,6 +292,54 @@ return new class extends Migration
             DB::table($table)->where(function ($query) use ($column, $validStringValues) {
                 $query->whereNull($column)->orWhereNotIn($column, $validStringValues);
             })->update([$column => $default]);
+        }
+    }
+
+    /**
+     * SQLite has no ALTER COLUMN, so Laravel rebuilds the table for a type change.
+     * The rebuild happens before the value mapping because the original column is
+     * declared with a CHECK constraint that would reject the integer values.
+     *
+     * @param  array<string|int, int|string>  $map  source value => target value
+     */
+    private function convertSqliteColumn(string $table, string $column, array $map, int|string|null $default, bool $nullable, bool $toInteger): void
+    {
+        if (! $this->hasColumn($table, $column)) {
+            return;
+        }
+
+        if ($toInteger ? $this->isIntegerColumn($table, $column) : $this->isStringColumn($table, $column)) {
+            return;
+        }
+
+        Schema::table($table, function (Blueprint $blueprint) use ($column, $default, $nullable, $toInteger): void {
+            $definition = $toInteger ? $blueprint->unsignedTinyInteger($column) : $blueprint->string($column, 50);
+
+            if ($nullable) {
+                $definition->nullable();
+            } else {
+                $definition->default($default)->nullable(false);
+            }
+
+            $definition->change();
+        });
+
+        foreach ($map as $source => $target) {
+            DB::table($table)->where($column, (string) $source)->update([$column => $target]);
+        }
+
+        $validTargets = array_map('strval', array_values($map));
+
+        if ($nullable) {
+            DB::table($table)
+                ->whereNotNull($column)
+                ->whereNotIn($column, $validTargets)
+                ->update([$column => null]);
+        } else {
+            DB::table($table)
+                ->where(function ($query) use ($column, $validTargets) {
+                    $query->whereNull($column)->orWhereNotIn($column, $validTargets);
+                })->update([$column => $default]);
         }
     }
 
