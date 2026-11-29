@@ -346,7 +346,7 @@ class UserImpersonationTest extends TestCase
         $this->setActiveCompany($fiscalYear);
 
         $this->actingAs($admin)->post(route('users.impersonate', $target));
-        $this->get(route('logout'))->assertRedirect('/login');
+        $this->post(route('logout'))->assertRedirect('/login');
 
         $this->assertGuest();
         $this->assertImpersonationSessionIsClear();

@@ -102,7 +102,11 @@
                                         class="truncate font-normal text-slate-400">{{ $user->email }}</span>
                                 </li>
                                 <li><a href="{{ route('management.settings') }}">{{ __('Settings') }}</a></li>
-                                <li><a href="{{ route('logout') }}" class="text-error">{{ __('Logout') }}</a>
+                                <li>
+                                    <form method="POST" action="{{ route('logout') }}">
+                                        @csrf
+                                        <button type="submit" class="w-full text-start text-error">{{ __('Logout') }}</button>
+                                    </form>
                                 </li>
                             </ul>
                         </details>

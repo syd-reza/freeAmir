@@ -770,9 +770,43 @@ class AuthLifecycleTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $response = $this->actingAs($user)->get(route('logout'));
+        $response = $this->actingAs($user)->post(route('logout'));
 
         $response->assertRedirect(route('login'));
+        $this->assertGuest();
+    }
+
+    public function test_get_logout_is_rejected_and_keeps_the_session(): void
+    {
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user)->get(route('logout'));
+
+        $response->assertStatus(405);
+        $this->assertAuthenticatedAs($user);
+    }
+
+    public function test_repeated_failed_logins_are_throttled(): void
+    {
+        $user = User::factory()->create(['password' => Hash::make('correct-password')]);
+
+        for ($attempt = 0; $attempt < 6; $attempt++) {
+            $this->post(route('login'), [
+                'email' => $user->email,
+                'password' => 'wrong-password',
+            ])->assertSessionHasErrors('email');
+        }
+
+        $this->post(route('login'), [
+            'email' => $user->email,
+            'password' => 'wrong-password',
+        ])->assertStatus(429);
+
+        $this->post(route('login'), [
+            'email' => $user->email,
+            'password' => 'correct-password',
+        ])->assertStatus(429);
+
         $this->assertGuest();
     }
 

@@ -99,7 +99,12 @@
                             @if (auth()->user()->employee && auth()->user()->can('employee-portal.dashboard'))
                                 <li><a href="{{ route('employee-portal.employee.show') }}" class="whitespace-nowrap">{{ __('My Information') }}</a></li>
                             @endif
-                            <li><a href="/logout" class="whitespace-nowrap">{{ __('Logout') }}</a></li>
+                            <li>
+                                <form method="POST" action="{{ route('logout') }}">
+                                    @csrf
+                                    <button type="submit" class="w-full text-start whitespace-nowrap">{{ __('Logout') }}</button>
+                                </form>
+                            </li>
                         </ul>
                     </details>
                 </li>
