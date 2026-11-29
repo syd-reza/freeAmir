@@ -15,7 +15,10 @@ return [
     |
     */
 
-    'default' => env('CACHE_DRIVER', 'file'),
+    // CACHE_STORE is the Laravel 11+ variable; CACHE_DRIVER is kept for older
+    // environments. Without this fallback a phpunit CACHE_STORE setting is ignored
+    // and tests silently share the on-disk cache (rate limiters, singletons).
+    'default' => env('CACHE_STORE', env('CACHE_DRIVER', 'file')),
 
     /*
     |--------------------------------------------------------------------------
