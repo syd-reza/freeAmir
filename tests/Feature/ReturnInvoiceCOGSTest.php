@@ -157,6 +157,14 @@ class ReturnInvoiceCOGSTest extends TestCase
         ];
     }
 
+    private function taxedProductItem(Product $product, int $qty, float $unit, float $discount, float $vatPercent): array
+    {
+        return array_merge($this->productItem($product, $qty, $unit), [
+            'discount' => $discount,
+            'vat' => $vatPercent,
+        ]);
+    }
+
     private function findProduct(int $productId): Product
     {
         return Product::withoutGlobalScopes()->findOrFail($productId);
@@ -712,5 +720,45 @@ class ReturnInvoiceCOGSTest extends TestCase
 
         $product = $this->findProduct($product->id);
         $this->assertEquals(6, $product->quantity); // 10 - 6 + 2
+    }
+
+    /**
+     * A return document combining several item lines with tax and discount must stay
+     * balanced to the cent, so it can be approved without a balance exception.
+     */
+    public function test_return_invoice_document_balances_with_tax_discount_and_multiple_lines(): void
+    {
+        $first = $this->createProduct(['name' => 'First Returned Product']);
+        $second = $this->createProduct(['name' => 'Second Returned Product']);
+
+        $this->buy([
+            $this->taxedProductItem($first, 10, 100, 3, 9),
+            $this->taxedProductItem($second, 5, 200, 0, 9),
+        ], true, 7001, '2026-06-01');
+
+        $sell = $this->sell([
+            $this->taxedProductItem($first, 6, 150, 7, 9),
+            $this->taxedProductItem($second, 4, 260, 2, 9),
+        ], true, 7002, '2026-06-02')['invoice'];
+
+        $returnSell = $this->returnSell([
+            $this->taxedProductItem($first, 3, 150, 5, 9),
+            $this->taxedProductItem($second, 2, 260, 1, 9),
+        ], $sell->id, true, 7003, '2026-06-03');
+
+        $document = $returnSell['document'];
+
+        $this->assertNotNull($document->approved_at, 'The return document must be approvable/approved.');
+        $this->assertEqualsWithDelta(0, $document->transactions()->sum('value'), 0.0001, 'The return document must balance to zero.');
+
+        $this->assertGreaterThan(2, $document->transactions()->count(), 'Multiple lines and tax must produce several transactions.');
+
+        foreach ($document->transactions()->get() as $transaction) {
+            $this->assertSame(
+                round((float) $transaction->value, 2),
+                (float) $transaction->value,
+                'Every transaction value must be stored at cent precision.'
+            );
+        }
     }
 }

@@ -71,7 +71,7 @@ class FiscalYearTransferService
                     if (! $document->transactions()->exists()) {
                         DocumentService::deleteDocument($document->id);
                         $sourceDeleted = true;
-                    } elseif ($document->approved_at && $document->transactions()->sum('value') != 0) {
+                    } elseif ($document->approved_at && round((float) $document->transactions()->sum('value'), 2) != 0) {
                         DocumentService::changeDocumentStatus($document, $user, 'unapproved');
                     }
                 }

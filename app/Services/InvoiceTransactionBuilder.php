@@ -48,6 +48,14 @@ class InvoiceTransactionBuilder
 
     private array $invoiceData;
 
+    /**
+     * Money is kept at cent precision so the generated document balances exactly.
+     */
+    private function money(float $value): float
+    {
+        return round($value, 2);
+    }
+
     private float $totalDiscount = 0;
 
     private float $totalVat = 0;
@@ -90,12 +98,18 @@ class InvoiceTransactionBuilder
         $this->buildSubtractionTransaction();
         $this->buildCustomerTransaction();
 
+        $this->transactions = array_map(function (array $transaction): array {
+            $transaction['value'] = $this->money((float) $transaction['value']);
+
+            return $transaction;
+        }, $this->transactions);
+
         return [
             'transactions' => $this->transactions,
-            'totalVat' => $this->totalVat,
-            'totalDiscount' => $this->totalDiscount,
-            'totalAmount' => $this->totalAmount + $this->totalVat - $this->subtractions,
-            'subtractions' => $this->subtractions,
+            'totalVat' => $this->money($this->totalVat),
+            'totalDiscount' => $this->money($this->totalDiscount),
+            'totalAmount' => $this->money($this->totalAmount + $this->totalVat - $this->subtractions),
+            'subtractions' => $this->money($this->subtractions),
         ];
     }
 
@@ -347,8 +361,11 @@ class InvoiceTransactionBuilder
      */
     private function buildReturnBuyItemsTransactions(): void
     {
-        $diff_cog_and_unitPrice = 0;
-        $invoice_items_quantity_on_irrevocable_ancillary_costs = 0;
+        // Signed difference between the original (cost) value of the returned goods and
+        // the value written on this return document. It is kept per line so a document
+        // with several item lines stays balanced and inventory is credited at cost.
+        $irrevocableAncillaryCost = 0.0;
+
         foreach ($this->items as $item) {
             $resolved = $this->resolveItemable($item);
             if (! $resolved) {
@@ -360,17 +377,17 @@ class InvoiceTransactionBuilder
             $desc = $this->itemDescription($vals['quantity']);
 
             if ($product) {
-                $returnedCost = $this->getReturnedItemCost($product);
-                if ($returnedCost !== $vals['unitPrice']) {
-                    $diff_cog_and_unitPrice += abs($returnedCost - $vals['unitPrice']);
-                    $invoice_items_quantity_on_irrevocable_ancillary_costs += $vals['quantity'];
-                }
+                $returnedCost = $this->money((float) $this->getReturnedItemCost($product));
+                $inventoryValue = $this->money($returnedCost * $vals['quantity']);
+                $invoicedValue = $this->money($vals['unitPrice'] * $vals['quantity']);
 
-                // Inventory ← credit (decrease)
+                $irrevocableAncillaryCost = $this->money($irrevocableAncillaryCost + ($invoicedValue - $inventoryValue));
+
+                // Inventory ← credit (decrease at original cost)
                 $this->transactions[] = [
                     'subject_id' => $product->inventory_subject_id,
                     'desc' => $desc,
-                    'value' => ($vals['unitPrice'] - $diff_cog_and_unitPrice) * $vals['quantity'],
+                    'value' => $inventoryValue,
                 ];
             }
 
@@ -379,17 +396,17 @@ class InvoiceTransactionBuilder
                 $this->transactions[] = [
                     'subject_id' => $service->cogs_subject_id,
                     'desc' => $this->cogsDescription(__('Cost of Services')),
-                    'value' => $vals['unitPrice'] * $vals['quantity'],
+                    'value' => $this->money($vals['unitPrice'] * $vals['quantity']),
                 ];
             }
         }
 
-        if ($diff_cog_and_unitPrice !== 0) {
+        if ($this->money($irrevocableAncillaryCost) != 0) {
             $this->transactions[] = [
                 'subject_id' => config('amir.sundry_cost'),
                 'desc' => __('Irrevocable ancillary cost of').' '.__('Invoice').' '.$this->invoiceType->label()
                     .' '.__(' with number ').' '.formatNumber($this->invoiceData['number']),
-                'value' => $diff_cog_and_unitPrice * $invoice_items_quantity_on_irrevocable_ancillary_costs,
+                'value' => $irrevocableAncillaryCost,
             ];
         }
     }

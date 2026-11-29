@@ -57,7 +57,10 @@ class DocumentService
 
     private static function approveDocument(User $user, Document $document): void
     {
-        $sum = $document->transactions()->sum('value');
+        // Monetary values are stored with two decimals. Comparing the raw float sum
+        // makes balanced documents fail because of binary rounding residue such as
+        // -1.7763568394003E-15, so the balance is checked at cent precision.
+        $sum = round((float) $document->transactions()->sum('value'), 2);
 
         if ($sum != 0) {
             throw ValidationException::withMessages([
@@ -240,7 +243,8 @@ class DocumentService
         Document::whereNull('approved_at')
             ->with('transactions')
             ->each(function (Document $document) use ($user, &$approved, &$skipped) {
-                $sum = $document->transactions->sum('value');
+                $sum = round((float) $document->transactions->sum('value'), 2);
+
                 if ($sum != 0) {
                     $skipped++;
 
