@@ -1,6 +1,11 @@
 @props([
     'title' => config('app.name'),
+    'managementSidebar' => false,
 ])
+
+@php
+    $showManagementSidebar = $managementSidebar && auth()->check() && auth()->user()->can('access-super-admin-panel');
+@endphp
 
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ app()->isLocale('fa') ? 'rtl' : 'ltr' }}" data-theme="light">
@@ -27,9 +32,20 @@
         <div class="drawer-content min-h-screen">
             <x-header />
 
-            <main class="min-[1430px]:w-[1430px] mx-auto mt-5">
-                {{ $slot }}
-            </main>
+            @if ($showManagementSidebar)
+                <div class="mx-auto mt-5 flex w-full min-w-0 items-start gap-4 px-2 sm:px-3 min-[1430px]:w-[1430px] min-[1430px]:px-0">
+                    <div class="sticky top-24 hidden w-56 shrink-0 self-start lg:block xl:w-64">
+                        <x-management-sidebar embedded />
+                    </div>
+                    <main class="min-w-0 flex-1">
+                        {{ $slot }}
+                    </main>
+                </div>
+            @else
+                <main class="min-[1430px]:w-[1430px] mx-auto mt-5">
+                    {{ $slot }}
+                </main>
+            @endif
 
             <footer class="mt-8 text-center text-xs opacity-60 pb-4">
                 {{ __('Integrated Accounting and Human Resources System') }} {{ __('Version :version', ['version' => config('app.version')]) }}

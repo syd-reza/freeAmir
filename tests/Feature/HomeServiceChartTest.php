@@ -436,7 +436,21 @@ class HomeServiceChartTest extends TestCase
         $this->get(route('home'))->assertOk()
             ->assertViewHas('homeVariant', 'platform')
             ->assertSee('data-home-variant="platform"', false)
-            ->assertSee(route('management.dashboard'), false);
+            ->assertSee(route('management.dashboard'), false)
+            ->assertSee(route('companies.index'), false)
+            ->assertSee(route('fiscal-years.index'), false)
+            ->assertSee(route('users.index'), false)
+            ->assertSee(route('roles.index'), false)
+            ->assertSee(route('management.settings'), false);
+    }
+
+    public function test_non_platform_user_does_not_get_the_management_sidebar(): void
+    {
+        $this->signInWith(['documents.show', 'configs.index']);
+
+        $this->get(route('home'))->assertOk()
+            ->assertDontSee(route('roles.index'), false)
+            ->assertDontSee(route('management.activity-logs.index'), false);
     }
 
     public function test_company_administrator_gets_the_administration_variant(): void

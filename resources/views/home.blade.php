@@ -1,4 +1,4 @@
-<x-app-layout :title="__('Home')">
+<x-app-layout :title="__('Home')" :managementSidebar="auth()->user()->can('access-super-admin-panel')">
     <x-show-message-bags />
 
     <main class="home-dashboard w-full px-2 pb-6 text-sm sm:px-4 sm:text-base md:px-5 lg:px-6">
