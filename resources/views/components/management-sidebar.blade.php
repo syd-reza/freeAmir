@@ -1,4 +1,4 @@
-@props(['drawerId' => null, 'embedded' => false])
+@props(['drawerId' => null, 'embedded' => false, 'workspaceNav' => false, 'id' => 'management-sidebar'])
 
 @php
     $user = auth()->user();
@@ -74,10 +74,18 @@
             ],
         ],
     ];
+    if ($workspaceNav) {
+        $sections[3]['items'][] = [
+            'label' => __('About'),
+            'href' => route('about'),
+            'active' => request()->routeIs('about'),
+            'icon' => 'M12 16v-4m0-4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z',
+        ];
+    }
     $openSections = array_keys($sections);
 @endphp
 
-<aside @if ($isDrawer) id="management-sidebar" @endif
+<aside @if ($isDrawer) id="{{ $id }}" @endif
     @class([
         'relative flex flex-col overflow-y-auto bg-[#15263b] text-slate-300 shadow-2xl',
         'min-h-full w-[min(18rem,calc(100vw-1rem))] rounded-none md:w-56 lg:w-72' => $isDrawer,
@@ -112,6 +120,14 @@
             accent="#16a394"
             line="#3b4a5f"
         />
+        @if ($workspaceNav)
+            <div class="mt-4 border-t border-white/10 pt-4">
+                <p class="px-1 pb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">{{ __('Workspace') }}</p>
+                <ul class="app-sidebar-menu app-merged-menu menu w-full gap-1 text-sm">
+                    <x-menu :exclude="['core.management']" />
+                </ul>
+            </div>
+        @endif
     </div>
     <div class="relative m-4 rounded-2xl border border-white/10 bg-white/5 p-4">
         <div class="mb-3 flex items-center justify-between text-xs">

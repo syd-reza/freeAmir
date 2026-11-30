@@ -360,8 +360,28 @@ main {
         min-width: 100%;
     }
 
-    .app-mobile-menu .app-main-menu-panel li>details>summary::after {
+    .app-sidebar-menu :is(a, summary) {
+        overflow-wrap: anywhere;
+    }
+
+    .app-sidebar-menu li>details>summary::after {
         margin-inline-end: .5rem;
+    }
+
+    .app-merged-menu :is(a, summary) {
+        border-radius: .5rem;
+        color: #cbd5e1;
+    }
+
+    .app-merged-menu :is(a, summary):hover,
+    .app-merged-menu :is(a, summary):focus-visible {
+        background-color: rgb(255 255 255 / .08);
+        color: #fff;
+    }
+
+    .app-merged-menu.menu :is(a, summary).menu-active {
+        background-color: rgb(22 163 148 / .22);
+        color: #fff;
     }
 
     .app-main-menu .app-main-menu-panel {

@@ -191,7 +191,8 @@ class AuthLifecycleTest extends TestCase
         $workspace->assertOk();
         $workspace->assertSee(route('management.dashboard'), false);
         $workspace->assertSee('id="workspace-drawer"', false);
-        $workspace->assertSee('class="drawer-side z-50 xl:hidden"', false);
+        $workspace->assertSee('class="drawer-side z-50"', false);
+        $workspace->assertSee('app-sidebar-menu', false);
         $workspace->assertSee('w-[min(18rem,calc(100vw-1rem))]', false);
         $workspace->assertSee(route('roles.index'), false);
         $workspace->assertSee(route('permissions.index'), false);
@@ -199,7 +200,7 @@ class AuthLifecycleTest extends TestCase
 
         $about = $this->get(route('about'));
         $about->assertOk();
-        $about->assertDontSee(route('update-global-configs'), false);
+        $about->assertDontSee('action="'.route('update-global-configs').'"', false);
         $about->assertDontSee('gc_modal_', false);
 
         $sharedIndexRoutes = [

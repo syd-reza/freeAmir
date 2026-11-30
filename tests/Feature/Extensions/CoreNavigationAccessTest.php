@@ -66,7 +66,7 @@ class CoreNavigationAccessTest extends TestCase
     }
 
     #[DataProvider('locales')]
-    public function test_desktop_and_mobile_render_the_same_links_in_each_locale(string $locale, string $direction): void
+    public function test_sidebar_renders_the_links_once_and_outside_the_header_in_each_locale(string $locale, string $direction): void
     {
         $this->withoutVite();
         $this->app->setLocale($locale);
@@ -88,11 +88,11 @@ class CoreNavigationAccessTest extends TestCase
         }
         $xpath = new \DOMXPath($document);
         self::assertSame($direction, $document->documentElement->getAttribute('dir'));
-        $desktop = $xpath->query('(//ul[@data-main-menu and contains(concat(" ", normalize-space(@class), " "), " app-main-menu ")])[1]//a');
-        $mobile = $xpath->query('//ul[contains(concat(" ", normalize-space(@class), " "), " app-mobile-menu ")]//a');
+        $sidebar = $xpath->query('//ul[contains(concat(" ", normalize-space(@class), " "), " app-sidebar-menu ")]');
+        self::assertCount(1, $sidebar);
+        self::assertCount(0, $xpath->query('//header//ul[contains(concat(" ", normalize-space(@class), " "), " app-sidebar-menu ")]'));
         $hrefs = static fn ($nodes): array => array_map(static fn ($node): string => $node->getAttribute('href'), iterator_to_array($nodes));
-        self::assertNotEmpty($hrefs($desktop));
-        self::assertSame($hrefs($desktop), $hrefs($mobile));
+        self::assertNotEmpty($hrefs($xpath->query('.//a', $sidebar->item(0))));
     }
 
     public static function locales(): array

@@ -1,5 +1,5 @@
 <header class="sticky top-0 z-30 w-full border-b border-base-content/8 bg-base-100/90 backdrop-blur-md">
-    <div class="navbar w-full max-w-full min-h-14 items-center justify-between gap-2 px-3 min-[1430px]:mx-auto min-[1430px]:w-[1430px]">
+    <div class="navbar mx-auto w-full max-w-[1430px] min-h-14 items-center justify-between gap-2 px-3">
         <div class="flex shrink-0 items-center gap-1" dir="ltr">
             <label for="workspace-drawer" class="drawer-button btn btn-ghost btn-square btn-xs h-7 w-7 xl:hidden" aria-label="{{ __('Menu') }}" aria-controls="workspace-mobile-menu">
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
@@ -10,12 +10,6 @@
                 <img src="/images/logo.png" alt="Logo" class="h-9 w-9 object-contain">
             </a>
         </div>
-
-        <nav class="flex min-w-0 flex-1 items-center gap-1" aria-label="{{ __('Main navigation') }}">
-            <ul class="app-main-menu menu hidden px-1 xl:menu-horizontal xl:flex-nowrap xl:flex gap-0.5" data-main-menu>
-                <x-menu />
-            </ul>
-        </nav>
 
         <nav aria-label="{{ __('User menu') }}">
             <ul class="app-main-menu flex shrink-0 flex-nowrap items-center menu menu-horizontal gap-0.5 px-1" data-main-menu>
@@ -32,13 +26,6 @@
                         </svg>
                     </label>
                 </li>
-                @can('access-super-admin-panel')
-                    <li class="hidden min-[1430px]:flex">
-                        <a href="{{ route('management.dashboard') }}" class="btn btn-ghost btn-sm whitespace-nowrap">
-                            {{ __('Admin panel') }}
-                        </a>
-                    </li>
-                @endcan
                 <li>
                     <details class="app-main-menu-dropdown" data-main-menu-dropdown>
                         <summary class="text-sm">

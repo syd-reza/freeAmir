@@ -3,21 +3,15 @@
     $item = $node['item'];
     $hasChildren = $node['children'] !== [];
     $active = $menu->containsActive($node);
-    $isTopLevel = $depth === 0;
-    $topDropdownClass = 'app-main-menu-dropdown';
-    $topDropdownContentClass = 'app-main-menu-panel z-50 w-full min-w-full max-w-[calc(100vw-2rem)] overflow-y-auto md:w-50';
-    if ($isTopLevel && $item->id === 'core.management') {
-        $topDropdownContentClass .= ' max-h-[calc(100dvh-8rem)]';
-    }
 @endphp
 
 <li>
     @if ($hasChildren)
-        <details @class([$topDropdownClass => $isTopLevel]) @if ($isTopLevel) data-main-menu-dropdown @endif>
+        <details @if ($active) open @endif>
             <summary @class(['menu-active' => $active])>{{ __($item->label) }}</summary>
-            <ul @class([$topDropdownContentClass => $isTopLevel])>
+            <ul>
                 @foreach ($node['children'] as $child)
-                    @include('components.menu-item', ['node' => $child, 'depth' => $depth + 1, 'menu' => $menu])
+                    @include('components.menu-item', ['node' => $child, 'menu' => $menu])
                 @endforeach
             </ul>
         </details>

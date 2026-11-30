@@ -443,7 +443,9 @@ class HomeServiceChartTest extends TestCase
             ->assertSee(route('roles.index'), false)
             ->assertSee(route('management.settings'), false)
             ->assertSee('branched-menu', false)
-            ->assertSee(__('Overview'));
+            ->assertSee('app-merged-menu', false)
+            ->assertSee('id="workspace-mobile-menu"', false)
+            ->assertDontSee(__('Main navigation'));
     }
 
     public function test_non_platform_user_does_not_get_the_management_sidebar(): void

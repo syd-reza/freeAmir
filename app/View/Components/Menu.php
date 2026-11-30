@@ -16,7 +16,8 @@ class Menu extends Component
     /** @var array<int, array{item: MenuItem, children: array}> */
     public array $items = [];
 
-    public function __construct(NavigationRegistry $registry, HostContext $hostContext)
+    /** @param array<int, string> $exclude Navigation item IDs whose subtrees are hidden. */
+    public function __construct(NavigationRegistry $registry, HostContext $hostContext, public array $exclude = [])
     {
         $user = $hostContext->user();
         if ($user === null) {
@@ -39,7 +40,7 @@ class Menu extends Component
 
         foreach ($tree as $node) {
             $item = $node['item'];
-            if (! $this->passesGuards($item, $user, $context)) {
+            if (in_array($item->id, $this->exclude, true) || ! $this->passesGuards($item, $user, $context)) {
                 continue;
             }
 
