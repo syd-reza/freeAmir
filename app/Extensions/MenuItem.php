@@ -24,6 +24,7 @@ final readonly class MenuItem
         public string $permissionMode = 'any',
         public ?Closure $visible = null,
         public array $routeParameters = [],
+        public ?string $icon = null,
     ) {
         if ($this->id === '' || trim($this->id) !== $this->id) {
             throw new InvalidArgumentException('Navigation item IDs must be non-empty and have no surrounding whitespace.');
@@ -61,6 +62,10 @@ final readonly class MenuItem
             }
         }
 
+        if ($this->icon !== null && trim($this->icon) === '') {
+            throw new InvalidArgumentException('Navigation icons must be null or non-empty SVG path data.');
+        }
+
         if ($this->route === null && $this->routeParameters !== []) {
             throw new InvalidArgumentException('Navigation route parameters require a named route.');
         }
@@ -83,6 +88,7 @@ final readonly class MenuItem
             'permission_mode' => $this->permissionMode,
             'visible' => $this->visible,
             'route_parameters' => $this->routeParameters,
+            'icon' => $this->icon,
         ];
     }
 }

@@ -44,7 +44,7 @@
         <div class="drawer-side z-50">
             <label for="workspace-drawer" aria-label="{{ __('Close') }}" class="drawer-overlay xl:hidden"></label>
             @if ($showManagementSidebar)
-                <x-management-sidebar :drawerId="'workspace-drawer'" :id="'workspace-mobile-menu'" workspace-nav />
+                <x-management-sidebar :drawerId="'workspace-drawer'" :id="'workspace-mobile-menu'" />
             @else
             <aside id="workspace-mobile-menu" class="flex min-h-full w-[min(18rem,calc(100vw-1rem))] flex-col overflow-y-auto border-e border-base-content/10 bg-base-100 p-3 text-base-content shadow-2xl xl:w-64 xl:shadow-none" aria-label="{{ __('Main navigation') }}">
                 <div class="flex min-h-8 items-center justify-between border-b border-base-content/10 pb-2">

@@ -24,17 +24,17 @@ class CoreNavigationTest extends TestCase
         $nodes = $this->flatten($tree);
         $coreNodes = array_values(array_filter($nodes, static fn (MenuItem $item): bool => str_starts_with($item->id, 'core.')));
 
-        self::assertCount(89, $coreNodes);
-        self::assertCount(74, array_filter($coreNodes, static fn (MenuItem $item): bool => $item->route !== null));
-        self::assertCount(15, array_filter($coreNodes, static fn (MenuItem $item): bool => $item->route === null));
+        self::assertCount(93, $coreNodes);
+        self::assertCount(77, array_filter($coreNodes, static fn (MenuItem $item): bool => $item->route !== null));
+        self::assertCount(16, array_filter($coreNodes, static fn (MenuItem $item): bool => $item->route === null));
         foreach ($coreNodes as $item) {
             if ($item->route !== null) {
                 self::assertTrue(Route::has($item->route), "Core navigation route [{$item->route}] must exist.");
             }
         }
         self::assertSame([
-            'core.home', 'core.store', 'core.portal', 'core.invoices', 'core.accounting', 'core.reports',
-            'core.warehouse', 'core.hr', 'core.crm', 'core.management',
+            'core.home', 'core.invoices', 'core.accounting', 'core.warehouse', 'core.crm', 'core.store',
+            'core.reports', 'core.hr', 'core.portal', 'core.management',
         ], array_map(static fn (array $node): string => $node['item']->id, $tree));
 
         $variants = array_values(array_filter($nodes, static fn (MenuItem $item): bool => $item->route === 'invoices.index'));
@@ -45,8 +45,8 @@ class CoreNavigationTest extends TestCase
             ['invoice_type' => 'beginning_inventory'],
         ], array_map(static fn (MenuItem $item): array => $item->routeParameters, $variants));
 
-        self::assertSame('core.management.hr-organization', $this->find($nodes, 'core.management.hr-organization.payrolls')->parent);
         self::assertSame('core.hr', $this->find($nodes, 'core.hr.payrolls')->parent);
+        self::assertSame('core.crm', $this->find($nodes, 'core.invoices.add-customer')->parent);
     }
 
     public function test_portal_and_report_children_keep_the_original_menu_order(): void
