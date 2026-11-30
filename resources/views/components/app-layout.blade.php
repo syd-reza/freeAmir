@@ -1,10 +1,9 @@
 @props([
     'title' => config('app.name'),
-    'managementSidebar' => false,
 ])
 
 @php
-    $showManagementSidebar = $managementSidebar && auth()->check() && auth()->user()->can('access-super-admin-panel');
+    $showManagementSidebar = auth()->check() && auth()->user()->can('access-super-admin-panel');
 @endphp
 
 <!DOCTYPE html>
