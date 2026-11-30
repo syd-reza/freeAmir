@@ -1,6 +1,7 @@
 import '@majidh1/jalalidatepicker/dist/jalalidatepicker'
 
 import Alpine from 'alpinejs';
+import { startSpaNavigation } from './spa-navigation';
 import { Chart, registerables } from 'chart.js';
 
 window.Alpine = Alpine;
@@ -55,6 +56,11 @@ function syncThemeController() {
     document.querySelectorAll('.theme-controller[value="dark"]').forEach((themeController) => {
         themeController.checked = theme === 'dark';
 
+        if (themeController.dataset.themeBound === 'true') {
+            return;
+        }
+        themeController.dataset.themeBound = 'true';
+
         themeController.addEventListener('change', () => {
             const selectedTheme = themeController.checked ? 'dark' : 'light';
 
@@ -102,6 +108,11 @@ function getSiblingDetails(details) {
 
 function initializeMainMenuDropdowns() {
     document.querySelectorAll('[data-main-menu]').forEach((menu) => {
+        if (menu.dataset.mainMenuBound === 'true') {
+            return;
+        }
+        menu.dataset.mainMenuBound = 'true';
+
         const dropdowns = Array.from(menu.querySelectorAll('details'));
 
         dropdowns.forEach((details) => {
@@ -539,3 +550,5 @@ Alpine.store('utils', {
 });
 
 Alpine.start();
+
+startSpaNavigation();

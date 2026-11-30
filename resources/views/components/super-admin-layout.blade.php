@@ -5,7 +5,7 @@
 @endphp
 
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="light">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-theme="light" data-spa-shell="management">
 
 <head>
     <meta charset="utf-8">
@@ -114,7 +114,7 @@
                 </div>
                 <x-impersonation-banner within-sticky-header />
             </header>
-            <main class="relative w-full min-w-0 px-6 pb-7 pt-6 sm:px-6 sm:pt-10 lg:px-8 xl:px-10 xl:pb-10">
+            <main class="relative w-full min-w-0 px-6 pb-7 pt-6 sm:px-6 sm:pt-10 lg:px-8 xl:px-10 xl:pb-10" data-spa-content>
                 {{ $slot }}</main>
             <footer
                 class="flex w-full flex-wrap justify-between gap-2 border-t border-slate-200 px-4 py-5 text-[10px] text-slate-400 sm:px-6 xl:px-8 dark:border-slate-800">
@@ -127,8 +127,10 @@
             <x-management-sidebar drawerId="management-drawer" />
         </div>
     </div>
-    @stack('scripts')
-    @stack('footer')
+    <div data-spa-scripts>
+        @stack('scripts')
+        @stack('footer')
+    </div>
 </body>
 
 </html>

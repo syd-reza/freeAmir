@@ -73,6 +73,7 @@
 
 <nav
     class="branched-menu"
+    data-spa-nav
     dir="{{ $isRtl ? 'rtl' : 'ltr' }}"
     aria-label="{{ __($label) }}"
     style="--bm-w: {{ $width }}px; --bm-ink: {{ $ink }}; --bm-accent: {{ $accent }}; --bm-line: {{ $line }}; --bm-font: {{ $fontSize }}px; --bm-row: {{ $rowHeight }}px; --bm-indent: {{ $indent }}px; --bm-line-w: {{ $lineWidth }}; --bm-draw: {{ $drawDuration }}ms; --bm-fold: {{ $foldDuration }}ms; --bm-mark: {{ $mark }}px;"

@@ -63,7 +63,7 @@
                         <ul class="app-main-menu-panel z-50 w-auto md:w-max min-w-full max-w-[calc(100vw-2rem)] ltr:right-0 rtl:left-0 text-sm">
                             @foreach (auth()->user()->fiscalYears()->with('company:id,name')->get() as $fiscalYear)
                                 <li>
-                                    <a href="{{ route('change-company', ['company' => $fiscalYear]) }}" class="whitespace-nowrap">
+                                    <a href="{{ route('change-company', ['company' => $fiscalYear]) }}" data-spa="false" class="whitespace-nowrap">
                                         {{ $fiscalYear->company->name . ' - ' . $fiscalYear->year }}
                                     </a>
                                 </li>

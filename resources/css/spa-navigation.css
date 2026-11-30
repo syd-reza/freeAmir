@@ -1,0 +1,37 @@
+/* Slim progress feedback shown while a client-side page is being fetched. */
+html[data-spa-loading]::before {
+    content: '';
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: 9999;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #16a394 35%, #16a394 65%, transparent);
+    transform-origin: inline-start;
+    animation: spa-navigation-progress 900ms ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes spa-navigation-progress {
+    0% {
+        transform: scaleX(0.05);
+        opacity: 0.4;
+    }
+
+    50% {
+        transform: scaleX(0.65);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scaleX(1);
+        opacity: 0.2;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-spa-loading]::before {
+        animation: none;
+        opacity: 1;
+    }
+}

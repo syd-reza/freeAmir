@@ -7,7 +7,7 @@
 @endphp
 
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ app()->isLocale('fa') ? 'rtl' : 'ltr' }}" data-theme="light">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ app()->isLocale('fa') ? 'rtl' : 'ltr' }}" data-theme="light" data-spa-shell="workspace">
 
 <head>
     <meta charset="utf-8">
@@ -31,7 +31,7 @@
         <div class="drawer-content min-h-screen">
             <x-header />
 
-            <main class="mx-auto mt-5 w-full max-w-[1430px]">
+            <main class="mx-auto mt-5 w-full max-w-[1430px]" data-spa-content>
                 {{ $slot }}
             </main>
 
@@ -65,9 +65,11 @@
         </div>
     </div>
 
-    @stack('scripts')
+    <div data-spa-scripts>
+        @stack('scripts')
 
-    @stack('footer')
+        @stack('footer')
+    </div>
 </body>
 
 </html>
