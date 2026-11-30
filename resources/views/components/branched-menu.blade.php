@@ -13,6 +13,7 @@
     'ink' => '#f5f5f5',
     'accent' => '#f5f5f5',
     'line' => '#3f3f46',
+    'label' => 'Main navigation',
 ])
 
 @php
@@ -73,7 +74,7 @@
 <nav
     class="branched-menu"
     dir="{{ $isRtl ? 'rtl' : 'ltr' }}"
-    aria-label="{{ __('Super-Admin navigation') }}"
+    aria-label="{{ __($label) }}"
     style="--bm-w: {{ $width }}px; --bm-ink: {{ $ink }}; --bm-accent: {{ $accent }}; --bm-line: {{ $line }}; --bm-font: {{ $fontSize }}px; --bm-row: {{ $rowHeight }}px; --bm-indent: {{ $indent }}px; --bm-line-w: {{ $lineWidth }}; --bm-draw: {{ $drawDuration }}ms; --bm-fold: {{ $foldDuration }}ms; --bm-mark: {{ $mark }}px;"
     x-data="{
         open: @js($open),
@@ -152,6 +153,7 @@
                                 <a
                                     href="{{ $item['href'] }}"
                                     class="branched-menu__item"
+                                    title="{{ $item['label'] }}"
                                     @if ($item['active'] ?? false) data-active aria-current="page" @endif
                                     tabindex="{{ $isOpen ? 0 : -1 }}"
                                     x-bind:tabindex="open.includes({{ $index }}) ? 0 : -1"
@@ -174,9 +176,17 @@
                     href="{{ $section['href'] ?? '#' }}"
                     class="branched-menu__head"
                     x-ref="head{{ $index }}"
+                    title="{{ $section['label'] }}"
                     @if ($isLeafActive) data-active aria-current="page" @endif
                 >
-                    {{ $section['label'] }}
+                    @if ($section['icon'] ?? null)
+                        <span class="branched-menu__icon" aria-hidden="true">
+                            <svg class="branched-menu__icon-svg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="{{ $section['icon'] }}" />
+                            </svg>
+                        </span>
+                    @endif
+                    <span class="branched-menu__label">{{ $section['label'] }}</span>
                 </a>
             @endif
         </div>

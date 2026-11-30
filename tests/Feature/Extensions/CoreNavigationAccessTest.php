@@ -88,9 +88,9 @@ class CoreNavigationAccessTest extends TestCase
         }
         $xpath = new \DOMXPath($document);
         self::assertSame($direction, $document->documentElement->getAttribute('dir'));
-        $sidebar = $xpath->query('//ul[contains(concat(" ", normalize-space(@class), " "), " app-sidebar-menu ")]');
+        $sidebar = $xpath->query('//nav[contains(concat(" ", normalize-space(@class), " "), " branched-menu ")]');
         self::assertCount(1, $sidebar);
-        self::assertCount(0, $xpath->query('//header//ul[contains(concat(" ", normalize-space(@class), " "), " app-sidebar-menu ")]'));
+        self::assertCount(0, $xpath->query('//header//nav[contains(concat(" ", normalize-space(@class), " "), " branched-menu ")]'));
         $hrefs = static fn ($nodes): array => array_map(static fn ($node): string => $node->getAttribute('href'), iterator_to_array($nodes));
         self::assertNotEmpty($hrefs($xpath->query('.//a', $sidebar->item(0))));
     }

@@ -33,9 +33,12 @@
         @endif
     </div>
     <div class="scrollbar relative flex-1 overflow-y-auto px-4 py-3">
-        <ul class="app-sidebar-menu app-merged-menu menu w-full gap-1 text-sm">
-            <x-menu />
-        </ul>
+        <x-sidebar-menu
+            label="Super-Admin navigation"
+            ink="#e2e8f0"
+            accent="#16a394"
+            line="#3b4a5f"
+        />
     </div>
     <div class="relative m-4 rounded-2xl border border-white/10 bg-white/5 p-4">
         <div class="mb-3 flex items-center justify-between text-xs">

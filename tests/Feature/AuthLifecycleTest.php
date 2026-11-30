@@ -192,7 +192,7 @@ class AuthLifecycleTest extends TestCase
         $workspace->assertSee(route('management.dashboard'), false);
         $workspace->assertSee('id="workspace-drawer"', false);
         $workspace->assertSee('class="drawer-side z-50"', false);
-        $workspace->assertSee('app-sidebar-menu', false);
+        $workspace->assertSee('branched-menu', false);
         $workspace->assertSee('w-[min(18rem,calc(100vw-1rem))]', false);
         $workspace->assertSee(route('roles.index'), false);
         $workspace->assertSee(route('permissions.index'), false);

@@ -442,8 +442,8 @@ class HomeServiceChartTest extends TestCase
             ->assertSee(route('users.index'), false)
             ->assertSee(route('roles.index'), false)
             ->assertSee(route('management.settings'), false)
-            ->assertDontSee('branched-menu', false)
-            ->assertSee('app-merged-menu', false)
+            ->assertSee('branched-menu', false)
+            ->assertSee(__('Super-Admin navigation'))
             ->assertSee('id="workspace-mobile-menu"', false)
             ->assertDontSee(__('Main navigation'));
     }

@@ -1,0 +1,9 @@
+<x-branched-menu
+    :sections="$sections"
+    :defaultOpen="$open"
+    :label="$label"
+    :width="$width"
+    :ink="$ink"
+    :accent="$accent"
+    :line="$line"
+/>

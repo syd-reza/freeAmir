@@ -58,9 +58,9 @@
                         {{ __('Admin panel') }}
                     </a>
                 @endcan
-                <ul class="app-sidebar-menu menu mt-2 w-full gap-1 border-t border-base-content/10 text-sm">
-                    <x-menu />
-                </ul>
+                <div class="mt-3 border-t border-base-content/10 pt-3">
+                    <x-sidebar-menu label="Main navigation" />
+                </div>
             </aside>
             @endif
         </div>
