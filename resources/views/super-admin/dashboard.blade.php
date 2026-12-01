@@ -6,7 +6,7 @@
         aria-labelledby="management-welcome">
         <div>
             <h2 id="management-welcome"
-                class="text-2xl font-extrabold tracking-tight text-[#15263b] sm:text-3xl dark:text-white">
+                class="text-2xl font-extrabold tracking-tight text-[#111826] sm:text-3xl dark:text-white">
                 {{ __('Welcome back, :name', ['name' => auth()->user()->name]) }}
             </h2>
             <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">
@@ -14,12 +14,12 @@
             </p>
         </div>
         <div class="flex flex-wrap items-center gap-3 md:justify-end">
-            <div class="flex items-center gap-2 whitespace-nowrap text-xs font-semibold text-[#16a394]">
-                <span class="h-px w-7 bg-[#16a394]"></span>
+            <div class="flex items-center gap-2 whitespace-nowrap text-xs font-semibold text-[#006aee]">
+                <span class="h-px w-7 bg-[#006aee]"></span>
                 {{ formatDate(now(), 'l، j F Y') }}
             </div>
             <a href="{{ route('management.dashboard') }}"
-                class="inline-flex w-fit items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs font-bold text-[#15263b] shadow-sm transition hover:border-[#16a394] hover:text-[#16a394] focus:outline-none focus:ring-4 focus:ring-[#16a394]/10 dark:border-slate-700 dark:bg-slate-900 dark:text-white">
+                class="inline-flex w-fit items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs font-bold text-[#111826] shadow-sm transition hover:border-[#006aee] hover:text-[#006aee] focus:outline-none focus:ring-4 focus:ring-[#006aee]/10 dark:border-slate-700 dark:bg-slate-900 dark:text-white">
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
                         d="M4 4v6h6M20 20v-6h-6M20 9a8 8 0 0 0-14-3L4 10M4 15a8 8 0 0 0 14 3l2-4" />
@@ -59,7 +59,7 @@
             <header class="flex flex-wrap items-start justify-between gap-3">
                 <div>
                     <div class="flex items-center gap-2">
-                        <h2 class="font-bold text-[#15263b] dark:text-white">{{ __('Growth and usage') }}</h2>
+                        <h2 class="font-bold text-[#111826] dark:text-white">{{ __('Growth and usage') }}</h2>
                         <span @class([
                             'rounded-full px-2 py-1 text-[10px] font-bold',
                             'bg-emerald-50 text-emerald-600' => $metrics['userGrowthRate'] >= 0,
@@ -78,7 +78,7 @@
                         <button type="button" role="tab" data-chart-target="management-growth-chart"
                             data-chart-tab="{{ $tab }}" data-active="{{ $loop->first ? 'true' : 'false' }}"
                             aria-selected="{{ $loop->first ? 'true' : 'false' }}"
-                            class="rounded-lg px-3 py-1.5 transition data-[active=true]:bg-white data-[active=true]:font-bold data-[active=true]:text-[#15263b] data-[active=true]:shadow-sm dark:data-[active=true]:bg-slate-700 dark:data-[active=true]:text-white">{{ $label }}</button>
+                            class="rounded-lg px-3 py-1.5 transition data-[active=true]:bg-white data-[active=true]:font-bold data-[active=true]:text-[#111826] data-[active=true]:shadow-sm dark:data-[active=true]:bg-slate-700 dark:data-[active=true]:text-white">{{ $label }}</button>
                     @endforeach
                 </div>
             </header>
@@ -92,10 +92,10 @@
                     <p class="mt-1 text-xs text-slate-400">{{ __('Current platform engagement') }}</p>
                 </div>
                 <span
-                    class="rounded-lg bg-[#16a394]/15 px-2 py-1 text-[10px] font-bold text-emerald-300">{{ __('DAU / WAU / MAU') }}</span>
+                    class="rounded-lg bg-[#006aee]/10 px-2 py-1 text-[10px] font-bold text-[#006aee]">{{ __('DAU / WAU / MAU') }}</span>
             </header>
             <x-charts.pie-chart chart-id="management-active-users-chart" height-class="mt-5 h-56 sm:h-64 lg:h-72" :labels="[__('Today'), __('Earlier this week'), __('Earlier this month'), __('Inactive')]"
-                :data="$viewModel['activeUserSegments']" :colors="['#16a394', '#f5b94c', '#f07662', '#33455b']" cutout="67%" :center-value="$metrics['monthlyActiveUsers']" :center-label="__('Active users')"
+                :data="$viewModel['activeUserSegments']" :colors="['#006aee', '#f5b94c', '#f07662', '#33455b']" cutout="67%" :center-value="$metrics['monthlyActiveUsers']" :center-label="__('Active users')"
                 :label="__('Users')" dark />
         </x-management.card>
     </section>
@@ -104,12 +104,12 @@
         <x-management.card class="overflow-hidden">
             <header class="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                    <h2 class="font-bold text-[#15263b] dark:text-white">{{ __('Activation funnel') }}</h2>
+                    <h2 class="font-bold text-[#111826] dark:text-white">{{ __('Activation funnel') }}</h2>
                     <p class="mt-1 text-xs text-slate-400">{{ __('From registration to first real value') }}</p>
                 </div>
                 <div class="text-end">
                     <b
-                        class="block text-2xl text-[#15263b] dark:text-white">{{ localizeNumber($viewModel['activationSteps'][3]['percentage']) }}٪</b>
+                        class="block text-2xl text-[#111826] dark:text-white">{{ localizeNumber($viewModel['activationSteps'][3]['percentage']) }}٪</b>
                     <span class="text-[10px] font-medium text-amber-600">{{ __('Activation rate') }}</span>
                 </div>
             </header>
@@ -118,8 +118,8 @@
                     <div class="relative">
                         <div @class([
                             'rounded-xl border p-4',
-                            'border-[#16a394] bg-[#16a394] text-white' => $loop->last,
-                            'border-slate-100 bg-slate-50 text-[#15263b] dark:border-slate-800 dark:bg-slate-950/40 dark:text-white' => !$loop->last,
+                            'border-[#006aee] bg-[#006aee] text-white' => $loop->last,
+                            'border-slate-100 bg-slate-50 text-[#111826] dark:border-slate-800 dark:bg-slate-950/40 dark:text-white' => !$loop->last,
                         ])>
                             <div class="flex items-center justify-between"><span
                                     class="text-[10px] font-medium">{{ $step['label'] }}</span>
@@ -130,7 +130,7 @@
                                 <div @class([
                                     'h-full rounded-full',
                                     'bg-white' => $loop->last,
-                                    'bg-[#16a394]' => !$loop->last,
+                                    'bg-[#006aee]' => !$loop->last,
                                 ]) style="width: {{ min(100, $step['percentage']) }}%">
                                 </div>
                             </div>
@@ -162,7 +162,7 @@
             </header>
             <div class="mt-8 text-center">
                 <b
-                    class="text-4xl font-extrabold text-[#15263b] dark:text-white">{{ localizeNumber($metrics['activationRate']) }}٪</b>
+                    class="text-4xl font-extrabold text-[#111826] dark:text-white">{{ localizeNumber($metrics['activationRate']) }}٪</b>
                 <p class="mt-2 text-xs text-slate-400">{{ __('Users assigned to a company') }}</p>
             </div>
             <div class="mt-7 grid grid-cols-2 divide-x divide-x-reverse divide-slate-100 text-center">
@@ -219,7 +219,7 @@
             <div class="mt-6 grid grid-cols-7 gap-1 sm:gap-2">
                 @foreach ($activityTrend as $day)
                     <div class="text-center">
-                        <div class="grid h-16 place-items-center rounded-lg bg-[#16a394] text-[10px] font-bold text-white"
+                        <div class="grid h-16 place-items-center rounded-lg bg-[#006aee] text-[10px] font-bold text-white"
                             style="opacity: {{ max(0.18, $day['count'] / $viewModel['maximumActivity']) }}">
                             {{ localizeNumber($day['count']) }}
                         </div>
@@ -267,9 +267,9 @@
                     <p class="mb-3 text-[10px] font-bold text-slate-400">{{ __('Highest usage') }}</p>
                     @forelse ($topUsageCompanies as $company)
                         <div class="mb-3 flex items-center gap-3 text-xs">
-                            <a href="{{ route('companies.show', $company['id']) }}" class="w-24 truncate transition hover:text-[#16a394] hover:underline" title="{{ $company['name'] }}">{{ $company['name'] }}</a>
+                            <a href="{{ route('companies.show', $company['id']) }}" class="w-24 truncate transition hover:text-[#006aee] hover:underline" title="{{ $company['name'] }}">{{ $company['name'] }}</a>
                             <div class="h-2 flex-1 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
-                                <div class="h-full rounded-full bg-[#16a394]"
+                                <div class="h-full rounded-full bg-[#006aee]"
                                     style="width: {{ $company['percentage'] }}%">
                                 </div>
                             </div>
@@ -328,7 +328,7 @@
                     <h2 class="font-bold">{{ __('Latest fiscal years') }}</h2>
                     <p class="mt-1 text-xs text-slate-400">{{ __('Recently added company records') }}</p>
                 </div>
-                <a href="{{ route('companies.index') }}" class="text-xs font-bold text-[#16a394]">
+                <a href="{{ route('companies.index') }}" class="text-xs font-bold text-[#006aee]">
                     {{ __('View all') }} ←
                 </a>
             </header>
@@ -346,7 +346,7 @@
                     <tbody>
                         @forelse ($recentCompanies as $company)
                             <tr>
-                                <td><a href="{{ route('companies.show', $company) }}" class="font-bold transition hover:text-[#16a394] hover:underline">{{ $company->name }}</a></td>
+                                <td><a href="{{ route('companies.show', $company) }}" class="font-bold transition hover:text-[#006aee] hover:underline">{{ $company->name }}</a></td>
                                 <td>{{ localizeNumber($company->fiscalYears->pluck('year')->join(', ')) }}</td>
                                 <td>{{ localizeNumber($company->fiscalYears->flatMap->users->unique('id')->count()) }}</td>
                                 <td><span
@@ -357,7 +357,7 @@
                                         ])>{{ $company->fiscalYears->contains(fn ($year) => ! $year->closed_at) ? __('Open') : __('Closed') }}</span>
                                 </td>
                                 <td><a href="{{ route('companies.edit', $company) }}"
-                                        class="text-xs text-[#16a394]">{{ __('Edit') }}</a></td>
+                                        class="text-xs text-[#006aee]">{{ __('Edit') }}</a></td>
                             </tr>
                         @empty
                             <tr>
@@ -378,8 +378,8 @@
             <div class="p-5">
                 @if ($roles->isNotEmpty())
                     <x-charts.bar-chart chart-id="management-users-by-role-chart" height-class="h-56 sm:h-64 lg:h-72"
-                        :datas="$viewModel['roleChartData']" :label="__('Users')" background-color="#16a394" border-color="#118579"
-                        datalabel-color="#16a394" />
+                        :datas="$viewModel['roleChartData']" :label="__('Users')" background-color="#006aee" border-color="#004fbd"
+                        datalabel-color="#006aee" />
                 @else
                     <p class="py-8 text-center text-xs text-slate-400">{{ __('No roles are configured.') }}</p>
                 @endif
@@ -399,7 +399,7 @@
                     <h2 class="font-bold">{{ __('New users') }}</h2>
                     <p class="mt-1 text-xs text-slate-400">{{ __('Newest platform accounts') }}</p>
                 </div>
-                <a href="{{ route('users.index') }}" class="text-xs font-bold text-[#16a394]">{{ __('View all') }}
+                <a href="{{ route('users.index') }}" class="text-xs font-bold text-[#006aee]">{{ __('View all') }}
                     ←</a>
             </header>
             <div class="scrollbar overflow-x-auto">
@@ -451,7 +451,7 @@
                                             </span>
                                         @endif
                                         <a href="{{ route('users.edit', $recentUser) }}"
-                                            class="btn btn-sm md:btn-sm text-[#16a394]">{{ __('Edit') }}</a>
+                                            class="btn btn-sm md:btn-sm text-[#006aee]">{{ __('Edit') }}</a>
                                     </div>
                                 </td>
                             </tr>
@@ -471,8 +471,8 @@
                 <div class="mt-4 grid grid-cols-2 gap-3">
                     @foreach ([[__('Add user'), route('users.create'), 'M12 5v14M5 12h14'], [__('Companies'), route('companies.index'), 'M3 21h18M6 21V7l6-4 6 4v14'], [__('Access control'), route('roles.index'), 'M12 3 4 7v5c0 5 3.4 8 8 9'], [__('Settings'), route('management.settings'), 'M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z']] as $action)
                         <a href="{{ $action[1] }}"
-                            class="rounded-xl border border-slate-100 bg-slate-50 p-3 transition hover:border-[#16a394]/30 hover:bg-[#16a394]/5 dark:border-slate-800 dark:bg-slate-950/40"><span
-                                class="grid h-9 w-9 place-items-center rounded-lg bg-[#16a394]/10 text-[#16a394]"><svg
+                            class="rounded-xl border border-slate-100 bg-slate-50 p-3 transition hover:border-[#006aee]/30 hover:bg-[#006aee]/5 dark:border-slate-800 dark:bg-slate-950/40"><span
+                                class="grid h-9 w-9 place-items-center rounded-lg bg-[#006aee]/10 text-[#006aee]"><svg
                                     class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-width="1.8" d="{{ $action[2] }}" />
                                 </svg>
@@ -486,7 +486,7 @@
                         <h2 class="font-bold">{{ __('Fiscal year status') }}</h2>
                         <p class="mt-1 text-[10px] text-slate-400">{{ __('Open and closed periods') }}</p>
                     </div><a href="{{ route('companies.index') }}"
-                        class="text-[10px] text-[#16a394]">{{ __('View all') }}</a>
+                        class="text-[10px] text-[#006aee]">{{ __('View all') }}</a>
                 </div>
                 <div class="mt-5 grid grid-cols-2 text-center">
                     <div><b class="block text-xl">{{ localizeNumber($metrics['openFiscalYears']) }}</b>

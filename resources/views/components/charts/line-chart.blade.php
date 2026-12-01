@@ -44,8 +44,8 @@
                 tooltipTextColor: '#f8fafc',
             };
             const gradient = context.createLinearGradient(0, 0, 0, canvas.parentElement.clientHeight || 256);
-            gradient.addColorStop(0, 'rgba(22, 163, 148, 0.3)');
-            gradient.addColorStop(1, 'rgba(22, 163, 148, 0)');
+            gradient.addColorStop(0, 'rgba(0, 106, 238, 0.28)');
+            gradient.addColorStop(1, 'rgba(0, 106, 238, 0)');
 
             window.__chartInstances = window.__chartInstances || {};
             window.__chartInstances[chartId]?.destroy();
@@ -54,13 +54,13 @@
                 data: {
                     labels: @json($labels),
                     datasets: initialDatasets.map((dataset) => ({
-                        borderColor: '#16a394',
+                        borderColor: '#006aee',
                         backgroundColor: gradient,
                         borderWidth: 3,
                         pointRadius: 4,
                         pointHoverRadius: 6,
                         pointBackgroundColor: '#ffffff',
-                        pointBorderColor: '#16a394',
+                        pointBorderColor: '#006aee',
                         pointBorderWidth: 3,
                         tension: 0.38,
                         fill: true,
@@ -116,13 +116,13 @@
             if (tabDatasets) {
                 const chart = window.__chartInstances[chartId];
                 const applyDatasetDefaults = (dataset) => ({
-                    borderColor: '#16a394',
+                    borderColor: '#006aee',
                     backgroundColor: gradient,
                     borderWidth: 3,
                     pointRadius: 4,
                     pointHoverRadius: 6,
                     pointBackgroundColor: '#ffffff',
-                    pointBorderColor: '#16a394',
+                    pointBorderColor: '#006aee',
                     pointBorderWidth: 3,
                     tension: 0.38,
                     fill: true,

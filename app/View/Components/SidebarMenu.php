@@ -27,9 +27,9 @@ class SidebarMenu extends Component
         HostContext $hostContext,
         public string $label = 'Main navigation',
         public int $width = 240,
-        public string $ink = 'currentColor',
-        public string $accent = '#16a394',
-        public string $line = 'color-mix(in srgb, currentColor 20%, transparent)',
+        public string $ink = '#111826',
+        public string $accent = '#006aee',
+        public string $line = '#e4e8ed',
     ) {
         $menu = new Menu($registry, $hostContext);
 

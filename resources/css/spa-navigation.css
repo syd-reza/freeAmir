@@ -6,7 +6,7 @@ html[data-spa-loading]::before {
     inset-inline: 0;
     z-index: 9999;
     height: 2px;
-    background: linear-gradient(90deg, transparent, #16a394 35%, #16a394 65%, transparent);
+    background: linear-gradient(90deg, transparent, #006aee 35%, #006aee 65%, transparent);
     transform-origin: inline-start;
     animation: spa-navigation-progress 900ms ease-in-out infinite;
     pointer-events: none;

@@ -31,7 +31,7 @@
         <div class="drawer-content min-h-screen">
             <x-header />
 
-            <main class="mx-auto mt-5 w-full max-w-[1430px]" data-spa-content>
+            <main class="mx-auto mt-5 w-full max-w-[1430px] px-5 pb-28 pt-6 lg:px-8 lg:pb-6" data-spa-content>
                 {{ $slot }}
             </main>
 
@@ -45,9 +45,9 @@
             @if ($showManagementSidebar)
                 <x-management-sidebar :drawerId="'workspace-drawer'" :id="'workspace-mobile-menu'" />
             @else
-            <aside id="workspace-mobile-menu" class="flex min-h-full w-[min(18rem,calc(100vw-1rem))] flex-col overflow-y-auto border-e border-base-content/10 bg-base-100 p-3 text-base-content shadow-2xl xl:w-64 xl:shadow-none" aria-label="{{ __('Main navigation') }}">
-                <div class="flex min-h-8 items-center justify-between border-b border-base-content/10 pb-2">
-                    <span class="font-semibold text-sm md:text-base">{{ __(config('app.name')) }}</span>
+            <aside id="workspace-mobile-menu" class="flex min-h-full w-[min(18rem,calc(100vw-1rem))] flex-col overflow-y-auto border-e border-base-200 bg-base-100 p-4 text-base-content shadow-card xl:w-60 xl:shadow-card" aria-label="{{ __('Main navigation') }}">
+                <div class="flex min-h-8 items-center justify-between border-b border-base-200 pb-3">
+                    <span class="text-base font-black tracking-tight text-primary">{{ __(config('app.name')) }}</span>
                     <label for="workspace-drawer" class="btn btn-ghost btn-square btn-xs h-7 w-7 xl:hidden" aria-label="{{ __('Close') }}">
                         <span aria-hidden="true" class="text-lg">&times;</span>
                     </label>
@@ -57,13 +57,15 @@
                         {{ __('Admin panel') }}
                     </a>
                 @endcan
-                <div class="mt-3 border-t border-base-content/10 pt-3">
+                <div class="mt-3 border-t border-base-200 pt-3">
                     <x-sidebar-menu label="Main navigation" />
                 </div>
             </aside>
             @endif
         </div>
     </div>
+
+    <x-mobile-bottom-nav variant="workspace" />
 
     <div data-spa-scripts>
         @stack('scripts')

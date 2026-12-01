@@ -8,7 +8,7 @@ window.Alpine = Alpine;
 
 window.Chart = Chart;
 Chart.register(...registerables);
-Chart.defaults.font.family = 'vazir'
+Chart.defaults.font.family = 'Vazirmatn Variable, Vazirmatn, sans-serif'
 
 function getChartTheme() {
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
@@ -205,7 +205,7 @@ window.convertToLocaleDigits = convertToLocaleDigits;
 
 if (document.getElementById('lineChart')) {
     document.addEventListener('DOMContentLoaded', () => {
-        Chart.defaults.font.family = 'vazir'
+        Chart.defaults.font.family = 'Vazirmatn Variable, Vazirmatn, sans-serif'
         const ctx = document.getElementById('lineChart').getContext('2d');
 
         // ایجاد یک گرادینت برای پس‌زمینه

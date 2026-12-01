@@ -21,13 +21,13 @@
 </head>
 
 <body
-    class="admin-shell min-h-screen overflow-x-hidden bg-[#f5f7f6] text-[#172033] antialiased dark:bg-slate-950 dark:text-slate-100"
+    class="admin-shell min-h-screen overflow-x-hidden bg-base-200 text-base-content antialiased dark:bg-slate-950 dark:text-slate-100"
     dir="{{ app()->getLocale() === 'fa' ? 'rtl' : 'ltr' }}">
     <div class="drawer md:drawer-open">
         <input id="management-drawer" type="checkbox" class="drawer-toggle">
         <div class="drawer-content min-h-screen">
             <header
-                class="sticky top-0 z-30 border-b border-slate-200/80 bg-[#f5f7f6]/90 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/90">
+                class="sticky top-0 z-30 border-b border-base-200 bg-base-100/90 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/90">
                 <div class="flex h-14 items-center gap-1.5 px-2 sm:h-16 sm:gap-2 sm:px-4 lg:h-20 lg:px-6 xl:px-8">
                     <label for="management-drawer"
                         class="drawer-button grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-slate-200 text-slate-600 sm:h-9 sm:w-9 sm:rounded-xl md:hidden dark:border-slate-700"
@@ -54,7 +54,7 @@
                             <input type="search" name="search"
                                 value="{{ request()->routeIs('users.index') ? request('search') : '' }}"
                                 placeholder="{{ __('Search users, companies, and records...') }}"
-                                class="h-11 w-full rounded-2xl border border-slate-200 bg-white ps-10 pe-4 text-xs outline-none transition placeholder:text-slate-400 focus:border-[#16a394] focus:ring-4 focus:ring-[#16a394]/10 dark:border-slate-700 dark:bg-slate-800 dark:focus:border-[#16a394]">
+                                class="h-11 w-full rounded-full border border-base-300 bg-base-100 ps-10 pe-4 text-xs outline-none transition placeholder:text-base-content/50 focus:border-primary focus:ring-4 focus:ring-primary/10 dark:border-slate-700 dark:bg-slate-800">
                         </label>
                     </form>
                     <div class="ms-auto flex shrink-0 items-center gap-1 sm:gap-1.5 lg:gap-2">
@@ -93,7 +93,7 @@
                             <summary
                                 class="flex cursor-pointer list-none items-center gap-1 rounded-lg p-1 hover:bg-slate-50 sm:gap-1.5 sm:rounded-xl lg:gap-2 lg:p-1.5 dark:hover:bg-slate-800">
                                 <span
-                                    class="grid h-7 w-7 place-items-center rounded-lg bg-[#19a394] text-xs font-bold text-white sm:h-8 sm:w-8 sm:rounded-xl lg:h-9 lg:w-9 lg:text-sm">{{ mb_strtoupper(mb_substr($user->name, 0, 1)) }}</span><span
+                                    class="grid h-7 w-7 place-items-center rounded-lg bg-primary text-xs font-bold text-primary-content sm:h-8 sm:w-8 sm:rounded-xl lg:h-9 lg:w-9 lg:text-sm">{{ mb_strtoupper(mb_substr($user->name, 0, 1)) }}</span><span
                                     class="hidden max-w-24 truncate text-[10px] font-bold sm:block md:text-[11px] lg:max-w-28 lg:text-xs">{{ $user->name }}</span>
                             </summary>
                             <ul
@@ -114,7 +114,7 @@
                 </div>
                 <x-impersonation-banner within-sticky-header />
             </header>
-            <main class="relative w-full min-w-0 px-6 pb-7 pt-6 sm:px-6 sm:pt-10 lg:px-8 xl:px-10 xl:pb-10" data-spa-content>
+            <main class="relative w-full min-w-0 px-5 pb-28 pt-6 sm:px-6 lg:px-8 lg:pb-10 xl:px-10" data-spa-content>
                 {{ $slot }}</main>
             <footer
                 class="flex w-full flex-wrap justify-between gap-2 border-t border-slate-200 px-4 py-5 text-[10px] text-slate-400 sm:px-6 xl:px-8 dark:border-slate-800">
@@ -127,6 +127,8 @@
             <x-management-sidebar drawerId="management-drawer" />
         </div>
     </div>
+    <x-mobile-bottom-nav variant="management" />
+
     <div data-spa-scripts>
         @stack('scripts')
         @stack('footer')

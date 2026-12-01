@@ -1,4 +1,4 @@
-<header class="sticky top-0 z-30 w-full border-b border-base-content/8 bg-base-100/90 backdrop-blur-md">
+<header class="sticky top-0 z-30 w-full border-b border-base-200 bg-base-100/90 backdrop-blur-md">
     <div class="navbar mx-auto w-full max-w-[1430px] min-h-14 items-center justify-between gap-2 px-3">
         <div class="flex shrink-0 items-center gap-1" dir="ltr">
             <label for="workspace-drawer" class="drawer-button btn btn-ghost btn-square btn-xs h-7 w-7 xl:hidden" aria-label="{{ __('Menu') }}" aria-controls="workspace-mobile-menu">
@@ -6,7 +6,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6.5h16M4 12h16M4 17.5h16" />
                 </svg>
             </label>
-            <a href="/" class="flex shrink-0 items-center rounded-lg p-1 transition-colors hover:bg-base-200" aria-label="{{ config('app.name') }}">
+            <a href="/" class="flex shrink-0 items-center rounded-xl p-1 transition-colors hover:bg-base-200" aria-label="{{ config('app.name') }}">
                 <img src="/images/logo.png" alt="Logo" class="h-9 w-9 object-contain">
             </a>
         </div>

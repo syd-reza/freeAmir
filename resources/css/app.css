@@ -13,6 +13,82 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /*
+  Adla-inspired design tokens.
+
+  The original values are authored in OKLCH in the reference project. They are
+  expressed here as sRGB hex values so the existing daisyUI light/dark theme
+  controller keeps working without any JavaScript or markup changes.
+*/
+:root {
+    --adla-primary: #006aee;
+    --adla-canvas: #f6f7f8;
+    --adla-surface: #ffffff;
+    --adla-border: #e4e8ed;
+    --adla-ink: #111826;
+    --adla-muted: #717b89;
+    --adla-success: #009c57;
+    --adla-warning: #ef8700;
+    --adla-danger: #e52431;
+    --adla-shadow-card: 0 1px 2px rgb(17 24 38 / 0.04), 0 8px 24px rgb(17 24 38 / 0.06);
+}
+
+:root,
+:root:has(input.theme-controller[value='light']:checked),
+[data-theme='light'] {
+    color-scheme: light;
+    --color-base-100: var(--adla-surface);
+    --color-base-200: var(--adla-canvas);
+    --color-base-300: var(--adla-border);
+    --color-base-content: var(--adla-ink);
+    --color-primary: var(--adla-primary);
+    --color-primary-content: #ffffff;
+    --color-secondary: #f1f5f9;
+    --color-secondary-content: var(--adla-ink);
+    --color-accent: #7c4cd5;
+    --color-accent-content: #ffffff;
+    --color-neutral: var(--adla-ink);
+    --color-neutral-content: #ffffff;
+    --color-info: #0086be;
+    --color-info-content: #ffffff;
+    --color-success: var(--adla-success);
+    --color-success-content: #ffffff;
+    --color-warning: var(--adla-warning);
+    --color-warning-content: #ffffff;
+    --color-error: var(--adla-danger);
+    --color-error-content: #ffffff;
+    --radius-selector: 0.75rem;
+    --radius-field: 1rem;
+    --radius-box: 1.5rem;
+}
+
+:root:has(input.theme-controller[value='dark']:checked),
+[data-theme='dark'] {
+    color-scheme: dark;
+    --adla-border: rgb(255 255 255 / 0.1);
+    --adla-shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.25);
+    --color-base-100: #0f172b;
+    --color-base-200: #020618;
+    --color-base-300: #1d293d;
+    --color-base-content: #f8fafc;
+    --color-primary: #4d9bff;
+    --color-primary-content: #020618;
+    --color-secondary: #1d293d;
+    --color-secondary-content: #f8fafc;
+    --color-accent: #a78bfa;
+    --color-accent-content: #020618;
+    --color-neutral: #e2e8f0;
+    --color-neutral-content: #020618;
+    --color-info: #38bdf8;
+    --color-info-content: #020618;
+    --color-success: #34d399;
+    --color-success-content: #020618;
+    --color-warning: #fbbf24;
+    --color-warning-content: #020618;
+    --color-error: #ff6467;
+    --color-error-content: #020618;
+}
+
+/*
   The default border color has changed to `currentcolor` in Tailwind CSS v4,
   so we've added these compatibility styles to make sure everything still
   looks the same as it did with Tailwind CSS v3.
@@ -29,6 +105,15 @@
     ::file-selector-button {
         border-color: var(--color-gray-200, currentcolor);
     }
+}
+
+@utility adla-shadow {
+    box-shadow: var(--adla-shadow-card);
+}
+
+/* Matches the reference project's `shadow-card` utility name. */
+@utility shadow-card {
+    box-shadow: var(--adla-shadow-card);
 }
 
 @utility home-dashboard {
@@ -48,7 +133,10 @@
 }
 
 @utility warehouse-panel {
-    @apply rounded-lg border border-slate-200/80 bg-white/95 shadow-xs shadow-slate-200/70 dark:border-slate-700/80 dark:bg-slate-900/95 dark:shadow-none;
+    border: 1px solid var(--adla-border);
+    border-radius: 1.5rem;
+    background-color: var(--color-base-100);
+    box-shadow: var(--adla-shadow-card);
 }
 
 @utility warehouse-panel-header {
@@ -56,7 +144,7 @@
 }
 
 @utility warehouse-panel-title {
-    @apply text-sm font-semibold text-slate-700 dark:text-slate-100;
+    @apply text-sm font-bold text-base-content;
 }
 
 @utility warehouse-panel-subtitle {
@@ -76,11 +164,11 @@
 }
 
 @utility warehouse-link {
-    @apply text-slate-800 transition-colors hover:text-emerald-600 dark:text-slate-100 dark:hover:text-emerald-300;
+    @apply text-base-content transition-colors hover:text-primary;
 }
 
 @utility warehouse-mini-stat {
-    @apply rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-950/30;
+    @apply rounded-2xl border border-base-300 bg-base-200 p-4;
 
     & span {
         @apply block text-xs text-slate-500 dark:text-slate-400;
@@ -96,7 +184,11 @@
 }
 
 @utility home-card {
-    @apply relative rounded-lg border border-slate-200/80 bg-white/95 shadow-xs shadow-slate-200/70 dark:border-slate-700/80 dark:bg-slate-900/95 dark:shadow-none;
+    position: relative;
+    border: 1px solid var(--adla-border);
+    border-radius: 1.5rem;
+    background-color: var(--color-base-100);
+    box-shadow: var(--adla-shadow-card);
 }
 
 @utility home-card-header {
@@ -104,19 +196,19 @@
 }
 
 @utility home-card-title {
-    @apply text-sm font-semibold text-slate-600 dark:text-slate-100;
+    @apply text-sm font-bold text-base-content;
 }
 
 @utility home-card-body {
     @apply text-slate-600 dark:text-slate-300;
 
     & a {
-        @apply text-slate-700 transition-colors hover:text-emerald-600 dark:text-slate-200 dark:hover:text-emerald-300;
+        @apply text-base-content transition-colors hover:text-primary;
     }
 }
 
 @utility home-card-action {
-    @apply flex h-12 min-w-20 items-center justify-center rounded-lg bg-slate-100 px-3 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700;
+    @apply flex h-12 min-w-20 items-center justify-center rounded-xl bg-base-200 px-3 text-sm font-medium text-base-content transition-colors hover:bg-base-300;
 }
 
 @utility home-table {
@@ -132,7 +224,7 @@
 }
 
 @utility home-link {
-    @apply text-slate-700 transition-colors hover:text-emerald-600 dark:text-slate-200 dark:hover:text-emerald-300;
+    @apply text-base-content transition-colors hover:text-primary;
 }
 
 @utility app-background {
@@ -168,12 +260,26 @@
     font-display: swap;
 }
 
+/* Variable font gives the reference design its 500/600/800/900 weights. */
+@font-face {
+    font-family: 'Vazirmatn Variable';
+    src: url('../fonts/vazirmatn/fonts/webfonts/Vazirmatn[wght].woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
 .login-bg {
     background-image: url("../images/bg.webp");
 }
 
+.adla-dots {
+    background-image: radial-gradient(var(--adla-border) 1.4px, transparent 1.4px);
+    background-size: 14px 14px;
+}
+
 body {
-    font-family: Vazirmatn, sans-serif !important;
+    font-family: 'Vazirmatn Variable', Vazirmatn, ui-sans-serif, system-ui, sans-serif !important;
 }
 
 [x-cloak] {
@@ -254,13 +360,16 @@ body {
 jdp-container .jdp-btn-empty,
 jdp-container .jdp-btn-today,
 jdp-container .jdp-days .jdp-day.selected {
-    background: rgba(59, 189, 30, 0.99) !important;
+    background: var(--adla-primary) !important;
 }
 
-main {
-    position: relative;
-    z-index: 2;
-    padding: 0 .4rem;
+/* Keep this in the base layer so per-page padding utilities can override it. */
+@layer base {
+    main {
+        position: relative;
+        z-index: 2;
+        padding-inline: .4rem;
+    }
 }
 
 @media (width < 768px) {
@@ -324,13 +433,13 @@ main {
 }
 
 :root {
-    --freeamir-control-focus-color: rgb(15 23 42 / 0.42);
-    --freeamir-control-focus-shadow: rgb(15 23 42 / 0.08);
+    --freeamir-control-focus-color: rgb(0 106 238 / 0.45);
+    --freeamir-control-focus-shadow: rgb(0 106 238 / 0.12);
 }
 
 [data-theme='dark'] {
-    --freeamir-control-focus-color: rgb(248 250 252 / 0.36);
-    --freeamir-control-focus-shadow: rgb(248 250 252 / 0.08);
+    --freeamir-control-focus-color: rgb(77 155 255 / 0.5);
+    --freeamir-control-focus-shadow: rgb(77 155 255 / 0.15);
 }
 
 :where(.input:not(.input-neutral):not(.input-primary):not(.input-secondary):not(.input-accent):not(.input-info):not(.input-success):not(.input-warning):not(.input-error),
@@ -389,29 +498,32 @@ main {
     }
 
     .app-merged-menu :is(a, summary) {
-        border-radius: .5rem;
-        color: #cbd5e1;
+        border-radius: .75rem;
+        color: var(--color-base-content);
     }
 
     .app-merged-menu :is(a, summary):hover,
     .app-merged-menu :is(a, summary):focus-visible {
-        background-color: rgb(255 255 255 / .08);
-        color: #fff;
+        background-color: var(--color-base-200);
+        color: var(--adla-primary);
     }
 
     .app-merged-menu.menu :is(a, summary).menu-active {
-        background-color: rgb(22 163 148 / .22);
-        color: #fff;
+        background-color: rgb(0 106 238 / .12);
+        color: var(--adla-primary);
     }
 
     .app-main-menu .app-main-menu-panel {
         overscroll-behavior: contain;
-        @apply bg-base-100 border border-base-content/10 shadow-lg shadow-base-content/10 rounded-xl;
+        border: 1px solid var(--adla-border);
+        border-radius: 1.5rem;
+        background-color: var(--color-base-100);
+        box-shadow: var(--adla-shadow-card);
     }
 
     .app-main-menu>li>a,
     .app-main-menu>li>details>summary {
-        @apply rounded-lg text-sm font-medium text-base-content/80 transition-colors;
+        @apply rounded-xl text-sm font-medium text-base-content/80 transition-colors;
     }
 
     .app-main-menu>li>a:hover,
@@ -421,7 +533,10 @@ main {
 
     .super-admin-content>.card,
     .super-admin-content>form>.card {
-        @apply overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm shadow-slate-200/50 dark:border-slate-800 dark:bg-slate-900 dark:shadow-none;
+        @apply overflow-hidden border bg-base-100;
+        border-color: var(--adla-border);
+        border-radius: 1.5rem;
+        box-shadow: var(--adla-shadow-card);
     }
 
     .super-admin-content .card-body {
@@ -429,19 +544,19 @@ main {
     }
 
     .super-admin-content .card-title {
-        @apply mb-4 text-lg font-bold tracking-tight text-slate-900 dark:text-white;
+        @apply mb-4 text-base font-bold tracking-tight text-base-content;
     }
 
     .super-admin-content :is(.input, .select, .textarea, .file-input) {
-        @apply rounded-xl bg-slate-50 dark:bg-slate-950/50;
+        @apply rounded-xl bg-base-200;
     }
 
     .super-admin-content fieldset {
-        @apply rounded-xl border-slate-200 dark:border-slate-800;
+        @apply rounded-xl border-base-300;
     }
 
     .super-admin-content .table thead {
-        @apply text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400;
+        @apply text-xs font-medium text-base-content/60;
     }
 
     .super-admin-content .btn {
@@ -660,4 +775,48 @@ main {
         font-size: 1.125rem;
         line-height: 1.625rem;
     }
+}
+
+/* --------------------------------------------------------------------------
+   Adla-inspired surface refinements.
+
+   Unlayered rules intentionally win over daisyUI component utilities such as
+   `shadow-xl`, while inline styles and state attributes keep their priority.
+   -------------------------------------------------------------------------- */
+.card {
+    border: 1px solid var(--adla-border);
+    border-radius: 1.5rem;
+    box-shadow: var(--adla-shadow-card);
+}
+
+.btn:not(.btn-circle) {
+    border-radius: 1rem;
+    font-weight: 500;
+}
+
+.input:not(.input-ghost),
+.select:not(.select-ghost),
+.textarea:not(.textarea-ghost),
+.file-input:not(.file-input-ghost) {
+    border-radius: 1rem;
+}
+
+.badge {
+    border-radius: 9999px;
+}
+
+.alert {
+    border-radius: 1rem;
+}
+
+.modal-box {
+    border: 1px solid var(--adla-border);
+    border-radius: 1.5rem;
+    box-shadow: var(--adla-shadow-card);
+}
+
+.table th {
+    color: var(--adla-muted);
+    font-size: 0.75rem;
+    font-weight: 500;
 }
