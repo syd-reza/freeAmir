@@ -112,4 +112,108 @@
             <p>{{ __('Connect the store REST API by adding WOOCOMMERCE_CONSUMER_KEY and WOOCOMMERCE_CONSUMER_SECRET to the .env file.') }}</p>
         @endif
     </div>
+    <div class="mx-1 mt-4 card border border-base-200 bg-base-100 shadow-sm">
+        <div class="card-body gap-4">
+            <h2 class="card-title text-base">{{ __('Detailed sync report') }}</h2>
+
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+                <div class="rounded-lg border border-base-200 bg-base-200/40 p-3">
+                    <div class="mb-2 text-sm font-semibold">{{ __('Product sync') }}</div>
+                    @if ($lastSync)
+                        <div class="text-xs text-base-content/60">{{ __('Last sync') }}: {{ $lastSync['finished_at'] ?? '-' }}</div>
+                        <div class="mt-2 grid grid-cols-2 gap-2 text-xs">
+                            <div>{{ __('Created') }}: {{ localizeNumber($lastSync['created'] ?? 0) }}</div>
+                            <div>{{ __('Updated') }}: {{ localizeNumber($lastSync['updated'] ?? 0) }}</div>
+                            <div>{{ __('Skipped') }}: {{ localizeNumber($lastSync['skipped'] ?? 0) }}</div>
+                            <div>{{ __('Pages') }}: {{ localizeNumber($lastSync['pages'] ?? 0) }}</div>
+                            <div>{{ __('Store products') }}: {{ localizeNumber($lastSync['total'] ?? 0) }}</div>
+                        </div>
+                        @if (! empty($lastSync['errors']))
+                            <div class="mt-2 text-xs text-warning">{{ __('Errors') }}: {{ localizeNumber(count($lastSync['errors'])) }}</div>
+                        @endif
+                    @else
+                        <div class="text-xs text-base-content/50">{{ __('Never') }}</div>
+                    @endif
+                </div>
+
+                <div class="rounded-lg border border-base-200 bg-base-200/40 p-3">
+                    <div class="mb-2 text-sm font-semibold">{{ __('Orders sync') }}</div>
+                    @if ($lastOrderSync)
+                        <div class="text-xs text-base-content/60">{{ __('Last orders sync') }}: {{ $lastOrderSync['finished_at'] ?? '-' }}</div>
+                        <div class="mt-2 grid grid-cols-2 gap-2 text-xs">
+                            <div>{{ __('Created') }}: {{ localizeNumber($lastOrderSync['created'] ?? 0) }}</div>
+                            <div>{{ __('Updated') }}: {{ localizeNumber($lastOrderSync['updated'] ?? 0) }}</div>
+                            <div>{{ __('Items') }}: {{ localizeNumber($lastOrderSync['items'] ?? 0) }}</div>
+                            <div>{{ __('Pages') }}: {{ localizeNumber($lastOrderSync['pages'] ?? 0) }}</div>
+                            <div>{{ __('Total orders') }}: {{ localizeNumber($lastOrderSync['total'] ?? 0) }}</div>
+                        </div>
+                        @if (! empty($lastOrderSync['errors']))
+                            <div class="mt-2 text-xs text-warning">{{ __('Errors') }}: {{ localizeNumber(count($lastOrderSync['errors'])) }}</div>
+                        @endif
+                    @else
+                        <div class="text-xs text-base-content/50">{{ __('Never') }}</div>
+                    @endif
+                </div>
+
+                <div class="rounded-lg border border-base-200 bg-base-200/40 p-3">
+                    <div class="mb-2 text-sm font-semibold">{{ __('Customers sync') }}</div>
+                    @if ($lastCustomerSync)
+                        <div class="text-xs text-base-content/60">{{ __('Last customers sync') }}: {{ $lastCustomerSync['finished_at'] ?? '-' }}</div>
+                        <div class="mt-2 grid grid-cols-2 gap-2 text-xs">
+                            <div>{{ __('Created') }}: {{ localizeNumber($lastCustomerSync['created'] ?? 0) }}</div>
+                            <div>{{ __('Updated') }}: {{ localizeNumber($lastCustomerSync['updated'] ?? 0) }}</div>
+                            <div>{{ __('Pages') }}: {{ localizeNumber($lastCustomerSync['pages'] ?? 0) }}</div>
+                            <div>{{ __('Total customers') }}: {{ localizeNumber($lastCustomerSync['total'] ?? 0) }}</div>
+                        </div>
+                        @if (! empty($lastCustomerSync['errors']))
+                            <div class="mt-2 text-xs text-warning">{{ __('Errors') }}: {{ localizeNumber(count($lastCustomerSync['errors'])) }}</div>
+                        @endif
+                    @else
+                        <div class="text-xs text-base-content/50">{{ __('Never') }}</div>
+                    @endif
+                </div>
+
+                <div class="rounded-lg border border-base-200 bg-base-200/40 p-3">
+                    <div class="mb-2 text-sm font-semibold">{{ __('Invoice sync') }}</div>
+                    @if ($lastInvoiceSync)
+                        <div class="text-xs text-base-content/60">{{ __('Last invoice sync') }}: {{ $lastInvoiceSync['finished_at'] ?? '-' }}</div>
+                        <div class="mt-2 grid grid-cols-2 gap-2 text-xs">
+                            <div>{{ __('Created') }}: {{ localizeNumber($lastInvoiceSync['created'] ?? 0) }}</div>
+                            <div>{{ __('Skipped') }}: {{ localizeNumber($lastInvoiceSync['skipped'] ?? 0) }}</div>
+                            <div>{{ __('Total orders') }}: {{ localizeNumber($lastInvoiceSync['total'] ?? 0) }}</div>
+                        </div>
+                        @if (! empty($lastInvoiceSync['errors']))
+                            <div class="mt-2 text-xs text-warning">{{ __('Errors') }}: {{ localizeNumber(count($lastInvoiceSync['errors'])) }}</div>
+                            <ul class="mt-1 list-inside list-disc text-xs text-warning">
+                                @foreach (array_slice($lastInvoiceSync['errors'], 0, 5) as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        @endif
+                    @else
+                        <div class="text-xs text-base-content/50">{{ __('Never') }}</div>
+                    @endif
+                </div>
+            </div>
+
+            <div class="mt-2 grid grid-cols-2 gap-3 md:grid-cols-4">
+                <div class="rounded-lg bg-base-200/60 p-3">
+                    <div class="text-xs text-base-content/60">{{ __('Total orders') }}</div>
+                    <div class="text-lg font-bold">{{ localizeNumber($syncedOrders) }}</div>
+                </div>
+                <div class="rounded-lg bg-base-200/60 p-3">
+                    <div class="text-xs text-base-content/60">{{ __('Paid orders') }}</div>
+                    <div class="text-lg font-bold">{{ localizeNumber($paidOrders) }}</div>
+                </div>
+                <div class="rounded-lg bg-base-200/60 p-3">
+                    <div class="text-xs text-base-content/60">{{ __('Invoiced orders') }}</div>
+                    <div class="text-lg font-bold">{{ localizeNumber($invoicedOrders) }}</div>
+                </div>
+                <div class="rounded-lg bg-base-200/60 p-3">
+                    <div class="text-xs text-base-content/60">{{ __('Pending invoice orders') }}</div>
+                    <div class="text-lg font-bold">{{ localizeNumber($pendingInvoiceOrders) }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
 </x-app-layout>

@@ -13,6 +13,7 @@ class WebsiteCustomer extends Model
         'email',
         'phone',
         'city',
+        'address',
         'orders_count',
         'total_spent',
         'date_created',

@@ -25,6 +25,10 @@ class StoreSyncController extends Controller
             'syncedCustomers' => WebsiteCustomer::query()->count(),
             'lastOrderSync' => Cache::get('store-orders-sync:last'),
             'lastCustomerSync' => Cache::get('store-customers-sync:last'),
+            'lastInvoiceSync' => Cache::get('store-invoices-sync:last'),
+            'paidOrders' => WebsiteOrder::query()->paid()->count(),
+            'invoicedOrders' => WebsiteOrder::query()->whereNotNull('invoice_id')->count(),
+            'pendingInvoiceOrders' => WebsiteOrder::query()->paid()->whereNull('invoice_id')->count(),
         ]);
     }
 

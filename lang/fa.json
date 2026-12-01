@@ -3915,6 +3915,17 @@
     "No purchase invoices found": "فاکتور خریدی یافت نشد",
     "Sales and purchase invoices for :period.": "فاکتورهای فروش و خرید برای بازه :period.",
     "Monthly invoice totals net of returns and voids": "جمع ماهانه فاکتورها پس از کسر برگشتی و ابطال",
-    "Share of sales and purchases in this period": "سهم فروش و خرید در این بازه"
+    "Share of sales and purchases in this period": "سهم فروش و خرید در این بازه",
 
+    "Detailed sync report": "گزارش تفصیلی همگام‌سازی",
+    "Product sync": "همگام‌سازی کالاها",
+    "Orders sync": "همگام‌سازی سفارش‌ها",
+    "Customers sync": "همگام‌سازی مشتریان",
+    "Invoice sync": "همگام‌سازی فاکتورها",
+    "Last customers sync": "آخرین همگام‌سازی مشتریان",
+    "Last invoice sync": "آخرین همگام‌سازی فاکتورها",
+    "Pending invoice orders": "سفارش‌های در انتظار فاکتور",
+    "Invoiced orders": "سفارش‌های فاکتورشده",
+    "Total orders": "کل سفارش‌ها",
+    "Total customers": "کل مشتریان"
 }
