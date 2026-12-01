@@ -295,6 +295,12 @@ body {
     background-size: 24px 24px;
 }
 
+/* Same grid texture as `.grid-paper`, drawn with the active palette's border colour. */
+.grid-paper-ink {
+    background-image: linear-gradient(var(--adla-border) 1px, transparent 1px), linear-gradient(90deg, var(--adla-border) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
 .scrollbar::-webkit-scrollbar {
     width: 5px;
     height: 5px;

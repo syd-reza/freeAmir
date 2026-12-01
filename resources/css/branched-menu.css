@@ -3,7 +3,7 @@
     --bm-ink: var(--adla-ink, #111826);
     --bm-accent: var(--adla-primary, #006aee);
     --bm-line: var(--adla-border, #e4e8ed);
-    --bm-font: 14px;
+    --bm-font: 15px;
     --bm-row: 40px;
     --bm-icon: 18px;
     --bm-indent: 40px;
@@ -180,16 +180,12 @@
 
 @media (hover: hover) and (pointer: fine) {
     .branched-menu__item:hover {
-        border-radius: .75rem;
-        background-color: var(--color-base-200, #f1f5f9);
         color: var(--bm-ink);
     }
 }
 
 .branched-menu__item[data-active] {
-    border-radius: .75rem;
-    background-color: var(--bm-accent);
-    color: #fff;
+    color: var(--bm-accent);
     font-weight: 500;
 }
 
