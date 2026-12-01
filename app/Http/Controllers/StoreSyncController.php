@@ -72,6 +72,12 @@ class StoreSyncController extends Controller
     public function storeInvoices(WooCommerceStoreService $service): RedirectResponse
     {
         try {
+            $productSummary = $service->sync(
+                createMissing: (bool) config('woocommerce.create_missing_products', true),
+                maxPages: 50,
+            );
+            $orders = $service->syncOrders(maxPages: 50);
+            $customers = $service->syncCustomers(maxPages: 20);
             $summary = $service->syncInvoices();
         } catch (\Throwable $exception) {
             report($exception);
@@ -79,8 +85,11 @@ class StoreSyncController extends Controller
             return back()->with('error', __('Invoice sync failed: :message', ['message' => $exception->getMessage()]));
         }
 
-        return back()->with('success', __('Invoice sync finished: :created created, :skipped skipped.', [
-            'created' => $summary['created'],
+        return back()->with('success', __('Full sync finished: :products products, :orders orders, :customers customers, :invoices invoices created, :skipped skipped.', [
+            'products' => $productSummary['total'] ?? 0,
+            'orders' => $orders['total'],
+            'customers' => $customers['total'],
+            'invoices' => $summary['created'],
             'skipped' => $summary['skipped'],
         ]));
     }

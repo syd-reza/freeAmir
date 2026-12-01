@@ -3927,5 +3927,15 @@
     "Pending invoice orders": "سفارش‌های در انتظار فاکتور",
     "Invoiced orders": "سفارش‌های فاکتورشده",
     "Total orders": "کل سفارش‌ها",
-    "Total customers": "کل مشتریان"
+    "Total customers": "کل مشتریان",
+    "Customer: :name": "خریدار: :name",
+    "Phone: :phone": "تلفن: :phone",
+    "Email: :email": "ایمیل: :email",
+    "City: :city": "شهر: :city",
+    "Address: :address": "آدرس: :address",
+    "Shipping address: :address": "آدرس ارسال: :address",
+    "Payment: :method": "پرداخت: :method",
+    "Full sync finished: :products products, :orders orders, :customers customers, :invoices invoices created, :skipped skipped.": "همگام‌سازی کامل شد: :products کالا، :orders سفارش، :customers مشتری، :invoices فاکتور ایجاد شد، :skipped رد شد.",
+    "Invoice sync failed: :message": "همگام‌سازی فاکتورها ناموفق: :message",
+    "Website order #:number": "سفارش سایت #:number"
 }

@@ -376,7 +376,9 @@ class WooCommerceStoreService
         }
 
         $billing = is_array($data['billing'] ?? null) ? $data['billing'] : [];
+        $shipping = is_array($data['shipping'] ?? null) ? $data['shipping'] : [];
         $name = trim((string) ($billing['first_name'] ?? '').' '.(string) ($billing['last_name'] ?? ''));
+        $shippingName = trim((string) ($shipping['first_name'] ?? '').' '.(string) ($shipping['last_name'] ?? ''));
         $order = WebsiteOrder::query()->firstOrNew(['website_id' => $websiteId]);
         $state = $order->exists ? 'updated' : 'created';
 
@@ -395,6 +397,9 @@ class WooCommerceStoreService
             'billing_phone' => $billing['phone'] ?? null,
             'billing_email' => $billing['email'] ?? null,
             'billing_city' => $billing['city'] ?? null,
+            'billing_address' => $this->formatAddress($billing),
+            'shipping_name' => $shippingName !== '' ? mb_substr($shippingName, 0, 150) : null,
+            'shipping_address' => $this->formatAddress($shipping),
             'date_created' => $data['date_created'] ?? null,
             'date_paid' => $data['date_paid'] ?? null,
             'synced_at' => now(),
@@ -463,6 +468,7 @@ class WooCommerceStoreService
                         'email' => $customer['email'] ?? null,
                         'phone' => $billing['phone'] ?? null,
                         'city' => $billing['city'] ?? null,
+                        'address' => $this->formatAddress($billing),
                         'orders_count' => (int) ($customer['orders_count'] ?? 0),
                         'total_spent' => (float) ($customer['total_spent'] ?? 0),
                         'date_created' => $customer['date_created'] ?? null,
@@ -493,7 +499,7 @@ class WooCommerceStoreService
      */
     public function syncInvoices(): array
     {
-        $summary = ['created' => 0, 'skipped' => 0, 'errors' => []];
+        $summary = ['created' => 0, 'skipped' => 0, 'total' => 0, 'errors' => []];
 
         $user = User::query()->first();
         if (! $user) {
@@ -506,6 +512,7 @@ class WooCommerceStoreService
         }
 
         $orders = WebsiteOrder::query()->paid()->whereNull('invoice_id')->get();
+        $summary['total'] = $orders->count();
 
         foreach ($orders as $order) {
             try {
@@ -537,15 +544,26 @@ class WooCommerceStoreService
 
                 $number = (int) (Invoice::query()->where('invoice_type', InvoiceType::SELL)->max('number') ?? 0) + 1;
 
+                $details = array_filter([
+                    __('Website order #:number', ['number' => $order->number]),
+                    $order->billing_name ? __('Customer: :name', ['name' => $order->billing_name]) : null,
+                    $order->billing_phone ? __('Phone: :phone', ['phone' => $order->billing_phone]) : null,
+                    $order->billing_email ? __('Email: :email', ['email' => $order->billing_email]) : null,
+                    $order->billing_city ? __('City: :city', ['city' => $order->billing_city]) : null,
+                    $order->billing_address ? __('Address: :address', ['address' => $order->billing_address]) : null,
+                    $order->shipping_address ? __('Shipping address: :address', ['address' => $order->shipping_address]) : null,
+                    $order->payment_method_title ? __('Payment: :method', ['method' => $order->payment_method_title]) : null,
+                ]);
+
                 $result = InvoiceService::createInvoice($user, [
-                    'title' => __('Website order #:number', ['number' => $order->number]),
+                    'title' => __('Website order #:number', ['number' => $order->number]).($order->billing_name ? ' - '.$order->billing_name : ''),
                     'date' => ($order->date_created ?? now())->toDateString(),
                     'invoice_type' => InvoiceType::SELL,
                     'customer_id' => $customer->id,
                     'warehouse_id' => $warehouse->id,
                     'number' => $number,
                     'subtraction' => 0,
-                    'description' => __('Synced from website order #:number', ['number' => $order->number]),
+                    'description' => mb_substr(implode(' | ', $details), 0, 1000),
                 ], $items, false);
 
                 $order->update([
@@ -560,7 +578,28 @@ class WooCommerceStoreService
             }
         }
 
+        $summary['finished_at'] = now()->toDateTimeString();
+        Cache::put('store-invoices-sync:last', $summary, now()->addYear());
+
         return $summary;
+    }
+
+    private function formatAddress(array $address): ?string
+    {
+        $parts = array_filter([
+            trim((string) ($address['address_1'] ?? '')),
+            trim((string) ($address['address_2'] ?? '')),
+            trim((string) ($address['city'] ?? '')),
+            trim((string) ($address['state'] ?? '')),
+            trim((string) ($address['postcode'] ?? '')),
+            trim((string) ($address['country'] ?? '')),
+        ]);
+
+        if ($parts === []) {
+            return null;
+        }
+
+        return mb_substr(implode(', ', $parts), 0, 500);
     }
 
     private function resolveCustomer(WebsiteOrder $order): Customer
@@ -571,6 +610,10 @@ class WooCommerceStoreService
                 ->orWhere('phone', $order->billing_phone)
                 ->first();
             if ($customer) {
+                if (filled($order->billing_address) && blank($customer->address)) {
+                    $customer->update(['address' => $order->billing_address]);
+                }
+
                 return $customer;
             }
         }
@@ -586,7 +629,9 @@ class WooCommerceStoreService
         return app(CustomerService::class)->create([
             'name' => $order->billing_name ?: __('Website customer'),
             'mobile' => $order->billing_phone,
+            'phone' => $order->billing_phone,
             'email' => $order->billing_email,
+            'address' => $order->billing_address,
             'group_id' => $group->id,
             'fiscal_year_id' => getActiveFiscalYear(),
             'type' => CustomerType::INDIVIDUAL,

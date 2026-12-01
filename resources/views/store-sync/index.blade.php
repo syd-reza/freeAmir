@@ -94,7 +94,7 @@
             </form>
             <form action="{{ route('store-sync.invoices') }}" method="POST" class="mt-2">
                 @csrf
-                <button type="submit" class="btn btn-sm btn-secondary">{{ __('Sync sales invoices from completed orders') }}</button>
+                <button type="submit" class="btn btn-sm btn-secondary">{{ __('Sync store data and sales invoices') }}</button>
             </form>
             @if ($lastOrderSync)
                 <p class="mt-2 text-xs text-base-content/60">
