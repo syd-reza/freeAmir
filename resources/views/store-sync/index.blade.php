@@ -92,6 +92,10 @@
                 @csrf
                 <button type="submit" class="btn btn-sm btn-primary">{{ __('Sync orders and customers') }}</button>
             </form>
+            <form action="{{ route('store-sync.invoices') }}" method="POST" class="mt-2">
+                @csrf
+                <button type="submit" class="btn btn-sm btn-secondary">{{ __('Sync sales invoices from completed orders') }}</button>
+            </form>
             @if ($lastOrderSync)
                 <p class="mt-2 text-xs text-base-content/60">
                     {{ __('Last orders sync') }}: {{ $lastOrderSync['finished_at'] ?? '-' }} — {{ localizeNumber($lastOrderSync['total'] ?? 0) }} {{ __('orders') }}، {{ localizeNumber($lastCustomerSync['total'] ?? $syncedCustomers) }} {{ __('customers') }}

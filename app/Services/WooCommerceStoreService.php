@@ -2,10 +2,20 @@
 
 namespace App\Services;
 
+use App\Enums\CustomerType;
+use App\Enums\InvoiceType;
+use App\Models\Customer;
+use App\Models\CustomerGroup;
+use App\Models\Invoice;
 use App\Models\Product;
 use App\Models\ProductGroup;
+use App\Models\User;
+use App\Models\Warehouse;
 use App\Models\WebsiteCustomer;
 use App\Models\WebsiteOrder;
+use App\Services\CustomerGroupService;
+use App\Services\CustomerService;
+use App\Services\InvoiceService;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
@@ -473,6 +483,114 @@ class WooCommerceStoreService
         Cache::put('store-customers-sync:last', $summary, now()->addYear());
 
         return $summary;
+    }
+
+    /**
+     * Create unapproved SELL invoices for completed/paid website orders that
+     * have not yet been invoiced. Orders are linked to the created invoice.
+     *
+     * @return array{created: int, skipped: int, errors: array<int, string>}
+     */
+    public function syncInvoices(): array
+    {
+        $summary = ['created' => 0, 'skipped' => 0, 'errors' => []];
+
+        $user = User::query()->first();
+        if (! $user) {
+            throw new RuntimeException(__('No user is available to create invoices.'));
+        }
+
+        $warehouse = Warehouse::query()->first();
+        if (! $warehouse) {
+            throw new RuntimeException(__('No warehouse is configured.'));
+        }
+
+        $orders = WebsiteOrder::query()->paid()->whereNull('invoice_id')->get();
+
+        foreach ($orders as $order) {
+            try {
+                $items = [];
+                foreach ($order->items as $orderItem) {
+                    $productId = $orderItem->product_id;
+                    if (! $productId) {
+                        continue;
+                    }
+                    $quantity = (float) ($orderItem->quantity ?: 1);
+                    $unit = $quantity > 0 ? round((float) $orderItem->total / $quantity, 2) : 0.0;
+                    $items[] = [
+                        'itemable_type' => 'product',
+                        'itemable_id' => $productId,
+                        'quantity' => $quantity,
+                        'unit' => $unit,
+                        'discount' => 0,
+                        'vat' => 0,
+                        'description' => $orderItem->name,
+                    ];
+                }
+
+                if ($items === []) {
+                    $summary['skipped']++;
+                    continue;
+                }
+
+                $customer = $this->resolveCustomer($order);
+
+                $number = (int) (Invoice::query()->where('invoice_type', InvoiceType::SELL)->max('number') ?? 0) + 1;
+
+                $result = InvoiceService::createInvoice($user, [
+                    'title' => __('Website order #:number', ['number' => $order->number]),
+                    'date' => ($order->date_created ?? now())->toDateString(),
+                    'invoice_type' => InvoiceType::SELL,
+                    'customer_id' => $customer->id,
+                    'warehouse_id' => $warehouse->id,
+                    'number' => $number,
+                    'subtraction' => 0,
+                    'description' => __('Synced from website order #:number', ['number' => $order->number]),
+                ], $items, false);
+
+                $order->update([
+                    'invoice_id' => $result['invoice']->id,
+                    'invoiced_at' => now(),
+                ]);
+
+                $summary['created']++;
+            } catch (\Throwable $exception) {
+                $summary['skipped']++;
+                $summary['errors'][] = 'Order #'.($order->number ?? $order->id).': '.$exception->getMessage();
+            }
+        }
+
+        return $summary;
+    }
+
+    private function resolveCustomer(WebsiteOrder $order): Customer
+    {
+        if ($order->billing_phone) {
+            $customer = Customer::query()
+                ->where('mobile', $order->billing_phone)
+                ->orWhere('phone', $order->billing_phone)
+                ->first();
+            if ($customer) {
+                return $customer;
+            }
+        }
+
+        $group = CustomerGroup::query()->first();
+        if (! $group) {
+            $group = app(CustomerGroupService::class)->create([
+                'name' => __('Website customers'),
+                'fiscal_year_id' => getActiveFiscalYear(),
+            ]);
+        }
+
+        return app(CustomerService::class)->create([
+            'name' => $order->billing_name ?: __('Website customer'),
+            'mobile' => $order->billing_phone,
+            'email' => $order->billing_email,
+            'group_id' => $group->id,
+            'fiscal_year_id' => getActiveFiscalYear(),
+            'type' => CustomerType::INDIVIDUAL,
+        ]);
     }
 
     private function defaultGroup(): ProductGroup

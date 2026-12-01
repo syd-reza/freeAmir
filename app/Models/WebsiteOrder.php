@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Builder;
+use App\Models\Invoice;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -34,6 +35,8 @@ class WebsiteOrder extends Model
         'date_paid',
         'item_count',
         'synced_at',
+        'invoice_id',
+        'invoiced_at',
     ];
 
     protected $casts = [
@@ -44,12 +47,18 @@ class WebsiteOrder extends Model
         'date_created' => 'datetime',
         'date_paid' => 'datetime',
         'synced_at' => 'datetime',
+        'invoiced_at' => 'datetime',
         'item_count' => 'integer',
     ];
 
     public function items(): HasMany
     {
         return $this->hasMany(WebsiteOrderItem::class);
+    }
+
+    public function invoice(): BelongsTo
+    {
+        return $this->belongsTo(Invoice::class, 'invoice_id');
     }
 
     public function customer(): BelongsTo

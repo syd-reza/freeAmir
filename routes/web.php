@@ -127,6 +127,7 @@ Route::group(['middleware' => ['auth', 'check-permission', 'ensure-feature-enabl
     Route::get('store-sync', [Controllers\StoreSyncController::class, 'index'])->name('store-sync.index');
     Route::post('store-sync', [Controllers\StoreSyncController::class, 'store'])->name('store-sync.store');
     Route::post('store-sync/orders', [Controllers\StoreSyncController::class, 'storeOrders'])->name('store-sync.orders');
+    Route::post('store-sync/invoices', [Controllers\StoreSyncController::class, 'storeInvoices'])->name('store-sync.invoices');
     Route::get('website-orders', [Controllers\WebsiteOrderController::class, 'index'])->name('website-orders.index');
     Route::get('website-orders/{websiteOrder}', [Controllers\WebsiteOrderController::class, 'show'])->name('website-orders.show');
     Route::get('website-customers', [Controllers\WebsiteCustomerController::class, 'index'])->name('website-customers.index');

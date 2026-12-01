@@ -64,4 +64,20 @@ class StoreSyncController extends Controller
             'customers' => $customers['total'],
         ]));
     }
+
+    public function storeInvoices(WooCommerceStoreService $service): RedirectResponse
+    {
+        try {
+            $summary = $service->syncInvoices();
+        } catch (\Throwable $exception) {
+            report($exception);
+
+            return back()->with('error', __('Invoice sync failed: :message', ['message' => $exception->getMessage()]));
+        }
+
+        return back()->with('success', __('Invoice sync finished: :created created, :skipped skipped.', [
+            'created' => $summary['created'],
+            'skipped' => $summary['skipped'],
+        ]));
+    }
 }
