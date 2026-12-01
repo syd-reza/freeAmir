@@ -428,6 +428,9 @@ class WooCommerceStoreService
 
         $order->forceFill(['item_count' => $itemCount])->save();
 
+        // Keep the accounting customers list in sync with site buyers.
+        $this->resolveCustomer($order);
+
         return ['state' => $state, 'items' => $itemCount];
     }
 
