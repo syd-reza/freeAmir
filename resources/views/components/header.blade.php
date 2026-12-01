@@ -6,9 +6,6 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6.5h16M4 12h16M4 17.5h16" />
                 </svg>
             </label>
-            <a href="/" class="flex shrink-0 items-center rounded-xl p-1 transition-colors hover:bg-base-200" aria-label="{{ config('app.name') }}">
-                <img src="/images/logo.png" alt="Logo" class="h-9 w-9 object-contain">
-            </a>
         </div>
 
         <nav aria-label="{{ __('User menu') }}">
