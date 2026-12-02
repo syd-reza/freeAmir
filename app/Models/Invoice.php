@@ -45,6 +45,7 @@ class Invoice extends Model
         'ship_date' => 'date',
         'active' => 'boolean',
         'is_bookmarked' => 'boolean',
+        'website_stock_synced_at' => 'datetime',
     ];
 
     public static function booted(): void

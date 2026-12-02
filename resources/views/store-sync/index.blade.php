@@ -96,6 +96,23 @@
                 @csrf
                 <button type="submit" class="btn btn-sm btn-secondary">{{ __('Sync store data and sales invoices') }}</button>
             </form>
+            <form action="{{ route('store-sync.stock') }}" method="POST" class="mt-2">
+                @csrf
+                <button type="submit" class="btn btn-sm btn-outline">{{ __('Apply manual sell invoices to website stock') }}</button>
+            </form>
+            <p class="mt-2 text-xs text-base-content/60">{{ __('Approved sell invoices that were not created from site orders reduce the website stock of their products. Unapproving an invoice restores it.') }}</p>
+            @if (! empty($lastStockPush))
+                <p class="mt-2 text-xs text-base-content/60">
+                    {{ __('Last website stock sync') }}: {{ $lastStockPush['finished_at'] ?? '-' }} — {{ localizeNumber($lastStockPush['invoices'] ?? 0) }} {{ __('invoices') }}، {{ localizeNumber($lastStockPush['products'] ?? 0) }} {{ __('products') }}
+                </p>
+                @if (! empty($lastStockPush['errors']))
+                    <ul class="mt-2 list-inside list-disc text-xs text-warning">
+                        @foreach (array_slice($lastStockPush['errors'], 0, 5) as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                @endif
+            @endif
             @if ($lastOrderSync)
                 <p class="mt-2 text-xs text-base-content/60">
                     {{ __('Last orders sync') }}: {{ $lastOrderSync['finished_at'] ?? '-' }} — {{ localizeNumber($lastOrderSync['total'] ?? 0) }} {{ __('orders') }}، {{ localizeNumber($lastCustomerSync['total'] ?? $syncedCustomers) }} {{ __('customers') }}

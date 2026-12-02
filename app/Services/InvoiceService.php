@@ -218,6 +218,7 @@ class InvoiceService
                     'itemable_type' => $item['itemable_type'] === 'product' ? Product::class : Service::class,
                 ])));
                 self::assertBeginningInventoryOrder($replacement, InvoiceStatus::APPROVED);
+                self::queueWebsiteStockSync($invoice, true, WebsiteStockService::quantitiesFromItems($oldItems));
                 ProductService::subProductsQuantities($oldItems, $invoice->invoice_type);
 
                 $invoice->status = InvoiceStatus::UNAPPROVED;
@@ -250,6 +251,8 @@ class InvoiceService
                 CostOfGoodsService::updateProductsAverageCost($invoice);
                 ProductService::updateWarehouseAverageCosts($invoice);
                 self::syncCOGAfterForInvoiceItems($invoice);
+
+                self::queueWebsiteStockSync($invoice);
 
                 if ($extensionPersister !== null) {
                     $extensionPersister($invoice);
@@ -672,6 +675,8 @@ class InvoiceService
         CostOfGoodsService::updateProductsAverageCost($invoice);
         ProductService::updateWarehouseAverageCosts($invoice);
         self::syncCOGAfterForInvoiceItems($invoice);
+
+        self::queueWebsiteStockSync($invoice);
     }
 
     /**
@@ -699,6 +704,34 @@ class InvoiceService
         ProductService::subProductsQuantities($invoice->items->toArray(), $invoice->invoice_type);
         CostOfGoodsService::updateProductsAverageCost($invoice);
         ProductService::updateWarehouseAverageCosts($invoice);
+
+        self::queueWebsiteStockSync($invoice, true);
+    }
+
+    /**
+     * Mirror the invoice stock movement on the WooCommerce store after the
+     * accounting transaction is committed, so a failing store request never
+     * blocks invoice approval or unapproval.
+     *
+     * @param  array<int, float>|null  $restoreQuantities  product id => quantity of the previous version of the invoice
+     */
+    private static function queueWebsiteStockSync(Invoice $invoice, bool $restore = false, ?array $restoreQuantities = null): void
+    {
+        $service = app(WebsiteStockService::class);
+
+        $callback = function () use ($service, $invoice, $restore, $restoreQuantities): void {
+            try {
+                $restore ? $service->revert($invoice, $restoreQuantities) : $service->apply($invoice);
+            } catch (\Throwable $exception) {
+                report($exception);
+            }
+        };
+
+        try {
+            DB::transactionLevel() > 0 ? DB::afterCommit($callback) : $callback();
+        } catch (\Throwable $exception) {
+            report($exception);
+        }
     }
 
     private function deactivateInvoice(Invoice $invoice): void

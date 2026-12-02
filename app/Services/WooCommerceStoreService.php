@@ -258,6 +258,62 @@ class WooCommerceStoreService
     }
 
     /**
+     * Read one product from the authenticated WooCommerce REST API.
+     *
+     * @return array<string, mixed>
+     */
+    public function fetchProduct(int $websiteId): array
+    {
+        $response = $this->apiRequest()->get($this->apiUrl('products/'.$websiteId));
+
+        if ($response->failed()) {
+            throw new RuntimeException(__('The store product API returned :status.', ['status' => $response->status()]));
+        }
+
+        $product = $response->json();
+
+        if (! is_array($product)) {
+            throw new RuntimeException(__('The store product API returned an unexpected response.'));
+        }
+
+        return $product;
+    }
+
+    /**
+     * Adjust the website stock of one product by the given quantity and return
+     * the stock level the website reports afterwards.
+     */
+    public function adjustProductStock(int $websiteId, float $delta): float
+    {
+        $product = $this->fetchProduct($websiteId);
+
+        if (($product['type'] ?? 'simple') !== 'simple') {
+            throw new RuntimeException(__('Only simple products can have their website stock updated automatically.'));
+        }
+
+        if (array_key_exists('manage_stock', $product) && ! $product['manage_stock']) {
+            throw new RuntimeException(__('Stock management is disabled for this product on the website.'));
+        }
+
+        $current = is_numeric($product['stock_quantity'] ?? null) ? (float) $product['stock_quantity'] : 0.0;
+        $newStock = $current + $delta;
+
+        $response = $this->apiRequest()->post($this->apiUrl('products/'.$websiteId), [
+            'stock_quantity' => $newStock,
+        ]);
+
+        if ($response->failed()) {
+            throw new RuntimeException(__('The store product API returned :status.', ['status' => $response->status()]));
+        }
+
+        $updated = $response->json();
+
+        return is_array($updated) && is_numeric($updated['stock_quantity'] ?? null)
+            ? (float) $updated['stock_quantity']
+            : $newStock;
+    }
+
+    /**
      * Fetch one page of orders from the authenticated WooCommerce REST API.
      *
      * @return array<int, array<string, mixed>>

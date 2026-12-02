@@ -3937,5 +3937,13 @@
     "Payment: :method": "پرداخت: :method",
     "Full sync finished: :products products, :orders orders, :customers customers, :invoices invoices created, :skipped skipped.": "همگام‌سازی کامل شد: :products کالا، :orders سفارش، :customers مشتری، :invoices فاکتور ایجاد شد، :skipped رد شد.",
     "Invoice sync failed: :message": "همگام‌سازی فاکتورها ناموفق: :message",
-    "Website order #:number": "سفارش سایت #:number"
+    "Website order #:number": "سفارش سایت #:number",
+    "Apply manual sell invoices to website stock": "اعمال فروش‌های دستی روی موجودی سایت",
+    "Approved sell invoices that were not created from site orders reduce the website stock of their products. Unapproving an invoice restores it.": "فاکتورهای فروش تأییدشده‌ای که از سفارش‌های سایت ساخته نشده‌اند، موجودی سایتِ کالاهای خود را کاهش می‌دهند. با لغو تأیید فاکتور، موجودی سایت برگردانده می‌شود.",
+    "Website stock updated for :invoices invoices and :products products.": "موجودی سایت برای :invoices فاکتور و :products کالا به‌روزرسانی شد.",
+    "Website stock updated for :invoices invoices; :errors products failed.": "موجودی سایت برای :invoices فاکتور به‌روزرسانی شد؛ :errors کالا ناموفق بود.",
+    "Website stock sync failed: :message": "همگام‌سازی موجودی سایت ناموفق بود: :message",
+    "Last website stock sync": "آخرین همگام‌سازی موجودی سایت",
+    "Only simple products can have their website stock updated automatically.": "فقط کالاهای ساده می‌توانند موجودی سایتشان به‌صورت خودکار به‌روزرسانی شود.",
+    "Stock management is disabled for this product on the website.": "مدیریت موجودی این کالا در سایت غیرفعال است."
 }

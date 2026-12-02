@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Product;
 use App\Models\WebsiteCustomer;
 use App\Models\WebsiteOrder;
+use App\Services\WebsiteStockService;
 use App\Services\WooCommerceStoreService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Cache;
@@ -26,6 +27,7 @@ class StoreSyncController extends Controller
             'lastOrderSync' => Cache::get('store-orders-sync:last'),
             'lastCustomerSync' => Cache::get('store-customers-sync:last'),
             'lastInvoiceSync' => Cache::get('store-invoices-sync:last'),
+            'lastStockPush' => Cache::get('store-stock-push:last'),
             'paidOrders' => WebsiteOrder::query()->paid()->count(),
             'invoicedOrders' => WebsiteOrder::query()->whereNotNull('invoice_id')->count(),
             'pendingInvoiceOrders' => WebsiteOrder::query()->paid()->whereNull('invoice_id')->count(),
@@ -66,6 +68,29 @@ class StoreSyncController extends Controller
         return back()->with('success', __('Orders and customers sync finished: :orders orders, :customers customers.', [
             'orders' => $orders['total'],
             'customers' => $customers['total'],
+        ]));
+    }
+
+    public function storeStock(): RedirectResponse
+    {
+        try {
+            $summary = app(WebsiteStockService::class)->pushPendingInvoices();
+        } catch (\Throwable $exception) {
+            report($exception);
+
+            return back()->with('error', __('Website stock sync failed: :message', ['message' => $exception->getMessage()]));
+        }
+
+        if ($summary['errors'] !== []) {
+            return back()->with('error', __('Website stock updated for :invoices invoices; :errors products failed.', [
+                'invoices' => $summary['invoices'],
+                'errors' => count($summary['errors']),
+            ]));
+        }
+
+        return back()->with('success', __('Website stock updated for :invoices invoices and :products products.', [
+            'invoices' => $summary['invoices'],
+            'products' => $summary['products'],
         ]));
     }
 
