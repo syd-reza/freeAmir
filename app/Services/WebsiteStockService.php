@@ -7,6 +7,7 @@ use App\Enums\InvoiceType;
 use App\Models\Invoice;
 use App\Models\Product;
 use App\Models\WebsiteOrder;
+use App\Models\WebsiteStockLog;
 use Illuminate\Support\Facades\Cache;
 
 /**
@@ -195,17 +196,58 @@ class WebsiteStockService
                 continue;
             }
 
+            $delta = $direction * $quantity;
+
             try {
-                $stock = $this->store->adjustProductStock((int) $product->website_id, $direction * $quantity);
-                $product->forceFill(['website_stock' => $stock, 'website_synced_at' => now()])->saveQuietly();
-                $summary['products']++;
+                $adjustment = $this->store->adjustProductStock((int) $product->website_id, $delta);
             } catch (\Throwable $exception) {
                 report($exception);
                 $summary['errors'][] = $product->name.': '.$exception->getMessage();
+                $this->logAdjustment($invoice, $product, $delta, null, null, 'failed', $exception->getMessage());
+
+                continue;
             }
+
+            $product->forceFill(['website_stock' => $adjustment['after'], 'website_synced_at' => now()])->saveQuietly();
+            $summary['products']++;
+
+            $this->logAdjustment($invoice, $product, $delta, $adjustment['before'], $adjustment['after'], 'applied');
         }
 
         return $summary;
+    }
+
+    /**
+     * Record one website stock adjustment so the detailed sync report can list
+     * every deducted or restored quantity with its invoice.
+     */
+    private function logAdjustment(
+        Invoice $invoice,
+        Product $product,
+        float $delta,
+        ?float $stockBefore,
+        ?float $stockAfter,
+        string $status,
+        ?string $message = null
+    ): void {
+        try {
+            WebsiteStockLog::create([
+                'invoice_id' => $invoice->id,
+                'invoice_number' => $invoice->number !== null ? (string) $invoice->number : null,
+                'invoice_type' => $invoice->invoice_type->valueName(),
+                'product_id' => $product->id,
+                'product_name' => mb_substr((string) $product->name, 0, 200),
+                'website_id' => $product->website_id ? (int) $product->website_id : null,
+                'quantity' => $delta,
+                'stock_before' => $stockBefore,
+                'stock_after' => $stockAfter,
+                'status' => $status,
+                'message' => $message !== null ? mb_substr($message, 0, 1000) : null,
+            ]);
+        } catch (\Throwable $exception) {
+            // Reporting must never break the stock adjustment itself.
+            report($exception);
+        }
     }
 
     /**

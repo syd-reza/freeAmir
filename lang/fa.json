@@ -3945,5 +3945,9 @@
     "Website stock sync failed: :message": "همگام‌سازی موجودی سایت ناموفق بود: :message",
     "Last website stock sync": "آخرین همگام‌سازی موجودی سایت",
     "Only simple products can have their website stock updated automatically.": "فقط کالاهای ساده می‌توانند موجودی سایتشان به‌صورت خودکار به‌روزرسانی شود.",
-    "Stock management is disabled for this product on the website.": "مدیریت موجودی این کالا در سایت غیرفعال است."
+    "Stock management is disabled for this product on the website.": "مدیریت موجودی این کالا در سایت غیرفعال است.",
+    "Applied": "اعمال شد",
+    "Website stock changes": "تغییرات موجودی سایت",
+    "Every manual sell, return or void invoice is listed here with its effect on the website stock.": "هر فاکتور فروش، برگشت یا ابطال دستی با تأثیرش روی موجودی سایت اینجا فهرست می‌شود.",
+    "No website stock changes have been recorded yet.": "هنوز هیچ تغییر موجودی در سایت ثبت نشده است."
 }

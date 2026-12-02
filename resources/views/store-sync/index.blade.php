@@ -231,6 +231,71 @@
                     <div class="text-lg font-bold">{{ localizeNumber($pendingInvoiceOrders) }}</div>
                 </div>
             </div>
+
+            <div class="mt-2 border-t border-base-200 pt-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-sm font-semibold">{{ __('Website stock changes') }}</h3>
+                    <span class="text-xs text-base-content/50">{{ __('Every manual sell, return or void invoice is listed here with its effect on the website stock.') }}</span>
+                </div>
+
+                <div class="mt-2 overflow-auto">
+                    <table class="table w-full table-sm">
+                        <thead>
+                            <tr>
+                                <th class="px-3 py-2">{{ __('Date') }}</th>
+                                <th class="px-3 py-2">{{ __('Invoice') }}</th>
+                                <th class="px-3 py-2">{{ __('Product') }}</th>
+                                <th class="px-3 py-2">{{ __('Change') }}</th>
+                                <th class="px-3 py-2">{{ __('Website stock') }}</th>
+                                <th class="px-3 py-2">{{ __('Status') }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse ($stockLogs as $log)
+                                <tr>
+                                    <td class="px-3 py-2 text-xs">
+                                        {{ convertToJalali($log->created_at, true) }}
+                                        <span class="block text-base-content/45" dir="ltr">{{ $log->created_at?->format('H:i') }}</span>
+                                    </td>
+                                    <td class="px-3 py-2 text-sm">
+                                        @if ($log->invoice)
+                                            <a href="{{ route('invoices.show', $log->invoice_id) }}" class="link link-primary" dir="ltr">#{{ $log->invoice_number }}</a>
+                                        @else
+                                            <span dir="ltr">#{{ $log->invoice_number ?: '-' }}</span>
+                                        @endif
+                                        <span class="block text-xs text-base-content/50">{{ \App\Enums\InvoiceType::tryFromName($log->invoice_type)?->label() }}</span>
+                                    </td>
+                                    <td class="px-3 py-2 text-sm">
+                                        {{ $log->product_name }}
+                                        @if ($log->website_id)
+                                            <span class="block text-xs text-base-content/45" dir="ltr">#{{ $log->website_id }}</span>
+                                        @endif
+                                    </td>
+                                    <td @class(['px-3 py-2 text-sm font-semibold', 'text-error' => (float) $log->quantity < 0, 'text-success' => (float) $log->quantity > 0])>
+                                        {{ (float) $log->quantity < 0 ? '-' : '+' }}{{ formatNumber($log->quantity) }}
+                                    </td>
+                                    <td class="px-3 py-2 text-sm" dir="ltr">
+                                        {{ $log->stock_before !== null ? formatNumber($log->stock_before) : '-' }}
+                                        &larr;
+                                        {{ $log->stock_after !== null ? formatNumber($log->stock_after) : '-' }}
+                                    </td>
+                                    <td class="px-3 py-2">
+                                        <span @class(['badge badge-sm', $log->statusBadgeClass()]) title="{{ $log->message }}">{{ $log->statusLabel() }}</span>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="6" class="px-3 py-6 text-center text-base-content/50">{{ __('No website stock changes have been recorded yet.') }}</td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+
+                @if ($stockLogs->hasPages())
+                    <div class="border-t border-base-200 pt-3">{{ $stockLogs->links() }}</div>
+                @endif
+            </div>
         </div>
     </div>
 </x-app-layout>

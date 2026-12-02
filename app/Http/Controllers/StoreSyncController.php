@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Product;
 use App\Models\WebsiteCustomer;
 use App\Models\WebsiteOrder;
+use App\Models\WebsiteStockLog;
 use App\Services\WebsiteStockService;
 use App\Services\WooCommerceStoreService;
 use Illuminate\Http\RedirectResponse;
@@ -31,6 +32,7 @@ class StoreSyncController extends Controller
             'paidOrders' => WebsiteOrder::query()->paid()->count(),
             'invoicedOrders' => WebsiteOrder::query()->whereNotNull('invoice_id')->count(),
             'pendingInvoiceOrders' => WebsiteOrder::query()->paid()->whereNull('invoice_id')->count(),
+            'stockLogs' => WebsiteStockLog::query()->latest('id')->paginate(20)->withQueryString(),
         ]);
     }
 

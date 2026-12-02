@@ -13,11 +13,9 @@ use App\Models\User;
 use App\Models\Warehouse;
 use App\Models\WebsiteCustomer;
 use App\Models\WebsiteOrder;
-use App\Services\CustomerGroupService;
-use App\Services\CustomerService;
-use App\Services\InvoiceService;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use RuntimeException;
 
@@ -280,10 +278,11 @@ class WooCommerceStoreService
     }
 
     /**
-     * Adjust the website stock of one product by the given quantity and return
-     * the stock level the website reports afterwards.
+     * Adjust the website stock of one product by the given quantity.
+     *
+     * @return array{before: float, after: float}
      */
-    public function adjustProductStock(int $websiteId, float $delta): float
+    public function adjustProductStock(int $websiteId, float $delta): array
     {
         $product = $this->fetchProduct($websiteId);
 
@@ -308,9 +307,12 @@ class WooCommerceStoreService
 
         $updated = $response->json();
 
-        return is_array($updated) && is_numeric($updated['stock_quantity'] ?? null)
-            ? (float) $updated['stock_quantity']
-            : $newStock;
+        return [
+            'before' => $current,
+            'after' => is_array($updated) && is_numeric($updated['stock_quantity'] ?? null)
+                ? (float) $updated['stock_quantity']
+                : $newStock,
+        ];
     }
 
     /**
@@ -399,7 +401,9 @@ class WooCommerceStoreService
 
             foreach ($orders as $order) {
                 try {
-                    $result = $this->syncOrder($order, $productMap->all());
+                    // An order is only stored once its items and accounting
+                    // customer exist, otherwise a failed row would stay half synced.
+                    $result = DB::transaction(fn () => $this->syncOrder($order, $productMap->all()));
                     $summary[$result['state']]++;
                     $summary['items'] += $result['items'];
                 } catch (\Throwable $exception) {
@@ -596,6 +600,7 @@ class WooCommerceStoreService
 
                 if ($items === []) {
                     $summary['skipped']++;
+
                     continue;
                 }
 
@@ -663,14 +668,19 @@ class WooCommerceStoreService
 
     private function resolveCustomer(WebsiteOrder $order): Customer
     {
-        if ($order->billing_phone) {
+        $phone = $this->customerPhone($order->billing_phone);
+
+        if ($phone !== null) {
+            $variants = $this->phoneVariants($phone);
             $customer = Customer::query()
-                ->where('mobile', $order->billing_phone)
-                ->orWhere('phone', $order->billing_phone)
+                ->where(function ($query) use ($variants): void {
+                    $query->whereIn('mobile', $variants)->orWhereIn('phone', $variants);
+                })
                 ->first();
+
             if ($customer) {
                 if (filled($order->billing_address) && blank($customer->address)) {
-                    $customer->update(['address' => $order->billing_address]);
+                    $customer->update(['address' => $this->customerAddress($order->billing_address)]);
                 }
 
                 return $customer;
@@ -686,15 +696,68 @@ class WooCommerceStoreService
         }
 
         return app(CustomerService::class)->create([
-            'name' => $order->billing_name ?: __('Website customer'),
-            'mobile' => $order->billing_phone,
-            'phone' => $order->billing_phone,
-            'email' => $order->billing_email,
-            'address' => $order->billing_address,
+            'name' => $this->customerName($order->billing_name),
+            'mobile' => $phone,
+            'phone' => $phone,
+            'email' => $this->customerEmail($order->billing_email),
+            'address' => $this->customerAddress($order->billing_address),
             'group_id' => $group->id,
             'fiscal_year_id' => getActiveFiscalYear(),
             'type' => CustomerType::INDIVIDUAL,
         ]);
+    }
+
+    /**
+     * Keep the buyer phone in one comparable form: English digits only,
+     * limited to what customers.mobile / customers.phone (varchar 15) accept.
+     */
+    private function customerPhone(?string $phone): ?string
+    {
+        $phone = trim(toEnglish((string) $phone));
+
+        if ($phone === '') {
+            return null;
+        }
+
+        $digits = preg_replace('/\D/', '', $phone);
+        $normalized = str_starts_with($phone, '+') ? '+'.$digits : $digits;
+
+        return $normalized === '' || $normalized === '+' ? null : mb_substr($normalized, 0, 15);
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    private function phoneVariants(string $phone): array
+    {
+        $digits = preg_replace('/\D/', '', $phone);
+
+        return array_values(array_unique(array_filter([
+            $phone,
+            $digits,
+            ltrim($digits, '0'),
+        ])));
+    }
+
+    private function customerName(?string $name): string
+    {
+        $name = mb_substr(trim((string) $name), 0, 100);
+
+        return $name !== '' ? $name : mb_substr(__('Website customer'), 0, 100);
+    }
+
+    private function customerEmail(?string $email): ?string
+    {
+        $email = trim((string) $email);
+
+        return $email === '' ? null : mb_substr($email, 0, 64);
+    }
+
+    private function customerAddress(?string $address): ?string
+    {
+        $address = trim((string) $address);
+
+        return $address === '' ? null : mb_substr($address, 0, 500);
     }
 
     private function defaultGroup(): ProductGroup
