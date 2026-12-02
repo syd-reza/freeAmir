@@ -3,7 +3,7 @@
 **[نسخه فارسی](payrolls.md)**  
 **[Back to user guide](../README.en.md)**
 
-This guide explains Amir's salary and payroll area: configuring payroll foundations, defining salary decrees, creating payroll from monthly attendance, and reviewing payroll items.
+This guide explains MotoLavazem's salary and payroll area: configuring payroll foundations, defining salary decrees, creating payroll from monthly attendance, and reviewing payroll items.
 
 ## Main Parts
 
@@ -51,7 +51,7 @@ To create payroll from monthly attendance, the employee must have an active sala
 
 Payroll is created from the monthly attendance page and remains linked to that attendance record. The payroll page shows the employee, decree, period, total earnings, total deductions, employer insurance, and net payment.
 
-Each payroll item can have a calculated amount, unit count, unit rate, and description. When a payroll item is edited manually, Amir recalculates payroll totals.
+Each payroll item can have a calculated amount, unit count, unit rate, and description. When a payroll item is edited manually, MotoLavazem recalculates payroll totals.
 
 ## Control Points
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -e
 
-echo "[bootstrap] Starting FreeAmir..."
+echo "[bootstrap] Starting MotoLavazem..."
 
 # Artisan requires a .env file to exist (even if all values come from environment variables)
 if [ ! -f /var/www/html/.env ]; then

@@ -1,6 +1,6 @@
 <div dir="rtl">
 
-# فهرست مستندات امیر
+# فهرست مستندات موتولوازم
 
 **[English version](README.en.md)**
 

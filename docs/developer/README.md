@@ -1,6 +1,6 @@
 <div dir="rtl">
 
-# راهنمای برنامه‌نویس امیر
+# راهنمای برنامه‌نویس موتولوازم
 
 **[English version](README.en.md)**  
 **[بازگشت به فهرست مستندات](../menu/documentation.md)**

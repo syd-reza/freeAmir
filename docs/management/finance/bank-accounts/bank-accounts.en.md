@@ -2,7 +2,7 @@
 
 # Bank Accounts Guide
 
-This guide covers creating, validating, editing, and deleting bank accounts in the current version of FreeAmir.
+This guide covers creating, validating, editing, and deleting bank accounts in the current version of MotoLavazem.
 
 ## Before you start
 
@@ -25,7 +25,7 @@ Choose **Create Bank Account** under **Management → Finance → Bank Accounts*
 | Branch, phone, address, and website | Optional; the website must be a valid URL |
 | Description | Optional; at most 150 characters |
 
-FreeAmir removes spaces from an entered IBAN and uppercases its letters. It supports 26-character Iranian, 22-character German and UK, and 27-character Greek IBANs. Validation first checks the country code (which must be two characters) and the length, then runs the `mod-97` check. For example, `IR` alone, or a number that merely looks valid, is not accepted.
+MotoLavazem removes spaces from an entered IBAN and uppercases its letters. It supports 26-character Iranian, 22-character German and UK, and 27-character Greek IBANs. Validation first checks the country code (which must be two characters) and the length, then runs the `mod-97` check. For example, `IR` alone, or a number that merely looks valid, is not accepted.
 
 ## Link between bank account and accounting account
 

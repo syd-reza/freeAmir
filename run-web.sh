@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# FreeAmir - dockerized local web mode: Laravel in the app container + Vite hot reload.
+# MotoLavazem - dockerized local web mode: Laravel in the app container + Vite hot reload.
 # Single entry point: double-click this file, or run ./run-web.sh from a terminal.
 set -u
 
@@ -7,7 +7,7 @@ set -u
 if [ ! -t 1 ]; then
     self="$(readlink -f "$0")"
     if command -v xdg-terminal-exec >/dev/null 2>&1; then
-        exec xdg-terminal-exec --dir="$(dirname "$self")" --title=FreeAmir-Web bash "$self" "$@"
+        exec xdg-terminal-exec --dir="$(dirname "$self")" --title=MotoLavazem-Web bash "$self" "$@"
     fi
 fi
 
@@ -35,7 +35,7 @@ die() { echo; echo "[error] $1"; ask "Press Enter to close this window..."; exit
 LOCK="${TMPDIR:-/tmp}/freeamir-run-web.lock"
 exec 9>"$LOCK"
 if ! flock -n 9; then
-    echo "[run] FreeAmir is already running in another window."
+    echo "[run] MotoLavazem is already running in another window."
     echo "[run] Nothing to do here - this window can be closed."
     if [ -f public/hot ] && command -v xdg-open >/dev/null 2>&1; then
         xdg-open "$URL" >/dev/null 2>&1 &
@@ -44,7 +44,7 @@ if ! flock -n 9; then
     exit 0
 fi
 
-echo "=== FreeAmir - dockerized web mode (Vite hot reload) ==="
+echo "=== MotoLavazem - dockerized web mode (Vite hot reload) ==="
 echo "URL: $URL"
 echo
 

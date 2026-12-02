@@ -26,12 +26,14 @@
 </head>
 
 <body class="relative min-h-screen overflow-x-hidden bg-base-200 text-base-content">
+    <x-toasts />
+
     <div class="drawer xl:drawer-open">
         <input id="workspace-drawer" type="checkbox" class="drawer-toggle">
         <div class="drawer-content min-h-screen">
             <x-header />
 
-            <main class="mx-auto mt-5 w-full max-w-[1430px]" data-spa-content>
+            <main class="mx-auto mt-5 w-full max-w-[1430px] ps-16" data-spa-content>
                 {{ $slot }}
             </main>
 

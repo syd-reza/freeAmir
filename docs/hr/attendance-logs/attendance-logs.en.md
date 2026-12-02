@@ -3,7 +3,7 @@
 **[نسخه فارسی](attendance-logs.md)**  
 **[Back to user guide](../README.en.md)**
 
-This guide describes how Amir imports attendance logs from a device TSV file.
+This guide describes how MotoLavazem imports attendance logs from a device TSV file.
 
 For daily calculations, monthly totals, and recalculation, read the [attendance log calculation guide](../monthly-attendances/monthly-attendances.en.md).
 

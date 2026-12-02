@@ -4,7 +4,7 @@
 **[Attendance import guide](../attendance-logs/attendance-logs.en.md)**  
 **[Back to user guide](../README.en.md)**
 
-This guide explains how Amir calculates daily attendance logs, builds monthly totals, and recalculates stored results.
+This guide explains how MotoLavazem calculates daily attendance logs, builds monthly totals, and recalculates stored results.
 
 ## Daily attendance values
 
@@ -44,14 +44,14 @@ The floating entry window changes the effective shift bounds:
 
 “Adjusted” means that the employee has shifted one of the scheduled shift times (the start or end time) for that specific log. For example, the employee may have been late. This does not modify the work-shift information and only applies when calculating that specific employee and date.
 
-The **adjusted expected exit** is the time by which the employee must leave after Amir applies the floating-entry rule:
+The **adjusted expected exit** is the time by which the employee must leave after MotoLavazem applies the floating-entry rule:
 
 - With a 08:00 to 16:00 shift and a 60-minute float, entry at 08:20 moves the expected exit to 16:20. There is no delay.
-- With the same shift, entry at 09:15 is 15 minutes beyond the float. Amir records 15 minutes of delay and moves the expected exit by the full float to 17:00.
+- With the same shift, entry at 09:15 is 15 minutes beyond the float. MotoLavazem records 15 minutes of delay and moves the expected exit by the full float to 17:00.
 - If approved hourly leave starts at 08:00 and reaches the employee's entry time, it covers that entry gap. The expected exit stays at 16:00 instead of moving forward.
 - If that leave ends before entry, only the uncovered gap can move the expected exit, up to the float limit. Leave ending at 10:00 followed by entry at 10:20 moves a 16:00 expected exit to 16:20.
 
-The phrase **adjusted shift bounds** refers to the start and end times used after these rules. Amir compares entry and exit with those calculated bounds to determine delay, early leave, and potential overtime.
+The phrase **adjusted shift bounds** refers to the start and end times used after these rules. MotoLavazem compares entry and exit with those calculated bounds to determine delay, early leave, and potential overtime.
 
 ## Approved personnel requests
 
@@ -99,7 +99,7 @@ The calculation creates or updates the employee's monthly record for that Jalali
 
 ## Recalculation
 
-Amir has three related actions. They do different jobs.
+MotoLavazem has three related actions. They do different jobs.
 
 | Action | What it recalculates | What it does not recalculate |
 |---|---|---|

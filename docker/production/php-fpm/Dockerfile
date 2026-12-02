@@ -16,7 +16,7 @@ RUN npm run build
 # =============================================================================
 FROM php:8.3-fpm AS builder
 
-LABEL maintainer="FreeAmir"
+LABEL maintainer="MotoLavazem"
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \

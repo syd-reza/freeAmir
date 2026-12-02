@@ -1,8 +1,8 @@
-# Amir documentation index
+# MotoLavazem documentation index
 
 **[نسخه فارسی](README.md)**
 
-Task guides follow Amir's main application menus. Installation, development, and product material live under General.
+Task guides follow MotoLavazem's main application menus. Installation, development, and product material live under General.
 
 ## Application menu guides
 

@@ -7,7 +7,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="{{ page.description | default: site.description }}">
-    <title>{{ page.title | default: site.title }} | {% if guide_english %}Amir Documentation{% else %}مستندات امیر{%
+    <title>{{ page.title | default: site.title }} | {% if guide_english %}MotoLavazem Documentation{% else %}مستندات موتولوازم{%
         endif %}</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" />
     <link rel="stylesheet"
@@ -232,9 +232,9 @@
                 <a href="{% if guide_english %}/index.en.html{% else %}/index.html{% endif %}"
                     class="flex items-center gap-3">
                     <span class="grid h-11 w-11 place-items-center rounded-lg bg-ink text-lg font-black text-white">{%
-                        if guide_english %}A{% else %}ا{% endif %}</span>
+                        if guide_english %}M{% else %}م{% endif %}</span>
                     <span>
-                        <span class="block text-base font-black">{% if guide_english %}Amir{% else %}امیر{% endif
+                        <span class="block text-base font-black">{% if guide_english %}MotoLavazem{% else %}موتولوازم{% endif
                             %}</span>
                         <span class="block text-xs text-stone-500">{% if guide_english %}Open accounting for Iran{% else
                             %}حسابداری آزاد برای ایران{% endif %}</span>
@@ -307,11 +307,11 @@
                             if guide_english %}Documentation{% else %}مستندات{% endif %}</a>
                     </nav>
                     <h1 class="mt-3 text-3xl font-black leading-tight text-ink sm:text-4xl">
-                        {% if guide_english %}{{ page.title | default: "Amir Documentation" }}{% else %}{{ page.title |
-                        default: "مستندات امیر" }}{% endif %}
+                        {% if guide_english %}{{ page.title | default: "MotoLavazem Documentation" }}{% else %}{{ page.title |
+                        default: "مستندات موتولوازم" }}{% endif %}
                     </h1>
-                    <p class="mt-2 text-sm text-stone-600">{% if guide_english %}Amir project documentation for
-                        open-source Laravel accounting.{% else %}مستندات پروژه امیر، نرم‌افزار آزاد حسابداری لاراول.{%
+                    <p class="mt-2 text-sm text-stone-600">{% if guide_english %}MotoLavazem project documentation for
+                        open-source Laravel accounting.{% else %}مستندات پروژه موتولوازم، نرم‌افزار آزاد حسابداری لاراول.{%
                         endif %}</p>
                 </div>
             </section>
@@ -326,7 +326,7 @@
         <footer class="mx-auto max-w-5xl px-5 py-10 text-sm text-stone-500 lg:px-8">
             <div
                 class="flex flex-col gap-4 border-t border-stone-200 pt-8 sm:flex-row sm:items-center sm:justify-between">
-                <p>{% if guide_english %}Amir: open-source Laravel accounting for Iranian businesses.{% else %}امیر؛
+                <p>{% if guide_english %}MotoLavazem: open-source Laravel accounting for Iranian businesses.{% else %}موتولوازم؛
                     نرم‌افزار آزاد حسابداری لاراول برای کسب و کارهای ایرانی.{% endif %}</p>
                 <div class="flex gap-5">
                     <a class="hover:text-mint"

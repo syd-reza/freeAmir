@@ -2,6 +2,7 @@ import '@majidh1/jalalidatepicker/dist/jalalidatepicker'
 
 import Alpine from 'alpinejs';
 import { startSpaNavigation } from './spa-navigation';
+import { initToasts } from './toasts';
 import { Chart, registerables } from 'chart.js';
 
 window.Alpine = Alpine;
@@ -547,6 +548,17 @@ Alpine.store('utils', {
             inp.value = this.cleanupNumber(inp.value);
         });
     }
+});
+
+const toasts = initToasts();
+
+Alpine.store('toast', {
+    notify: (options) => toasts.notify(options),
+    success: (title, options) => toasts.success(title, options),
+    error: (title, options) => toasts.error(title, options),
+    warning: (title, options) => toasts.warning(title, options),
+    info: (title, options) => toasts.info(title, options),
+    dismissAll: () => toasts.dismissAll(),
 });
 
 Alpine.start();

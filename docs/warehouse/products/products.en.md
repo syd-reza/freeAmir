@@ -19,14 +19,14 @@ An invoice may contain both. Warehouse selection affects goods lines only. See t
 
 1. Check the active fiscal year.
 2. Connect sales, sales-return, inventory, cost-of-goods-sold, service-revenue, and service-cost configurations to their subjects.
-3. Create a product or service group. Amir creates its subjects beneath the configured parent subjects.
-4. Create a product or service in the appropriate group. Amir creates its subjects beneath those of the group.
+3. Create a product or service group. MotoLavazem creates its subjects beneath the configured parent subjects.
+4. Create a product or service in the appropriate group. MotoLavazem creates its subjects beneath those of the group.
 5. For goods, create at least one warehouse and record a purchase or opening stock in the intended warehouse.
 6. Review then confirm the invoice. Draft and unconfirmed invoices do not change product stock.
 
 If inventory configuration is missing, the product-group creation page redirects to configurations. Service-group creation also depends on service-revenue configuration.
 
-## Subjects Amir creates
+## Subjects MotoLavazem creates
 
 Each product group gets four same-named subjects: sales revenue, sales returns, cost of goods sold, and inventory. Each product gets four corresponding same-named subjects beneath its group. Renaming a product or group updates the names of linked subjects.
 

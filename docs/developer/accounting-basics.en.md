@@ -1,6 +1,6 @@
-# Accounting Basics for FreeAmir Developers
+# Accounting Basics for MotoLavazem Developers
 
-This guide is for developers who want to contribute to **FreeAmir** and need to understand its accounting concepts and code structure.
+This guide is for developers who want to contribute to **MotoLavazem** and need to understand its accounting concepts and code structure.
 
 ## Why should developers understand accounting?
 
@@ -21,7 +21,7 @@ A lack of accounting knowledge can lead to:
 - **Debit:** transactions with a negative value; increases an asset or expense, or decreases a liability.
 - **Credit:** transactions with a positive value; decreases an asset or expense, or increases a liability or revenue.
 
-In FreeAmir, transactions are stored in a `value` field:
+In MotoLavazem, transactions are stored in a `value` field:
 
 - Negative value = debit
 - Positive value = credit
@@ -48,7 +48,7 @@ $transaction2 = Transaction::create([
 **In every document, total debits must equal total credits.**
 That means the sum of all transactions must be zero.
 
-**Important:** Documents are not always balanced while they are being entered. For convenience, FreeAmir allows unbalanced documents to be saved, but:
+**Important:** Documents are not always balanced while they are being entered. For convenience, MotoLavazem allows unbalanced documents to be saved, but:
 
 1. **Manual documents:** may be saved unbalanced.
 2. **Automatic documents:** must always be balanced (invoices, checks, and others).
@@ -93,7 +93,7 @@ if ($totalValue != 0) {
 
 ### Subject coding
 
-**Important:** In FreeAmir, subject codes are built in groups of three digits:
+**Important:** In MotoLavazem, subject codes are built in groups of three digits:
 
 - General subject: `010`
 - Subsidiary subject: `011001`
@@ -153,7 +153,7 @@ echo $subject->formattedName(); // "011/001 Cash desk"
 
 ### Grouping concept
 
-In FreeAmir, each customer or product group is linked to a subsidiary subject. This relationship is defined through configuration settings.
+In MotoLavazem, each customer or product group is linked to a subsidiary subject. This relationship is defined through configuration settings.
 
 ### Customers
 
@@ -191,7 +191,7 @@ $product = Product::create([
 
 ### Unlimited detailed subject levels
 
-FreeAmir supports detailed subjects at unlimited levels:
+MotoLavazem supports detailed subjects at unlimited levels:
 
 ```php
 // Level 1: 010
@@ -303,7 +303,7 @@ $document = DocumentService::createDocument(
 );
 ```
 
-## Essential FreeAmir services
+## Essential MotoLavazem services
 
 ### DocumentService
 
@@ -438,7 +438,7 @@ Settings in the `configs` table are stored separately for each company:
 
 - Useful for manually reviewing accounts
 - Can be filtered by date, subject, or document type
-- In FreeAmir, it includes both temporary and permanent documents
+- In MotoLavazem, it includes both temporary and permanent documents
 
 ### General ledger
 
@@ -449,7 +449,7 @@ Settings in the `configs` table are stored separately for each company:
 - **Journal:** all transactions ordered by date
 - **General ledger:** transactions grouped by subject
 
-**Ledger types in FreeAmir:**
+**Ledger types in MotoLavazem:**
 
 #### 1. General ledger (general subjects)
 
@@ -464,7 +464,7 @@ Settings in the `configs` table are stored separately for each company:
 #### 3. Detailed ledger (detailed subjects)
 
 - Displays **one selected subject** and all its transactions
-- In FreeAmir, general, subsidiary, and detailed ledgers appear together in one integrated form
+- In MotoLavazem, general, subsidiary, and detailed ledgers appear together in one integrated form
 
 **Example:**
 
@@ -477,7 +477,7 @@ Result: all transactions related to this specific cash desk
 
 - Used to calculate the balance of each account
 - Can show the cumulative balance at any date
-- In FreeAmir, selecting a parent subject also shows transactions for its child subjects
+- In MotoLavazem, selecting a parent subject also shows transactions for its child subjects
 
 ### Balance sheet
 
@@ -502,7 +502,7 @@ Assets = Liabilities + Equity
 - It must always balance (assets = liabilities + equity)
 - Includes only **permanent accounts** (assets, liabilities, and equity)
 - **Temporary accounts** (revenue and expenses) are not shown on the balance sheet
-- In FreeAmir, the current year's profit or loss is automatically included in equity
+- In MotoLavazem, the current year's profit or loss is automatically included in equity
 
 **Difference from other reports:**
 
@@ -544,7 +544,7 @@ Sales revenue
 | Purpose | Financial position | Financial performance |
 | Reset | Carries forward annually | Resets annually |
 
-**Important points in FreeAmir:**
+**Important points in MotoLavazem:**
 
 - Revenue and expense accounts are transferred to the "retained earnings" account at year-end
 - Reports can be produced for different periods (monthly, quarterly, or annually)
@@ -557,11 +557,11 @@ Sales revenue
 3. **Balance sheet** → permanent-account balances on a specific date
 4. **Income statement** → performance of temporary accounts over a period
 
-**Important:** All these reports in FreeAmir are generated from one integrated database and must reconcile with one another.
+**Important:** All these reports in MotoLavazem are generated from one integrated database and must reconcile with one another.
 
 ## Settings and configuration
 
-### The design philosophy behind Config in FreeAmir
+### The design philosophy behind Config in MotoLavazem
 
 To avoid hard-coding relationships between different parts of the system, all connections and settings are stored in the `configs` table. This lets users customize settings without changing the code.
 
@@ -600,7 +600,7 @@ $config = Config::where('fiscal_year_id', getActiveFiscalYear())
 
 ### Roles in a financial system
 
-FreeAmir uses [Spatie Laravel Permission](https://spatie.be/docs/laravel-permission/v6/introduction) to manage access:
+MotoLavazem uses [Spatie Laravel Permission](https://spatie.be/docs/laravel-permission/v6/introduction) to manage access:
 
 ```php
 'accounting.documents.create'
@@ -661,4 +661,4 @@ $allSubjects = Subject::withoutGlobalScope(FiscalYearScope::class)->get();
 
 ---
 
-**Final note:** In financial systems, accuracy and adherence to accounting standards are more important than speed. Always test your code several times and use the services provided in FreeAmir.
+**Final note:** In financial systems, accuracy and adherence to accounting standards are more important than speed. Always test your code several times and use the services provided in MotoLavazem.

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -e
 
-echo "[bootstrap] Starting FreeAmir..."
+echo "[bootstrap] Starting MotoLavazem..."
 
 # Wait for database to be ready
 echo "[bootstrap] Waiting for database..."

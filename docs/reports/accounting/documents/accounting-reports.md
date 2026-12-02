@@ -155,7 +155,7 @@
 - [نمای کلی شرکت](../../company-overview/company-overview.md)
 - [میزکار درآمد و هزینه](../../cost-income/cost-income.md)
 - [فاکتورها](../../../invoices/README.md)
-- [بهای تمام‌شده کالا و روش محاسبه در امیر](../../../warehouse/products/inventory-costing.md)
+- [بهای تمام‌شده کالا و روش محاسبه در موتولوازم](../../../warehouse/products/inventory-costing.md)
 - [بانک‌ها](../../../management/finance/banks/banks.md) و [حساب‌های بانکی](../../../management/finance/bank-accounts/bank-accounts.md)
 
 </div>

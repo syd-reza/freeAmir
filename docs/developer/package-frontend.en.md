@@ -4,7 +4,7 @@
 
 **[Back to programmer guide](README.en.md)**
 
-Optional packages render their own Laravel Blade pages inside FreeAmir. The host supplies the layout,
+Optional packages render their own Laravel Blade pages inside MotoLavazem. The host supplies the layout,
 shared components, translated navigation renderer, Tailwind/daisyUI build, and Alpine runtime.
 The first consumer is `amir/invoice-categories`.
 
@@ -69,7 +69,7 @@ Form Request authorization, and the host fiscal-year context. Hiding a menu does
 
 ## Assets and local development
 
-FreeAmir uses Tailwind v4 and daisyUI v5. `resources/css/app.css` explicitly scans `vendor/amir`, and
+MotoLavazem uses Tailwind v4 and daisyUI v5. `resources/css/app.css` explicitly scans `vendor/amir`, and
 the Vite configuration preserves Laravel's default refresh paths while adding package Blade views.
 Install Composer packages before building frontend assets. The same installed path is used by local
 Composer symlinks and release archives; production builds do not require a sibling package checkout.

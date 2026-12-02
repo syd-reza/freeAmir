@@ -20,7 +20,7 @@
 | حمل، بیمه و هزینهٔ مرتبط با خرید | [هزینهٔ جانبی خرید](purchases/ancillary-costs/ancillary-costs.md) |
 | راه‌اندازی ارسال مالیاتی | [سامانه مودیان](sells/moadian-histories/how-to-use-moadian.md) |
 | انتقال فاکتور یا عملیات پایان سال | [عملیات سال مالی](../management/system/companies/fiscal-year-operations.md) |
-| کنترل موجودی و بهای کالا | [بهای تمام‌شده کالا و روش محاسبه در امیر](../warehouse/products/inventory-costing.md) |
+| کنترل موجودی و بهای کالا | [بهای تمام‌شده کالا و روش محاسبه در موتولوازم](../warehouse/products/inventory-costing.md) |
 
 ## راهنماها به ترتیب منوی فاکتورها
 

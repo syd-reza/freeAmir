@@ -1,9 +1,9 @@
-# Inventory Costing and COGS in Amir
+# Inventory Costing and COGS in MotoLavazem
 
 **[نسخه فارسی](inventory-costing.md)**  
 **[Back to the warehouse guide](../README.en.md)**
 
-This guide is for users who want to understand how cost of goods sold, or COGS, is calculated and which inventory costing method Amir uses.
+This guide is for users who want to understand how cost of goods sold, or COGS, is calculated and which inventory costing method MotoLavazem uses.
 
 ## What Is Inventory Cost?
 
@@ -20,7 +20,7 @@ Administrative costs, sales costs, warehousing after goods are ready for sale, a
 
 ## Perpetual Inventory System
 
-Amir manages inventory with a perpetual inventory approach. In a perpetual system, every purchase and sale immediately affects inventory quantity and inventory value.
+MotoLavazem manages inventory with a perpetual inventory approach. In a perpetual system, every purchase and sale immediately affects inventory quantity and inventory value.
 
 When goods are sold, two main accounting entries are involved:
 
@@ -45,9 +45,9 @@ When an item is purchased several times at different prices, the software must d
 | Periodic weighted average | Calculates one average for the period at period end. |
 | Moving weighted average | Updates the average unit cost after every purchase. |
 
-## Method Used in Amir
+## Method Used in MotoLavazem
 
-Amir currently uses only the **moving weighted average** method. FIFO, LIFO, and periodic average are not implemented in Amir right now.
+MotoLavazem currently uses only the **moving weighted average** method. FIFO, LIFO, and periodic average are not implemented in MotoLavazem right now.
 
 With this method, each new purchase changes the average unit cost. When a sale is recorded, COGS is calculated from the average cost at that moment.
 
@@ -64,9 +64,9 @@ If a direct ancillary purchase cost is recorded, that cost increases inventory v
 
 ## Beginning inventory
 
-Record beginning inventory for each product with its actual quantity and unit cost. On approval, Amir adds the quantity to the product and selected warehouse and calculates moving average cost from the recorded value. Later sales use that average for COGS.
+Record beginning inventory for each product with its actual quantity and unit cost. On approval, MotoLavazem adds the quantity to the product and selected warehouse and calculates moving average cost from the recorded value. Later sales use that average for COGS.
 
-Beginning inventory uses the same incoming-stock cost flow as a purchase. You can enter it after earlier purchases or sales, including with a fiscal-year-start date. On approval, Amir combines it with the current stock quantity and value without rewriting earlier invoices. It keeps quantity and average cost separate for each warehouse. Beginning inventory has no customer. Instead, its accounting document posts the balancing entry to the Beginning Inventory subject selected in Configurations. Each warehouse record gets its own document, and its invoice number follows the normal sequence for its own invoice type.
+Beginning inventory uses the same incoming-stock cost flow as a purchase. You can enter it after earlier purchases or sales, including with a fiscal-year-start date. On approval, MotoLavazem combines it with the current stock quantity and value without rewriting earlier invoices. It keeps quantity and average cost separate for each warehouse. Beginning inventory has no customer. Instead, its accounting document posts the balancing entry to the Beginning Inventory subject selected in Configurations. Each warehouse record gets its own document, and its invoice number follows the normal sequence for its own invoice type.
 
 ## Numeric Example
 

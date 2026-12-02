@@ -4,7 +4,7 @@ This guide explains everyday fiscal-year operations, creating a fiscal year, tra
 
 > **Warning:** Back up your data before creating a new year, bulk transfers, data transfers, or closing accounts. Closing a year and transferring data are sensitive accounting operations and require human review.
 
-## How companies and fiscal years work in Amir
+## How companies and fiscal years work in MotoLavazem
 
 A company is the business identity and can have multiple fiscal years. Each fiscal year is a separate period for accounting and reporting; documents, invoices, and balances are linked to that year's ID. User access is also assigned by fiscal year, so access to one year does not grant access to the company's other years.
 
@@ -121,7 +121,7 @@ After posting:
 
 ### Stage 3: Close permanent accounts and create the next year
 
-This stage is enabled only after temporary accounts have been closed. Amir closes the balances of permanent accounts and creates the next fiscal year.
+This stage is enabled only after temporary accounts have been closed. MotoLavazem closes the balances of permanent accounts and creates the next fiscal year.
 
 Before running it:
 

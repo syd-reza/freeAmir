@@ -8,7 +8,7 @@ This guide distinguishes product-wide from per-warehouse stock and explains ware
 
 ## Two stock levels
 
-Amir tracks two amounts for each product:
+MotoLavazem tracks two amounts for each product:
 
 | Stock | Meaning | What changes it? |
 |---|---|---|

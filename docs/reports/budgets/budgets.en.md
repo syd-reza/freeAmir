@@ -4,7 +4,7 @@
 
 **[Back to the reports guide](../README.en.md)**
 
-This guide explains how Amir calculates forecasts, actual values, variances, and performance percentages in the **Monthly Income and Expense Workbench**.
+This guide explains how MotoLavazem calculates forecasts, actual values, variances, and performance percentages in the **Monthly Income and Expense Workbench**.
 
 ## Overview
 
@@ -29,7 +29,7 @@ A transaction contributes to actual values only when its accounting document:
 
 Draft and unapproved documents are excluded. The selected Jalali month is converted to a Gregorian date range before documents are queried.
 
-For actual totals, Amir combines each temporary root with all of its descendants, at every depth. Transactions posted to permanent detail subjects beneath a temporary root are included as well.
+For actual totals, MotoLavazem combines each temporary root with all of its descendants, at every depth. Transactions posted to permanent detail subjects beneath a temporary root are included as well.
 
 ```text
 Root balance = root transactions + all descendant transactions
@@ -171,14 +171,14 @@ Mehr applied forecast      = 2,200 (inherited from Shahrivar)
 
 ## Root and Child Forecasts
 
-Forecast selectors expose temporary roots and their immediate lower-level subjects, while calculations can include deeper levels. Amir prevents double-counting:
+Forecast selectors expose temporary roots and their immediate lower-level subjects, while calculations can include deeper levels. MotoLavazem prevents double-counting:
 
 1. If a root has no manual forecast but an immediate lower-level subject does, that lower subtree is separated from the root. The root becomes the **remainder excluding lower-level forecasts**.
 2. If both a root and a child subject have manual forecasts, the root controls the forecast total. The child row is shown for reference and marked **Detail only — included in root total**.
 
 The warning above **New Forecast** instructs users to enter the combined forecast amount for the root itself and all its child subjects—not only the root's own amount. Thus, a root forecast of `10,000` and child forecast of `3,000` produce a total forecast of `10,000`, not `13,000`.
 
-Because the child rows are a breakdown of the root total, they must use the same income or expense direction and their combined amount cannot exceed the root forecast. Amir rejects a save that would violate either condition.
+Because the child rows are a breakdown of the root total, they must use the same income or expense direction and their combined amount cannot exceed the root forecast. MotoLavazem rejects a save that would violate either condition.
 
 If the following month keeps only the lower-level manual forecast, the inherited root value is first reduced by that lower-level subject's preceding applied forecast. Only the root remainder and the new lower-level value are then added, so carry-forward does not count the lower-level forecast twice.
 
@@ -228,7 +228,7 @@ Variance   = -600 - (-800) = 200
 Variance % = (200 / (-1 * -800)) * 100 = 25%
 ```
 
-When the forecast is zero, Amir reports `0%` to avoid division by zero.
+When the forecast is zero, MotoLavazem reports `0%` to avoid division by zero.
 
 ## Achievement and Utilization
 
@@ -254,7 +254,7 @@ The workbench keeps expense forecasts and actuals negative during calculations. 
 -800 is displayed as (800)
 ```
 
-Charts display magnitudes as positive numbers. Only at the chart presentation boundary, Amir applies `ABS` to income and expense values:
+Charts display magnitudes as positive numbers. Only at the chart presentation boundary, MotoLavazem applies `ABS` to income and expense values:
 
 ```text
 Signed income reversal used in calculations = -200

@@ -67,7 +67,7 @@ class FreeAmirImportFormat extends DocumentImportFormat
 
     public function label(): string
     {
-        return __('Free Amir');
+        return __('MotoLavazem format');
     }
 
     public function matches(array $headers): bool

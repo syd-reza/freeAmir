@@ -1,4 +1,4 @@
-# Fiscal Year in Amir
+# Fiscal Year in MotoLavazem
 
 **[نسخه فارسی](fiscal-year.md)**
 
@@ -8,9 +8,9 @@
 
 ## What Is a Fiscal Year?
 
-A fiscal year is a defined time period used for bookkeeping, reporting, and closing accounts. Many Iranian businesses align the fiscal year with the Solar Hijri year, although a company may need a different period for legal or management reasons. Amir currently supports only fiscal years that start on Farvardin 1 and end at the end of Esfand.
+A fiscal year is a defined time period used for bookkeeping, reporting, and closing accounts. Many Iranian businesses align the fiscal year with the Solar Hijri year, although a company may need a different period for legal or management reasons. MotoLavazem currently supports only fiscal years that start on Farvardin 1 and end at the end of Esfand.
 
-In Amir, a company is the business identity and can have multiple fiscal years. Each fiscal year is a separate record and the primary boundary for that period's data; documents, invoices, products, configurations, and reports are linked to the relevant fiscal year. User access is assigned separately for each fiscal year.
+In MotoLavazem, a company is the business identity and can have multiple fiscal years. Each fiscal year is a separate record and the primary boundary for that period's data; documents, invoices, products, configurations, and reports are linked to the relevant fiscal year. User access is assigned separately for each fiscal year.
 
 The fiscal-year management page creates a new fiscal year for an existing company using separate company and fiscal-year records. Use **Create Fiscal Year** from the management page for this task.
 

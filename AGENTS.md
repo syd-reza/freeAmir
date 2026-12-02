@@ -1,5 +1,5 @@
 # Project Overview
-FreeAmir is a Laravel 12 accounting application for Iranian businesses, focused on core bookkeeping,
+MotoLavazem is a Laravel 12 accounting application for Iranian businesses, focused on core bookkeeping,
 invoicing, inventory cost flows, and fiscal-year operations with Persian-first localization. The project is
 active development software (not yet production-ready), with business logic concentrated in services and
 transaction builders to protect accounting invariants such as balanced documents and company scoping.

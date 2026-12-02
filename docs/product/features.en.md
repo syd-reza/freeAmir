@@ -1,16 +1,16 @@
 ---
 title: "Features"
-description: "Complete feature list for Amir, an open-source Iranian accounting and ERP platform"
+description: "Complete feature list for MotoLavazem, an open-source Iranian accounting and ERP platform"
 ---
 
-# Amir Features
+# MotoLavazem Features
 
-Amir is an open-source Iranian accounting and ERP platform offering a comprehensive set of capabilities for financial management, inventory, human resources, and tax compliance.
+MotoLavazem is an open-source Iranian accounting and ERP platform offering a comprehensive set of capabilities for financial management, inventory, human resources, and tax compliance.
 
 
 ## Financial Management
 
-Amir's double-entry accounting provides a solid foundation for recording all financial transactions.
+MotoLavazem's double-entry accounting provides a solid foundation for recording all financial transactions.
 
 - Double-entry accounting (debit/credit)
 - Journal entries

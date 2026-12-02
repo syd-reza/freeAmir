@@ -1,11 +1,11 @@
 ---
 title: "Roadmap"
-description: "Future development roadmap for Amir"
+description: "Future development roadmap for MotoLavazem"
 ---
 
-# Amir Roadmap
+# MotoLavazem Roadmap
 
-Amir is an actively developing project. User access is assigned by fiscal year; the items below list additional capabilities and future priorities.
+MotoLavazem is an actively developing project. User access is assigned by fiscal year; the items below list additional capabilities and future priorities.
 
 
 ## In Development
@@ -26,4 +26,4 @@ Amir is an actively developing project. User access is assigned by fiscal year; 
 
 ## Contributing
 
-If you have ideas for improving Amir, share them through [GitHub Issues](https://github.com/Jooyeshgar/FreeAmir/issues).
+If you have ideas for improving MotoLavazem, share them through [GitHub Issues](https://github.com/Jooyeshgar/FreeAmir/issues).

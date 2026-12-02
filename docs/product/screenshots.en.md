@@ -1,16 +1,16 @@
 ---
 title: "Screenshots"
-description: "Amir user interface screenshots"
+description: "MotoLavazem user interface screenshots"
 ---
 
-# Amir Screenshots
+# MotoLavazem Screenshots
 
-Below are previews of Amir's user interface.
+Below are previews of MotoLavazem's user interface.
 
 
 ## Main Page
 
-![Amir main page](screenshots/main-page.png)
+![MotoLavazem main page](screenshots/main-page.png)
 
 
 ## Dashboards

@@ -2,7 +2,7 @@
 
 # Cheque Books Guide
 
-This guide explains how to create and manage payable-cheque books in the current version of FreeAmir.
+This guide explains how to create and manage payable-cheque books in the current version of MotoLavazem.
 
 ## Before you start
 
@@ -22,11 +22,11 @@ On the cheque-book list, you can filter by serial prefix, bank account, and **Av
 
 ## Allocate a leaf to a payable cheque
 
-When you register a payable cheque using a cheque book, FreeAmir assigns the next leaf as the cheque number and increments the next-leaf value by one in a single transaction. Choosing a cheque book is optional; without one, you enter the cheque number yourself. The book must belong to the selected bank account, and an exhausted book cannot allocate another leaf.
+When you register a payable cheque using a cheque book, MotoLavazem assigns the next leaf as the cheque number and increments the next-leaf value by one in a single transaction. Choosing a cheque book is optional; without one, you enter the cheque number yourself. The book must belong to the selected bank account, and an exhausted book cannot allocate another leaf.
 
 ## Edit or delete a cheque book
 
-Once a cheque book has related cheques, its bank account cannot be changed. The current version still allows editing its range and next leaf after leaves have been used. Change these values only as a controlled correction: FreeAmir does not independently invalidate or re-release the allocation history for each leaf. Deleting the cheque book does not delete cheques; it only clears their link to the book.
+Once a cheque book has related cheques, its bank account cannot be changed. The current version still allows editing its range and next leaf after leaves have been used. Change these values only as a controlled correction: MotoLavazem does not independently invalidate or re-release the allocation history for each leaf. Deleting the cheque book does not delete cheques; it only clears their link to the book.
 
 ## Common error
 

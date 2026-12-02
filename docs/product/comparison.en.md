@@ -1,16 +1,16 @@
 ---
 title: "Comparison"
-description: "How Amir compares to commercial accounting software"
+description: "How MotoLavazem compares to commercial accounting software"
 ---
 
-# Amir vs Commercial Software
+# MotoLavazem vs Commercial Software
 
-As an open-source and free alternative, Amir offers compelling advantages over commercial accounting software.
+As an open-source and free alternative, MotoLavazem offers compelling advantages over commercial accounting software.
 
 
 ## Feature Comparison
 
-| Feature | Amir | Commercial Software |
+| Feature | MotoLavazem | Commercial Software |
 |---|---|---|
 | **Open Source** | ✅ Source code available | ❌ Closed |
 | **Self-Hosted** | ✅ Run on your own server | ⚠️ Vendor-dependent |
@@ -46,7 +46,7 @@ As an open-source and free alternative, Amir offers compelling advantages over c
 
 ## Alternative to Commercial Software
 
-Amir can serve as an open-source, free alternative to commercial Iranian accounting software. Amir focuses on:
+MotoLavazem can serve as an open-source, free alternative to commercial Iranian accounting software. MotoLavazem focuses on:
 
 - Standard double-entry accounting
 - Compliance with Iranian tax regulations

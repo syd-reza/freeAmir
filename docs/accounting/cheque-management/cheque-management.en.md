@@ -98,7 +98,7 @@ cheque; linked invoice statuses are then recalculated.
 
 ## Accounting entries
 
-FreeAmir stores debit transaction values as negative numbers and credit values as positive numbers. All cheque
+MotoLavazem stores debit transaction values as negative numbers and credit values as positive numbers. All cheque
 documents are created, balanced, and approved through `DocumentService`.
 
 | Event | Debit | Credit |

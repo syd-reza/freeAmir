@@ -1,4 +1,4 @@
-# Testing Guide for FreeAmir
+# Testing Guide for MotoLavazem
 
 This guide describes the current state of testing in the project and shows how to turn the sample tests into more realistic scenarios.
 

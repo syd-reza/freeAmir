@@ -32,7 +32,7 @@ Guides follow the application menu order. A guide's location follows its menu po
 - [Backup](system/backups/backups.en.md)
 - [Upload backup](system/upload-backup/upload-backup.en.md)
 
-- [About Amir](about/about.en.md)
+- [About MotoLavazem](about/about.en.md)
 
 ## More guides
 

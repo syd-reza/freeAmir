@@ -1,6 +1,6 @@
 # Desktop (NativePHP) release cycle
 
-FreeAmir ships two ways from one code base: a web application (GitLab `JPE/FreeAmir`, deployed
+MotoLavazem ships two ways from one code base: a web application (GitLab `JPE/FreeAmir`, deployed
 with Envoy) and a Windows/macOS/Linux desktop application built with
 [`nativephp/desktop`](https://nativephp.com). This document describes the desktop release cycle
 as it works today, so a release can be repeated without reverse-engineering the workflow file.

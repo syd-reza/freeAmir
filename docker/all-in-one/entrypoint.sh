@@ -2,7 +2,7 @@
 
 set -e
 
-echo "🚀 Starting FreeAmir All-in-One Container..."
+echo "🚀 Starting MotoLavazem All-in-One Container..."
 
 /usr/sbin/mysqld --user=mysql --skip-networking=0 &
 
@@ -112,7 +112,7 @@ wait $MYSQL_PID
 echo "🔒 Setting permissions..."
 chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
 chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache
-echo "✨ FreeAmir is ready!"
+echo "✨ MotoLavazem is ready!"
 
 
 # Execute the main command (supervisord)

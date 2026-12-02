@@ -1,6 +1,6 @@
 ---
 title: "How to use Moadian"
-description: "Configure company credentials, send invoices, and check Moadian results in Amir"
+description: "Configure company credentials, send invoices, and check Moadian results in MotoLavazem"
 ---
 
 # Using the Moadian tax system
@@ -19,13 +19,13 @@ These are four separate inputs; the three items above do not replace the usernam
 
 ## Obtain the files and identifier
 
-To request an organizational seal certificate, generate a private key and CSR according to the certificate authority's instructions. This example gives the key the extension accepted by Amir's form; enter the company's actual identity values in the CSR configuration as required by the issuer:
+To request an organizational seal certificate, generate a private key and CSR according to the certificate authority's instructions. This example gives the key the extension accepted by MotoLavazem's form; enter the company's actual identity values in the CSR configuration as required by the issuer:
 
 ```bash
 openssl req -new -newkey rsa:2048 -nodes -keyout private.pem -out company.csr -config csr.conf
 ```
 
-Submit the CSR to the appropriate certificate issuer and obtain the issued `.crt` or `.cer` certificate. In the Moadian portal, find the unique tax memory ID associated with that certificate and enter the same value as the Moadian Username in Amir. **Amir does not require a separate public-key upload.** The `private.pem` file is the company's signing key: keep it confidential and maintain a secure backup.
+Submit the CSR to the appropriate certificate issuer and obtain the issued `.crt` or `.cer` certificate. In the Moadian portal, find the unique tax memory ID associated with that certificate and enter the same value as the Moadian Username in MotoLavazem. **MotoLavazem does not require a separate public-key upload.** The `private.pem` file is the company's signing key: keep it confidential and maintain a secure backup.
 
 ## Send an invoice and check the result
 

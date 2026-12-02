@@ -2,7 +2,7 @@
 
 # Banks Guide
 
-This guide explains how to create, edit, and delete banks in the current version of FreeAmir.
+This guide explains how to create, edit, and delete banks in the current version of MotoLavazem.
 
 ## Before you start
 

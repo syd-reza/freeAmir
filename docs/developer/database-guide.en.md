@@ -1,15 +1,15 @@
-# FreeAmir Database Guide
+# MotoLavazem Database Guide
 
-This guide explains FreeAmir's database structure, table relationships, and important considerations when working with its data.
+This guide explains MotoLavazem's database structure, table relationships, and important considerations when working with its data.
 
 ## 🗃️ Database overview
 
-FreeAmir's database is designed around accounting principles and the needs of financial systems.
+MotoLavazem's database is designed around accounting principles and the needs of financial systems.
 
 ### Main tables
 
 ```
-FreeAmir database
+MotoLavazem database
 ├── 👥 User management
 │   ├── users                 # System users
 │   ├── roles                 # Roles

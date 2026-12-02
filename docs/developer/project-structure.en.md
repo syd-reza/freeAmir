@@ -1,10 +1,10 @@
-# FreeAmir Project Structure
+# MotoLavazem Project Structure
 
-This guide explains FreeAmir's overall project structure and how its code is organized.
+This guide explains MotoLavazem's overall project structure and how its code is organized.
 
 ## 🏗️ Overall project structure
 
-FreeAmir is built on the **Laravel Framework** and follows the **MVC** architecture.
+MotoLavazem is built on the **Laravel Framework** and follows the **MVC** architecture.
 
 ```
 FreeAmir/

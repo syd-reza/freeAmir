@@ -32,7 +32,7 @@
 - [دریافت پشتیبان](system/backups/backups.md)
 - [بارگذاری پشتیبان](system/upload-backup/upload-backup.md)
 
-- [درباره امیر](about/about.md)
+- [درباره موتولوازم](about/about.md)
 
 ## راهنماهای تکمیلی
 

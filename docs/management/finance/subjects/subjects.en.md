@@ -10,7 +10,7 @@ This guide explains the account hierarchy, creating and editing accounts, and tr
 - Open **Management → Finance → Accounts**. Menu visibility and account operations depend on the user's permissions.
 - For debits and credits, read [Accounting Basics](../../../developer/accounting-basics.en.md). For generated documents, see [Accounting Documents](../../../accounting/document-list/accounting-documents.en.md).
 
-## Account structure in FreeAmir
+## Account structure in MotoLavazem
 
 An account is a ledger subject. One without a parent is a root account. Each can have children, and the hierarchy is not limited to three levels.
 
@@ -22,7 +22,7 @@ The account list does not assign fixed “general,” “subsidiary,” or “de
 | Subsidiary | `101001` | Direct child of `101` |
 | Detail | `101001001` | Child of `101001` |
 
-Leave the three-digit segment blank to have FreeAmir assign the next number at that level. If entered, it is padded to three digits and appended to the parent code. The full code must be unique within the active fiscal year, and each level has at most 999 available numbers.
+Leave the three-digit segment blank to have MotoLavazem assign the next number at that level. If entered, it is padded to three digits and appended to the parent code. The full code must be unique within the active fiscal year, and each level has at most 999 available numbers.
 
 ### Debit, credit, or both
 
@@ -36,13 +36,13 @@ The current form displays a type choice for a new child of a Both account, but t
 
 ### Permanent and temporary accounts
 
-Permanent/temporary status is selected on the root and inherited by all descendants. In conventional accounting, permanent accounts such as assets, liabilities, and equity carry balances forward, while temporary income and expense accounts are closed at period end. This choice matters for FreeAmir's classification and fiscal-year operations. Changing it on an account also changes its descendants.
+Permanent/temporary status is selected on the root and inherited by all descendants. In conventional accounting, permanent accounts such as assets, liabilities, and equity carry balances forward, while temporary income and expense accounts are closed at period end. This choice matters for MotoLavazem's classification and fiscal-year operations. Changing it on an account also changes its descendants.
 
 ## Create, browse, and edit accounts
 
 1. To create a root, choose **Create Account** at the first level. For a child, first open the parent name and then choose **Create Account**.
 2. Enter a **name**; it is required and limited to 60 characters.
-3. Choose a **type**. FreeAmir checks compatibility with the parent when saving.
+3. Choose a **type**. MotoLavazem checks compatibility with the parent when saving.
 4. For a root, choose **Permanent/Temporary**. A child inherits its parent's value.
 5. Enter the three-digit **code** segment or leave it blank for automatic numbering.
 6. After saving, check the resulting code in the message and list.

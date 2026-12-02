@@ -182,6 +182,9 @@ function swapDocument(nextDoc) {
     // so the components shipped with the new page exist before Alpine boots it.
     document.dispatchEvent(new Event('alpine:init'));
 
+    // Toast flash payloads live in the layout, which is not swapped here.
+    document.dispatchEvent(new CustomEvent('spa:navigated', { detail: { document: nextDoc } }));
+
     initTree(importedContent);
     initTree(importedNav);
 

@@ -61,7 +61,7 @@ The cheque page shows only actions permitted in its current status.
 
 Editing closes after the first lifecycle event. Record a replacement cheque for corrections to preserve history. The UI still offers deletion, which removes that cheque's payments, history, and accounting documents and recalculates settlement status of linked invoices. Use deletion only to correct a recording mistake after full review.
 
-Amir cannot automatically roll an event back to the previous status. Record only an available next event.
+MotoLavazem cannot automatically roll an event back to the previous status. Record only an available next event.
 
 ## Accounting effects
 

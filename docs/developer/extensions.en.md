@@ -4,13 +4,13 @@
 
 **[Back to programmer guide](README.en.md)**
 
-FreeAmir is introducing a small host API for optional Laravel packages, tracked by GitLab issue #445.
+MotoLavazem is introducing a small host API for optional Laravel packages, tracked by GitLab issue #445.
 The registry foundation, management navigation, invoice form/detail/filter slots, transactional invoice
 extension persistence, list-query extension hook, and fiscal-year transition events are available.
 
-`App\Extensions\ExtensionApi::VERSION` is `1`. Packages target this host API explicitly. FreeAmir is
+`App\Extensions\ExtensionApi::VERSION` is `1`. Packages target this host API explicitly. MotoLavazem is
 an application, not a Composer library; do not invent a dependency on `amir/freeamir`. Package tests cover
-their own behavior and host integration tests verify compatibility with the actual FreeAmir checkout.
+their own behavior and host integration tests verify compatibility with the actual MotoLavazem checkout.
 
 ## Registries
 

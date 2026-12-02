@@ -21,7 +21,7 @@ Linked introducer, commission, flags, reason, and email-report preference are no
 
 ## Importing customers
 
-A customer CSV or TXT file can be at most 5 MB. To avoid header errors, export customers from Amir first and edit that file.
+A customer CSV or TXT file can be at most 5 MB. To avoid header errors, export customers from MotoLavazem first and edit that file.
 
 - `name` and `group_name` headers are required; column order does not matter.
 - English header capitalization is ignored and surrounding whitespace is trimmed.
@@ -30,7 +30,7 @@ A customer CSV or TXT file can be at most 5 MB. To avoid header errors, export c
 - A blank or unknown type becomes **Individual**.
 - When updating an existing customer, blank columns do not overwrite previous field values; only nonblank values in the row are updated.
 
-Import does not use the customer form's validation rules. An Amir export is therefore the safest template. Check telephone length/format, addresses, and other data before import.
+Import does not use the customer form's validation rules. An MotoLavazem export is therefore the safest template. Check telephone length/format, addresses, and other data before import.
 
 ## Subject-code matching on import
 

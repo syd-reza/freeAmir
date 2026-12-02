@@ -33,7 +33,7 @@ This guide follows an accountant's path from first sign-in and choosing a fiscal
 
 Visible menu items and buttons depend on permissions, and users may also have access to different fiscal years.
 
-## What is the difference between a company and a fiscal year in Amir?
+## What is the difference between a company and a fiscal year in MotoLavazem?
 
 A company holds the business identity; a fiscal year is a period that belongs to that company. One company can have multiple fiscal years, such as 1404 and 1405. Each fiscal year has its own record, and documents, invoices, accounts, and related data are stored with that fiscal year's ID.
 

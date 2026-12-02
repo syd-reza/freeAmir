@@ -8,6 +8,8 @@
 </head>
 
 <body class="min-w-0 bg-base-200 text-base-content">
+    <x-toasts />
+
     <main class="mx-auto flex min-h-screen min-w-0 flex-col bg-base-200 p-0">
         {{ $slot }}
     </main>
