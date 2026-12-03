@@ -5,8 +5,12 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <h1 class="card-title">{{ __('Product Inventory Turnover') }}</h1>
                 @can('reports.inventory-turnover.pdf')
-                    <x-export-delivery-choice id="inventory-turnover-pdf-delivery" export="inventory_turnover_pdf"
-                        :filters="request()->query()" :label="__('PDF')" :title="__('Receive PDF')" />
+                    <div class="flex flex-wrap items-center gap-2">
+                        <x-export-delivery-choice id="inventory-turnover-xlsx-delivery" export="inventory_turnover_xlsx"
+                            :filters="request()->query()" :label="__('Excel (XLSX)')" :title="__('Receive Report')" />
+                        <x-export-delivery-choice id="inventory-turnover-pdf-delivery" export="inventory_turnover_pdf"
+                            :filters="request()->query()" :label="__('PDF')" :title="__('Receive PDF')" />
+                    </div>
                 @endcan
             </div>
 

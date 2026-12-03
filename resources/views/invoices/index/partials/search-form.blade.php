@@ -55,6 +55,6 @@
         </div>
     </form>
     <div class="shrink-0 self-end">
-        <x-export-delivery-choice id="invoices-export-delivery" export="invoices_csv" :filters="request()->except('page')" />
+        <x-export-delivery-choice id="invoices-export-delivery" export="invoices_csv" :filters="request()->except('page')" :formats="['xlsx', 'csv']" />
     </div>
 </div>

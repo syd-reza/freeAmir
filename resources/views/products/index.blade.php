@@ -57,6 +57,14 @@
                 </div>
 
                 <label class="fieldset w-full mt-4">
+                    <span class="label">{{ __('Export Format') }}</span>
+                    <select name="format" class="select select-bordered w-full">
+                        <option value="xlsx" selected>{{ __('Excel (XLSX)') }}</option>
+                        <option value="csv">{{ __('CSV') }}</option>
+                    </select>
+                </label>
+
+                <label class="fieldset w-full mt-4">
                     <span class="label">{{ __('Recipient email') }}</span>
                     <input type="email" name="email" value="{{ old('email', auth()->user()->email) }}" required maxlength="255" class="input input-bordered w-full" dir="ltr" autocomplete="email">
                 </label>
@@ -81,7 +89,13 @@
 
                 <form id="warehouse-pdf-export-form" action="{{ route('products.report') }}" method="GET" target="_blank">
                     @csrf
-                    <input type="hidden" name="export" value="warehouse_pdf">
+                    <label class="fieldset w-full mt-2">
+                        <span class="label">{{ __('Export Format') }}</span>
+                        <select name="export" class="select select-bordered w-full">
+                            <option value="warehouse_pdf" selected>PDF</option>
+                            <option value="warehouse_xlsx">{{ __('Excel (XLSX)') }}</option>
+                        </select>
+                    </label>
                     <x-input name="name" value="{{ request('name') }}" hidden />
                     <x-input name="group_name" value="{{ request('group_name') }}" hidden />
                     <x-input name="min_quantity" value="{{ request('min_quantity') }}" hidden />

@@ -37,7 +37,7 @@
                 </select>
             </form>
             @can('hr.employees.export')
-                <x-export-delivery-choice id="employees-export-delivery" export="employees_csv" :filters="request()->only(['search', 'is_active', 'work_site_id', 'contract_framework_id'])" />
+                <x-export-delivery-choice id="employees-export-delivery" export="employees_csv" :filters="request()->only(['search', 'is_active', 'work_site_id', 'contract_framework_id'])" :formats="['xlsx', 'csv']" />
             @endcan
             @can('hr.employees.create')
                 @if ($fiscalYearClosed)

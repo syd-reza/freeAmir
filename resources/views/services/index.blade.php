@@ -50,6 +50,14 @@
                 </div>
 
                 <label class="fieldset w-full mt-4">
+                    <span class="label">{{ __('Export Format') }}</span>
+                    <select name="format" class="select select-bordered w-full">
+                        <option value="xlsx" selected>{{ __('Excel (XLSX)') }}</option>
+                        <option value="csv">{{ __('CSV') }}</option>
+                    </select>
+                </label>
+
+                <label class="fieldset w-full mt-4">
                     <span class="label">{{ __('Recipient email') }}</span>
                     <input type="email" name="email" value="{{ old('email', auth()->user()->email) }}" required maxlength="255" class="input input-bordered w-full" dir="ltr" autocomplete="email">
                 </label>

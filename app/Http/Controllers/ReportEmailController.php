@@ -30,6 +30,9 @@ class ReportEmailController extends Controller
         }
 
         $filters = $validated['filters'] ?? $request->except(['_token', 'export', 'delivery', 'email']);
+        if ($request->filled('format')) {
+            $filters['format'] = $request->input('format');
+        }
         if (($validated['delivery'] ?? 'email') === 'download') {
             return $reportExportService->downloadResponse($validated['export'], $filters);
         }

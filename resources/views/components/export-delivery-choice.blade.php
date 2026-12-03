@@ -8,6 +8,7 @@
     'desc' => null,
     'class' => 'btn btn-sm btn-outline',
     'printUrl' => null,
+    'formats' => [],
 ])
 
 <button type="button" {{ $attributes->merge(['class' => $class]) }} onclick="document.getElementById('{{ $id }}').showModal()">{{ $label ?? __('Receive Report') }}</button>
@@ -32,6 +33,16 @@
             </p>
 
             <input type="hidden" name="export" value="{{ $export }}" @if ($form) form="{{ $form }}" @endif>
+            @if (! empty($formats))
+                <label class="fieldset w-full mt-2">
+                    <span class="label">{{ __('Export Format') }}</span>
+                    <select name="format" class="select select-bordered w-full" @if ($form) form="{{ $form }}" @endif>
+                        @foreach ($formats as $format)
+                            <option value="{{ $format }}" @selected($loop->first)>{{ $format === 'xlsx' ? __('Excel (XLSX)') : __('CSV') }}</option>
+                        @endforeach
+                    </select>
+                </label>
+            @endif
             @unless ($form)
                 @foreach ($filters as $key => $value)
                     @if (is_array($value))

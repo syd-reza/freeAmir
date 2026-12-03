@@ -22,6 +22,18 @@
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <label class="fieldset">
+                            <div class="label">
+                                <span>{{ __('Export Format') }}</span>
+                            </div>
+                            <select name="format" class="select w-full">
+                                <option value="xlsx" @selected(old('format', 'xlsx') === 'xlsx')>{{ __('Excel (XLSX)') }}</option>
+                                <option value="csv" @selected(old('format') === 'csv')>{{ __('CSV') }}</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
                             <label class="fieldset w-full">
                                 <div class="label">

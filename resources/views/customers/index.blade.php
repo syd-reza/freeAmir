@@ -10,7 +10,7 @@
 
         <div class="flex flex-wrap items-center justify-start gap-2">
             <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('customers.create') }}" class="btn btn-sm btn-primary">{{ __('Create Customer') }}</x-closed-year-action-link>
-            <x-export-delivery-choice id="customers-export-delivery" export="customers_csv" />
+            <x-export-delivery-choice id="customers-export-delivery" export="customers_csv" :formats="['xlsx', 'csv']" />
             <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('customers.import') }}" class="btn btn-sm btn-outline">{{ __('Import CSV') }}</x-closed-year-action-link>
         </div>
     </div>

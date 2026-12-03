@@ -16,6 +16,7 @@ use App\Models\Subject;
 use App\Models\Transaction;
 use App\Models\Warehouse;
 use App\Services\DocumentImportExport\DocumentImportExportService;
+use App\Services\Export\XlsxExporter;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -39,15 +40,20 @@ class ReportExportService
         'documents_csv' => ['permission' => 'documents.export'],
         'trial_balance_csv' => ['permission' => 'reports.trial-balance.export-csv'],
         'inventory_turnover_pdf' => ['permission' => 'reports.inventory-turnover.pdf'],
+        'inventory_turnover_xlsx' => ['permission' => 'reports.inventory-turnover.pdf'],
+        'warehouse_xlsx' => ['permission' => 'products.report'],
         'accounting_report_csv' => ['permission' => 'reports.result'],
         'invoice_pdf' => ['permission' => 'invoices.print'],
     ];
+
+    public const XLSX_MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 
     public function __construct(
         private readonly WarehouseDashboardService $warehouseDashboardService,
         private readonly DocumentImportExportService $documentExportService,
         private readonly TrialBalanceService $trialBalanceService,
         private readonly InventoryTurnoverService $inventoryTurnoverService,
+        private readonly XlsxExporter $xlsxExporter,
         private readonly ?InvoiceExtensionRegistry $invoiceExtensionRegistry = null,
     ) {}
 
@@ -57,9 +63,10 @@ class ReportExportService
             throw ValidationException::withMessages(['export' => __('The selected export is invalid.')]);
         }
 
-        return match ($export) {
+        $file = match ($export) {
             'products_csv' => $this->productsCsv($filters),
             'warehouse_pdf' => $this->warehousePdf($filters),
+            'warehouse_xlsx' => $this->warehouseXlsx($filters),
             'services_csv' => $this->servicesCsv($filters),
             'customers_csv' => $this->customersCsv(),
             'invoices_csv' => $this->invoicesCsv($filters),
@@ -67,9 +74,12 @@ class ReportExportService
             'documents_csv' => $this->captureResponse($this->documentExportService->export($this->validateDocumentFilters($filters))),
             'trial_balance_csv' => $this->captureResponse($this->trialBalanceService->exportCsv($this->filterRequest($filters))),
             'inventory_turnover_pdf' => $this->inventoryTurnoverPdf($filters),
+            'inventory_turnover_xlsx' => $this->inventoryTurnoverXlsx($filters),
             'accounting_report_csv' => $this->accountingReportCsv($filters),
             'invoice_pdf' => $this->invoicePdf($filters),
         };
+
+        return $this->shouldConvertToXlsx($file, $filters) ? $this->csvToXlsx($file) : $file;
     }
 
     public function downloadResponse(string $export, array $filters): StreamedResponse
@@ -143,6 +153,49 @@ class ReportExportService
             'filename' => 'warehouse-report.pdf', 'mime' => 'application/pdf'];
     }
 
+    private function warehouseXlsx(array $filters): array
+    {
+        $validated = Validator::make($filters, [
+            'name' => ['nullable', 'string'], 'group_name' => ['nullable', 'string'], 'min_quantity' => ['nullable', 'numeric'],
+            'need_order' => ['nullable', 'boolean'], 'cols_submitted' => ['nullable'], 'columns' => ['nullable', 'array'], 'columns.*' => ['string'],
+        ])->validate();
+        $data = $this->warehouseDashboardService->report($validated);
+        $visible = $data['visible'];
+        $headers = array_map(fn (string $column) => $data['columnLabels'][$column] ?? $column, $visible);
+        $numericColumns = array_keys(array_intersect($visible, $data['numeric']));
+        $rows = $data['rows']->map(fn (array $row) => array_map(fn (string $column) => $row[$column] ?? null, $visible))->all();
+
+        if ($data['showTotalRow']) {
+            $rows[] = $this->warehouseTotalRow($visible, $data);
+        }
+
+        return [
+            'content' => $this->xlsxExporter->fromArray(__('Warehouse Report'), $headers, $rows, $numericColumns),
+            'filename' => 'warehouse-report-'.now()->format('YmdHis').'.xlsx',
+            'mime' => self::XLSX_MIME,
+        ];
+    }
+
+    /**
+     * Build a flat total row matching the visible warehouse report columns.
+     */
+    private function warehouseTotalRow(array $visible, array $data): array
+    {
+        $totals = [];
+        foreach ($data['totalRow'] as $segment) {
+            if (($segment['type'] ?? null) === 'value') {
+                $totals[$segment['col']] = $segment['value'];
+            }
+        }
+
+        $row = [];
+        foreach ($visible as $index => $column) {
+            $row[] = $index === 0 ? __('Total') : ($totals[$column] ?? null);
+        }
+
+        return $row;
+    }
+
     private function inventoryTurnoverPdf(array $filters): array
     {
         $data = $this->inventoryTurnoverService->report($filters);
@@ -161,6 +214,41 @@ class ReportExportService
             'content' => PDF::loadView('reports.inventoryTurnoverPdf', $data, [], $config)->output(),
             'filename' => 'inventory-turnover-'.now()->format('YmdHis').'.pdf',
             'mime' => 'application/pdf',
+        ];
+    }
+
+    private function inventoryTurnoverXlsx(array $filters): array
+    {
+        $data = $this->inventoryTurnoverService->report($filters);
+        $headers = [
+            __('Product code'), __('Product name'),
+            __('Opening quantity'), __('Opening balance'),
+            __('Imported quantity'), __('Imported balance'),
+            __('Exported quantity'), __('Exported balance'),
+            __('Remaining quantity'), __('Remaining balance'),
+        ];
+
+        $rows = $data['rows']->map(fn (array $row) => [
+            $row['subject_code'], $row['product_name'],
+            $row['opening_quantity'], $row['opening_balance'],
+            $row['imported_quantity'], $row['imported_balance'],
+            $row['exported_quantity'], $row['exported_balance'],
+            $row['remaining_quantity'], $row['remaining_balance'],
+        ])->all();
+
+        $totals = $data['totals'];
+        $rows[] = [
+            __('Total'), '',
+            $totals['opening_quantity'], $totals['opening_balance'],
+            $totals['imported_quantity'], $totals['imported_balance'],
+            $totals['exported_quantity'], $totals['exported_balance'],
+            $totals['remaining_quantity'], $totals['remaining_balance'],
+        ];
+
+        return [
+            'content' => $this->xlsxExporter->fromArray(__('Product Inventory Turnover'), $headers, $rows, range(2, 9)),
+            'filename' => 'inventory-turnover-'.now()->format('YmdHis').'.xlsx',
+            'mime' => self::XLSX_MIME,
         ];
     }
 
@@ -375,6 +463,21 @@ class ReportExportService
         fclose($file);
 
         return ['content' => $content, 'filename' => $filename, 'mime' => 'text/csv; charset=UTF-8'];
+    }
+
+    private function shouldConvertToXlsx(array $file, array $filters): bool
+    {
+        return strtolower((string) ($filters['format'] ?? 'csv')) === 'xlsx'
+            && str_ends_with(strtolower((string) ($file['filename'] ?? '')), '.csv');
+    }
+
+    private function csvToXlsx(array $file): array
+    {
+        return [
+            'content' => $this->xlsxExporter->fromCsv($file['content'], __('Report')),
+            'filename' => preg_replace('/\.csv$/i', '.xlsx', $file['filename']),
+            'mime' => self::XLSX_MIME,
+        ];
     }
 
     private function captureResponse(StreamedResponse $response): array
