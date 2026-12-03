@@ -55,6 +55,10 @@ class ProductController extends Controller
             $query->where('quantity_warning', '>', 0)->whereColumn('quantity', '<=', 'quantity_warning');
         }
 
+        if (request()->boolean('needs_purchase_price')) {
+            $query->where('purchase_price', '<=', 0);
+        }
+
         $products = $query->paginate(12)->withQueryString();
 
         $products->transform(function ($product) {

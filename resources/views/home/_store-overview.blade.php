@@ -10,10 +10,23 @@
                         {{ __('These values come directly from the products synchronized with your website.') }}
                     </p>
                 </div>
-                <a href="{{ route('store-sync.index') }}" class="mt-2 inline-flex w-fit items-center gap-1.5 rounded-full bg-base-200 px-2.5 py-1 text-xs text-base-content/70 transition hover:bg-base-300 sm:mt-0">
-                    {{ __('Store sync') }}
-                    <span aria-hidden="true">{{ app()->isLocale('fa') ? '←' : '→' }}</span>
-                </a>
+                <div class="mt-2 flex flex-wrap items-center gap-2 sm:mt-0">
+                    <a href="{{ route('store-sync.index') }}" class="inline-flex w-fit items-center gap-1.5 rounded-full bg-base-200 px-2.5 py-1 text-xs text-base-content/70 transition hover:bg-base-300">
+                        {{ __('Store sync') }}
+                        <span aria-hidden="true">{{ app()->isLocale('fa') ? '←' : '→' }}</span>
+                    </a>
+                    @if ($storeOverview['purchase_price_missing'] > 0)
+                        @can('products.index')
+                            <a href="{{ route('products.index', ['needs_purchase_price' => 1]) }}"
+                                class="inline-flex w-fit items-center gap-1.5 rounded-full bg-warning/15 px-2.5 py-1 text-xs font-medium text-warning transition hover:bg-warning/25">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="size-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6v6l4 2m6-2a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z" />
+                                </svg>
+                                {{ __('Set purchase prices') }}
+                            </a>
+                        @endcan
+                    @endif
+                </div>
             </div>
 
             <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">

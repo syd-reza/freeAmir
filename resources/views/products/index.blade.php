@@ -171,6 +171,10 @@
                         <x-checkbox name="need_order" id="need_order" :title="__('Need Order')" value="1" :checked="request()->boolean('need_order')" />
                     </div>
 
+                    <div class="[&_.fieldset]:m-0 [&_.label]:text-sm">
+                        <x-checkbox name="needs_purchase_price" id="needs_purchase_price" :title="__('Without purchase price')" value="1" :checked="request()->boolean('needs_purchase_price')" />
+                    </div>
+
                     <button type="submit" class="btn btn-sm btn-neutral">{{ __('Search') }}</button>   
                 </form>
             </div>
