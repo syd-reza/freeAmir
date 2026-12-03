@@ -17,12 +17,19 @@
         <script>
             window.privateHomeMetric = function (url) {
                 return {
-                    revealed: false,
+                    revealed: true,
                     loaded: false,
                     loading: false,
                     error: false,
                     formattedValue: '',
                     unit: '',
+                    hideLabel: @js(__('Hide')),
+                    showLabel: @js(__('Reveal')),
+
+                    init() {
+                        this.revealed = true;
+                        this.load();
+                    },
 
                     async toggle() {
                         if (this.revealed) {
@@ -69,12 +76,13 @@
                     },
 
                     reset() {
-                        this.revealed = false;
+                        this.revealed = true;
                         this.loaded = false;
                         this.loading = false;
                         this.error = false;
                         this.formattedValue = '';
                         this.unit = '';
+                        this.load();
                     },
                 };
             };
