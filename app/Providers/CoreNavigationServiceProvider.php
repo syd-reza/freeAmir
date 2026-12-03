@@ -159,6 +159,7 @@ class CoreNavigationServiceProvider extends ServiceProvider
 
         $group('core.store', 'Store', null, 600, ['invoices.create', 'store-sync.index', 'investors.index', 'profit-settlements.index'], self::ICONS['store']);
         $link('core.store.orders', 'Site orders', 'website-orders.index', 'core.store', 100, ['store-sync.index'], [], self::ICONS['globe']);
+        $link('core.store.sync', 'Store sync', 'store-sync.index', 'core.store', 150, ['store-sync.index'], [], self::ICONS['refresh']);
         $link('core.store.manual-order', 'Register manual order', 'invoices.create', 'core.store', 200, ['invoices.create'], ['invoice_type' => 'sell'], self::ICONS['clipboard-plus']);
         $link('core.store.investors', 'Investors', 'investors.index', 'core.store', 300, ['investors.index'], [], self::ICONS['trending-up']);
         $link('core.store.settlements', 'Weekly profit settlements', 'profit-settlements.index', 'core.store', 400, ['profit-settlements.index'], [], self::ICONS['calculator']);
