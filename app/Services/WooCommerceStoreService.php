@@ -678,6 +678,9 @@ class WooCommerceStoreService
                 })
                 ->first();
 
+            // Buyers stored in another format (+98…, 0098…, spaces) are the same person.
+            $customer ??= $this->findCustomerByNationalNumber($phone);
+
             if ($customer) {
                 if (filled($order->billing_address) && blank($customer->address)) {
                     $customer->update(['address' => $this->customerAddress($order->billing_address)]);
@@ -713,16 +716,19 @@ class WooCommerceStoreService
      */
     private function customerPhone(?string $phone): ?string
     {
-        $phone = trim(toEnglish((string) $phone));
+        $digits = preg_replace('/\D/', '', trim(toEnglish((string) $phone)));
 
-        if ($phone === '') {
+        if ($digits === '') {
             return null;
         }
 
-        $digits = preg_replace('/\D/', '', $phone);
-        $normalized = str_starts_with($phone, '+') ? '+'.$digits : $digits;
+        // Store Iranian numbers in their national form (09xxxxxxxxx) so the same
+        // buyer is not created twice for the 0… and +98… variants.
+        if (str_starts_with($digits, '98') && strlen($digits) === 12) {
+            $digits = '0'.substr($digits, -10);
+        }
 
-        return $normalized === '' || $normalized === '+' ? null : mb_substr($normalized, 0, 15);
+        return mb_substr($digits, 0, 15);
     }
 
     /**
@@ -731,12 +737,37 @@ class WooCommerceStoreService
     private function phoneVariants(string $phone): array
     {
         $digits = preg_replace('/\D/', '', $phone);
+        $variants = [$phone, $digits, ltrim($digits, '0')];
 
-        return array_values(array_unique(array_filter([
-            $phone,
-            $digits,
-            ltrim($digits, '0'),
-        ])));
+        if (strlen($digits) >= 10) {
+            $national = '0'.substr($digits, -10);
+            $variants[] = $national;
+            $variants[] = substr($national, 1);
+        }
+
+        return array_values(array_unique(array_filter($variants, fn ($variant) => $variant !== '')));
+    }
+
+    /**
+     * Match a buyer by the last ten digits so older records saved as +98… or
+     * with separators still resolve to the same accounting customer.
+     */
+    private function findCustomerByNationalNumber(string $phone): ?Customer
+    {
+        $digits = preg_replace('/\D/', '', $phone);
+
+        if (strlen($digits) < 10) {
+            return null;
+        }
+
+        $lastTen = substr($digits, -10);
+
+        return Customer::query()
+            ->where(function ($query) use ($lastTen): void {
+                $query->where('mobile', 'like', '%'.$lastTen)
+                    ->orWhere('phone', 'like', '%'.$lastTen);
+            })
+            ->first();
     }
 
     private function customerName(?string $name): string
