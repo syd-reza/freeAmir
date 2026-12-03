@@ -26,7 +26,6 @@ class InvestorPortfolioService
      *     end: Carbon,
      *     rows: Collection,
      *     allocations: Collection,
-     *     capitalGroups: Collection,
      *     totals: array<string, float>
      * }
      */
@@ -85,25 +84,81 @@ class InvestorPortfolioService
                 && $allocation['date'] <= $end->toDateString()
         );
 
-        $totals = [
-            'purchased_cost' => round((float) $rows->sum('cost'), 2),
-            'purchased_quantity' => round((float) $rows->sum('quantity'), 2),
-            'sold_quantity' => round((float) $rows->sum('sold_quantity'), 2),
-            'remaining_quantity' => round((float) $rows->sum('remaining_quantity'), 2),
-            'remaining_value' => round($rows->sum(fn (array $row) => $row['remaining_quantity'] * $row['unit_price']), 2),
-            'sold_in_period' => round((float) $periodAllocations->sum('quantity'), 2),
-            'revenue_in_period' => round((float) $rows->sum('revenue_in_period'), 2),
-            'cost_in_period' => round((float) $rows->sum('cost_in_period'), 2),
-            'profit_in_period' => round((float) $rows->sum('profit_in_period'), 2),
-        ];
-
         return [
             'start' => $start,
             'end' => $end,
             'rows' => $rows,
             'allocations' => $periodAllocations->sortBy('date')->values(),
-            'capitalGroups' => $this->capitalGroups($investor, $rows),
+            'totals' => $this->totals($rows, $periodAllocations),
+        ];
+    }
+
+    /**
+     * Profit, spent capital and sold quantity of every capital deposit of the investor.
+     *
+     * @return Collection<int, array{spent: float, profit: float, sold: float, remaining_value: float}>
+     */
+    public function capitalProfits(Investor $investor, Carbon $start, Carbon $end): Collection
+    {
+        return collect($this->summary($investor, $start, $end)['rows'])
+            ->groupBy(fn (array $row) => (int) ($row['capital']?->id ?? 0))
+            ->map(fn (Collection $rows) => [
+                'spent' => round((float) $rows->sum('cost'), 2),
+                'profit' => round((float) $rows->sum('profit_in_period'), 2),
+                'sold' => round((float) $rows->sum('sold_quantity'), 2),
+                'remaining_value' => round($rows->sum(fn (array $row) => $row['remaining_quantity'] * $row['unit_price']), 2),
+            ]);
+    }
+
+    /**
+     * Portfolio of a single capital deposit: the products it bought and their sales result.
+     *
+     * @return array{capital: InvestorCapitalTransaction, start: Carbon, end: Carbon, rows: Collection, allocations: Collection, totals: array<string, float>}
+     */
+    public function investmentSummary(Investor $investor, InvestorCapitalTransaction $capital, Carbon $start, Carbon $end): array
+    {
+        $summary = $this->summary($investor, $start, $end);
+
+        $rows = $summary['rows']
+            ->filter(fn (array $row) => (int) ($row['capital']?->id ?? 0) === (int) $capital->id)
+            ->values();
+
+        $purchaseIds = $rows->pluck('id')->map(fn ($id) => (int) $id)->all();
+        $allocations = $summary['allocations']
+            ->filter(fn (array $allocation) => in_array((int) $allocation['purchase_id'], $purchaseIds, true))
+            ->values();
+
+        $totals = $this->totals($rows, $allocations);
+        $totals['capital'] = (float) $capital->amount;
+        $totals['capital_remaining'] = round((float) $capital->amount - $totals['purchased_cost'], 2);
+
+        return [
+            'capital' => $capital,
+            'start' => $start,
+            'end' => $end,
+            'rows' => $rows,
+            'allocations' => $allocations->sortBy('date')->values(),
             'totals' => $totals,
+        ];
+    }
+
+    /**
+     * @param  Collection<int, array<string, mixed>>  $rows
+     * @param  Collection<int, array<string, mixed>>  $allocations
+     * @return array<string, float>
+     */
+    private function totals(Collection $rows, Collection $allocations): array
+    {
+        return [
+            'purchased_cost' => round((float) $rows->sum('cost'), 2),
+            'purchased_quantity' => round((float) $rows->sum('quantity'), 2),
+            'sold_quantity' => round((float) $rows->sum('sold_quantity'), 2),
+            'remaining_quantity' => round((float) $rows->sum('remaining_quantity'), 2),
+            'remaining_value' => round($rows->sum(fn (array $row) => $row['remaining_quantity'] * $row['unit_price']), 2),
+            'sold_in_period' => round((float) $allocations->sum('quantity'), 2),
+            'revenue_in_period' => round((float) $rows->sum('revenue_in_period'), 2),
+            'cost_in_period' => round((float) $rows->sum('cost_in_period'), 2),
+            'profit_in_period' => round((float) $rows->sum('profit_in_period'), 2),
         ];
     }
 
@@ -188,48 +243,5 @@ class InvestorPortfolioService
         }
 
         return [$allocations, $remaining];
-    }
-
-    /**
-     * Group purchases by the capital deposit that financed them.
-     *
-     * @param  Collection<int, array<string, mixed>>  $rows
-     * @return Collection<int, array<string, mixed>>
-     */
-    private function capitalGroups(Investor $investor, Collection $rows): Collection
-    {
-        $deposits = InvestorCapitalTransaction::query()
-            ->where('investor_id', $investor->id)
-            ->where('type', 'deposit')
-            ->orderBy('date')
-            ->orderBy('id')
-            ->get();
-
-        $groups = $deposits->map(function (InvestorCapitalTransaction $deposit) use ($rows) {
-            $purchases = $rows->filter(fn (array $row) => (int) ($row['capital']?->id ?? 0) === (int) $deposit->id)->values();
-            $spent = round((float) $purchases->sum('cost'), 2);
-
-            return [
-                'capital' => $deposit,
-                'amount' => (float) $deposit->amount,
-                'spent' => $spent,
-                'remaining' => round((float) $deposit->amount - $spent, 2),
-                'purchases' => $purchases,
-            ];
-        });
-
-        $unassigned = $rows->filter(fn (array $row) => $row['capital'] === null)->values();
-
-        if ($unassigned->isNotEmpty()) {
-            $groups = $groups->push([
-                'capital' => null,
-                'amount' => null,
-                'spent' => round((float) $unassigned->sum('cost'), 2),
-                'remaining' => null,
-                'purchases' => $unassigned,
-            ]);
-        }
-
-        return $groups;
     }
 }

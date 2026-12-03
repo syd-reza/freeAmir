@@ -3743,5 +3743,13 @@
     "No product purchases have been recorded yet.": "No product purchases have been recorded yet.",
     "Product purchase recorded successfully.": "Product purchase recorded successfully.",
     "Product purchase deleted successfully.": "Product purchase deleted successfully.",
-    "The selected capital deposit does not belong to this investor.": "The selected capital deposit does not belong to this investor."
+    "The selected capital deposit does not belong to this investor.": "The selected capital deposit does not belong to this investor.",
+    "Investment": "Investment",
+    "Investment history": "Investment history",
+    "Investment amount": "Investment amount",
+    "Investment details": "Investment details",
+    "View investment details": "View investment details",
+    "Spent from this capital": "Spent from this capital",
+    "Remaining capital of this investment": "Remaining capital of this investment",
+    "Products purchased with this capital": "Products purchased with this capital"
 }

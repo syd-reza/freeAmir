@@ -73,22 +73,29 @@ class InvestorController extends Controller
         return redirect()->route('investors.index')->with('success', __('Investor updated successfully.'));
     }
 
-    public function show(Request $request, Investor $investor): View
+    public function show(Investor $investor): View
     {
         $investor->load('capitalTransactions');
 
-        [$start, $end] = $this->resolvePeriod($request);
+        [$fiscalStart, $fiscalEnd] = FiscalYear::findOrFail(getActiveFiscalYear())->range();
 
         return view('investors.show', [
             'investor' => $investor,
-            'portfolio' => $this->portfolio->summary($investor, $start, $end),
+            'capitalProfits' => $this->portfolio->capitalProfits($investor, $fiscalStart, $fiscalEnd),
+        ]);
+    }
+
+    public function showCapital(Request $request, Investor $investor, InvestorCapitalTransaction $transaction): View
+    {
+        abort_unless((int) $transaction->investor_id === (int) $investor->id, 404);
+
+        [$start, $end] = $this->resolvePeriod($request);
+
+        return view('investors.capital-show', [
+            'investor' => $investor,
+            'capital' => $transaction,
+            'investment' => $this->portfolio->investmentSummary($investor, $transaction, $start, $end),
             'products' => Product::query()->orderBy('name')->get(['id', 'name', 'code']),
-            'deposits' => InvestorCapitalTransaction::query()
-                ->where('investor_id', $investor->id)
-                ->where('type', 'deposit')
-                ->orderBy('date')
-                ->orderBy('id')
-                ->get(),
             'periodStart' => convertToJalali($start, true),
             'periodEnd' => convertToJalali($end, true),
         ]);
@@ -155,26 +162,24 @@ class InvestorController extends Controller
     {
         $validated = $request->validate([
             'product_id' => ['required', 'integer', 'exists:products,id'],
-            'investor_capital_transaction_id' => ['nullable', 'integer'],
+            'investor_capital_transaction_id' => ['required', 'integer'],
             'quantity' => ['required', 'numeric', 'min:0.01'],
             'unit_price' => ['required', 'numeric', 'min:0'],
             'date' => ['required', 'string', 'max:20'],
             'description' => ['nullable', 'string', 'max:200'],
         ]);
 
-        $capitalId = $validated['investor_capital_transaction_id'] ?? null;
+        $capitalId = (int) $validated['investor_capital_transaction_id'];
 
-        if ($capitalId !== null) {
-            $belongsToInvestor = $investor->capitalTransactions()
-                ->whereKey($capitalId)
-                ->where('type', 'deposit')
-                ->exists();
+        $belongsToInvestor = $investor->capitalTransactions()
+            ->whereKey($capitalId)
+            ->where('type', 'deposit')
+            ->exists();
 
-            if (! $belongsToInvestor) {
-                throw ValidationException::withMessages([
-                    'investor_capital_transaction_id' => __('The selected capital deposit does not belong to this investor.'),
-                ]);
-            }
+        if (! $belongsToInvestor) {
+            throw ValidationException::withMessages([
+                'investor_capital_transaction_id' => __('The selected capital deposit does not belong to this investor.'),
+            ]);
         }
 
         $investor->purchases()->create([
@@ -186,16 +191,18 @@ class InvestorController extends Controller
             'description' => $validated['description'] ?? null,
         ]);
 
-        return redirect()->route('investors.show', $investor)->with('success', __('Product purchase recorded successfully.'));
+        return redirect()->route('investors.capital', [$investor, $capitalId])->with('success', __('Product purchase recorded successfully.'));
     }
 
     public function destroyPurchase(Investor $investor, InvestorPurchase $purchase): RedirectResponse
     {
         abort_unless((int) $purchase->investor_id === (int) $investor->id, 404);
 
+        $capitalId = (int) $purchase->investor_capital_transaction_id;
+
         $purchase->delete();
 
-        return redirect()->route('investors.show', $investor)->with('success', __('Product purchase deleted successfully.'));
+        return redirect()->route('investors.capital', [$investor, $capitalId])->with('success', __('Product purchase deleted successfully.'));
     }
 
     /**

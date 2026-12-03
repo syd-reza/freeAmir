@@ -114,25 +114,70 @@ class InvestorPortfolioTest extends TestCase
         $this->assertSame(3.0, $wholeSeason['totals']['remaining_quantity']);
     }
 
-    public function test_the_investor_page_shows_the_portfolio_with_a_period_filter(): void
+    public function test_the_investor_page_shows_the_investment_history(): void
     {
         $user = User::factory()->create();
         $user->fiscalYears()->attach($this->fiscalYearId);
         $user->givePermissionTo(Permission::findOrCreate('investors.*'));
 
-        $this->purchase($this->firstInvestor, 5, 100, '2026-04-01');
+        $deposit = $this->deposit($this->firstInvestor, 1000, '2026-04-01');
+        $this->purchase($this->firstInvestor, 5, 100, '2026-04-01', $deposit->id);
         $this->sell(2, 150, '2026-04-10');
 
-        $response = $this->actingAs($user)->get(route('investors.show', [
+        $response = $this->actingAs($user)->get(route('investors.show', $this->firstInvestor));
+
+        $response->assertOk();
+        $response->assertSee(__('Investment history'));
+        $response->assertSee(__('Investment amount'));
+        $response->assertSee(__('View investment details'));
+        $response->assertSee(formatNumber(100));
+    }
+
+    public function test_the_investment_page_shows_the_products_bought_with_that_capital(): void
+    {
+        $user = User::factory()->create();
+        $user->fiscalYears()->attach($this->fiscalYearId);
+        $user->givePermissionTo(Permission::findOrCreate('investors.*'));
+
+        $deposit = $this->deposit($this->firstInvestor, 1000, '2026-04-01');
+        $this->purchase($this->firstInvestor, 5, 100, '2026-04-01', $deposit->id);
+        $this->sell(2, 150, '2026-04-10');
+
+        $response = $this->actingAs($user)->get(route('investors.capital', [
             'investor' => $this->firstInvestor,
+            'transaction' => $deposit,
             'start_date' => '1405/01/01',
             'end_date' => '1405/12/29',
         ]));
 
         $response->assertOk();
-        $response->assertSee(__('Purchased products and sales status'));
+        $response->assertSee(__('Products purchased with this capital'));
         $response->assertSee(__('Profit in period'));
-        $this->assertEqualsWithDelta(100.0, $this->summary($this->firstInvestor, '2026-04-01', '2026-04-30')['totals']['profit_in_period'], 0.01);
+        $response->assertSee($this->product->name);
+
+        $investment = (new InvestorPortfolioService)->investmentSummary(
+            $this->firstInvestor,
+            $deposit,
+            Carbon::parse('2026-04-01'),
+            Carbon::parse('2026-04-30')
+        );
+
+        $this->assertEqualsWithDelta(100.0, $investment['totals']['profit_in_period'], 0.01);
+        $this->assertEqualsWithDelta(500.0, $investment['totals']['purchased_cost'], 0.01);
+        $this->assertEqualsWithDelta(500.0, $investment['totals']['capital_remaining'], 0.01);
+    }
+
+    public function test_another_investor_cannot_open_the_investment_page(): void
+    {
+        $user = User::factory()->create();
+        $user->fiscalYears()->attach($this->fiscalYearId);
+        $user->givePermissionTo(Permission::findOrCreate('investors.*'));
+
+        $deposit = $this->deposit($this->secondInvestor, 1000, '2026-04-01');
+
+        $this->actingAs($user)
+            ->get(route('investors.capital', [$this->firstInvestor, $deposit]))
+            ->assertNotFound();
     }
 
     public function test_a_sale_before_the_purchase_date_is_not_allocated(): void
@@ -148,9 +193,19 @@ class InvestorPortfolioTest extends TestCase
         $this->assertEqualsWithDelta(0.0, $summary['totals']['profit_in_period'], 0.01);
     }
 
-    private function purchase(Investor $investor, float $quantity, float $unitPrice, string $date): InvestorPurchase
+    private function deposit(Investor $investor, float $amount, string $date)
+    {
+        return $investor->capitalTransactions()->create([
+            'type' => 'deposit',
+            'amount' => $amount,
+            'date' => $date,
+        ]);
+    }
+
+    private function purchase(Investor $investor, float $quantity, float $unitPrice, string $date, ?int $capitalId = null): InvestorPurchase
     {
         return $investor->purchases()->create([
+            'investor_capital_transaction_id' => $capitalId,
             'product_id' => $this->product->id,
             'quantity' => $quantity,
             'unit_price' => $unitPrice,

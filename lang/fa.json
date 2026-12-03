@@ -3988,5 +3988,13 @@
     "No product purchases have been recorded yet.": "هنوز خریدی برای این سرمایه‌گذار ثبت نشده است.",
     "Product purchase recorded successfully.": "خرید محصول با موفقیت ثبت شد.",
     "Product purchase deleted successfully.": "خرید محصول حذف شد.",
-    "The selected capital deposit does not belong to this investor.": "واریز سرمایه انتخاب‌شده متعلق به این سرمایه‌گذار نیست."
+    "The selected capital deposit does not belong to this investor.": "واریز سرمایه انتخاب‌شده متعلق به این سرمایه‌گذار نیست.",
+    "Investment": "سرمایه‌گذاری",
+    "Investment history": "سابقه سرمایه‌گذاری",
+    "Investment amount": "مبلغ سرمایه‌گذاری",
+    "Investment details": "جزئیات سرمایه‌گذاری",
+    "View investment details": "مشاهده جزئیات سرمایه‌گذاری",
+    "Spent from this capital": "مصرف‌شده از این سرمایه",
+    "Remaining capital of this investment": "سرمایه باقیمانده این سرمایه‌گذاری",
+    "Products purchased with this capital": "محصولات خریداری‌شده با این سرمایه"
 }

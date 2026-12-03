@@ -157,12 +157,14 @@ class CoreNavigationServiceProvider extends ServiceProvider
         $link('core.crm.customer-groups', 'Customer Groups', 'customer-groups.index', 'core.crm', 200, ['customer-groups.index'], [], self::ICONS['users-group']);
         $link('core.crm.dashboard', 'CRM Dashboard', 'crm.dashboard', 'core.crm', 300, ['crm.dashboard'], [], self::ICONS['pie']);
 
-        $group('core.store', 'Store', null, 600, ['invoices.create', 'store-sync.index', 'investors.index', 'profit-settlements.index'], self::ICONS['store']);
+        $group('core.store', 'Store', null, 600, ['invoices.create', 'store-sync.index'], self::ICONS['store']);
         $link('core.store.orders', 'Site orders', 'website-orders.index', 'core.store', 100, ['store-sync.index'], [], self::ICONS['globe']);
         $link('core.store.sync', 'Store sync', 'store-sync.index', 'core.store', 150, ['store-sync.index'], [], self::ICONS['refresh']);
         $link('core.store.manual-order', 'Register manual order', 'invoices.create', 'core.store', 200, ['invoices.create'], ['invoice_type' => 'sell'], self::ICONS['clipboard-plus']);
-        $link('core.store.investors', 'Investors', 'investors.index', 'core.store', 300, ['investors.index'], [], self::ICONS['trending-up']);
-        $link('core.store.settlements', 'Weekly profit settlements', 'profit-settlements.index', 'core.store', 400, ['profit-settlements.index'], [], self::ICONS['calculator']);
+
+        $group('core.investment', 'Investment', null, 650, ['investors.index', 'profit-settlements.index'], self::ICONS['trending-up']);
+        $link('core.investment.investors', 'Investors', 'investors.index', 'core.investment', 100, ['investors.index'], [], self::ICONS['trending-up']);
+        $link('core.investment.settlements', 'Weekly profit settlements', 'profit-settlements.index', 'core.investment', 200, ['profit-settlements.index'], [], self::ICONS['calculator']);
 
         $group('core.reports', 'Reports', null, 700, [
             'reports.documents', 'reports.journal', 'reports.ledger', 'reports.sub-ledger', 'reports.trial-balance',
