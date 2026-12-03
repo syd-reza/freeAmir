@@ -77,9 +77,25 @@
     dir="{{ $isRtl ? 'rtl' : 'ltr' }}"
     aria-label="{{ __($label) }}"
     style="--bm-w: {{ $width }}px; --bm-ink: {{ $ink }}; --bm-accent: {{ $accent }}; --bm-line: {{ $line }}; --bm-font: {{ $fontSize }}px; --bm-row: {{ $rowHeight }}px; --bm-indent: {{ $indent }}px; --bm-line-w: {{ $lineWidth }}; --bm-draw: {{ $drawDuration }}ms; --bm-fold: {{ $foldDuration }}ms; --bm-mark: {{ $mark }}px;"
+    @mouseleave="clearHover()"
     x-data="{
         open: @js($open),
         activeSection: {{ $activeSection }},
+        hovered: null,
+        isOpen(index) {
+            return this.open.includes(index) || this.hovered === index;
+        },
+        hover(index) {
+            if (index === this.activeSection || this.open.includes(index)) {
+                this.hovered = null;
+                return;
+            }
+
+            this.hovered = index;
+        },
+        clearHover() {
+            this.hovered = null;
+        },
         init() {
             this.$nextTick(() => this.place());
             this.$watch('open', () => this.$nextTick(() => this.place()));
@@ -119,7 +135,8 @@
         @endphp
 
         <div @class(['branched-menu__section']) @if ($hasChildren && $isOpen) data-open @endif
-            x-bind:data-open="open.includes({{ $index }}) ? 'true' : null">
+            @if ($hasChildren) @mouseenter="hover({{ $index }})" @endif
+            x-bind:data-open="isOpen({{ $index }}) ? 'true' : null">
 
             @if ($hasChildren)
                 <button
@@ -127,7 +144,7 @@
                     class="branched-menu__head"
                     x-ref="head{{ $index }}"
                     aria-expanded="{{ $isOpen ? 'true' : 'false' }}"
-                    x-bind:aria-expanded="open.includes({{ $index }}) ? 'true' : 'false'"
+                    x-bind:aria-expanded="isOpen({{ $index }}) ? 'true' : 'false'"
                     @click="toggle({{ $index }})"
                 >
                     {{ $section['label'] }}
@@ -157,7 +174,7 @@
                                     title="{{ $item['label'] }}"
                                     @if ($item['active'] ?? false) data-active aria-current="page" @endif
                                     tabindex="{{ $isOpen ? 0 : -1 }}"
-                                    x-bind:tabindex="open.includes({{ $index }}) ? 0 : -1"
+                                    x-bind:tabindex="isOpen({{ $index }}) ? 0 : -1"
                                 >
                                     @if ($item['icon'] ?? null)
                                         <span class="branched-menu__icon" aria-hidden="true">
