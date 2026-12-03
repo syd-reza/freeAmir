@@ -2,8 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\FiscalYear;
 use App\Models\Investor;
 use App\Models\InvestorCapitalTransaction;
+use App\Models\InvestorPurchase;
+use App\Models\Product;
+use App\Services\InvestorPortfolioService;
+use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -12,6 +17,8 @@ use Illuminate\View\View;
 
 class InvestorController extends Controller
 {
+    public function __construct(private readonly InvestorPortfolioService $portfolio) {}
+
     public function index(): View
     {
         $investors = Investor::query()->withCount('capitalTransactions')->orderBy('name')->get();
@@ -66,11 +73,25 @@ class InvestorController extends Controller
         return redirect()->route('investors.index')->with('success', __('Investor updated successfully.'));
     }
 
-    public function show(Investor $investor): View
+    public function show(Request $request, Investor $investor): View
     {
         $investor->load('capitalTransactions');
 
-        return view('investors.show', compact('investor'));
+        [$start, $end] = $this->resolvePeriod($request);
+
+        return view('investors.show', [
+            'investor' => $investor,
+            'portfolio' => $this->portfolio->summary($investor, $start, $end),
+            'products' => Product::query()->orderBy('name')->get(['id', 'name', 'code']),
+            'deposits' => InvestorCapitalTransaction::query()
+                ->where('investor_id', $investor->id)
+                ->where('type', 'deposit')
+                ->orderBy('date')
+                ->orderBy('id')
+                ->get(),
+            'periodStart' => convertToJalali($start, true),
+            'periodEnd' => convertToJalali($end, true),
+        ]);
     }
 
     public function destroy(Investor $investor): RedirectResponse
@@ -128,6 +149,78 @@ class InvestorController extends Controller
         });
 
         return redirect()->route('investors.show', $investor)->with('success', __('Capital transaction deleted successfully.'));
+    }
+
+    public function storePurchase(Request $request, Investor $investor): RedirectResponse
+    {
+        $validated = $request->validate([
+            'product_id' => ['required', 'integer', 'exists:products,id'],
+            'investor_capital_transaction_id' => ['nullable', 'integer'],
+            'quantity' => ['required', 'numeric', 'min:0.01'],
+            'unit_price' => ['required', 'numeric', 'min:0'],
+            'date' => ['required', 'string', 'max:20'],
+            'description' => ['nullable', 'string', 'max:200'],
+        ]);
+
+        $capitalId = $validated['investor_capital_transaction_id'] ?? null;
+
+        if ($capitalId !== null) {
+            $belongsToInvestor = $investor->capitalTransactions()
+                ->whereKey($capitalId)
+                ->where('type', 'deposit')
+                ->exists();
+
+            if (! $belongsToInvestor) {
+                throw ValidationException::withMessages([
+                    'investor_capital_transaction_id' => __('The selected capital deposit does not belong to this investor.'),
+                ]);
+            }
+        }
+
+        $investor->purchases()->create([
+            'investor_capital_transaction_id' => $capitalId,
+            'product_id' => $validated['product_id'],
+            'quantity' => (float) $validated['quantity'],
+            'unit_price' => (float) $validated['unit_price'],
+            'date' => jalaliInputToGregorian($validated['date']),
+            'description' => $validated['description'] ?? null,
+        ]);
+
+        return redirect()->route('investors.show', $investor)->with('success', __('Product purchase recorded successfully.'));
+    }
+
+    public function destroyPurchase(Investor $investor, InvestorPurchase $purchase): RedirectResponse
+    {
+        abort_unless((int) $purchase->investor_id === (int) $investor->id, 404);
+
+        $purchase->delete();
+
+        return redirect()->route('investors.show', $investor)->with('success', __('Product purchase deleted successfully.'));
+    }
+
+    /**
+     * @return array{0: Carbon, 1: Carbon}
+     */
+    private function resolvePeriod(Request $request): array
+    {
+        $fiscalYear = FiscalYear::findOrFail(getActiveFiscalYear());
+        [$fiscalStart, $fiscalEnd] = $fiscalYear->range();
+
+        $start = $request->filled('start_date')
+            ? Carbon::parse(jalaliInputToGregorian((string) $request->input('start_date'), 'start_date'))->startOfDay()
+            : $fiscalStart->copy()->startOfDay();
+
+        $end = $request->filled('end_date')
+            ? Carbon::parse(jalaliInputToGregorian((string) $request->input('end_date'), 'end_date'))->startOfDay()
+            : $fiscalEnd->copy()->startOfDay();
+
+        if ($start->isAfter($end)) {
+            throw ValidationException::withMessages([
+                'start_date' => __('Start date cannot be greater than end date.'),
+            ]);
+        }
+
+        return [$start, $end];
     }
 
     private function validateInvestor(Request $request, ?Investor $investor = null): array

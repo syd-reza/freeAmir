@@ -44,4 +44,9 @@ class Investor extends Model
     {
         return $this->hasMany(InvestorCapitalTransaction::class)->latest('date')->latest('id');
     }
+
+    public function purchases(): HasMany
+    {
+        return $this->hasMany(InvestorPurchase::class)->orderBy('date')->orderBy('id');
+    }
 }

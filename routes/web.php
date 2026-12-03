@@ -134,6 +134,8 @@ Route::group(['middleware' => ['auth', 'check-permission', 'ensure-feature-enabl
     Route::get('website-orders/{websiteOrder}', [Controllers\WebsiteOrderController::class, 'show'])->name('website-orders.show');
     Route::get('website-customers', [Controllers\WebsiteCustomerController::class, 'index'])->name('website-customers.index');
 
+    Route::post('investors/{investor}/purchases', [Controllers\InvestorController::class, 'storePurchase'])->name('investors-capital.purchase');
+    Route::delete('investors/{investor}/purchases/{purchase}', [Controllers\InvestorController::class, 'destroyPurchase'])->name('investors-capital.purchase-delete');
     Route::post('investors/{investor}/capital', [Controllers\InvestorController::class, 'storeCapital'])->name('investors-capital.store');
     Route::delete('investors/{investor}/capital/{transaction}', [Controllers\InvestorController::class, 'destroyCapital'])->name('investors-capital.destroy');
     Route::resource('investors', Controllers\InvestorController::class);
