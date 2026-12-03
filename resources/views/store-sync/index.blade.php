@@ -7,10 +7,23 @@
             <p class="mt-0.5 text-sm text-base-content/50">{{ __('Import product prices and website stock from your WooCommerce store automatically.') }}</p>
         </div>
 
-        <form action="{{ route('store-sync.store') }}" method="POST">
-            @csrf
-            <button type="submit" class="btn btn-primary btn-sm">{{ __('Sync now') }}</button>
-        </form>
+        <div class="flex flex-wrap items-center gap-2">
+            <div id="store-sync-status" data-status-url="{{ route('store-sync.status') }}"
+                class="flex items-center gap-2 rounded-full border border-base-200 bg-base-100 px-3 py-1.5 text-xs text-base-content/70"
+                aria-live="polite">
+                <svg id="store-sync-status-icon" class="size-4 animate-[spin_1s_linear_infinite_reverse] text-primary" xmlns="http://www.w3.org/2000/svg"
+                    fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                        d="M4 4v5h5M20 20v-5h-5M5.6 9a7.5 7.5 0 0 1 13.4-.5M18.4 15a7.5 7.5 0 0 1-13.4.5" />
+                </svg>
+                <span id="store-sync-status-text">{{ __('Checking store status…') }}</span>
+            </div>
+
+            <form id="store-sync-form" action="{{ route('store-sync.store') }}" method="POST" class="hidden">
+                @csrf
+                <button type="submit" class="btn btn-primary btn-sm">{{ __('Sync now') }}</button>
+            </form>
+        </div>
     </div>
 
     <div class="mx-1 grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -298,4 +311,58 @@
             </div>
         </div>
     </div>
+
+    @push('scripts')
+        <script>
+            (() => {
+                const status = document.getElementById('store-sync-status');
+                const icon = document.getElementById('store-sync-status-icon');
+                const text = document.getElementById('store-sync-status-text');
+                const form = document.getElementById('store-sync-form');
+                const spinning = 'animate-[spin_1s_linear_infinite_reverse]';
+
+                if (!status || !icon || !text || !form) {
+                    return;
+                }
+
+                icon.classList.add(spinning);
+
+                fetch(status.dataset.statusUrl, {
+                        cache: 'no-store',
+                        headers: {
+                            'Accept': 'application/json',
+                            'X-Requested-With': 'XMLHttpRequest',
+                        },
+                    })
+                    .then((response) => {
+                        if (!response.ok) {
+                            throw new Error(`Store status request failed with status ${response.status}`);
+                        }
+
+                        return response.json();
+                    })
+                    .then((data) => {
+                        icon.classList.remove(spinning, 'text-primary');
+                        text.textContent = data.message;
+
+                        if (data.needs_sync) {
+                            icon.classList.add('text-warning');
+                            status.classList.add('border-warning/40', 'bg-warning/10', 'text-warning');
+                            form.classList.remove('hidden');
+                        } else {
+                            icon.classList.add('text-success');
+                            status.classList.add('border-success/40', 'bg-success/10', 'text-success');
+                            form.classList.add('hidden');
+                        }
+                    })
+                    .catch(() => {
+                        icon.classList.remove(spinning, 'text-primary');
+                        icon.classList.add('text-error');
+                        status.classList.add('border-error/40', 'bg-error/10', 'text-error');
+                        text.textContent = @js(__('Could not check the store status.'));
+                        form.classList.remove('hidden');
+                    });
+            })();
+        </script>
+    @endpush
 </x-app-layout>

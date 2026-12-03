@@ -8,7 +8,9 @@ use App\Models\WebsiteOrder;
 use App\Models\WebsiteStockLog;
 use App\Services\WebsiteStockService;
 use App\Services\WooCommerceStoreService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
 
@@ -33,6 +35,78 @@ class StoreSyncController extends Controller
             'invoicedOrders' => WebsiteOrder::query()->whereNotNull('invoice_id')->count(),
             'pendingInvoiceOrders' => WebsiteOrder::query()->paid()->whereNull('invoice_id')->count(),
             'stockLogs' => WebsiteStockLog::query()->latest('id')->paginate(20)->withQueryString(),
+        ]);
+    }
+
+    /**
+     * Compare the store catalogue with the local products, without applying
+     * anything, so the sync page can report whether a sync has changes to apply.
+     */
+    public function status(WooCommerceStoreService $service): JsonResponse
+    {
+        $lastSync = Cache::get('store-sync:last');
+        $finishedAt = isset($lastSync['finished_at']) ? Carbon::parse($lastSync['finished_at']) : null;
+
+        try {
+            $products = $service->compare(maxPages: 50);
+        } catch (\Throwable $exception) {
+            report($exception);
+
+            return response()->json([
+                'needs_sync' => true,
+                'checked' => false,
+                'last_sync_at' => $finishedAt?->toDateTimeString(),
+                'message' => __('Could not compare the store catalogue: :message', [
+                    'message' => $exception->getMessage(),
+                ]),
+            ]);
+        }
+
+        $customers = null;
+
+        if ($service->hasApiCredentials()) {
+            try {
+                $customers = $service->compareCustomers(maxPages: 20);
+            } catch (\Throwable $exception) {
+                report($exception);
+            }
+        }
+
+        $pendingProducts = $products['created'] + $products['updated'];
+        $pendingCustomers = $customers ? $customers['created'] + $customers['updated'] : 0;
+        $pendingInvoices = WebsiteOrder::query()->paid()->whereNull('invoice_id')->count();
+
+        $parts = array_values(array_filter([
+            $pendingProducts > 0 ? __(':count products', ['count' => localizeNumber($pendingProducts)]) : null,
+            $pendingInvoices > 0 ? __(':count invoices', ['count' => localizeNumber($pendingInvoices)]) : null,
+            $pendingCustomers > 0 ? __(':count customers', ['count' => localizeNumber($pendingCustomers)]) : null,
+        ]));
+
+        $needsSync = $parts !== [];
+
+        if (! $needsSync) {
+            $message = __('The store is up to date.');
+        } else {
+            $last = array_pop($parts);
+            $message = __(':parts are not up to date.', [
+                'parts' => $parts === [] ? $last : implode('، ', $parts).' '.__('and').' '.$last,
+            ]);
+        }
+
+        return response()->json([
+            'needs_sync' => $needsSync,
+            'checked' => true,
+            'last_sync_at' => $finishedAt?->toDateTimeString(),
+            'products' => $pendingProducts,
+            'invoices' => $pendingInvoices,
+            'customers' => $pendingCustomers,
+            'customers_checked' => $customers !== null,
+            'unchanged' => $products['unchanged'],
+            'skipped' => $products['skipped'],
+            'total' => $products['total'],
+            'pages' => $products['pages'],
+            'errors' => count($products['errors']),
+            'message' => $message,
         ]);
     }
 

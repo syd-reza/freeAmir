@@ -125,6 +125,7 @@ Route::group(['middleware' => ['auth', 'check-permission', 'ensure-feature-enabl
     Route::resource('service-groups', Controllers\ServiceGroupController::class);
     Route::get('crm/dashboard', [Controllers\CrmDashboardController::class, 'index'])->name('crm.dashboard');
     Route::get('store-sync', [Controllers\StoreSyncController::class, 'index'])->name('store-sync.index');
+    Route::get('store-sync/status', [Controllers\StoreSyncController::class, 'status'])->name('store-sync.status');
     Route::post('store-sync', [Controllers\StoreSyncController::class, 'store'])->name('store-sync.store');
     Route::post('store-sync/orders', [Controllers\StoreSyncController::class, 'storeOrders'])->name('store-sync.orders');
     Route::post('store-sync/invoices', [Controllers\StoreSyncController::class, 'storeInvoices'])->name('store-sync.invoices');

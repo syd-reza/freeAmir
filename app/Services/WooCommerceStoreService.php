@@ -134,17 +134,7 @@ class WooCommerceStoreService
             return 'skipped';
         }
 
-        $product = Product::query()->where('website_id', $websiteId)->first();
-
-        if (! $product && $link) {
-            $product = Product::query()
-                ->whereHas('productWebsites', fn ($query) => $query->where('link', $link))
-                ->first();
-        }
-
-        if (! $product && $sku !== '') {
-            $product = Product::query()->where('code', mb_substr($sku, 0, 20))->first();
-        }
+        $product = $this->matchProduct($websiteId, $sku, $link);
 
         $price = $this->price($data);
         $stock = $this->stock($data);
@@ -191,6 +181,100 @@ class WooCommerceStoreService
         }
 
         return 'updated';
+    }
+
+    /**
+     * Find the local product that belongs to a store row, using the same
+     * matching rules as the real sync.
+     */
+    private function matchProduct(int $websiteId, string $sku, ?string $link): ?Product
+    {
+        $product = Product::query()->where('website_id', $websiteId)->first();
+
+        if (! $product && $link) {
+            $product = Product::query()
+                ->whereHas('productWebsites', fn ($query) => $query->where('link', $link))
+                ->first();
+        }
+
+        if (! $product && $sku !== '') {
+            $product = Product::query()->where('code', mb_substr($sku, 0, 20))->first();
+        }
+
+        return $product;
+    }
+
+    /**
+     * Compare the store catalogue with the local products without writing
+     * anything, so the sync page can tell whether "Sync now" has work to do.
+     *
+     * @return array{created: int, updated: int, unchanged: int, skipped: int, pages: int, total: int, errors: array<int, string>}
+     */
+    public function compare(int $maxPages = 50): array
+    {
+        $summary = ['created' => 0, 'updated' => 0, 'unchanged' => 0, 'skipped' => 0, 'pages' => 0, 'total' => 0, 'errors' => []];
+        $createMissing = (bool) config('woocommerce.create_missing_products', true);
+        $perPage = max(1, min(100, (int) config('woocommerce.per_page', 100)));
+
+        for ($page = 1; $page <= $maxPages; $page++) {
+            $items = $this->fetchPage($page);
+
+            if ($items === []) {
+                break;
+            }
+
+            $summary['pages']++;
+            $summary['total'] += count($items);
+
+            foreach ($items as $item) {
+                try {
+                    $summary[$this->compareProduct($item, $createMissing)]++;
+                } catch (\Throwable $exception) {
+                    $summary['skipped']++;
+                    $summary['errors'][] = ($item['name'] ?? '#'.$page).': '.$exception->getMessage();
+                }
+            }
+
+            if (count($items) < $perPage) {
+                break;
+            }
+        }
+
+        return $summary;
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     * @return 'created'|'updated'|'unchanged'|'skipped'
+     */
+    private function compareProduct(array $data, bool $createMissing): string
+    {
+        $websiteId = isset($data['id']) ? (int) $data['id'] : 0;
+        $sku = trim((string) ($data['sku'] ?? ''));
+        $link = isset($data['permalink']) ? (string) $data['permalink'] : null;
+        $name = trim(html_entity_decode(strip_tags((string) ($data['name'] ?? '')), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+
+        if ($websiteId === 0 || $name === '') {
+            return 'skipped';
+        }
+
+        $product = $this->matchProduct($websiteId, $sku, $link);
+
+        if (! $product) {
+            return $createMissing ? 'created' : 'skipped';
+        }
+
+        $price = $this->price($data);
+        $stock = $this->stock($data);
+        $name = mb_substr($name, 0, 60);
+
+        $changed = (int) $product->website_id !== $websiteId
+            || (string) $product->name !== $name
+            || round((float) $product->selling_price, 2) !== round($price, 2)
+            || round((float) $product->website_price, 2) !== round($price, 2)
+            || ($stock !== null && round((float) $product->website_stock, 2) !== round($stock, 2));
+
+        return $changed ? 'updated' : 'unchanged';
     }
 
     /**
@@ -552,6 +636,73 @@ class WooCommerceStoreService
         Cache::put('store-customers-sync:last', $summary, now()->addYear());
 
         return $summary;
+    }
+
+    /**
+     * Compare the store customers with the local mirror without writing
+     * anything, using the same rules as syncCustomers().
+     *
+     * @return array{created: int, updated: int, unchanged: int, pages: int, total: int, errors: array<int, string>}
+     */
+    public function compareCustomers(int $maxPages = 20): array
+    {
+        $summary = ['created' => 0, 'updated' => 0, 'unchanged' => 0, 'pages' => 0, 'total' => 0, 'errors' => []];
+        $perPage = max(1, min(100, (int) config('woocommerce.per_page', 100)));
+
+        for ($page = 1; $page <= $maxPages; $page++) {
+            $customers = $this->fetchCustomers($page, $perPage);
+
+            if ($customers === []) {
+                break;
+            }
+
+            $summary['pages']++;
+            $summary['total'] += count($customers);
+
+            foreach ($customers as $customer) {
+                if ((int) ($customer['id'] ?? 0) === 0) {
+                    continue;
+                }
+
+                try {
+                    $summary[$this->compareCustomer($customer)]++;
+                } catch (\Throwable $exception) {
+                    $summary['errors'][] = 'Customer #'.($customer['id'] ?? '?').': '.$exception->getMessage();
+                }
+            }
+
+            if (count($customers) < $perPage) {
+                break;
+            }
+        }
+
+        return $summary;
+    }
+
+    /**
+     * @param  array<string, mixed>  $customer
+     * @return 'created'|'updated'|'unchanged'
+     */
+    private function compareCustomer(array $customer): string
+    {
+        $billing = is_array($customer['billing'] ?? null) ? $customer['billing'] : [];
+        $name = trim((string) ($customer['first_name'] ?? '').' '.(string) ($customer['last_name'] ?? ''));
+        $name = $name !== '' ? mb_substr($name, 0, 150) : mb_substr((string) ($billing['company'] ?? ''), 0, 150);
+        $model = WebsiteCustomer::query()->where('website_id', (int) $customer['id'])->first();
+
+        if (! $model) {
+            return 'created';
+        }
+
+        $changed = (string) $model->name !== $name
+            || (string) $model->email !== (string) ($customer['email'] ?? '')
+            || (string) $model->phone !== (string) ($billing['phone'] ?? '')
+            || (string) $model->city !== (string) ($billing['city'] ?? '')
+            || (string) $model->address !== (string) $this->formatAddress($billing)
+            || (int) $model->orders_count !== (int) ($customer['orders_count'] ?? 0)
+            || round((float) $model->total_spent, 2) !== round((float) ($customer['total_spent'] ?? 0), 2);
+
+        return $changed ? 'updated' : 'unchanged';
     }
 
     /**
