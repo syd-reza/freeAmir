@@ -33,7 +33,7 @@
         <div class="drawer-content min-h-screen">
             <x-header />
 
-            <main class="mx-auto mt-5 w-full max-w-[1430px] pl-16" data-spa-content>
+            <main class="mx-auto mt-5 w-full max-w-[1430px]" data-spa-content>
                 {{ $slot }}
             </main>
 

@@ -463,20 +463,6 @@ jdp-container .jdp-days .jdp-day.selected {
 }
 
 @layer components {
-    /* The header rail stacks actions vertically, so the browser's native
-       disclosure marker and daisyUI's caret would sit on top of the icons. */
-    .app-header-rail summary {
-        list-style: none;
-    }
-
-    .app-header-rail summary::-webkit-details-marker {
-        display: none;
-    }
-
-    .app-header-rail summary::after {
-        display: none !important;
-    }
-
     .app-main-menu>li>details {
         overflow: visible;
     }
