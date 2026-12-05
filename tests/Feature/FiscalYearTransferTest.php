@@ -14,6 +14,8 @@ use App\Models\Customer;
 use App\Models\Document;
 use App\Models\DocumentFile;
 use App\Models\FiscalYear;
+use App\Models\Investor;
+use App\Models\InvestorCapitalTransaction;
 use App\Models\Invoice;
 use App\Models\InvoiceItem;
 use App\Models\Payment;
@@ -561,6 +563,51 @@ class FiscalYearTransferTest extends TestCase
         $this->assertSame($newInvoice->id, $newDoc->documentable_id);
 
         $this->assertSame($this->source->id, (int) $invoice->fresh()->fiscal_year_id);
+    }
+
+    public function test_invoice_transfer_maps_the_financing_investor_to_the_target_year(): void
+    {
+        $customer = $this->makeCustomer($this->source, 'ACME');
+        $product = $this->makeProduct($this->source, 'Widget', 'P1');
+
+        $sourceInvestor = Investor::create([
+            'fiscal_year_id' => $this->source->id,
+            'name' => 'Ali Investor',
+        ]);
+        $sourceCapital = InvestorCapitalTransaction::create([
+            'investor_id' => $sourceInvestor->id,
+            'type' => 'deposit',
+            'amount' => 1000,
+            'date' => '2023-06-01',
+        ]);
+
+        $invoice = $this->makeInvoice($this->source, [
+            'customer_id' => $customer->id,
+            'investor_id' => $sourceInvestor->id,
+            'investor_capital_transaction_id' => $sourceCapital->id,
+        ]);
+        $this->addProductItem($invoice, $product);
+
+        $this->makeCustomer($this->target, 'ACME');
+        $this->makeProduct($this->target, 'Widget', 'P1');
+        $targetInvestor = Investor::create([
+            'fiscal_year_id' => $this->target->id,
+            'name' => 'Ali Investor',
+        ]);
+        $targetCapital = InvestorCapitalTransaction::create([
+            'investor_id' => $targetInvestor->id,
+            'type' => 'deposit',
+            'amount' => 1000,
+            'date' => '2023-06-01',
+        ]);
+
+        $result = FiscalYearTransferService::transferInvoice($invoice, $this->target->id, $this->user);
+
+        $this->assertTrue($result['success'], json_encode($result));
+
+        $newInvoice = $this->targetInvoices()->first();
+        $this->assertSame($targetInvestor->id, (int) $newInvoice->investor_id);
+        $this->assertSame($targetCapital->id, (int) $newInvoice->investor_capital_transaction_id);
     }
 
     public function test_transferred_invoice_serializes_existing_customer_empty_strings(): void

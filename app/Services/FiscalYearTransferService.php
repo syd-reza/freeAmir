@@ -10,6 +10,8 @@ use App\Models\Customer;
 use App\Models\CustomerGroup;
 use App\Models\Document;
 use App\Models\FiscalYear;
+use App\Models\Investor;
+use App\Models\InvestorCapitalTransaction;
 use App\Models\Invoice;
 use App\Models\InvoiceItem;
 use App\Models\Payment;
@@ -278,6 +280,14 @@ class FiscalYearTransferService
         $newInvoice->document_id = null;
         $newInvoice->returned_invoice_id = $returnedInvoiceId;
 
+        // Investors are fiscal-year scoped, so a transferred invoice must point at the
+        // same-named investor in the target year instead of the source foreign key.
+        $newInvoice->investor_id = self::_targetInvestorId($invoice->investor_id, $targetFiscalYearId);
+        $newInvoice->investor_capital_transaction_id = self::_targetInvestorCapitalId(
+            $invoice->investor_capital_transaction_id,
+            $newInvoice->investor_id
+        );
+
         self::_withActiveFiscalYear($targetFiscalYearId, fn () => $newInvoice->save());
 
         foreach ($invoice->items as $item) {
@@ -308,6 +318,54 @@ class FiscalYearTransferService
         }
 
         return $newInvoice;
+    }
+
+    /**
+     * Find the target-year investor with the same name as the source investor.
+     */
+    private static function _targetInvestorId(?int $oldInvestorId, int $targetFiscalYearId): ?int
+    {
+        if (! $oldInvestorId) {
+            return null;
+        }
+
+        $source = Investor::withoutGlobalScope(FiscalYearScope::class)->find($oldInvestorId);
+
+        if (! $source) {
+            return null;
+        }
+
+        $targetId = Investor::withoutGlobalScope(FiscalYearScope::class)
+            ->where('fiscal_year_id', $targetFiscalYearId)
+            ->where('name', $source->name)
+            ->value('id');
+
+        return $targetId !== null ? (int) $targetId : null;
+    }
+
+    /**
+     * Find the matching capital deposit for the target investor.
+     */
+    private static function _targetInvestorCapitalId(?int $oldCapitalId, ?int $targetInvestorId): ?int
+    {
+        if (! $oldCapitalId || ! $targetInvestorId) {
+            return null;
+        }
+
+        $source = InvestorCapitalTransaction::query()->find($oldCapitalId);
+
+        if (! $source) {
+            return null;
+        }
+
+        $targetId = InvestorCapitalTransaction::query()
+            ->where('investor_id', $targetInvestorId)
+            ->where('type', $source->type)
+            ->whereDate('date', $source->date)
+            ->where('amount', $source->amount)
+            ->value('id');
+
+        return $targetId !== null ? (int) $targetId : null;
     }
 
     private static function _createAncillaryCostInTarget(AncillaryCost $ac, int $targetFiscalYearId, int $targetInvoiceId, array $acValidation): AncillaryCost

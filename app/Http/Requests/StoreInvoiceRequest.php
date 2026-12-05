@@ -447,8 +447,8 @@ class StoreInvoiceRequest extends FormRequest
     /**
      * Map pinned purchase-invoice item ids to their product id.
      *
-     * Only product lines of approved purchase invoices can be used as a lot, so a
-     * sale cannot point at an unrelated or still-pending invoice line.
+     * Only product lines of approved purchase or beginning-inventory invoices can be
+     * used as a lot, so a sale cannot point at an unrelated or still-pending line.
      *
      * @param  array<int, array<string, mixed>>  $transactions
      * @return array<int, int>
@@ -470,7 +470,7 @@ class StoreInvoiceRequest extends FormRequest
             ->whereIn('id', $pinnedIds)
             ->where('itemable_type', Product::class)
             ->whereHas('invoice', fn ($query) => $query
-                ->where('invoice_type', InvoiceType::BUY)
+                ->whereIn('invoice_type', [InvoiceType::BUY, InvoiceType::BEGINNING_INVENTORY])
                 ->whereIn('status', InvoiceStatus::approvedOrSettled()))
             ->pluck('itemable_id', 'id')
             ->map(fn ($productId) => (int) $productId)

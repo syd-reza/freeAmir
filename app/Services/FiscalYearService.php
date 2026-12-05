@@ -43,6 +43,8 @@ use App\Models\Document;
 use App\Models\DocumentFile;
 use App\Models\Employee;
 use App\Models\FiscalYear;
+use App\Models\Investor;
+use App\Models\InvestorCapitalTransaction;
 use App\Models\Invoice;
 use App\Models\InvoiceItem;
 use App\Models\MonthlyAttendance;
@@ -2490,17 +2492,27 @@ class FiscalYearService
                     ]));
                 }
                 $oldDocumentId = $invoiceData['document_id'] ?? null;
+                $targetInvestorId = self::_mapImportedInvestorId($invoiceData['investor_id'] ?? null, $targetYearId);
+                $targetCapitalId = self::_mapImportedInvestorCapitalId(
+                    $invoiceData['investor_capital_transaction_id'] ?? null,
+                    $targetInvestorId
+                );
 
                 $invoiceData = self::_normalizeEnumAttributes($invoiceData, [
                     'invoice_type' => InvoiceType::class,
                     'status' => InvoiceStatus::class,
                 ]);
                 $newInvoice = new Invoice;
-                $newInvoice->fill(collect($invoiceData)->except(['id', 'customer_id', 'document_id', 'warehouse_id'])->toArray());
+                $newInvoice->fill(collect($invoiceData)->except([
+                    'id', 'customer_id', 'document_id', 'warehouse_id',
+                    'investor_id', 'investor_capital_transaction_id',
+                ])->toArray());
                 $newInvoice->customer_id = $isBeginningInventory ? null : $customerMapping[$oldCustomerId];
                 $newInvoice->document_id = $oldDocumentId ? ($documentMapping[$oldDocumentId] ?? null) : null;
                 $newInvoice->fiscal_year_id = $targetYearId;
                 $newInvoice->warehouse_id = $warehouseMapping[$invoiceData['warehouse_id'] ?? null] ?? null;
+                $newInvoice->investor_id = $targetInvestorId;
+                $newInvoice->investor_capital_transaction_id = $targetCapitalId;
                 $newInvoice->saveQuietly();
 
                 $mapping[$invoiceData['id']] = $newInvoice->id;
@@ -2530,17 +2542,28 @@ class FiscalYearService
                     continue;
                 }
 
+                $targetInvestorId = self::_mapImportedInvestorId($invoiceData['investor_id'] ?? null, $targetYearId);
+                $targetCapitalId = self::_mapImportedInvestorCapitalId(
+                    $invoiceData['investor_capital_transaction_id'] ?? null,
+                    $targetInvestorId
+                );
+
                 $invoiceData = self::_normalizeEnumAttributes($invoiceData, [
                     'invoice_type' => InvoiceType::class,
                     'status' => InvoiceStatus::class,
                 ]);
                 $newInvoice = new Invoice;
-                $newInvoice->fill(collect($invoiceData)->except(['id', 'customer_id', 'document_id', 'returned_invoice_id', 'warehouse_id'])->toArray());
+                $newInvoice->fill(collect($invoiceData)->except([
+                    'id', 'customer_id', 'document_id', 'returned_invoice_id', 'warehouse_id',
+                    'investor_id', 'investor_capital_transaction_id',
+                ])->toArray());
                 $newInvoice->customer_id = $customerMapping[$oldCustomerId];
                 $newInvoice->returned_invoice_id = $mapping[$oldReturnedInvoiceId];
                 $newInvoice->document_id = $oldDocumentId ? ($documentMapping[$oldDocumentId] ?? null) : null;
                 $newInvoice->fiscal_year_id = $targetYearId;
                 $newInvoice->warehouse_id = $warehouseMapping[$invoiceData['warehouse_id'] ?? null] ?? null;
+                $newInvoice->investor_id = $targetInvestorId;
+                $newInvoice->investor_capital_transaction_id = $targetCapitalId;
                 $newInvoice->saveQuietly();
 
                 $mapping[$invoiceData['id']] = $newInvoice->id;
@@ -2569,6 +2592,57 @@ class FiscalYearService
     }
 
     /**
+     * Map an invoice investor to the same-named investor of the target fiscal year.
+     *
+     * Investors are fiscal-year scoped but are not part of the import sections, so the
+     * source foreign key must never be copied as-is.
+     */
+    private static function _mapImportedInvestorId(mixed $oldInvestorId, int $targetYearId): ?int
+    {
+        if (! $oldInvestorId) {
+            return null;
+        }
+
+        $source = Investor::withoutGlobalScope(FiscalYearScope::class)->find($oldInvestorId);
+
+        if (! $source) {
+            return null;
+        }
+
+        $targetId = Investor::withoutGlobalScope(FiscalYearScope::class)
+            ->where('fiscal_year_id', $targetYearId)
+            ->where('name', $source->name)
+            ->value('id');
+
+        return $targetId !== null ? (int) $targetId : null;
+    }
+
+    /**
+     * Map a capital deposit to the matching deposit of the target investor.
+     */
+    private static function _mapImportedInvestorCapitalId(mixed $oldCapitalId, ?int $targetInvestorId): ?int
+    {
+        if (! $oldCapitalId || ! $targetInvestorId) {
+            return null;
+        }
+
+        $source = InvestorCapitalTransaction::query()->find($oldCapitalId);
+
+        if (! $source) {
+            return null;
+        }
+
+        $targetId = InvestorCapitalTransaction::query()
+            ->where('investor_id', $targetInvestorId)
+            ->where('type', $source->type)
+            ->whereDate('date', $source->date)
+            ->where('amount', $source->amount)
+            ->value('id');
+
+        return $targetId !== null ? (int) $targetId : null;
+    }
+
+    /**
      * Import Invoice items.
      *
      * @param  array  $invoiceMapping  Mapping of old invoice ID to new invoice ID.
@@ -2578,6 +2652,9 @@ class FiscalYearService
      */
     protected static function _importInvoiceItems(array $invoiceitemsData, array $invoiceMapping, array $productMapping, array $serviceMapping, array $warehouseMapping): void
     {
+        $itemMapping = [];
+        $pendingPins = [];
+
         foreach ($invoiceitemsData as $invoiceItemData) {
             $oldInvoiceId = $invoiceItemData['invoice_id'] ?? null;
             if ($oldInvoiceId === null || ! isset($invoiceMapping[$oldInvoiceId])) {
@@ -2607,10 +2684,33 @@ class FiscalYearService
             unset($invoiceItemData['unit_discount']);
 
             $newInvoiceItem = new InvoiceItem;
-            $newInvoiceItem->fill(collect($invoiceItemData)->except(['id', 'invoice_id', 'itemable_id', 'warehouse_id'])->toArray());
+            $newInvoiceItem->fill(collect($invoiceItemData)->except([
+                'id', 'invoice_id', 'itemable_id', 'warehouse_id', 'purchase_invoice_item_id',
+            ])->toArray());
             $newInvoiceItem->invoice_id = $invoiceMapping[$oldInvoiceId];
             $newInvoiceItem->itemable_id = $productCondition ? $productMapping[$oldItemableId] : $serviceMapping[$oldItemableId];
+            $newInvoiceItem->purchase_invoice_item_id = null;
             $newInvoiceItem->save();
+
+            if (isset($invoiceItemData['id'])) {
+                $itemMapping[(int) $invoiceItemData['id']] = (int) $newInvoiceItem->id;
+            }
+
+            if (! empty($invoiceItemData['purchase_invoice_item_id'])) {
+                $pendingPins[(int) $newInvoiceItem->id] = (int) $invoiceItemData['purchase_invoice_item_id'];
+            }
+        }
+
+        // Remap manual lot pins only after every item exists, so a pin never points
+        // at an old id that now belongs to an unrelated row in the target year.
+        foreach ($pendingPins as $newItemId => $oldPinnedItemId) {
+            if (! isset($itemMapping[$oldPinnedItemId])) {
+                continue;
+            }
+
+            InvoiceItem::query()->whereKey($newItemId)->update([
+                'purchase_invoice_item_id' => $itemMapping[$oldPinnedItemId],
+            ]);
         }
     }
 
