@@ -16,6 +16,11 @@
         </div>
     </div>
 
+    <x-section-tabs :tabs="[
+        ['label' => __('Services'), 'href' => route('services.index'), 'pattern' => 'services.*', 'permission' => 'services.index'],
+        ['label' => __('Service Groups'), 'href' => route('service-groups.index'), 'pattern' => 'service-groups.*', 'permission' => 'service-groups.index'],
+    ]" />
+
     {{-- Service Group List --}}
     <div class="card bg-base-100 shadow-sm border border-base-200 mx-1 mb-6">
         <div class="card-body p-0">

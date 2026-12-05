@@ -206,6 +206,22 @@
     white-space: nowrap;
 }
 
+.branched-menu__group {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    height: var(--bm-row);
+    padding-inline-start: var(--bm-indent);
+    overflow: hidden;
+    color: var(--bm-muted);
+    font-size: calc(var(--bm-font) - 3px);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    opacity: 0.75;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .branched-menu__marker {
         transition: opacity 150ms ease;

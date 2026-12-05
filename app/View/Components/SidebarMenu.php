@@ -82,7 +82,7 @@ class SidebarMenu extends Component
      * @param  array<int, array{item: MenuItem, children: array}>  $nodes
      * @return array<int, array<string, mixed>>
      */
-    private function links(array $nodes, Menu $menu, ?string $icon = null): array
+    private function links(array $nodes, Menu $menu, ?string $icon = null, bool $nested = false): array
     {
         $links = [];
 
@@ -99,7 +99,19 @@ class SidebarMenu extends Component
                 ];
             }
 
-            $links = [...$links, ...$this->links($node['children'], $menu, $itemIcon)];
+            // Second-level groups keep their name as a heading row so a long
+            // section reads as labelled groups instead of one flat list.
+            if ($node['children'] !== [] && ! $nested && $item->label !== null) {
+                $links[] = [
+                    'label' => __($item->label),
+                    'href' => null,
+                    'active' => false,
+                    'icon' => null,
+                    'group' => true,
+                ];
+            }
+
+            $links = [...$links, ...$this->links($node['children'], $menu, $itemIcon, true)];
         }
 
         return $links;

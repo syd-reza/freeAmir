@@ -16,6 +16,11 @@
         </div>
     </div>
 
+    <x-section-tabs :tabs="[
+        ['label' => __('Products'), 'href' => route('products.index'), 'pattern' => 'products.*', 'permission' => 'products.index'],
+        ['label' => __('Products Group'), 'href' => route('product-groups.index'), 'pattern' => 'product-groups.*', 'permission' => 'product-groups.index'],
+    ]" />
+
     {{-- Product Group List --}}
     <div class="card bg-base-100 shadow-sm border border-base-200 mx-1 mb-6">
         <div class="card-body p-0">

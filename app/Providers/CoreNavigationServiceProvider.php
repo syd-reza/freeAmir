@@ -141,9 +141,7 @@ class CoreNavigationServiceProvider extends ServiceProvider
         foreach ([
             ['products', 'Products', 'products.index', 'box'],
             ['warehouses', 'Warehouses', 'warehouses.index', 'container'],
-            ['product-groups', 'Product Groups', 'product-groups.index', 'layers'],
             ['services', 'Services', 'services.index', 'briefcase'],
-            ['service-groups', 'Service Groups', 'service-groups.index', 'tag'],
             ['dashboard', 'Warehouse Dashboard', 'warehouse.dashboard', 'bar-chart'],
         ] as $index => [$id, $label, $route, $icon]) {
             $link("core.warehouse.$id", $label, $route, 'core.warehouse', ($index + 1) * 100, [$route], [], self::ICONS[$icon]);
@@ -151,7 +149,6 @@ class CoreNavigationServiceProvider extends ServiceProvider
 
         $group('core.crm', 'CRM', null, 500, ['crm.dashboard', 'customers.index', 'customer-groups.index', 'customers.create'], self::ICONS['crm']);
         $link('core.crm.customers', 'Customers', 'customers.index', 'core.crm', 100, ['customers.index'], [], self::ICONS['users']);
-        $link('core.crm.customer-groups', 'Customer Groups', 'customer-groups.index', 'core.crm', 200, ['customer-groups.index'], [], self::ICONS['users-group']);
         $link('core.crm.dashboard', 'CRM Dashboard', 'crm.dashboard', 'core.crm', 300, ['crm.dashboard'], [], self::ICONS['pie']);
 
         $group('core.store', 'Store', null, 600, ['invoices.create', 'store-sync.index'], self::ICONS['store']);
@@ -234,7 +231,6 @@ class CoreNavigationServiceProvider extends ServiceProvider
         foreach ([
             ['subjects', 'Subjects', 'subjects.index', 'subjects'],
             ['bank-accounts', 'Bank Accounts', 'bank-accounts.index', 'credit-card'],
-            ['banks', 'Banks', 'banks.index', 'bank'],
             ['chequebooks', 'Chequebooks', 'chequebooks.index', 'cheque-book'],
             ['sort-documents', 'Sort Documents Number', 'documents.sort-numbers', 'sort'],
         ] as $index => [$id, $label, $route, $icon]) {

@@ -156,9 +156,11 @@
                             <svg class="branched-menu__lines" width="{{ $indent }}" height="{{ $bodyHeight }}" aria-hidden="true">
                                 <path class="branched-menu__base" d="M {{ $trunkX }} 0 V {{ $rowY(count($items) - 1) - $radius }}" />
                                 @foreach ($items as $row => $item)
+                                    @continue($item['group'] ?? false)
                                     <path class="branched-menu__base" d="{{ $branchPath($row) }}" />
                                 @endforeach
                                 @foreach ($items as $row => $item)
+                                    @continue($item['group'] ?? false)
                                     <path
                                         class="branched-menu__reach"
                                         d="{{ $reachPath($row) }}"
@@ -168,23 +170,27 @@
                             </svg>
 
                             @foreach ($items as $item)
-                                <a
-                                    href="{{ $item['href'] }}"
-                                    class="branched-menu__item"
-                                    title="{{ $item['label'] }}"
-                                    @if ($item['active'] ?? false) data-active aria-current="page" @endif
-                                    tabindex="{{ $isOpen ? 0 : -1 }}"
-                                    x-bind:tabindex="isOpen({{ $index }}) ? 0 : -1"
-                                >
-                                    @if ($item['icon'] ?? null)
-                                        <span class="branched-menu__icon" aria-hidden="true">
-                                            <svg class="branched-menu__icon-svg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="{{ $item['icon'] }}" />
-                                            </svg>
-                                        </span>
-                                    @endif
-                                    <span class="branched-menu__label">{{ $item['label'] }}</span>
-                                </a>
+                                @if ($item['group'] ?? false)
+                                    <div class="branched-menu__group">{{ $item['label'] }}</div>
+                                @else
+                                    <a
+                                        href="{{ $item['href'] }}"
+                                        class="branched-menu__item"
+                                        title="{{ $item['label'] }}"
+                                        @if ($item['active'] ?? false) data-active aria-current="page" @endif
+                                        tabindex="{{ $isOpen ? 0 : -1 }}"
+                                        x-bind:tabindex="isOpen({{ $index }}) ? 0 : -1"
+                                    >
+                                        @if ($item['icon'] ?? null)
+                                            <span class="branched-menu__icon" aria-hidden="true">
+                                                <svg class="branched-menu__icon-svg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="{{ $item['icon'] }}" />
+                                                </svg>
+                                            </span>
+                                        @endif
+                                        <span class="branched-menu__label">{{ $item['label'] }}</span>
+                                    </a>
+                                @endif
                             @endforeach
                         </div>
                     </div>

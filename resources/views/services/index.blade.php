@@ -18,6 +18,11 @@
         </div>
     </div>
 
+    <x-section-tabs :tabs="[
+        ['label' => __('Services'), 'href' => route('services.index'), 'pattern' => 'services.*', 'permission' => 'services.index'],
+        ['label' => __('Service Groups'), 'href' => route('service-groups.index'), 'pattern' => 'service-groups.*', 'permission' => 'service-groups.index'],
+    ]" />
+
     <dialog id="service-csv-modal" class="modal">
         <div class="modal-box max-w-2xl">
             <h3 class="text-lg font-bold">{{ __('Receive Report') }}</h3>

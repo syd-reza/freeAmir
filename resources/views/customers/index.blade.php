@@ -15,6 +15,11 @@
         </div>
     </div>
 
+    <x-section-tabs :tabs="[
+        ['label' => __('Customers'), 'href' => route('customers.index'), 'pattern' => 'customers.*', 'permission' => 'customers.index'],
+        ['label' => __('Customer Groups'), 'href' => route('customer-groups.index'), 'pattern' => 'customer-groups.*', 'permission' => 'customer-groups.index'],
+    ]" />
+
     {{-- Customer List --}}
     <div class="card bg-base-100 shadow-sm border border-base-200 mx-1 mb-6">
         <div class="card-body p-0">

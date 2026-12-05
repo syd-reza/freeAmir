@@ -25,6 +25,11 @@
         </div>
     </div>
 
+    <x-section-tabs :tabs="[
+        ['label' => __('Products'), 'href' => route('products.index'), 'pattern' => 'products.*', 'permission' => 'products.index'],
+        ['label' => __('Products Group'), 'href' => route('product-groups.index'), 'pattern' => 'product-groups.*', 'permission' => 'product-groups.index'],
+    ]" />
+
     <dialog id="product-csv-modal" class="modal">
         <div class="modal-box max-w-3xl">
             <h3 class="text-lg font-bold">{{ __('Receive Report') }}</h3>

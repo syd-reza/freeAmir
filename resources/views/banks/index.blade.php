@@ -6,6 +6,10 @@
                 <h1 class="text-xl font-bold text-base-content">{{ __('Banks') }}</h1>
                 <x-user-guide-link source="management/finance/banks/banks.md" />
             </div>
+            <x-section-tabs :tabs="[
+                ['label' => __('Bank Accounts'), 'href' => route('bank-accounts.index'), 'pattern' => 'bank-accounts.*', 'permission' => 'bank-accounts.index'],
+                ['label' => __('Banks'), 'href' => route('banks.index'), 'pattern' => 'banks.*', 'permission' => 'banks.index'],
+            ]" />
             <div class="card-actions">
                 <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('banks.create') }}" class="btn btn-primary">{{ __('Create Bank') }}</x-closed-year-action-link>
 
