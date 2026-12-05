@@ -85,8 +85,22 @@
 
     <div class="card mx-1 mt-4 border border-base-200 bg-base-100 shadow-sm">
         <div class="card-body p-0">
-            <h2 class="px-4 pt-4 text-base font-bold">{{ __('Purchase lots financed by this capital') }}</h2>
-            <p class="px-4 text-xs text-base-content/50">{{ __('Every purchase invoice line is a lot; profit is its sale amount minus the amount paid on that purchase invoice.') }}</p>
+            <div class="flex flex-wrap items-start justify-between gap-3 px-4 pt-4">
+                <div class="min-w-0">
+                    <h2 class="text-base font-bold">{{ __('Purchase lots financed by this capital') }}</h2>
+                    <p class="text-xs text-base-content/50">{{ __('Every purchase invoice line is a lot; profit is its sale amount minus the amount paid on that purchase invoice.') }}</p>
+                </div>
+                @can('invoices.create')
+                    <a href="{{ route('invoices.create', ['invoice_type' => 'buy', 'investor_id' => $investor->id, 'investor_capital_transaction_id' => $capital->id]) }}"
+                        class="btn btn-primary btn-sm shrink-0">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
+                            stroke="currentColor" aria-hidden="true" class="h-4 w-4">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                        </svg>
+                        {{ __('Record purchase for this investment') }}
+                    </a>
+                @endcan
+            </div>
             <div class="overflow-auto">
                 <table class="table w-full">
                     <thead>

@@ -47,8 +47,8 @@
             ])->values();
         @endphp
         <div class="flex w-full gap-2 xl:w-1/2" x-data="{
-            investorId: '{{ old('investor_id', $invoice->investor_id ?? '') }}',
-            capitalId: '{{ old('investor_capital_transaction_id', $invoice->investor_capital_transaction_id ?? '') }}',
+            investorId: '{{ old('investor_id', $invoice->investor_id ?? request('investor_id')) }}',
+            capitalId: '{{ old('investor_capital_transaction_id', $invoice->investor_capital_transaction_id ?? request('investor_capital_transaction_id')) }}',
             capitals: @js($capitalOptions),
         }">
             <label class="fieldset w-full">
