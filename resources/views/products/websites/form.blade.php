@@ -11,7 +11,7 @@
                 <div :class="{ 'active': activeTab === index }" class="flex gap-2 items-center px-4 pb-3" @click="activeTab = index">
 
                     <div class="relative flex-1 text-center max-w-8 pt-2 pb-2 website-count-container">
-                        <span class="website-count block" x-text="index + 1"></span>
+                        <span class="website-count block" x-text="$store.utils.localizeNumber(index + 1)"></span>
                         <button @click.stop="websites.splice(index, 1)" type="button" class="absolute left-0 top-0 removeButton">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
                                 class="px-2 size-8 rounded-md h-10 flex justify-center items-center text-center bg-red-500 hover:bg-red-700 text-white font-bold removeTransaction">

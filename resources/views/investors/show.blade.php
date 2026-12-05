@@ -54,7 +54,7 @@
                         @forelse ($investor->capitalTransactions as $transaction)
                             @php($capitalProfit = $capitalProfits->get($transaction->id))
                             <tr>
-                                <td class="px-4 py-3">{{ convertToJalali($transaction->date) }}</td>
+                                <td class="px-4 py-3">{{ formatDate($transaction->date) }}</td>
                                 <td class="px-4 py-3">{{ $transaction->typeLabel() }}</td>
                                 <td class="px-4 py-3">{{ formatNumber($transaction->amount) }}</td>
                                 <td class="px-4 py-3">

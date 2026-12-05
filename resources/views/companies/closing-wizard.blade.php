@@ -7,7 +7,7 @@
                 <div>
                     <div class="flex flex-wrap items-center gap-1">
                         <h2 class="text-xl sm:text-2xl font-bold text-gray-800 dark:text-white">
-                            {{ __('Year-End Closing Wizard') }}  – {{ $fiscalYear->company->name }} {{ $fiscalYear->year }}
+                            {{ __('Year-End Closing Wizard') }}  – {{ $fiscalYear->company->name }} {{ localizeNumber($fiscalYear->year) }}
                         </h2>
                         <x-user-guide-link source="management/system/companies/getting-started-fiscal-year.md" />
                     </div>
@@ -17,7 +17,7 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                             </svg>
-                            {{ $fiscalYear->year }}
+                            {{ localizeNumber($fiscalYear->year) }}
                         </span>
                         <span class="badge badge-md lg:badge-lg badge-neutral gap-2">
                             {{ $fiscalYear->company->name }}
@@ -184,7 +184,7 @@
                             <div>
                                 <span class="font-semibold text-success">{{ __('Income Summary document created:') }}</span>
                                 <a href="{{ route('documents.show', $plDocument) }}" class="link link-primary ms-2 text-sm md:px-3">
-                                    {{ __('Document') }} #{{ $plDocument->number }} – {{ $plDocument->title }}
+                                    {{ __('Document') }} #{{ formatDocumentNumber($plDocument->number) }} – {{ $plDocument->title }}
                                 </a>
                             </div>
                         </div>
@@ -282,7 +282,7 @@
                 <div class="bg-base-200 rounded-lg px-4 py-4 text-base space-y-3">
                     @if ($fiscalYear->closing_recalculation_step)
                         <p class="text-gray-600 dark:text-gray-300">
-                            {{ __('This step recalculates only the Closing Document for fiscal year :year.', ['year' => $fiscalYear->year]) }}
+                            {{ __('This step recalculates only the Closing Document for fiscal year :year.', ['year' => localizeNumber($fiscalYear->year)]) }}
                         </p>
                         <p class="text-warning">
                             {{ __('The next fiscal year and its Opening Document will not be changed. Recreate the Opening Document after recalculating the Closing Document.') }}
@@ -293,7 +293,7 @@
                         </p>
                         <ol class="list-decimal list-inside space-y-1 text-gray-600 dark:text-gray-300 ms-2">
                             <li>{{ __('Generates the Closing Document (closes all permanent accounts to the Closing Summary).') }}</li>
-                            <li>{{ __('Creates the new Fiscal Year entity for year :year.', ['year' => $fiscalYear->year + 1]) }}</li>
+                            <li>{{ __('Creates the new Fiscal Year entity for year :year.', ['year' => localizeNumber($fiscalYear->year + 1)]) }}</li>
                             <li>{{ __('Generates the Opening Document in the new fiscal year.') }}</li>
                         </ol>
                     @endif
@@ -311,19 +311,19 @@
                                 <div class="mt-2 flex flex-col items-start gap-2 md:flex-row md:items-center md:gap-0 md:divide-x md:divide-base-content/20">
                                     @if ($fiscalYear->closingDocument)
                                         <a href="{{ route('documents.show', $fiscalYear->closingDocument) }}" class="link link-primary text-sm md:px-3">
-                                            {{ __('Closing Document') }} #{{ $fiscalYear->closingDocument->number }}
+                                            {{ __('Closing Document') }} #{{ formatDocumentNumber($fiscalYear->closingDocument->number) }}
                                         </a>
                                     @endif
                                     @if ($nextFiscalYear && $fiscalYear->closingDocument && $nextFiscalYear->users()->whereKey(auth()->id())->exists())
                                         @if ($openingDocument && auth()->user()->can('change-company') && auth()->user()->can('documents.show'))
                                             <a href="{{ route('change-company', ['company' => $nextFiscalYear, 'document' => $openingDocument->id]) }}" class="link link-primary text-sm md:px-3">
-                                                {{ __('Opening Document') }} #{{ $openingDocument->number }}
+                                                {{ __('Opening Document') }} #{{ formatDocumentNumber($openingDocument->number) }}
                                             </a>
                                         @endif
                                         @if ($fiscalYear->closing_recalculation_step === null)
                                             @can('companies.closing-wizard.recreate-opening')
                                                 <form action="{{ route('companies.closing-wizard.recreate-opening', $fiscalYear) }}" method="POST" class="md:px-3"
-                                                    onsubmit="return confirm('{{ __('Remove and recreate the Opening Document for fiscal year :year from the current Closing Document?', ['year' => $nextFiscalYear->year]) }}')">
+                                                    onsubmit="return confirm('{{ __('Remove and recreate the Opening Document for fiscal year :year from the current Closing Document?', ['year' => localizeNumber($nextFiscalYear->year)]) }}')">
                                                     @csrf
                                                     <button type="submit" class="btn btn-sm btn-outline btn-warning h-auto min-h-8 whitespace-normal text-start">
                                                         {{ __('Remove and Recreate Opening Document') }}
@@ -358,7 +358,7 @@
                         @endif
 
                         <form action="{{ route('companies.closing-wizard.step3', $fiscalYear) }}" method="POST"
-                            onsubmit="return confirm('{{ $fiscalYear->closing_recalculation_step ? __('This will recalculate only the Closing Document for fiscal year :year. The next fiscal year will not be changed. Are you sure?', ['year' => $fiscalYear->year]) : __('This will permanently close fiscal year :year and create year :next. Are you absolutely sure?', ['year' => $fiscalYear->year, 'next' => $fiscalYear->year + 1]) }}')">
+                            onsubmit="return confirm('{{ $fiscalYear->closing_recalculation_step ? __('This will recalculate only the Closing Document for fiscal year :year. The next fiscal year will not be changed. Are you sure?', ['year' => localizeNumber($fiscalYear->year)]) : __('This will permanently close fiscal year :year and create year :next. Are you absolutely sure?', ['year' => localizeNumber($fiscalYear->year), 'next' => localizeNumber($fiscalYear->year + 1)]) }}')">
                             @csrf
                             <button type="submit" class="btn btn-warning gap-2 {{ !$step3Enabled ? 'btn-disabled' : '' }}" @disabled(!$step3Enabled)>
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">

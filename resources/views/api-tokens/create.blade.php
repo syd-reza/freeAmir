@@ -24,7 +24,7 @@
 
                         <div class="flex items-center gap-3">
                             <h3 class="text-sm font-semibold">{{ __('Permissions') }}</h3>
-                            <span class="badge badge-ghost">{{ $permissions->count() }}</span>
+                            <span class="badge badge-ghost">{{ localizeNumber($permissions->count()) }}</span>
                         </div>
                     </div>
 
@@ -44,7 +44,7 @@
                                             {{ \Illuminate\Support\Str::headline($group) }}
                                         </h4>
                                         <span class="badge badge-outline badge-sm">
-                                            {{ $groupPermissions->count() }}
+                                            {{ localizeNumber($groupPermissions->count()) }}
                                         </span>
                                     </div>
 

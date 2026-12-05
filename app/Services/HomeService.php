@@ -300,7 +300,7 @@ class HomeService
                 ->limit(10)
                 ->get(['id', 'number', 'title', 'date', 'documentable_id', 'documentable_type'])
                 ->map(fn (Document $document) => [
-                    'label' => $document->title ?: __('Document').' #'.$document->number,
+                    'label' => $document->title ?: __('Document').' #'.formatDocumentNumber($document->number),
                     'date' => $document->date,
                     'type' => $document->documentable_type ? __('Automatic document') : __('Manual document'),
                     'typeKey' => $document->documentable_type ? 'documentable' : 'manual_document',
@@ -317,7 +317,7 @@ class HomeService
                 ->limit(10)
                 ->get(['id', 'number', 'date', 'invoice_type'])
                 ->map(fn (Invoice $invoice) => [
-                    'label' => __('Invoice').' #'.$invoice->number,
+                    'label' => __('Invoice').' #'.formatDocumentNumber($invoice->number),
                     'date' => $invoice->date,
                     'type' => $invoice->invoice_type->label(),
                     'typeKey' => $invoice->invoice_type->valueName(),

@@ -55,7 +55,7 @@
                     <div class="bg-gray-200 rounded-full overflow-hidden relative h-5">
                         <div class="bg-blue-600 transition-all duration-300 h-5" :style="`width: ${progress.percent}%`"></div>
                         <div class="absolute inset-0 flex items-center justify-center text-xs font-semibold text-gray-500">
-                            <span x-text="progress.percent + '%'"></span>
+                            <span x-text="$store.utils.localizeNumber(progress.percent) + '%'"></span>
                         </div>
                     </div>
 

@@ -100,7 +100,7 @@
                     <tbody>
                         @forelse ($settlements as $settlement)
                             <tr>
-                                <td class="px-4 py-3 text-sm">{{ convertToJalali($settlement->week_start) }} - {{ convertToJalali($settlement->week_end) }}</td>
+                                <td class="px-4 py-3 text-sm">{{ formatDate($settlement->week_start) }} - {{ formatDate($settlement->week_end) }}</td>
                                 <td class="px-4 py-3">{{ formatNumber($settlement->gross_profit) }}</td>
                                 <td class="px-4 py-3">{{ formatNumber($settlement->team_share) }}</td>
                                 <td class="px-4 py-3">{{ formatNumber($settlement->team_vat) }}</td>

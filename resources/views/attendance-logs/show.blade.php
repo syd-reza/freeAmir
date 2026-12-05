@@ -143,7 +143,7 @@
                                 @elseif ($isThursday && $thursdayStatus)
                                     {{ __('Thursday') }}: {{ $thursdayStatus->label() }}
                                     @if ($thursdayStatus === \App\Enums\ThursdayStatus::HALF_DAY && $workShift?->thursday_exit_time)
-                                        — {{ __('Exit') }}: {{ substr($workShift->thursday_exit_time, 0, 5) }}
+                                        — {{ __('Exit') }}: {{ localizeNumber(substr($workShift->thursday_exit_time, 0, 5)) }}
                                     @endif
                                 @else
                                     {{ __('Working Day') }}
@@ -170,26 +170,26 @@
                             </thead>
                             <tbody>
                                 <tr class="hover:bg-base-300">
-                                    <td class="px-4 py-3 font-mono">{{ substr($workShift->start_time, 0, 5) }}</td>
+                                    <td class="px-4 py-3 font-mono">{{ localizeNumber(substr($workShift->start_time, 0, 5)) }}</td>
                                     <td
                                         class="px-4 py-3 font-mono
                                         {{ $isThursday && $thursdayStatus === \App\Enums\ThursdayStatus::HALF_DAY ? 'line-through text-gray-400' : '' }}">
-                                        {{ substr($workShift->end_time, 0, 5) }}
+                                        {{ localizeNumber(substr($workShift->end_time, 0, 5)) }}
                                     </td>
                                     <td class="px-4 py-3 font-mono font-semibold text-warning">
-                                        {{ $effectiveShiftStart ?? '—' }}
+                                        {{ $effectiveShiftStart ? localizeNumber($effectiveShiftStart) : '—' }}
                                         @if ($workShift->float)
-                                            <span class="badge badge-warning badge-xs ms-1">+{{ $workShift->float }} {{ __('min') }}</span>
+                                            <span class="badge badge-warning badge-xs ms-1">+{{ localizeNumber($workShift->float) }} {{ __('min') }}</span>
                                         @endif
                                     </td>
-                                    <td class="px-4 py-3">{{ $workShift->float ?? 0 }} {{ __('min') }}</td>
-                                    <td class="px-4 py-3">{{ $workShift->break ?? 0 }} {{ __('min') }}</td>
+                                    <td class="px-4 py-3">{{ localizeNumber($workShift->float ?? 0) }} {{ __('min') }}</td>
+                                    <td class="px-4 py-3">{{ localizeNumber($workShift->break ?? 0) }} {{ __('min') }}</td>
                                     <td class="px-4 py-3">{{ $workShift->thursday_status?->label() ?? '—' }}</td>
                                     <td
                                         class="px-4 py-3 font-mono
                                         {{ $isThursday && $thursdayStatus === \App\Enums\ThursdayStatus::HALF_DAY ? 'font-semibold text-warning' : '' }}">
                                         @if ($workShift->thursday_exit_time)
-                                            {{ substr($workShift->thursday_exit_time, 0, 5) }}
+                                            {{ localizeNumber(substr($workShift->thursday_exit_time, 0, 5)) }}
                                             @if ($isThursday && $thursdayStatus === \App\Enums\ThursdayStatus::HALF_DAY)
                                                 <span class="badge badge-warning badge-xs ms-1">{{ __('Active') }}</span>
                                             @endif
@@ -212,7 +212,7 @@
                         <div class="stat">
                             <div class="stat-title text-emerald-500">{{ __('Entry Time') }}</div>
                             <div class="stat-value text-emerald-600 text-2xl font-mono">
-                                {{ $attendanceLog->entry_time ? substr($attendanceLog->entry_time, 0, 5) : '—' }}
+                                {{ $attendanceLog->entry_time ? localizeNumber(substr($attendanceLog->entry_time, 0, 5)) : '—' }}
                             </div>
                             @if ($workShift && $attendanceLog->entry_time && $diffEntry !== null)
                                 @php
@@ -240,7 +240,7 @@
                         <div class="stat">
                             <div class="stat-title text-orange-500">{{ __('Exit Time') }}</div>
                             <div class="stat-value text-orange-600 text-2xl font-mono">
-                                {{ $attendanceLog->exit_time ? substr($attendanceLog->exit_time, 0, 5) : '—' }}
+                                {{ $attendanceLog->exit_time ? localizeNumber(substr($attendanceLog->exit_time, 0, 5)) : '—' }}
                             </div>
                             @if ($workShift && $attendanceLog->exit_time && $diffExit !== null)
                                 <div class="stat-desc {{ ($computed['early_leave'] ?? 0) > 0 ? 'text-error' : 'text-orange-400' }}">

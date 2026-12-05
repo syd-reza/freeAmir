@@ -43,7 +43,7 @@
             $capitalOptions = $capitalTransactions->map(fn ($transaction) => [
                 'id' => $transaction->id,
                 'investor_id' => $transaction->investor_id,
-                'label' => trim(($transaction->investor?->name ?? '-').' - '.convertToJalali($transaction->date).' - '.formatNumber($transaction->amount)),
+                'label' => trim(($transaction->investor?->name ?? '-').' - '.formatDate($transaction->date).' - '.formatNumber($transaction->amount)),
             ])->values();
         @endphp
         <div class="flex w-full gap-2 xl:w-1/2" x-data="{

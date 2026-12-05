@@ -59,7 +59,7 @@
                                 <td class="px-4 py-3">{{ $customer->city ?: '-' }}</td>
                                 <td class="px-4 py-3">{{ localizeNumber($customer->orders_count) }}</td>
                                 <td class="px-4 py-3">{{ formatNumber($customer->total_spent) }}</td>
-                                <td class="px-4 py-3 text-sm">{{ $customer->date_created ? convertToJalali($customer->date_created, true) : '-' }}</td>
+                                <td class="px-4 py-3 text-sm">{{ $customer->date_created ? formatDate($customer->date_created) : '-' }}</td>
                             </tr>
                         @empty
                             <tr>

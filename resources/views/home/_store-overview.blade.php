@@ -55,7 +55,7 @@
             <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-base-content/55">
                 <span>{{ __('In stock on the site') }}: <strong class="text-base-content">{{ localizeNumber($storeOverview['in_stock']) }}</strong></span>
                 <span>{{ __('Stock not published by the site') }}: <strong class="text-base-content">{{ localizeNumber($storeOverview['unknown_stock']) }}</strong></span>
-                <span>{{ __('Last sync') }}: <strong class="text-base-content">{{ $storeOverview['last_synced_at'] ? convertToJalali($storeOverview['last_synced_at'], true) : __('Never') }}</strong></span>
+                <span>{{ __('Last sync') }}: <strong class="text-base-content">{{ $storeOverview['last_synced_at'] ? formatDate($storeOverview['last_synced_at'], 'Y/m/d H:i') : __('Never') }}</strong></span>
                 @if ($storeOverview['purchase_price_missing'] > 0)
                     <span class="text-warning">
                         {{ __(':count products still need a purchase price; profit reports stay inaccurate until it is filled.', ['count' => localizeNumber($storeOverview['purchase_price_missing'])]) }}

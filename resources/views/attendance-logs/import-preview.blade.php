@@ -9,9 +9,9 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                 </svg>
                 <span>
-                    {{ __('Total records to import: :total', ['total' => $preview['total']]) }}
+                    {{ __('Total records to import: :total', ['total' => localizeNumber($preview['total'])]) }}
                     &mdash;
-                    {{ __('Showing first :count rows below.', ['count' => count($preview['rows'])]) }}
+                    {{ __('Showing first :count rows below.', ['count' => localizeNumber(count($preview['rows']))]) }}
                     &mdash;
                     @if ($duplicateMode === 'replace')
                         <span class="badge badge-warning badge-sm">{{ __('Duplicates: Replace') }}</span>

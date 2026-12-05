@@ -138,7 +138,7 @@
                 </div>
                 <div class="bg-base-200 rounded-lg px-4 py-3">
                     <div class="text-xs text-gray-500 mb-1">{{ __('Children Count') }}</div>
-                    <div class="font-semibold">{{ $employee->children_count }}</div>
+                    <div class="font-semibold">{{ localizeNumber($employee->children_count) }}</div>
                 </div>
                 <div class="bg-base-200 rounded-lg px-4 py-3">
                     <div class="text-xs text-gray-500 mb-1">{{ __('Birth Date') }}</div>
@@ -369,7 +369,7 @@
                             <div>
                                 <div class="text-xs text-base-content/60">{{ __('Period') }}</div>
                                 <div class="font-semibold">
-                                    {{ \App\Models\MonthlyAttendance::MONTH_NAMES[$latestPayroll->month] ?? $latestPayroll->month }}
+                                    {{ localizeNumber(\App\Models\MonthlyAttendance::MONTH_NAMES[$latestPayroll->month] ?? $latestPayroll->month) }}
                                     {{ localizeNumber($latestPayroll->year) }}
                                 </div>
                             </div>
@@ -468,7 +468,7 @@
                     <tbody>
                         @forelse ($employee->payrolls->take(5) as $payroll)
                             <tr>
-                                <td>{{ \App\Models\MonthlyAttendance::MONTH_NAMES[$payroll->month] ?? $payroll->month }} {{ localizeNumber($payroll->year) }}</td>
+                                <td>{{ localizeNumber(\App\Models\MonthlyAttendance::MONTH_NAMES[$payroll->month] ?? $payroll->month) }} {{ localizeNumber($payroll->year) }}</td>
                                 <td class="text-end text-success">{{ formatNumber($payroll->total_earnings) }}</td>
                                 <td class="text-end text-error">{{ formatNumber($payroll->total_deductions) }}</td>
                                 <td class="text-end font-semibold text-primary">{{ formatNumber($payroll->net_payment) }}</td>

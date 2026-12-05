@@ -105,7 +105,7 @@
                 </div>
                 <div class="bg-base-200 rounded-lg px-4 py-3">
                     <div class="text-xs text-gray-500 mb-1">{{ __('Children Count') }}</div>
-                    <div class="font-semibold">{{ $employee->children_count }}</div>
+                    <div class="font-semibold">{{ localizeNumber($employee->children_count) }}</div>
                 </div>
                 <div class="bg-base-200 rounded-lg px-4 py-3">
                     <div class="text-xs text-gray-500 mb-1">{{ __('Birth Date') }}</div>

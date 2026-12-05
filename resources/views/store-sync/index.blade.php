@@ -267,8 +267,8 @@
                             @forelse ($stockLogs as $log)
                                 <tr>
                                     <td class="px-3 py-2 text-xs">
-                                        {{ convertToJalali($log->created_at, true) }}
-                                        <span class="block text-base-content/45" dir="ltr">{{ $log->created_at?->format('H:i') }}</span>
+                                        {{ formatDate($log->created_at) }}
+                                        <span class="block text-base-content/45" dir="ltr">{{ formatDate($log->created_at, 'H:i') }}</span>
                                     </td>
                                     <td class="px-3 py-2 text-sm">
                                         @if ($log->invoice)

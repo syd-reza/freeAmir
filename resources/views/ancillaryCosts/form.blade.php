@@ -109,7 +109,7 @@
                     <template x-for="(product, index) in availableProducts" :key="product.id">
                         <div class="flex w-max min-w-full gap-2 items-center px-4 py-3 border-b">
                             <div class="flex-1 text-center max-w-8">
-                                <span class="text-gray-500" x-text="index + 1"></span>
+                                <span class="text-gray-500" x-text="$store.utils.localizeNumber(index + 1)"></span>
                             </div>
 
                             <div class="flex-1 min-w-48 text-center">

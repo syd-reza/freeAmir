@@ -39,10 +39,10 @@
                         @forelse ($workShifts as $workShift)
                             <tr>
                                 <td>{{ $workShift->name }}</td>
-                                <td>{{ substr($workShift->start_time, 0, 5) }}</td>
-                                <td>{{ substr($workShift->end_time, 0, 5) }}</td>
-                                <td>{{ $workShift->break }}</td>
-                                <td>{{ $workShift->float }}</td>
+                                <td>{{ localizeNumber(substr($workShift->start_time, 0, 5)) }}</td>
+                                <td>{{ localizeNumber(substr($workShift->end_time, 0, 5)) }}</td>
+                                <td>{{ localizeNumber($workShift->break) }}</td>
+                                <td>{{ localizeNumber($workShift->float) }}</td>
                                 <td>{{ $workShift->thursday_status?->label() }}</td>
                                 <td>{{ formatNumber($workShift->paid_leave) }}</td>
                                 <td>

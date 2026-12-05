@@ -33,7 +33,7 @@
                     <tbody>
                         @forelse ($monthlyAttendances as $ma)
                             <tr>
-                                <td>{{ \App\Models\MonthlyAttendance::MONTH_NAMES[$ma->month] ?? $ma->month }}</td>
+                                <td>{{ localizeNumber(\App\Models\MonthlyAttendance::MONTH_NAMES[$ma->month] ?? $ma->month) }}</td>
                                 <td>{{ localizeNumber($ma->work_days) }}</td>
                                 <td>
                                     <span class="text-success font-medium">{{ localizeNumber($ma->present_days) }}</span>

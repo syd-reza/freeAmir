@@ -19,9 +19,9 @@
                 @if (is_array($element))
                     @foreach ($element as $page => $url)
                         @if ($page == $paginator->currentPage())
-                            <button class="join-item btn btn-active" aria-current="page">{{ $page }}</button>
+                            <button class="join-item btn btn-active" aria-current="page">{{ localizeNumber($page) }}</button>
                         @else
-                            <a href="{{ $url }}" class="join-item btn">{{ $page }}</a>
+                            <a href="{{ $url }}" class="join-item btn">{{ localizeNumber($page) }}</a>
                         @endif
                     @endforeach
                 @endif

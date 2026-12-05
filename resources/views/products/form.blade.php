@@ -54,7 +54,7 @@
             <span class="mx-2">|</span>
             {{ __('Website stock') }}: {{ $product->website_stock === null ? '-' : formatNumber($product->website_stock) }}
             <span class="mx-2">|</span>
-            {{ __('Last synced at') }}: {{ $product->website_synced_at ? convertToJalali($product->website_synced_at, true) : '-' }}
+            {{ __('Last synced at') }}: {{ $product->website_synced_at ? formatDate($product->website_synced_at, 'Y/m/d H:i') : '-' }}
         </div>
     @endif
 

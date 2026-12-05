@@ -115,7 +115,7 @@
                             {{ __('Latest investment') }}
                         </span>
                         <span class="text-xs font-semibold tabular-nums text-base-content">
-                            {{ $investor->capital_transactions_max_date ? convertToJalali($investor->capital_transactions_max_date) : '—' }}
+                            {{ $investor->capital_transactions_max_date ? formatDate($investor->capital_transactions_max_date) : '—' }}
                         </span>
                     </div>
 

@@ -33,7 +33,7 @@
                     <tbody>
                         @forelse ($payrolls as $payroll)
                             <tr>
-                                <td>{{ \App\Models\MonthlyAttendance::MONTH_NAMES[$payroll->month] ?? $payroll->month }}</td>
+                                <td>{{ localizeNumber(\App\Models\MonthlyAttendance::MONTH_NAMES[$payroll->month] ?? $payroll->month) }}</td>
                                 <td x-data="{ show: false }" @click="show = !show">
                                     <span x-show="!show">****</span>
                                     <span x-show="show" class="text-success">

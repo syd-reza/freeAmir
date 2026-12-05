@@ -5,7 +5,7 @@
         <div>
             <h1 class="text-xl font-bold text-base-content">{{ __('Weekly settlement') }} {{ $settlement->documentNumber() }}</h1>
             <p class="mt-0.5 text-sm text-base-content/50">
-                {{ convertToJalali($settlement->week_start) }} - {{ convertToJalali($settlement->week_end) }}
+                {{ formatDate($settlement->week_start) }} - {{ formatDate($settlement->week_end) }}
                 <span class="badge badge-sm badge-ghost">{{ $settlement->statusLabel() }}</span>
             </p>
         </div>

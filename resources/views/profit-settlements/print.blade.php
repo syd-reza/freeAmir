@@ -7,8 +7,8 @@
             </div>
             <div class="text-sm">
                 <div>{{ __('Number') }}: <span dir="ltr">{{ $settlement->documentNumber() }}</span></div>
-                <div>{{ __('Date') }}: {{ convertToJalali($settlement->week_end) }}</div>
-                <div>{{ __('Week') }}: {{ convertToJalali($settlement->week_start) }} - {{ convertToJalali($settlement->week_end) }}</div>
+                <div>{{ __('Date') }}: {{ formatDate($settlement->week_end) }}</div>
+                <div>{{ __('Week') }}: {{ formatDate($settlement->week_start) }} - {{ formatDate($settlement->week_end) }}</div>
             </div>
         </div>
 

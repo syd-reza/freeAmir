@@ -2,7 +2,7 @@
     $user = auth()->user();
     $managementSidebar = $user->can('access-super-admin-panel');
     $activeCompany = cookie('active-fiscal-year-id')
-        ? config('active-company-name') . ' - ' . config('active-company-fiscal-year')
+        ? config('active-company-name') . ' - ' . localizeNumber(config('active-company-fiscal-year'))
         : __('Please Select a Company');
     $railButton = 'grid h-10 w-10 place-items-center rounded-xl text-base-content/75 transition-colors hover:bg-base-200 hover:text-base-content focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary';
     $railPanel = 'app-main-menu-panel absolute left-full top-1/2 z-50 ml-2 max-h-[70vh] w-max min-w-48 max-w-[calc(100vw-4rem)] -translate-y-1/2 overflow-y-auto p-2 text-sm';
@@ -95,8 +95,8 @@
                     @foreach ($user->fiscalYears()->with('company:id,name')->get() as $fiscalYear)
                         <li>
                             <a href="{{ route('change-company', ['company' => $fiscalYear]) }}" data-spa="false"
-                                title="{{ $fiscalYear->company->name . ' - ' . $fiscalYear->year }}"
-                                class="whitespace-nowrap">{{ $fiscalYear->company->name . ' - ' . $fiscalYear->year }}</a>
+                                title="{{ $fiscalYear->company->name . ' - ' . localizeNumber($fiscalYear->year) }}"
+                                class="whitespace-nowrap">{{ $fiscalYear->company->name . ' - ' . localizeNumber($fiscalYear->year) }}</a>
                         </li>
                     @endforeach
                 </ul>

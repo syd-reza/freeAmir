@@ -7,7 +7,7 @@
                     <x-user-guide-link source="hr/payrolls/payrolls.md" />
                 </div>
                 <div class="text-sm text-base-content/70">
-                    {{ __('Total records') }}: <span class="font-semibold">{{ $payrolls->total() }}</span>
+                    {{ __('Total records') }}: <span class="font-semibold">{{ localizeNumber($payrolls->total()) }}</span>
                 </div>
             </div>
 

@@ -48,7 +48,7 @@
 <h3 class="label">{{ __('Companies') }}</h3>
 <div class="grid !grid-cols-2 gap-2 md:!grid-cols-3 lg:!grid-cols-5">
     @foreach ($fiscalYears as $fiscalYear)
-        <x-checkbox :title="$fiscalYear->company->name . ' - ' . $fiscalYear->year" name="fiscal_year[]" :value="$fiscalYear->id" id="fiscal-year-{{ $fiscalYear->id }}"
+        <x-checkbox :title="$fiscalYear->company->name . ' - ' . localizeNumber($fiscalYear->year)" name="fiscal_year[]" :value="$fiscalYear->id" id="fiscal-year-{{ $fiscalYear->id }}"
             :checked="in_array((string) $fiscalYear->id, $oldFiscalYears)" />
     @endforeach
 </div>

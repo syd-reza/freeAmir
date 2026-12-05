@@ -7,7 +7,7 @@
             <div>
                 <h1 class="text-xl font-bold text-base-content lg:text-2xl">{{ __('CRM Dashboard') }}</h1>
                 <p class="text-xs text-base-content/60 lg:text-sm">
-                    {{ __('Customer sales overview for fiscal year :year', ['year' => $fiscalYear]) }}
+                    {{ __('Customer sales overview for fiscal year :year', ['year' => localizeNumber($fiscalYear)]) }}
                 </p>
             </div>
             <div class="flex flex-wrap gap-2">

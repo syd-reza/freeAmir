@@ -43,7 +43,7 @@
                     </svg>
                 </div>
                 <div class="stat-title text-xs sm:text-sm mb-1">{{ __('Last Monthly Attendances') }}</div>
-                <div class="stat-value text-sm sm:text-base break-words">{{ \App\Models\MonthlyAttendance::MONTH_NAMES[$lastMonthlyAttendance->month] ?? $lastMonthlyAttendance->month }}</div>
+                <div class="stat-value text-sm sm:text-base break-words">{{ localizeNumber(\App\Models\MonthlyAttendance::MONTH_NAMES[$lastMonthlyAttendance->month] ?? $lastMonthlyAttendance->month) }}</div>
             </a>
         @else
             <a href="#" class="stat bg-base-100 shadow rounded-box opacity-50 cursor-not-allowed">
@@ -68,7 +68,7 @@
                     </svg>
                 </div>
                 <div class="stat-title text-xs sm:text-sm mb-1">{{ __('Last payslips') }}</div>
-                <div class="stat-value text-sm sm:text-base break-words">{{ __('Payslips') }} {{ \App\Models\MonthlyAttendance::MONTH_NAMES[$lastPayroll->month] ?? $lastPayroll->month }}</div>
+                <div class="stat-value text-sm sm:text-base break-words">{{ __('Payslips') }} {{ localizeNumber(\App\Models\MonthlyAttendance::MONTH_NAMES[$lastPayroll->month] ?? $lastPayroll->month) }}</div>
             </a>
         @else
             <a href="#" class="stat bg-base-100 shadow rounded-box opacity-50 cursor-not-allowed">

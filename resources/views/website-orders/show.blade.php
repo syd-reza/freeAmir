@@ -3,10 +3,10 @@
 
     <div class="flex flex-wrap items-center justify-between gap-4 px-1 pb-5">
         <div>
-            <h1 class="text-xl font-bold text-base-content">{{ __('Site order') }} <span dir="ltr">#{{ $order->number }}</span></h1>
+            <h1 class="text-xl font-bold text-base-content">{{ __('Site order') }} <span dir="ltr">#{{ localizeNumber($order->number) }}</span></h1>
             <p class="mt-0.5 text-sm text-base-content/50">
-                {{ $order->date_created ? convertToJalali($order->date_created, true) : '-' }}
-                <span dir="ltr">{{ $order->date_created?->format('H:i') }}</span>
+                {{ $order->date_created ? formatDate($order->date_created) : '-' }}
+                <span dir="ltr">{{ $order->date_created ? formatDate($order->date_created, 'H:i') : '' }}</span>
             </p>
         </div>
         <div class="flex items-center gap-2">

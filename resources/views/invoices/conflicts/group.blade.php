@@ -34,7 +34,7 @@
                                     'type' => $type,
                                 ]) }}"
                                     class="btn btn-sm btn-primary">
-                                    {{ __('Show All ' . ucfirst($type)) }} ({{ $conflict->total() }})
+                                    {{ __('Show All ' . ucfirst($type)) }} ({{ localizeNumber($conflict->total()) }})
                                 </a>
                             </td>
                         </tr>

@@ -20,7 +20,7 @@
                     <span class="text-slate-500 dark:text-slate-400">{{ __('Companies') }}:</span>
                     @foreach (auth()->user()->companies as $company)
                         <a href="{{ route('change-company', ['company' => $company->id]) }}">
-                            {{ $company->name . ' - ' . $company->fiscal_year }}
+                            {{ $company->name . ' - ' . localizeNumber($company->fiscal_year) }}
                         </a>
                         @if (!$loop->last)
                             ,

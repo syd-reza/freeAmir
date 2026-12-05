@@ -74,10 +74,10 @@
                     <tbody>
                         @forelse ($orders as $order)
                             <tr>
-                                <td class="px-4 py-3 font-semibold" dir="ltr">#{{ $order->number }}</td>
+                                <td class="px-4 py-3 font-semibold" dir="ltr">#{{ localizeNumber($order->number) }}</td>
                                 <td class="px-4 py-3 text-sm">
-                                    {{ $order->date_created ? convertToJalali($order->date_created, true) : '-' }}
-                                    <span class="block text-xs text-base-content/45" dir="ltr">{{ $order->date_created?->format('H:i') }}</span>
+                                    {{ $order->date_created ? formatDate($order->date_created) : '-' }}
+                                    <span class="block text-xs text-base-content/45" dir="ltr">{{ $order->date_created ? formatDate($order->date_created, 'H:i') : '' }}</span>
                                 </td>
                                 <td class="px-4 py-3">{{ $order->billing_name ?: '-' }}</td>
                                 <td class="px-4 py-3 text-sm" dir="ltr">{{ $order->billing_phone ?: '-' }}</td>

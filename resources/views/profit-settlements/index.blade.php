@@ -35,8 +35,8 @@
             <h2 class="card-title text-base">{{ __('Calculate or refresh a week') }}</h2>
             <p class="text-sm text-base-content/60">
                 {{ __('The current week runs from :start to :end. Profit is sale revenue minus the purchase cost recorded on the invoice items.', [
-                    'start' => convertToJalali($defaultWeekStart),
-                    'end' => convertToJalali($weekEnd),
+                    'start' => formatDate($defaultWeekStart),
+                    'end' => formatDate($weekEnd),
                 ]) }}
             </p>
             <form action="{{ route('profit-settlements.store') }}" method="POST" class="mt-2 flex flex-wrap items-end gap-3">
@@ -70,7 +70,7 @@
                         @forelse ($settlements as $settlement)
                             <tr>
                                 <td class="px-4 py-3">
-                                    {{ convertToJalali($settlement->week_start) }} - {{ convertToJalali($settlement->week_end) }}
+                                    {{ formatDate($settlement->week_start) }} - {{ formatDate($settlement->week_end) }}
                                     <div class="text-xs text-base-content/40">{{ $settlement->documentNumber() }}</div>
                                 </td>
                                 <td class="px-4 py-3">{{ formatNumber($settlement->sales_revenue) }}</td>

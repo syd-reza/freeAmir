@@ -97,8 +97,8 @@
                                     {{ $transaction->subject?->name }}
                                 </td>
                                 <td class="p-2">{{ $transaction->desc }}</td>
-                                <td class="p-2 {{ $transaction->document->approved_at ? 'text-error' : 'text-error/50' }}">{{ $transaction->debit }}</td>
-                                <td class="p-2 {{ $transaction->document->approved_at ? 'text-success' : 'text-success/50' }}">{{ $transaction->credit }}</td>
+                                <td class="p-2 {{ $transaction->document->approved_at ? 'text-error' : 'text-error/50' }}">{{ formatNumber($transaction->debit) }}</td>
+                                <td class="p-2 {{ $transaction->document->approved_at ? 'text-success' : 'text-success/50' }}">{{ formatNumber($transaction->credit) }}</td>
                                 <td class="p-2 whitespace-nowrap">
                                     {{ formatNumber(abs($transaction->balance)) }} {{ $transaction->balance >= 0 ? __('Cre') : __('Deb') }}
                                 </td>

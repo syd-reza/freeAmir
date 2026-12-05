@@ -5,7 +5,7 @@
         <div>
             <h1 class="text-xl font-bold text-base-content">{{ $investor->name }}</h1>
             <p class="mt-0.5 text-sm text-base-content/50">
-                {{ __('Investment details') }} - {{ convertToJalali($capital->date) }} - {{ formatNumber($capital->amount) }}
+                {{ __('Investment details') }} - {{ formatDate($capital->date) }} - {{ formatNumber($capital->amount) }}
             </p>
         </div>
         <div class="flex gap-2">
@@ -105,7 +105,7 @@
                     <tbody>
                         @forelse ($investment['rows'] as $row)
                             <tr>
-                                <td class="px-4 py-3">{{ convertToJalali($row['date']) }}</td>
+                                <td class="px-4 py-3">{{ formatDate($row['date']) }}</td>
                                 <td class="px-4 py-3">{{ localizeNumber($row['purchase_invoice_number']) }}</td>
                                 <td class="px-4 py-3">
                                     {{ $row['product_name'] }}
@@ -170,7 +170,7 @@
                     <tbody>
                         @forelse ($investment['allocations'] as $allocation)
                             <tr>
-                                <td class="px-4 py-3">{{ convertToJalali($allocation['date']) }}</td>
+                                <td class="px-4 py-3">{{ formatDate($allocation['date']) }}</td>
                                 <td class="px-4 py-3">{{ localizeNumber($allocation['sale_invoice_number']) }}</td>
                                 <td class="px-4 py-3">{{ $allocation['product_name'] }}</td>
                                 <td class="px-4 py-3">{{ localizeNumber($allocation['quantity']) }}</td>

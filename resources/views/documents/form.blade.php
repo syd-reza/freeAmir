@@ -89,7 +89,7 @@
                     <x-input name="" x-bind:name="'transactions[' + index + '][transaction_id]'" x-bind:value="transaction.transaction_id" hidden />
 
                     <div class="relative flex-1 text-center max-w-8 pt-2 pb-2 transaction-count-container">
-                        <span class="transaction-count block" x-text="index + 1"></span>
+                        <span class="transaction-count block" x-text="$store.utils.localizeNumber(index + 1)"></span>
                         <button @click.stop="transactions.splice(index, 1)" type="button"
                             class="absolute left-0 top-0 removeButton">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"

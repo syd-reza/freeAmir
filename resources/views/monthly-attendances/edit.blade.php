@@ -8,7 +8,7 @@
                     {{ $monthlyAttendance->employee?->first_name }}
                     {{ $monthlyAttendance->employee?->last_name }}
                     &mdash;
-                    {{ $monthlyAttendance->month_name }} {{ $monthlyAttendance->year }}
+                    {{ $monthlyAttendance->month_name }} {{ localizeNumber($monthlyAttendance->year) }}
                 </h2>
                 <x-show-message-bags />
 
