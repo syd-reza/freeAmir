@@ -6,7 +6,9 @@
             <h1 class="text-xl font-bold text-base-content">{{ $investor->name }}</h1>
             <p class="mt-0.5 text-sm text-base-content/50">{{ __('Investment history') }}</p>
         </div>
-        <div class="flex gap-2">
+        <div class="flex flex-wrap gap-2">
+            <button type="button" class="btn btn-primary btn-sm"
+                onclick="document.getElementById('capital-transaction-modal').showModal()">{{ __('Record capital transaction') }}</button>
             <a href="{{ route('investors.index') }}" class="btn btn-ghost btn-sm">{{ __('Back') }}</a>
             <a href="{{ route('investors.edit', $investor) }}" class="btn btn-warning btn-sm">{{ __('Edit') }}</a>
         </div>
@@ -30,28 +32,6 @@
                 <span class="text-sm text-base-content/60">{{ __('Phone') }}</span>
                 <span class="text-lg font-semibold" dir="ltr">{{ $investor->phone ?: '-' }}</span>
             </div>
-        </div>
-    </div>
-
-    <div class="card mx-1 mt-4 border border-base-200 bg-base-100 shadow-sm">
-        <div class="card-body">
-            <h2 class="card-title text-base">{{ __('Record capital transaction') }}</h2>
-            <form action="{{ route('investors-capital.store', $investor) }}" method="POST" class="grid grid-cols-1 gap-4 md:grid-cols-4">
-                @csrf
-                <label class="fieldset">
-                    <span class="label">{{ __('Type') }}</span>
-                    <select name="type" class="select select-bordered w-full">
-                        <option value="deposit">{{ __('Capital deposit') }}</option>
-                        <option value="withdraw">{{ __('Capital withdrawal') }}</option>
-                    </select>
-                </label>
-                <x-input name="amount" title="{{ __('Amount') }}" :value="old('amount')" placeholder="0" />
-                <x-input name="date" title="{{ __('Date (Jalali)') }}" :value="old('date')" placeholder="1405/08/25" />
-                <x-input name="description" title="{{ __('Description') }}" :value="old('description')" placeholder="{{ __('Optional') }}" />
-                <div class="md:col-span-4">
-                    <button type="submit" class="btn btn-primary btn-sm">{{ __('Save') }}</button>
-                </div>
-            </form>
         </div>
     </div>
 
@@ -108,4 +88,45 @@
             </div>
         </div>
     </div>
+
+    <dialog id="capital-transaction-modal" class="modal">
+        <div class="modal-box max-w-2xl">
+            <form method="dialog">
+                <button class="btn btn-sm btn-circle btn-ghost absolute end-3 top-3" aria-label="{{ __('Close') }}">✕</button>
+            </form>
+
+            <h3 class="text-lg font-bold">{{ __('Record capital transaction') }}</h3>
+            <p class="mt-1 text-sm text-base-content/60">{{ __('Current capital') }}: {{ formatNumber($investor->capital_amount) }}</p>
+
+            <form action="{{ route('investors-capital.store', $investor) }}" method="POST" class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+                @csrf
+                <label class="fieldset">
+                    <span class="label">{{ __('Type') }}</span>
+                    <select name="type" class="select select-bordered w-full">
+                        <option value="deposit" @selected(old('type') === 'deposit')>{{ __('Capital deposit') }}</option>
+                        <option value="withdraw" @selected(old('type') === 'withdraw')>{{ __('Capital withdrawal') }}</option>
+                    </select>
+                </label>
+                <x-input name="amount" title="{{ __('Amount') }}" :value="old('amount')" placeholder="0" />
+                <x-input name="date" title="{{ __('Date (Jalali)') }}" :value="old('date')" placeholder="1405/08/25" />
+                <x-input name="description" title="{{ __('Description') }}" :value="old('description')" placeholder="{{ __('Optional') }}" />
+                <div class="modal-action md:col-span-2">
+                    <button type="button" class="btn btn-sm lg:btn-md"
+                        onclick="document.getElementById('capital-transaction-modal').close()">{{ __('Cancel') }}</button>
+                    <button type="submit" class="btn btn-sm lg:btn-md btn-primary">{{ __('Save') }}</button>
+                </div>
+            </form>
+        </div>
+        <form method="dialog" class="modal-backdrop">
+            <button aria-label="{{ __('Close') }}"></button>
+        </form>
+    </dialog>
+
+    @if ($errors->any())
+        @push('scripts')
+            <script>
+                document.getElementById('capital-transaction-modal')?.showModal();
+            </script>
+        @endpush
+    @endif
 </x-app-layout>
