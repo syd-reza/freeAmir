@@ -24,8 +24,8 @@ class CoreNavigationTest extends TestCase
         $nodes = $this->flatten($tree);
         $coreNodes = array_values(array_filter($nodes, static fn (MenuItem $item): bool => str_starts_with($item->id, 'core.')));
 
-        self::assertCount(95, $coreNodes);
-        self::assertCount(78, array_filter($coreNodes, static fn (MenuItem $item): bool => $item->route !== null));
+        self::assertCount(90, $coreNodes);
+        self::assertCount(73, array_filter($coreNodes, static fn (MenuItem $item): bool => $item->route !== null));
         self::assertCount(17, array_filter($coreNodes, static fn (MenuItem $item): bool => $item->route === null));
         foreach ($coreNodes as $item) {
             if ($item->route !== null) {
@@ -40,13 +40,10 @@ class CoreNavigationTest extends TestCase
         $variants = array_values(array_filter($nodes, static fn (MenuItem $item): bool => $item->route === 'invoices.index'));
         self::assertSame([
             ['invoice_type' => 'sell'], ['invoice_type' => 'return_sell'], ['invoice_type' => 'void'],
-            ['invoice_type' => 'buy'], ['invoice_type' => 'buy', 'service_buy' => '1'],
-            ['invoice_type' => 'return_buy'], ['invoice_type' => 'return_buy', 'service_buy' => '1'],
-            ['invoice_type' => 'beginning_inventory'],
+            ['invoice_type' => 'buy'], ['invoice_type' => 'return_buy'], ['invoice_type' => 'beginning_inventory'],
         ], array_map(static fn (MenuItem $item): array => $item->routeParameters, $variants));
 
         self::assertSame('core.hr', $this->find($nodes, 'core.hr.payrolls')->parent);
-        self::assertSame('core.crm', $this->find($nodes, 'core.invoices.add-customer')->parent);
     }
 
     public function test_portal_and_report_children_keep_the_original_menu_order(): void
@@ -167,17 +164,20 @@ class CoreNavigationTest extends TestCase
     {
         $request = request();
         $request->setRouteResolver(static fn () => Route::getRoutes()->getByName('invoices.index'));
-        $request->query->replace(['invoice_type' => 'buy', 'service_buy' => '1', 'search' => 'tea', 'page' => 2]);
+        $request->query->replace(['invoice_type' => 'return_sell', 'search' => 'tea', 'page' => 2]);
         $menu = new Menu(app(NavigationRegistry::class), app(HostContext::class));
+        $sell = new MenuItem('sell', 'Sell', 'invoices.index', routeParameters: ['invoice_type' => 'sell']);
+        $returnSell = new MenuItem('return-sell', 'Return Sell', 'invoices.index', routeParameters: ['invoice_type' => 'return_sell']);
+
+        self::assertFalse($menu->isActive($sell));
+        self::assertTrue($menu->isActive($returnSell));
+
+        // The service filter has no menu row of its own, so it must not clear the
+        // highlight of the purchase list it filters.
+        $request->query->replace(['invoice_type' => 'buy', 'service_buy' => '1']);
         $buy = new MenuItem('buy', 'Buy', 'invoices.index', routeParameters: ['invoice_type' => 'buy']);
-        $buyService = new MenuItem('buy-service', 'Buy Service', 'invoices.index', routeParameters: ['invoice_type' => 'buy', 'service_buy' => '1']);
 
-        self::assertFalse($menu->isActive($buy));
-        self::assertTrue($menu->isActive($buyService));
-
-        $request->query->remove('service_buy');
         self::assertTrue($menu->isActive($buy));
-        self::assertFalse($menu->isActive($buyService));
     }
 
     /** @param array<int, array{item: MenuItem, children: array}> $tree

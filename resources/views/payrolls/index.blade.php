@@ -6,8 +6,15 @@
                     <h2 class="card-title text-2xl">{{ __('Payroll Index') }}</h2>
                     <x-user-guide-link source="hr/payrolls/payrolls.md" />
                 </div>
-                <div class="text-sm text-base-content/70">
-                    {{ __('Total records') }}: <span class="font-semibold">{{ localizeNumber($payrolls->total()) }}</span>
+                <div class="flex items-center gap-3 text-sm text-base-content/70">
+                    <div>
+                        {{ __('Total records') }}: <span class="font-semibold">{{ localizeNumber($payrolls->total()) }}</span>
+                    </div>
+                    @can('salary.payrolls.dashboard')
+                        <a href="{{ route('salary.payrolls.dashboard') }}" class="btn btn-outline btn-sm">
+                            {{ __('Payroll Dashboard') }}
+                        </a>
+                    @endcan
                 </div>
             </div>
 

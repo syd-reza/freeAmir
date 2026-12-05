@@ -125,9 +125,7 @@ class CoreNavigationServiceProvider extends ServiceProvider
         $link('core.invoices.sales.moadian-histories', 'Moadian Histories', 'invoices.moadian-histories.index', 'core.invoices.sales', 400, ['invoices.moadian-histories.index'], [], self::ICONS['history']);
         $group('core.invoices.purchases', 'Purchases', 'core.invoices', 300, ['invoices.index', 'ancillary-costs.index'], self::ICONS['bag-in']);
         $link('core.invoices.purchases.buy', 'Buy List', 'invoices.index', 'core.invoices.purchases', 100, ['invoices.index'], ['invoice_type' => 'buy'], self::ICONS['bag-in']);
-        $link('core.invoices.purchases.buy-service', 'Buy Service', 'invoices.index', 'core.invoices.purchases', 200, ['invoices.index'], ['invoice_type' => 'buy', 'service_buy' => '1'], self::ICONS['wrench']);
         $link('core.invoices.purchases.return-buy', 'Return Buy List', 'invoices.index', 'core.invoices.purchases', 300, ['invoices.index'], ['invoice_type' => 'return_buy'], self::ICONS['undo-right']);
-        $link('core.invoices.purchases.service-buy-return', 'Service Buy Return', 'invoices.index', 'core.invoices.purchases', 400, ['invoices.index'], ['invoice_type' => 'return_buy', 'service_buy' => '1'], self::ICONS['refresh']);
         $link('core.invoices.purchases.ancillary-costs', 'Ancillary Cost List', 'ancillary-costs.index', 'core.invoices.purchases', 500, ['ancillary-costs.index'], [], self::ICONS['plus-circle']);
         $link('core.invoices.beginning-inventory', 'Beginning Inventory', 'invoices.index', 'core.invoices', 400, ['invoices.index'], ['invoice_type' => 'beginning_inventory'], self::ICONS['archive']);
         $link('core.invoices.inactive', 'Activate Confirmed Invoices', 'invoices.inactive', 'core.invoices', 500, ['invoices.inactive'], [], self::ICONS['check-circle']);
@@ -153,14 +151,12 @@ class CoreNavigationServiceProvider extends ServiceProvider
 
         $group('core.crm', 'CRM', null, 500, ['crm.dashboard', 'customers.index', 'customer-groups.index', 'customers.create'], self::ICONS['crm']);
         $link('core.crm.customers', 'Customers', 'customers.index', 'core.crm', 100, ['customers.index'], [], self::ICONS['users']);
-        $link('core.invoices.add-customer', 'Add Customer', 'customers.create', 'core.crm', 150, ['customers.create'], [], self::ICONS['user-plus']);
         $link('core.crm.customer-groups', 'Customer Groups', 'customer-groups.index', 'core.crm', 200, ['customer-groups.index'], [], self::ICONS['users-group']);
         $link('core.crm.dashboard', 'CRM Dashboard', 'crm.dashboard', 'core.crm', 300, ['crm.dashboard'], [], self::ICONS['pie']);
 
         $group('core.store', 'Store', null, 600, ['invoices.create', 'store-sync.index'], self::ICONS['store']);
         $link('core.store.orders', 'Site orders', 'website-orders.index', 'core.store', 100, ['store-sync.index'], [], self::ICONS['globe']);
         $link('core.store.sync', 'Store sync', 'store-sync.index', 'core.store', 150, ['store-sync.index'], [], self::ICONS['refresh']);
-        $link('core.store.manual-order', 'Register manual order', 'invoices.create', 'core.store', 200, ['invoices.create'], ['invoice_type' => 'sell'], self::ICONS['clipboard-plus']);
 
         $group('core.investment', 'Investment', null, 650, ['investors.index', 'profit-settlements.index'], self::ICONS['trending-up']);
         $link('core.investment.investors', 'Investors', 'investors.index', 'core.investment', 100, ['investors.index'], [], self::ICONS['trending-up']);
@@ -195,7 +191,6 @@ class CoreNavigationServiceProvider extends ServiceProvider
             ['personnel-requests', 'Personnel Requests', 'hr.personnel-requests.index', 'inbox'],
             ['attendance-logs', 'Attendance Logs', 'attendance.attendance-logs.index', 'clock'],
             ['monthly-attendances', 'Monthly Attendances', 'attendance.monthly-attendances.index', 'calendar-check'],
-            ['payroll-dashboard', 'Payroll Dashboard', 'salary.payrolls.dashboard', 'wallet'],
         ] as $index => [$id, $label, $route, $icon]) {
             $link("core.hr.$id", $label, $route, 'core.hr', ($index + 1) * 100, [$route], [], self::ICONS[$icon]);
         }

@@ -79,8 +79,9 @@ class Menu extends Component
 
         $parameters = $item->routeParameters;
         if ($item->route === 'invoices.index') {
-            // These distinguish the menu variants; pagination and search filters do not.
-            $parameters += ['invoice_type' => null, 'service_buy' => null];
+            // The invoice type distinguishes the menu variants; pagination, search and
+            // the service filter do not, so filtering by service keeps the list highlighted.
+            $parameters += ['invoice_type' => null];
         }
 
         // route() consumes path parameters before adding the remaining query

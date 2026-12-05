@@ -50,7 +50,7 @@ class CoreNavigationAccessTest extends TestCase
             'ancillary costs only' => [
                 ['ancillary-costs.index'],
                 ['core.invoices', 'core.invoices.purchases', 'core.invoices.purchases.ancillary-costs'],
-                ['core.invoices.sales', 'core.invoices.purchases.buy', 'core.invoices.purchases.buy-service', 'core.invoices.purchases.return-buy', 'core.invoices.purchases.service-buy-return', 'core.invoices.beginning-inventory'],
+                ['core.invoices.sales', 'core.invoices.purchases.buy', 'core.invoices.purchases.return-buy', 'core.invoices.beginning-inventory'],
             ],
             'cheques only' => [['cheques.index'], ['core.accounting', 'core.accounting.cheques'], ['core.accounting.documents', 'core.accounting.create-document']],
             'moadian history only' => [
