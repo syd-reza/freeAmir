@@ -79,8 +79,12 @@ class ActivityLogTest extends TestCase
     {
         $actor = User::factory()->create();
 
-        $this->actingAs($actor)->post(route('locale'), [
-            'locale' => 'fa',
+        Route::post('/test/activity-log/request', fn () => redirect('/'))
+            ->name('test.activity-log.request')
+            ->middleware('web');
+
+        $this->actingAs($actor)->post('/test/activity-log/request', [
+            'note' => 'fa',
             'password' => 'do-not-store-this',
         ])->assertRedirect();
 
@@ -88,9 +92,9 @@ class ActivityLogTest extends TestCase
 
         $this->assertSame($actor->id, $activity->user_id);
         $this->assertSame('post', $activity->action);
-        $this->assertSame('locale', $activity->details->get('route'));
+        $this->assertSame('test.activity-log.request', $activity->details->get('route'));
         $this->assertSame('POST', $activity->details->get('method'));
-        $this->assertSame('fa', $activity->details->get('request_input')['locale']);
+        $this->assertSame('fa', $activity->details->get('request_input')['note']);
         $this->assertSame('[REDACTED]', $activity->details->get('request_input')['password']);
         $this->assertStringNotContainsString('do-not-store-this', $activity->details->toJson());
     }
@@ -1014,11 +1018,15 @@ class ActivityLogTest extends TestCase
         $this->actingAs($impersonator);
         $this->assertTrue($impersonator->impersonate($impersonated));
 
-        $this->post(route('locale'), ['locale' => 'fa'])->assertRedirect();
+        Route::post('/test/activity-log/impersonated', fn () => redirect('/'))
+            ->name('test.activity-log.impersonated')
+            ->middleware('web');
+
+        $this->post('/test/activity-log/impersonated')->assertRedirect();
 
         $requestActivity = Activity::query()
             ->where('source', 'request')
-            ->where('details->route', 'locale')
+            ->where('details->route', 'test.activity-log.impersonated')
             ->latest('id')
             ->firstOrFail();
 

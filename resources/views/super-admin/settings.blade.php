@@ -31,7 +31,6 @@
                 $descriptions = [
                     'app_env' => __('Controls the runtime environment used by the application.'),
                     'app_debug' => __('Show detailed application errors. Keep this disabled in production.'),
-                    'app_locale' => __('Sets the default language and number presentation.'),
                     'app_registration' => __('Allow visitors to create new accounts.'),
                     'app_email_verification' => __('Require new accounts to verify their email address.'),
                     'app_activity_logger_enabled' => __('Record user actions and model changes across the platform.'),
@@ -70,7 +69,6 @@
             <div class="border-b border-slate-100 p-5 dark:border-slate-800 xl:border-e"><dt class="text-xs text-slate-500">{{ __('Laravel version') }}</dt><dd class="mt-2 font-mono text-sm font-semibold">{{ localizeNumber($laravelVersion) }}</dd></div>
             <div class="border-b border-slate-100 p-5 dark:border-slate-800"><dt class="text-xs text-slate-500">{{ __('Database driver') }}</dt><dd class="mt-2 font-mono text-sm font-semibold">{{ $dbDriver }}</dd></div>
             <div class="p-5 xl:border-e xl:border-slate-100 dark:xl:border-slate-800"><dt class="text-xs text-slate-500">{{ __('Environment') }}</dt><dd class="mt-2 text-sm font-semibold">{{ $gcSettings['app_env']['options'][$appEnv] ?? $appEnv }}</dd></div>
-            <div class="p-5 xl:border-e xl:border-slate-100 dark:xl:border-slate-800"><dt class="text-xs text-slate-500">{{ __('Locale') }}</dt><dd class="mt-2 text-sm font-semibold">{{ $gcSettings['app_locale']['options'][$locale] ?? $locale }}</dd></div>
             <div class="p-5 xl:border-e xl:border-slate-100 dark:xl:border-slate-800"><dt class="text-xs text-slate-500">{{ __('Timezone') }}</dt><dd class="mt-2 font-mono text-sm font-semibold">{{ localizeNumber($timezone) }}</dd></div>
             <div class="p-5"><dt class="text-xs text-slate-500">{{ __('Server operating system') }}</dt><dd class="mt-2 font-mono text-sm font-semibold">{{ localizeNumber($serverOs) }}</dd></div>
         </dl>

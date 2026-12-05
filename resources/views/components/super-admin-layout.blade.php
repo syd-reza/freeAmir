@@ -73,26 +73,6 @@
                         </label>
                         <details class="dropdown dropdown-end">
                             <summary
-                                class="flex h-8 cursor-pointer list-none items-center rounded-lg border border-slate-200 px-2 text-[10px] sm:h-9 sm:rounded-xl sm:text-[11px] lg:h-10 lg:px-3 lg:text-xs dark:border-slate-700">
-                                {{ app()->isLocale('fa') ? 'FA' : 'EN' }}
-                            </summary>
-                            <div
-                                class="dropdown-content z-50 mt-2 w-32 rounded-xl border border-slate-200 bg-white p-1.5 shadow-xl sm:w-36 lg:w-40 lg:p-2 dark:border-slate-700 dark:bg-slate-900">
-                                @foreach (['fa' => __('Farsi'), 'en' => __('English')] as $locale => $label)
-                                    <form id="management-locale-{{ $locale }}-form" method="POST"
-                                        action="{{ route('locale') }}">
-                                        @csrf
-                                        <input type="hidden" name="locale" value="{{ $locale }}">
-                                        <button
-                                            class="w-full rounded-lg px-2 py-1.5 text-start text-[10px] sm:text-[11px] lg:px-3 lg:py-2 lg:text-xs hover:bg-slate-100 dark:hover:bg-slate-800">
-                                            {{ $label }}
-                                        </button>
-                                    </form>
-                                @endforeach
-                            </div>
-                        </details>
-                        <details class="dropdown dropdown-end">
-                            <summary
                                 class="flex cursor-pointer list-none items-center gap-1 rounded-lg p-1 hover:bg-slate-50 sm:gap-1.5 sm:rounded-xl lg:gap-2 lg:p-1.5 dark:hover:bg-slate-800">
                                 <span
                                     class="grid h-7 w-7 place-items-center rounded-lg bg-primary text-xs font-bold text-primary-content sm:h-8 sm:w-8 sm:rounded-xl lg:h-9 lg:w-9 lg:text-sm">{{ mb_strtoupper(mb_substr($user->name, 0, 1)) }}</span><span

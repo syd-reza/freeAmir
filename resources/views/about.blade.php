@@ -110,14 +110,6 @@
                                 <td><span class="font-mono text-sm">{{ $laravelVersion }}</span></td>
                             </tr>
                             <tr>
-                                <td class="font-medium opacity-70">{{ __('about.locale') }}</td>
-                                <td>
-                                    <div class="flex items-center gap-2">
-                                        <span class="font-mono text-sm">{{ $gcSettings['app_locale']['options'][$locale] ?? $locale }}</span>
-                                    </div>
-                                </td>
-                            </tr>
-                            <tr>
                                 <td class="font-medium opacity-70">{{ __('about.timezone') }}</td>
                                 <td><span class="font-mono text-sm">{{ $timezone }}</span></td>
                             </tr>

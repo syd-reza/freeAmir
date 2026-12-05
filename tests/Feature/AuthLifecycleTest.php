@@ -151,21 +151,18 @@ class AuthLifecycleTest extends TestCase
         }
     }
 
-    public function test_platform_admin_can_change_language_from_the_management_header(): void
+    public function test_platform_management_header_is_persian_only(): void
     {
         $user = User::factory()->create();
         $user->givePermissionTo(Permission::firstOrCreate(['name' => 'access-super-admin-panel']));
 
-        $management = $this->actingAs($user)->get(route('management.dashboard'));
+        $this->actingAs($user)->get(route('management.dashboard'))
+            ->assertOk()
+            ->assertSee('<html lang="fa"', false)
+            ->assertDontSee('management-locale-fa-form', false)
+            ->assertDontSee('management-locale-en-form', false);
 
-        $management->assertOk()
-            ->assertSee('id="management-locale-fa-form"', false)
-            ->assertSee('id="management-locale-en-form"', false)
-            ->assertSee('action="'.route('locale').'"', false);
-
-        $this->post(route('locale'), ['locale' => 'en'])->assertRedirect(route('management.dashboard'))->assertSessionHas('locale', 'en');
-
-        $this->get(route('management.dashboard'))->assertOk()->assertSee('<html lang="en"', false);
+        $this->assertFalse(app('router')->has('locale'));
     }
 
     public function test_platform_admin_can_switch_between_management_and_current_workspace(): void

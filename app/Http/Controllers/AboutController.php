@@ -25,7 +25,6 @@ class AboutController extends Controller
         $options = [
             'app_env' => ['local' => __('local'), 'production' => __('production')],
             'app_debug' => ['true' => __('Enabled'), 'false' => __('Disabled')],
-            'app_locale' => ['fa' => __('Persian'), 'en' => __('English')],
             'app_registration' => ['true' => __('Enabled'), 'false' => __('Disabled')],
             'app_email_verification' => ['true' => __('Enabled'), 'false' => __('Disabled')],
             'app_activity_logger_enabled' => ['true' => __('Enabled'), 'false' => __('Disabled')],
@@ -55,7 +54,6 @@ class AboutController extends Controller
             'laravelVersion' => app()->version(),
             'dbDriver' => $dbDriver,
             'dbConnected' => $dbConnected,
-            'locale' => app()->getLocale(),
             'timezone' => config('app.timezone'),
             'serverOs' => PHP_OS,
             'gcSettings' => $gcSettings,
@@ -66,7 +64,6 @@ class AboutController extends Controller
     {
         $validated = $request->validate([
             'app_env' => ['nullable', Rule::in($this->globalConfigService::SETTINGS['app_env'])],
-            'app_locale' => ['nullable', Rule::in($this->globalConfigService::SETTINGS['app_locale'])],
             'app_debug' => ['nullable', Rule::in($this->globalConfigService::SETTINGS['app_debug'])],
             'app_registration' => ['nullable', Rule::in($this->globalConfigService::SETTINGS['app_registration'])],
             'app_email_verification' => ['nullable', Rule::in($this->globalConfigService::SETTINGS['app_email_verification'])],
@@ -85,7 +82,6 @@ class AboutController extends Controller
         return [
             'app_env' => __('about.environment'),
             'app_debug' => __('about.debug_mode'),
-            'app_locale' => __('about.locale'),
             'app_registration' => __('about.registration'),
             'app_email_verification' => __('about.email_verification'),
             'app_activity_logger_enabled' => __('about.activity_logger'),

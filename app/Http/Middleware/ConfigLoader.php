@@ -29,12 +29,6 @@ class ConfigLoader
             //
         }
 
-        $locale = $request->session()->get('locale');
-
-        if (in_array($locale, ['fa', 'en'], true)) {
-            app()->setLocale($locale);
-        }
-
         return $next($request);
     }
 
@@ -49,10 +43,6 @@ class ConfigLoader
         if (str_starts_with($config->key, 'app_')) {
             $value = in_array($config->key, ['app_debug', 'app_registration', 'app_email_verification'], true) ? str($config->value)->toBoolean() : $config->value;
             config([str_replace('app_', 'app.', $config->key) => $value]);
-
-            if ($config->key === 'app_locale') {
-                app()->setLocale($config->value);
-            }
         }
 
         if (! config('app.registration')) {

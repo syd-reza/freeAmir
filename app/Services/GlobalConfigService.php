@@ -9,7 +9,6 @@ class GlobalConfigService
 {
     public const SETTINGS = [
         'app_env' => ['local', 'production'],
-        'app_locale' => ['fa', 'en'],
         'app_debug' => ['true', 'false'],
         'app_registration' => ['true', 'false'],
         'app_email_verification' => ['true', 'false'],

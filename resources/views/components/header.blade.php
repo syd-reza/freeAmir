@@ -18,7 +18,7 @@
 </label>
 
 {{--
-    Account rail: dark mode, language, company switch and the user menu.
+    Account rail: dark mode, company switch and the user menu.
 
     It is docked to the physical start of the viewport (the left edge in both
     writing directions) as a slim vertical strip, and every panel opens towards
@@ -45,38 +45,6 @@
                     <path d="M21.64,13a1,1,0,0,0-1.05-.14,8.05,8.05,0,0,1-3.37.73A8.15,8.15,0,0,1,9.08,5.49a8.59,8.59,0,0,1,.25-2A1,1,0,0,0,8,2.36,10.14,10.14,0,1,0,22,14.05,1,1,0,0,0,21.64,13Zm-9.5,6.69A8.14,8.14,0,0,1,7.08,5.22v.27A10.15,10.15,0,0,0,17.22,15.63a9.79,9.79,0,0,0,2.1-.22A8.11,8.11,0,0,1,12.14,19.73Z" />
                 </svg>
             </label>
-        </li>
-
-        <li>
-            <details class="app-main-menu-dropdown relative">
-                <summary class="{{ $railButton }}" title="{{ __('Language') }}" aria-label="{{ __('Language') }}">
-                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
-                            d="M12 3v18m9-9H3m15.5-6.5a9 9 0 1 0 0 13M8 4.5a9 9 0 0 0 0 15" />
-                    </svg>
-                    <span class="sr-only">{{ app()->isLocale('fa') ? __('Farsi') : __('English') }}</span>
-                </summary>
-
-                <form id="locale-fa-form" method="POST" action="{{ route('locale') }}" class="hidden">
-                    @csrf
-                    <input type="hidden" name="locale" value="fa">
-                </form>
-                <form id="locale-en-form" method="POST" action="{{ route('locale') }}" class="hidden">
-                    @csrf
-                    <input type="hidden" name="locale" value="en">
-                </form>
-
-                <ul class="{{ $railPanel }}">
-                    <li>
-                        <button type="submit" form="locale-fa-form" lang="fa"
-                            @class(['whitespace-nowrap', 'font-semibold text-primary' => app()->isLocale('fa')])>{{ __('Farsi') }}</button>
-                    </li>
-                    <li>
-                        <button type="submit" form="locale-en-form" lang="en"
-                            @class(['whitespace-nowrap', 'font-semibold text-primary' => app()->isLocale('en')])>{{ __('English') }}</button>
-                    </li>
-                </ul>
-            </details>
         </li>
 
         <li>

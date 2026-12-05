@@ -23,7 +23,6 @@ class FiscalYearGuardCoverageTest extends TestCase
         'logout',
         'password.email',
         'password.update',
-        'locale',
         'register.email',
         'verification.send',
         'verification.otp',

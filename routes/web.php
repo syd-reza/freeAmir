@@ -6,7 +6,6 @@ use Illuminate\Support\Facades\Route;
 Route::get('/login', [Controllers\Auth\LoginController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [Controllers\Auth\LoginController::class, 'login'])->middleware('throttle:6,1');
 Route::post('/logout', [Controllers\Auth\LoginController::class, 'logout'])->name('logout');
-Route::post('/locale', [Controllers\Auth\LoginController::class, 'locale'])->name('locale');
 Route::post('/impersonation/leave', [Controllers\Management\UserController::class, 'leaveImpersonation'])->middleware('auth')->name('impersonation.leave');
 
 Route::get('/forgot-password', [Controllers\Auth\PasswordResetController::class, 'showForgotPasswordForm'])->name('password.request');

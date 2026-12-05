@@ -46,7 +46,8 @@ class AppServiceProvider extends ServiceProvider
         Paginator::defaultView('vendor.pagination.daisyui');
         Paginator::defaultSimpleView('vendor.pagination.daisyui-simple');
 
-        App::setLocale(config('app.locale', 'fa'));
+        // برنامه تک‌زبانه فارسی است؛ زبان رابط کاربری قابل تغییر نیست.
+        App::setLocale('fa');
 
         Gate::before(function ($user, $ability) {
             if ($user->hasRole('Super-Admin')) {

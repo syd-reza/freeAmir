@@ -58,7 +58,7 @@ class ConfigSeeder extends Seeder
             config(['amir.'.$config['key'] => $config['value']]);
         }
 
-        foreach (['app_env', 'app_locale', 'app_debug', 'app_registration', 'app_email_verification', 'app_activity_logger_enabled'] as $key) {
+        foreach (['app_env', 'app_debug', 'app_registration', 'app_email_verification', 'app_activity_logger_enabled'] as $key) {
             Config::withoutGlobalScope(FiscalYearScope::class)->updateOrCreate(
                 ['key' => $key, 'fiscal_year_id' => null],
                 ['value' => null, 'type' => 3, 'category' => 1, 'desc' => __($key)],
