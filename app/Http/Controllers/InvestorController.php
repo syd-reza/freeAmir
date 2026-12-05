@@ -19,7 +19,11 @@ class InvestorController extends Controller
 
     public function index(): View
     {
-        $investors = Investor::query()->withCount('capitalTransactions')->orderBy('name')->get();
+        $investors = Investor::query()
+            ->withCount('capitalTransactions')
+            ->withMax('capitalTransactions', 'date')
+            ->orderBy('name')
+            ->get();
 
         return view('investors.index', [
             'investors' => $investors,
