@@ -3996,5 +3996,15 @@
     "View investment details": "مشاهده جزئیات سرمایه‌گذاری",
     "Spent from this capital": "مصرف‌شده از این سرمایه",
     "Remaining capital of this investment": "سرمایه باقیمانده این سرمایه‌گذاری",
-    "Products purchased with this capital": "محصولات خریداری‌شده با این سرمایه"
+    "Products purchased with this capital": "محصولات خریداری‌شده با این سرمایه",
+    "Investor capital": "سرمایه سرمایه‌گذار",
+    "Purchase invoice": "فاکتور خرید",
+    "Purchase lot (optional)": "لات خرید (اختیاری)",
+    "Automatic (FIFO)": "خودکار (FIFO)",
+    "Purchase lots financed by this capital": "لات‌های خریدی که با این سرمایه تأمین شده‌اند",
+    "Every purchase invoice line is a lot; profit is its sale amount minus the amount paid on that purchase invoice.": "هر ردیف فاکتور خرید یک لات است؛ سود آن برابر است با مبلغ فروش منهای مبلغ پرداخت‌شده در همان فاکتور خرید.",
+    "No purchase invoice lots have been financed by this capital yet.": "هنوز لات فاکتور خریدی با این سرمایه تأمین نشده است.",
+    "Realised profit of sold purchase lots": "سود محقق‌شده لات‌های خرید فروش‌رفته",
+    "Select the investor who owns this capital deposit.": "سرمایه‌گذاری که این واریز سرمایه متعلق به اوست را انتخاب کنید.",
+    "The selected purchase lot does not belong to this product.": "لات خرید انتخاب‌شده به این محصول تعلق ندارد."
 }

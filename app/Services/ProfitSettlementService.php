@@ -2,10 +2,6 @@
 
 namespace App\Services;
 
-use App\Enums\InvoiceStatus;
-use App\Enums\InvoiceType;
-use App\Models\Invoice;
-use App\Models\Product;
 use App\Models\ProfitSettlement;
 use App\Models\User;
 use Carbon\Carbon;
@@ -58,42 +54,12 @@ class ProfitSettlementService
      */
     public function calculate(Carbon $start, Carbon $end): array
     {
-        $invoices = Invoice::query()
-            ->where('invoice_type', InvoiceType::SELL)
-            ->whereIn('status', InvoiceStatus::approvedOrSettled())
-            ->whereBetween('date', [$start->toDateString(), $end->toDateString()])
-            ->with('items')
-            ->get();
-
-        $revenue = 0.0;
-        $cost = 0.0;
-
-        foreach ($invoices as $invoice) {
-            foreach ($invoice->items as $item) {
-                $net = ((float) $item->quantity * (float) $item->unit_price) - (float) $item->discount;
-                $revenue += $net;
-
-                if ($item->itemable_type !== Product::class) {
-                    continue;
-                }
-
-                $unitCost = (float) ($item->unit_cost ?? 0);
-
-                if ($unitCost <= 0) {
-                    $unitCost = (float) ($item->cog_after ?? 0);
-                }
-
-                $cost += (float) $item->quantity * $unitCost;
-            }
-        }
-
-        $revenue = round($revenue, 2);
-        $cost = round($cost, 2);
+        $totals = app(SalesProfitService::class)->profitTotals($start, $end);
 
         return [
-            'sales_revenue' => $revenue,
-            'sales_cost' => $cost,
-            'gross_profit' => round($revenue - $cost, 2),
+            'sales_revenue' => $totals['sales_revenue'],
+            'sales_cost' => $totals['cost_of_goods'],
+            'gross_profit' => $totals['gross_profit'],
         ];
     }
 

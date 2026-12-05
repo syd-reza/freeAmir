@@ -20,6 +20,8 @@ class Invoice extends Model
         'date',
         'document_id',
         'customer_id',
+        'investor_id',
+        'investor_capital_transaction_id',
         'creator_id',
         'subtraction',
         'tax',
@@ -64,6 +66,16 @@ class Invoice extends Model
     public function customer()
     {
         return $this->belongsTo(Customer::class, 'customer_id');
+    }
+
+    public function investor()
+    {
+        return $this->belongsTo(Investor::class);
+    }
+
+    public function investorCapitalTransaction()
+    {
+        return $this->belongsTo(InvestorCapitalTransaction::class);
     }
 
     public function fiscalYear()

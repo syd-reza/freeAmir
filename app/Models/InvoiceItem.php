@@ -15,6 +15,7 @@ class InvoiceItem extends Model
         'itemable_id',
         'itemable_type',
         'invoice_id',
+        'purchase_invoice_item_id',
         'quantity',
         'unit_price',
         'unit_cost',
@@ -34,5 +35,13 @@ class InvoiceItem extends Model
     public function itemable()
     {
         return $this->morphTo();
+    }
+
+    /**
+     * The purchase-invoice line this sale line was explicitly matched to, if any.
+     */
+    public function purchaseInvoiceItem()
+    {
+        return $this->belongsTo(self::class, 'purchase_invoice_item_id');
     }
 }

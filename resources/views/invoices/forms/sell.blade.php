@@ -173,6 +173,17 @@
                         <x-input name="" x-bind:name="'transactions[' + index + '][product_id]'" x-bind:value="transaction.product_id || ''" hidden />
                         <x-input name="" x-bind:name="'transactions[' + index + '][service_id]'" x-bind:value="transaction.service_id || ''" hidden />
                         <x-input name="" x-bind:name="'transactions[' + index + '][item_id]'" x-bind:value="transaction.item_id || ''" hidden />
+
+                        <div class="mt-1" x-show="transaction.product_id" x-cloak>
+                            <select x-model="transaction.purchase_invoice_item_id"
+                                x-bind:name="'transactions[' + index + '][purchase_invoice_item_id]'"
+                                class="select select-xs select-bordered w-full" title="{{ __('Purchase lot (optional)') }}">
+                                <option value="">{{ __('Automatic (FIFO)') }}</option>
+                                <template x-for="lot in lots.filter(l => String(l.product_id) === String(transaction.product_id))" :key="lot.id">
+                                    <option :value="lot.id" x-text="lotLabel(lot)"></option>
+                                </template>
+                            </select>
+                        </div>
                     </div>
                     <div class="flex-1 w-[200px]">
                         <x-text-input x-bind:value="transaction.desc" placeholder="{{ __('description') }}"
@@ -302,6 +313,7 @@
                 transactions: {!! json_encode($transactions, JSON_UNESCAPED_UNICODE) !!},
                 products: {!! json_encode($products, JSON_UNESCAPED_UNICODE) !!},
                 services: {!! json_encode($services, JSON_UNESCAPED_UNICODE) !!},
+                lots: {!! json_encode($purchaseLots ?? [], JSON_UNESCAPED_UNICODE) !!},
                 isEditing: {{ $invoice->exists ? 'true' : 'false' }},
                 addTransaction() {
                     const newId = this.transactions.length ? this.transactions[this.transactions
@@ -317,8 +329,12 @@
                         unit: null,
                         total: 0,
                         vat: null,
-                        desc: ''
+                        desc: '',
+                        purchase_invoice_item_id: null
                     });
+                },
+                lotLabel(lot) {
+                    return `#${lot.purchase_invoice_number} - ${lot.date} - ${lot.remaining} × ${lot.unit_cost}`;
                 },
                 getProductPrice(productId) {
                     const product = this.products.find(p => p.id == productId);
@@ -383,6 +399,7 @@
                     transaction.item_id = `${type}-${id}`;
                     transaction.inventory_subject_id = isProduct ? this.getProductInventorySubjectId(
                         id) : null;
+                    transaction.purchase_invoice_item_id = null;
 
                     const isEditable = !this.isEditing || transaction.unit == null || transaction.vat ==
                         null;

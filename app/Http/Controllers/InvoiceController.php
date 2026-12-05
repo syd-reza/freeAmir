@@ -13,6 +13,8 @@ use App\Models\Chequebook;
 use App\Models\Customer;
 use App\Models\CustomerGroup;
 use App\Models\Document;
+use App\Models\Investor;
+use App\Models\InvestorCapitalTransaction;
 use App\Models\Invoice;
 use App\Models\Product;
 use App\Models\ProductGroup;
@@ -30,6 +32,7 @@ use App\Services\InvoiceService;
 use App\Services\MoadianService;
 use App\Services\PaymentService;
 use App\Services\ReportExportService;
+use App\Services\SalesProfitService;
 use Closure;
 use DB;
 use Illuminate\Contracts\View\Factory;
@@ -257,6 +260,9 @@ class InvoiceController extends Controller
 
         $invoice_type = in_array($request->invoice_type, ['buy', 'sell', 'return_buy', 'return_sell', 'beginning_inventory']) ? $request->invoice_type : 'sell';
         $isReturnInvoice = in_array($invoice_type, ['return_buy', 'return_sell'], true);
+        $purchaseLots = $invoice_type === 'sell'
+            ? app(SalesProfitService::class)->availableLots(now())
+            : collect();
         $prefilledReturnedInvoiceId = null;
         $lockReturnedInvoiceSelection = false;
 
@@ -275,7 +281,21 @@ class InvoiceController extends Controller
 
         $warehouses = Warehouse::get();
 
-        return view('invoices.create', compact('returnInvoices', 'products', 'services', 'customers', 'warehouses', 'transactions', 'total', 'previousInvoiceNumber', 'previousDocumentNumber', 'invoice_type', 'isServiceBuy', 'isReturnServiceBuy', 'isReturnInvoice', 'isBeginningInventory', 'prefilledReturnedInvoiceId', 'lockReturnedInvoiceSelection'));
+        $investors = collect();
+        $capitalTransactions = collect();
+
+        if ($invoice_type === 'buy') {
+            $investors = Investor::query()->orderBy('name')->get();
+            $capitalTransactions = InvestorCapitalTransaction::query()
+                ->where('type', 'deposit')
+                ->whereHas('investor')
+                ->with('investor:id,name')
+                ->orderByDesc('date')
+                ->orderByDesc('id')
+                ->get();
+        }
+
+        return view('invoices.create', compact('returnInvoices', 'products', 'services', 'customers', 'warehouses', 'transactions', 'total', 'previousInvoiceNumber', 'previousDocumentNumber', 'invoice_type', 'isServiceBuy', 'isReturnServiceBuy', 'isReturnInvoice', 'isBeginningInventory', 'prefilledReturnedInvoiceId', 'lockReturnedInvoiceSelection', 'investors', 'capitalTransactions', 'purchaseLots'));
     }
 
     /**
@@ -469,6 +489,20 @@ class InvoiceController extends Controller
             ->orderBy('name')->get();
         $warehouses = Warehouse::get();
 
+        $investors = collect();
+        $capitalTransactions = collect();
+
+        if ($invoice->invoice_type === InvoiceType::BUY) {
+            $investors = Investor::query()->orderBy('name')->get();
+            $capitalTransactions = InvestorCapitalTransaction::query()
+                ->where('type', 'deposit')
+                ->whereHas('investor')
+                ->with('investor:id,name')
+                ->orderByDesc('date')
+                ->orderByDesc('id')
+                ->get();
+        }
+
         // Prepare transactions from invoice items
         $transactions = InvoiceService::prepareTransactions($invoice, 'edit');
 
@@ -480,6 +514,10 @@ class InvoiceController extends Controller
 
         $isServiceBuy = $invoice->invoice_type === InvoiceType::BUY && $invoice->items->where('itemable_type', Product::class)->isEmpty();
         $isReturnServiceBuy = $invoice->invoice_type === InvoiceType::RETURN_BUY && $invoice->items->where('itemable_type', Product::class)->isEmpty();
+
+        $purchaseLots = $invoice->invoice_type === InvoiceType::SELL
+            ? app(SalesProfitService::class)->availableLots($invoice->date, $invoice->id)
+            : collect();
 
         return view('invoices.edit', compact(
             'invoice',
@@ -495,7 +533,10 @@ class InvoiceController extends Controller
             'isReturnServiceBuy',
             'isReturnInvoice',
             'isBeginningInventory',
-            'warehouses'
+            'warehouses',
+            'investors',
+            'capitalTransactions',
+            'purchaseLots'
         ));
     }
 

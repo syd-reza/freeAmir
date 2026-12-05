@@ -23,18 +23,19 @@ class InvoiceDashboardService
         $to = Carbon::parse($filters['end_date'])->endOfDay();
 
         $items = $this->itemsBetween($from, $to);
+        $costByItem = app(SalesProfitService::class)->costByItem($from, $to);
 
         return [
             'filters' => $filters,
             'fiscalYearStart' => $fiscalStart,
             'fiscalYearEnd' => $fiscalEnd,
             'periodLabel' => $this->periodLabel($from, $to),
-            'summary' => $this->summary($items),
+            'summary' => $this->summary($items, $costByItem),
             'productTrend' => $this->trend($items, Product::class, $from, $to),
             'serviceTrend' => $this->trend($items, Service::class, $from, $to),
             'productSalesBreakdown' => $this->salesBreakdown($items, Product::class),
             'serviceSalesBreakdown' => $this->salesBreakdown($items, Service::class),
-            'topSales' => $this->topSales($items),
+            'topSales' => $this->topSales($items, $costByItem),
             'invoiceTrend' => $this->invoiceTrend($from, $to),
             'latestSales' => $this->latestInvoices($from, $to, InvoiceType::SELL),
             'latestPurchases' => $this->latestInvoices($from, $to, InvoiceType::BUY),
@@ -163,7 +164,7 @@ class InvoiceDashboardService
             ->get();
     }
 
-    private function summary(Collection $items): array
+    private function summary(Collection $items, array $costByItem = []): array
     {
         $byInvoice = $items->groupBy('invoice_id');
         $netSales = $this->netInvoicesByType($byInvoice, InvoiceType::SELL, [InvoiceType::RETURN_SELL, InvoiceType::VOID]);
@@ -183,11 +184,11 @@ class InvoiceDashboardService
             'average_purchase' => round((float) $purchases->avg(fn (Collection $group) => (float) $group->first()->invoice->amount), 2),
             'sales_returns' => round($salesReturns, 2),
             'purchase_returns' => round($purchaseReturns, 2),
-            ...$this->productProfitSummary($items),
+            ...$this->productProfitSummary($items, $costByItem),
         ];
     }
 
-    private function productProfitSummary(Collection $items): array
+    private function productProfitSummary(Collection $items, array $costByItem = []): array
     {
         $totals = $items
             ->where('itemable_type', Product::class)
@@ -196,10 +197,12 @@ class InvoiceDashboardService
                 InvoiceType::RETURN_SELL,
                 InvoiceType::VOID,
             ], true))
-            ->reduce(function (array $totals, InvoiceItem $item) {
+            ->reduce(function (array $totals, InvoiceItem $item) use ($costByItem) {
                 $sign = $item->invoice->invoice_type === InvoiceType::SELL ? 1 : -1;
                 $revenue = $this->itemRevenue($item) * $sign;
-                $cost = (float) $item->cog_after * (float) $item->quantity * $sign;
+                $cost = array_key_exists($item->id, $costByItem)
+                    ? (float) $costByItem[$item->id]
+                    : (float) $item->cog_after * (float) $item->quantity * $sign;
 
                 $totals['revenue'] += $revenue;
                 $totals['cogs'] += $cost;
@@ -312,7 +315,7 @@ class InvoiceDashboardService
         });
     }
 
-    private function topSales(Collection $items): Collection
+    private function topSales(Collection $items, array $costByItem = []): Collection
     {
         return $items
             ->filter(fn (InvoiceItem $item) => in_array($item->invoice->invoice_type, [
@@ -321,13 +324,13 @@ class InvoiceDashboardService
                 InvoiceType::VOID,
             ], true))
             ->groupBy(fn (InvoiceItem $item) => $item->itemable_type.'-'.$item->itemable_id)
-            ->map(function (Collection $group) {
+            ->map(function (Collection $group) use ($costByItem) {
                 $first = $group->first();
                 $revenue = $this->netItemRevenue($group);
                 $profitMargin = null;
 
                 if ($first->itemable_type === Product::class) {
-                    $cost = $this->netItemCost($group);
+                    $cost = $this->netItemCost($group, $costByItem);
                     $profitMargin = $revenue != 0.0 ? round((($revenue - $cost) / $revenue) * 100, 2) : 0.0;
                 }
 
@@ -360,9 +363,13 @@ class InvoiceDashboardService
         });
     }
 
-    private function netItemCost(Collection $items): float
+    private function netItemCost(Collection $items, array $costByItem = []): float
     {
-        return (float) $items->sum(function (InvoiceItem $item) {
+        return (float) $items->sum(function (InvoiceItem $item) use ($costByItem) {
+            if (array_key_exists($item->id, $costByItem)) {
+                return (float) $costByItem[$item->id];
+            }
+
             $sign = $item->invoice->invoice_type === InvoiceType::SELL ? 1 : -1;
 
             return (float) $item->cog_after * (float) $item->quantity * $sign;

@@ -567,7 +567,7 @@ class InvoiceService
                 'quantity_at' => $quantityAt,                                                                    // stock level before this invoice was applied
                 'unit_price' => $unitPrice,
                 'unit_cost' => $product
-                    ? (float) ((float) $product->purchase_price > 0 ? $product->purchase_price : $product->average_cost)
+                    ? (float) $product->average_cost
                     : 0,
                 'discount' => $itemDiscount,
                 'vat' => $itemVat,
@@ -575,6 +575,9 @@ class InvoiceService
                 'amount' => $itemAmount,
                 'itemable_type' => $itemableType,
                 'itemable_id' => $itemableId,
+                'purchase_invoice_item_id' => $invoice->invoice_type === InvoiceType::SELL
+                    ? ($item['purchase_invoice_item_id'] ?? null)
+                    : null,
             ];
 
             if (in_array($invoice->invoice_type, [InvoiceType::RETURN_SELL, InvoiceType::RETURN_BUY, InvoiceType::VOID]) && $invoice->returned_invoice_id) {
@@ -1410,11 +1413,19 @@ class InvoiceService
      */
     public static function extractInvoiceData(array $validated): array
     {
+        $invoiceType = InvoiceType::fromName($validated['invoice_type']);
+
+        // Only a purchase invoice is financed by investor capital; never let another
+        // invoice type carry investor attribution through a hand-crafted request.
+        $isBuy = $invoiceType === InvoiceType::BUY;
+
         return [
             'title' => $validated['title'],
             'date' => $validated['date'],
-            'invoice_type' => InvoiceType::fromName($validated['invoice_type']),
+            'invoice_type' => $invoiceType,
             'customer_id' => $validated['customer_id'] ?? null,
+            'investor_id' => $isBuy ? ($validated['investor_id'] ?? null) : null,
+            'investor_capital_transaction_id' => $isBuy ? ($validated['investor_capital_transaction_id'] ?? null) : null,
             'warehouse_id' => $validated['warehouse_id'],
             'returned_invoice_id' => $validated['returned_invoice_id'] ?? null,
             'document_number' => $validated['document_number'] ?? null,
@@ -1442,6 +1453,7 @@ class InvoiceService
             'unit' => $t['unit'] ?? 0,
             'total' => $t['total'] ?? 0,
             'warehouse_id' => null,
+            'purchase_invoice_item_id' => $t['purchase_invoice_item_id'] ?? null,
         ])->toArray();
     }
 
@@ -1507,6 +1519,7 @@ class InvoiceService
                 'subject' => $item->itemable->name ?? null,
                 'product_id' => $isProduct ? $item->itemable->id : null,
                 'service_id' => $isProduct ? null : $item->itemable->id,
+                'purchase_invoice_item_id' => $item->purchase_invoice_item_id,
             ];
         });
     }

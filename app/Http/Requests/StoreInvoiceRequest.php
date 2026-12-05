@@ -2,8 +2,11 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\InvoiceStatus;
 use App\Enums\InvoiceType;
+use App\Models\InvestorCapitalTransaction;
 use App\Models\Invoice;
+use App\Models\InvoiceItem;
 use App\Models\Product;
 use App\Models\Service;
 use App\Models\WarehouseProductStock;
@@ -40,6 +43,10 @@ class StoreInvoiceRequest extends FormRequest
             'invoice_number' => convertToInt($this->input('invoice_number')),
             'subtractions' => convertToFloat($this->input('subtraction', 0)),
             'customer_id' => $isBeginningInventory ? null : convertToInt($this->input('customer_id')),
+            'investor_id' => $this->filled('investor_id') ? convertToInt($this->input('investor_id')) : null,
+            'investor_capital_transaction_id' => $this->filled('investor_capital_transaction_id')
+                ? convertToInt($this->input('investor_capital_transaction_id'))
+                : null,
             'warehouse_id' => convertToInt($this->input('warehouse_id')),
             'include_last_years_invoices' => $this->boolean('include_last_years_invoices'),
         ]);
@@ -76,6 +83,7 @@ class StoreInvoiceRequest extends FormRequest
                         'discount' => convertToFloat($t['discount'] ?? $t['off'] ?? 0),
                         'unit' => isset($t['unit']) ? convertToFloat($t['unit']) : null,
                         'total' => isset($t['total']) ? convertToFloat($t['total']) : null,
+                        'purchase_invoice_item_id' => ! empty($t['purchase_invoice_item_id']) ? convertToInt($t['purchase_invoice_item_id']) : null,
                     ];
                 });
 
@@ -100,6 +108,29 @@ class StoreInvoiceRequest extends FormRequest
             $invoice = $this->route('invoice');
             $isApproved = $this->has('approve');
 
+            if ($this->filled('investor_capital_transaction_id') && ! $this->filled('investor_id')) {
+                $validator->errors()->add(
+                    'investor_id',
+                    __('Select the investor who owns this capital deposit.')
+                );
+            }
+
+            if ($this->filled('investor_id') && $this->filled('investor_capital_transaction_id')) {
+                $belongs = InvestorCapitalTransaction::query()
+                    ->whereKey($this->input('investor_capital_transaction_id'))
+                    ->where('investor_id', $this->input('investor_id'))
+                    ->exists();
+
+                if (! $belongs) {
+                    $validator->errors()->add(
+                        'investor_capital_transaction_id',
+                        __('The selected capital deposit does not belong to this investor.')
+                    );
+                }
+            }
+
+            $pinnedLots = $this->validPinnedLots($transactions);
+
             foreach ($transactions as $index => $transaction) {
                 $quantity = (float) ($transaction['quantity'] ?? 0);
                 $unitPrice = (float) ($transaction['unit'] ?? 0);
@@ -118,6 +149,19 @@ class StoreInvoiceRequest extends FormRequest
                         "transactions.{$index}.discount",
                         __('The discount may not be greater than the calculated line amount.')
                     );
+                }
+
+                $pinnedId = $transaction['purchase_invoice_item_id'] ?? null;
+
+                if ($pinnedId !== null) {
+                    $productId = $transaction['item_type'] === 'product' ? (int) $transaction['item_id'] : null;
+
+                    if ($productId === null || (int) ($pinnedLots[$pinnedId] ?? 0) !== $productId) {
+                        $validator->errors()->add(
+                            "transactions.{$index}.purchase_invoice_item_id",
+                            __('The selected purchase lot does not belong to this product.')
+                        );
+                    }
                 }
             }
 
@@ -327,6 +371,12 @@ class StoreInvoiceRequest extends FormRequest
 
             'invoice_type' => ['required', Rule::in($isEditing ? [$invoiceType] : InvoiceType::valueNames())],
             'customer_id' => Rule::when(! $isBeginningInventory, ['required', 'exists:customers,id', 'integer'], ['nullable']),
+            'investor_id' => [
+                'nullable',
+                'integer',
+                Rule::exists('investors', 'id')->where('fiscal_year_id', getActiveFiscalYear()),
+            ],
+            'investor_capital_transaction_id' => 'nullable|integer|exists:investor_capital_transactions,id',
             'invoice_id' => Rule::when($invoice !== null, ['required', 'integer', 'exists:invoices,id']),
             'include_last_years_invoices' => 'nullable|boolean',
             'returned_invoice_id' => 'nullable|integer|exists:invoices,id',
@@ -388,9 +438,43 @@ class StoreInvoiceRequest extends FormRequest
             'transactions.*.discount' => $isBeginningInventory ? 'nullable|numeric|in:0' : 'required|numeric|min:0|max:'.self::DECIMAL_18_2_MAX,
             'transactions.*.unit' => 'required|numeric|min:0|max:'.self::DECIMAL_18_2_MAX,
             'transactions.*.total' => 'required|numeric|min:0|max:'.self::DECIMAL_18_2_MAX,
+            'transactions.*.purchase_invoice_item_id' => 'nullable|integer|exists:invoice_items,id',
         ];
 
         return $rules;
+    }
+
+    /**
+     * Map pinned purchase-invoice item ids to their product id.
+     *
+     * Only product lines of approved purchase invoices can be used as a lot, so a
+     * sale cannot point at an unrelated or still-pending invoice line.
+     *
+     * @param  array<int, array<string, mixed>>  $transactions
+     * @return array<int, int>
+     */
+    private function validPinnedLots(array $transactions): array
+    {
+        $pinnedIds = collect($transactions)
+            ->pluck('purchase_invoice_item_id')
+            ->filter()
+            ->map(fn ($id) => (int) $id)
+            ->unique()
+            ->values();
+
+        if ($pinnedIds->isEmpty()) {
+            return [];
+        }
+
+        return InvoiceItem::query()
+            ->whereIn('id', $pinnedIds)
+            ->where('itemable_type', Product::class)
+            ->whereHas('invoice', fn ($query) => $query
+                ->where('invoice_type', InvoiceType::BUY)
+                ->whereIn('status', InvoiceStatus::approvedOrSettled()))
+            ->pluck('itemable_id', 'id')
+            ->map(fn ($productId) => (int) $productId)
+            ->all();
     }
 
     private function effectiveInvoiceType(): ?string

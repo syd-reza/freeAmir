@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Enums\InvoiceType;
 use App\Models\Customer;
+use App\Models\FiscalYear;
 use App\Models\Invoice;
 use App\Models\Subject;
 use App\Models\Transaction;
@@ -150,7 +151,9 @@ class CostIncomeService
 
         $netSales = $sell - $returnSell;
         $netPurchases = $buy - $returnBuy;
-        $tradingMargin = $netSales - $netPurchases;
+        [$fiscalStart, $fiscalEnd] = FiscalYear::findOrFail(getActiveFiscalYear())->range();
+        $realised = app(SalesProfitService::class)->profitTotals($fiscalStart, $fiscalEnd);
+        $tradingMargin = (int) round($realised['gross_profit']);
         $tradingMarginPercent = $netSales > 0 ? (int) round($tradingMargin / $netSales * 100) : 0;
 
         return compact('netSales', 'netPurchases', 'tradingMargin', 'tradingMarginPercent', 'sellCount', 'buyCount');

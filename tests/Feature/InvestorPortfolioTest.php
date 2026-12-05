@@ -8,13 +8,13 @@ use App\Models\Customer;
 use App\Models\CustomerGroup;
 use App\Models\FiscalYear;
 use App\Models\Investor;
-use App\Models\InvestorPurchase;
 use App\Models\Invoice;
 use App\Models\InvoiceItem;
 use App\Models\Product;
 use App\Models\ProductGroup;
 use App\Models\User;
 use App\Services\InvestorPortfolioService;
+use App\Services\SalesProfitService;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
@@ -143,24 +143,25 @@ class InvestorPortfolioTest extends TestCase
         $this->purchase($this->firstInvestor, 5, 100, '2026-04-01', $deposit->id);
         $this->sell(2, 150, '2026-04-10');
 
-        $response = $this->actingAs($user)->get(route('investors.capital', [
-            'investor' => $this->firstInvestor,
-            'transaction' => $deposit,
-            'start_date' => '1405/01/01',
-            'end_date' => '1405/12/29',
-        ]));
-
-        $response->assertOk();
-        $response->assertSee(__('Products purchased with this capital'));
-        $response->assertSee(__('Profit in period'));
-        $response->assertSee($this->product->name);
-
-        $investment = (new InvestorPortfolioService)->investmentSummary(
+        $investment = (app(InvestorPortfolioService::class))->investmentSummary(
             $this->firstInvestor,
             $deposit,
             Carbon::parse('2026-04-01'),
             Carbon::parse('2026-04-30')
         );
+
+        $response = $this->actingAs($user)->get(route('investors.capital', [
+            'investor' => $this->firstInvestor,
+            'transaction' => $deposit,
+            // The test locale is English, so the filters are read as Gregorian dates.
+            'start_date' => '2026/04/01',
+            'end_date' => '2026/04/30',
+        ]));
+
+        $response->assertOk();
+        $response->assertSee(__('Purchase lots financed by this capital'));
+        $response->assertSee(__('Profit in period'));
+        $response->assertSee($this->product->name);
 
         $this->assertEqualsWithDelta(100.0, $investment['totals']['profit_in_period'], 0.01);
         $this->assertEqualsWithDelta(500.0, $investment['totals']['purchased_cost'], 0.01);
@@ -193,6 +194,105 @@ class InvestorPortfolioTest extends TestCase
         $this->assertEqualsWithDelta(0.0, $summary['totals']['profit_in_period'], 0.01);
     }
 
+    public function test_a_sale_can_be_pinned_to_a_specific_purchase_lot_instead_of_fifo(): void
+    {
+        $first = $this->purchase($this->firstInvestor, 50, 100, '2026-04-01');
+        $second = $this->purchase($this->secondInvestor, 20, 120, '2026-04-05');
+
+        $pinnedItemId = (int) $second->items()->first()->id;
+
+        // FIFO would consume the first investor's lot; the manual pin must override it.
+        $this->sell(10, 200, '2026-04-10', $pinnedItemId);
+
+        $secondSummary = $this->summary($this->secondInvestor, '2026-04-01', '2026-04-30');
+        $firstSummary = $this->summary($this->firstInvestor, '2026-04-01', '2026-04-30');
+
+        $this->assertSame(10.0, $secondSummary['totals']['sold_quantity']);
+        $this->assertEqualsWithDelta(800.0, $secondSummary['totals']['profit_in_period'], 0.01);
+        $this->assertSame(0.0, $firstSummary['totals']['sold_quantity']);
+        $this->assertSame(0.0, $firstSummary['totals']['profit_in_period']);
+    }
+
+    public function test_editing_a_sale_can_still_see_the_lot_it_already_consumed(): void
+    {
+        $purchase = $this->purchase($this->firstInvestor, 5, 100, '2026-04-01');
+        $purchaseItemId = (int) $purchase->items()->first()->id;
+
+        $sale = $this->sell(5, 150, '2026-04-10', $purchaseItemId);
+        $asOf = Carbon::parse('2026-04-10');
+
+        $service = app(SalesProfitService::class);
+
+        $this->assertFalse(
+            $service->availableLots($asOf)->contains(fn (array $lot) => (int) $lot['id'] === $purchaseItemId)
+        );
+
+        // While editing the sale, its own allocation is ignored so the pinned lot stays selectable.
+        $this->assertTrue(
+            $service->availableLots($asOf, $sale->id)->contains(fn (array $lot) => (int) $lot['id'] === $purchaseItemId)
+        );
+    }
+
+    public function test_realised_profit_is_grouped_by_the_purchase_invoice_that_funded_the_lot(): void
+    {
+        $first = $this->purchase($this->firstInvestor, 50, 100, '2026-04-01');
+        $second = $this->purchase($this->secondInvestor, 20, 120, '2026-04-05');
+
+        $this->sell(60, 200, '2026-04-10');
+
+        $profit = app(SalesProfitService::class)->profitByPurchaseInvoice(
+            Carbon::parse('2026-04-01')->startOfDay(),
+            Carbon::parse('2026-04-30')->endOfDay()
+        )->keyBy('purchase_invoice_id');
+
+        $this->assertCount(2, $profit);
+
+        $firstProfit = $profit->get($first->id);
+        $this->assertSame(50.0, $firstProfit['quantity']);
+        $this->assertEqualsWithDelta(5000.0, $firstProfit['profit'], 0.01);
+        $this->assertSame($this->firstInvestor->id, $firstProfit['investor_id']);
+
+        $secondProfit = $profit->get($second->id);
+        $this->assertSame(10.0, $secondProfit['quantity']);
+        $this->assertEqualsWithDelta(800.0, $secondProfit['profit'], 0.01);
+        $this->assertSame($this->secondInvestor->id, $secondProfit['investor_id']);
+    }
+
+    public function test_profit_falls_back_to_the_sale_cost_snapshot_when_no_purchase_lot_exists(): void
+    {
+        $invoice = Invoice::create([
+            'number' => ++$this->nextInvoiceNumber,
+            'date' => '2026-04-10',
+            'invoice_type' => InvoiceType::SELL,
+            'status' => InvoiceStatus::APPROVED,
+            'customer_id' => $this->customer->id,
+            'subtraction' => 0,
+            'vat' => 0,
+            'amount' => 300,
+        ]);
+
+        InvoiceItem::create([
+            'invoice_id' => $invoice->id,
+            'itemable_id' => $this->product->id,
+            'itemable_type' => Product::class,
+            'quantity' => 2,
+            'unit_price' => 150,
+            'discount' => 0,
+            'vat' => 0,
+            'amount' => 300,
+            'cog_after' => 100,
+        ]);
+
+        $totals = app(SalesProfitService::class)->profitTotals(
+            Carbon::parse('2026-04-01')->startOfDay(),
+            Carbon::parse('2026-04-30')->endOfDay()
+        );
+
+        $this->assertEqualsWithDelta(300.0, $totals['sales_revenue'], 0.01);
+        $this->assertEqualsWithDelta(200.0, $totals['cost_of_goods'], 0.01);
+        $this->assertEqualsWithDelta(100.0, $totals['gross_profit'], 0.01);
+    }
+
     private function deposit(Investor $investor, float $amount, string $date)
     {
         return $investor->capitalTransactions()->create([
@@ -202,18 +302,37 @@ class InvestorPortfolioTest extends TestCase
         ]);
     }
 
-    private function purchase(Investor $investor, float $quantity, float $unitPrice, string $date, ?int $capitalId = null): InvestorPurchase
+    private function purchase(Investor $investor, float $quantity, float $unitPrice, string $date, ?int $capitalId = null): Invoice
     {
-        return $investor->purchases()->create([
+        $invoice = Invoice::create([
+            'number' => ++$this->nextInvoiceNumber,
+            'date' => $date,
+            'invoice_type' => InvoiceType::BUY,
+            'status' => InvoiceStatus::APPROVED,
+            'customer_id' => $this->customer->id,
+            'investor_id' => $investor->id,
             'investor_capital_transaction_id' => $capitalId,
-            'product_id' => $this->product->id,
+            'subtraction' => 0,
+            'vat' => 0,
+            'amount' => $quantity * $unitPrice,
+        ]);
+
+        InvoiceItem::create([
+            'invoice_id' => $invoice->id,
+            'itemable_id' => $this->product->id,
+            'itemable_type' => Product::class,
             'quantity' => $quantity,
             'unit_price' => $unitPrice,
-            'date' => $date,
+            'discount' => 0,
+            'vat' => 0,
+            'amount' => $quantity * $unitPrice,
+            'cog_after' => $unitPrice,
         ]);
+
+        return $invoice;
     }
 
-    private function sell(float $quantity, float $unitPrice, string $date): Invoice
+    private function sell(float $quantity, float $unitPrice, string $date, ?int $purchaseInvoiceItemId = null): Invoice
     {
         $invoice = Invoice::create([
             'number' => ++$this->nextInvoiceNumber,
@@ -235,6 +354,7 @@ class InvestorPortfolioTest extends TestCase
             'discount' => 0,
             'vat' => 0,
             'amount' => $quantity * $unitPrice,
+            'purchase_invoice_item_id' => $purchaseInvoiceItemId,
         ]);
 
         return $invoice;
@@ -242,7 +362,7 @@ class InvestorPortfolioTest extends TestCase
 
     private function summary(Investor $investor, string $start, string $end): array
     {
-        return (new InvestorPortfolioService)->summary(
+        return app(InvestorPortfolioService::class)->summary(
             $investor,
             Carbon::parse($start)->startOfDay(),
             Carbon::parse($end)->startOfDay()

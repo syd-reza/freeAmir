@@ -16,6 +16,7 @@ use App\Models\Product;
 use App\Models\Service;
 use App\Models\Subject;
 use App\Models\Transaction;
+use Carbon\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -590,6 +591,10 @@ class MonthlyBudgetService
             ->whereIn('status', InvoiceStatus::approvedOrSettled())
             ->whereIn('invoice_type', [InvoiceType::SELL, InvoiceType::RETURN_SELL, InvoiceType::BUY, InvoiceType::RETURN_BUY, InvoiceType::VOID])
             ->get();
+        $costByItem = app(SalesProfitService::class)->costByItem(
+            Carbon::parse($startDate)->startOfDay(),
+            Carbon::parse($endDate)->endOfDay()
+        );
         $totals = ['sales' => 0.0, 'purchases' => 0.0, 'cogs' => 0.0];
         $products = [];
 
@@ -612,13 +617,16 @@ class MonthlyBudgetService
                     continue;
                 }
                 $itemSales = ((float) $item->unit_price * (float) $item->quantity) - (float) $item->discount;
-                $itemCogs = (float) $item->cog_after * (float) $item->quantity;
+                $costFromLots = array_key_exists($item->id, $costByItem);
+                $itemCogs = $costFromLots
+                    ? (float) $costByItem[$item->id]
+                    : (float) $item->cog_after * (float) $item->quantity;
                 $salesSign = $reversedType?->isSell() ? $direction : 0;
                 $purchaseSign = $reversedType?->isBuy() ? $direction : 0;
                 $cogsSign = $salesSign;
                 $totals['sales'] += $itemSales * $salesSign;
                 $totals['purchases'] += $itemSales * $purchaseSign;
-                $totals['cogs'] += $itemCogs * $cogsSign;
+                $totals['cogs'] += $costFromLots ? $itemCogs : $itemCogs * $cogsSign;
 
                 if ($salesSign !== 0) {
                     $productId = (int) $product->id;
@@ -632,8 +640,8 @@ class MonthlyBudgetService
                         'missingCost' => false,
                     ];
                     $products[$productId]['sales'] += $itemSales * $salesSign;
-                    $products[$productId]['cogs'] += $itemCogs * $cogsSign;
-                    $products[$productId]['missingCost'] = $products[$productId]['missingCost'] || $item->cog_after <= 0;
+                    $products[$productId]['cogs'] += $costFromLots ? $itemCogs : $itemCogs * $cogsSign;
+                    $products[$productId]['missingCost'] = $products[$productId]['missingCost'] || (! $costFromLots && $item->cog_after <= 0);
                 }
             }
         }

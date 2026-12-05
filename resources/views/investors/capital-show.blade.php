@@ -84,40 +84,15 @@
     </div>
 
     <div class="card mx-1 mt-4 border border-base-200 bg-base-100 shadow-sm">
-        <div class="card-body">
-            <h2 class="card-title text-base">{{ __('Register product purchase') }}</h2>
-            <form action="{{ route('investors-capital.purchase', $investor) }}" method="POST" class="grid grid-cols-1 gap-4 md:grid-cols-5">
-                @csrf
-                <input type="hidden" name="investor_capital_transaction_id" value="{{ $capital->id }}">
-                <label class="fieldset md:col-span-2">
-                    <span class="label">{{ __('Product') }}</span>
-                    <select name="product_id" class="select select-bordered w-full" required>
-                        <option value="">{{ __('Select product') }}</option>
-                        @foreach ($products as $product)
-                            <option value="{{ $product->id }}" @selected((string) old('product_id') === (string) $product->id)>
-                                {{ $product->name }}@if ($product->code) ({{ $product->code }})@endif
-                            </option>
-                        @endforeach
-                    </select>
-                </label>
-                <x-input name="quantity" title="{{ __('Quantity') }}" :value="old('quantity')" placeholder="0" />
-                <x-input name="unit_price" title="{{ __('Purchase unit price') }}" :value="old('unit_price')" placeholder="0" />
-                <x-input name="date" title="{{ __('Date (Jalali)') }}" :value="old('date', convertToJalali(now()))" placeholder="1405/08/25" />
-                <div class="md:col-span-5">
-                    <button type="submit" class="btn btn-primary btn-sm">{{ __('Save') }}</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <div class="card mx-1 mt-4 border border-base-200 bg-base-100 shadow-sm">
         <div class="card-body p-0">
-            <h2 class="px-4 pt-4 text-base font-bold">{{ __('Products purchased with this capital') }}</h2>
+            <h2 class="px-4 pt-4 text-base font-bold">{{ __('Purchase lots financed by this capital') }}</h2>
+            <p class="px-4 text-xs text-base-content/50">{{ __('Every purchase invoice line is a lot; profit is its sale amount minus the amount paid on that purchase invoice.') }}</p>
             <div class="overflow-auto">
                 <table class="table w-full">
                     <thead>
                         <tr>
                             <th class="px-4 py-3">{{ __('Date') }}</th>
+                            <th class="px-4 py-3">{{ __('Purchase invoice') }}</th>
                             <th class="px-4 py-3">{{ __('Product') }}</th>
                             <th class="px-4 py-3">{{ __('Purchased quantity') }}</th>
                             <th class="px-4 py-3">{{ __('Purchase unit price') }}</th>
@@ -125,13 +100,13 @@
                             <th class="px-4 py-3">{{ __('Sold quantity') }}</th>
                             <th class="px-4 py-3">{{ __('Remaining quantity') }}</th>
                             <th class="px-4 py-3">{{ __('Profit in period') }}</th>
-                            <th class="px-4 py-3">{{ __('Action') }}</th>
                         </tr>
                     </thead>
                     <tbody>
                         @forelse ($investment['rows'] as $row)
                             <tr>
                                 <td class="px-4 py-3">{{ convertToJalali($row['date']) }}</td>
+                                <td class="px-4 py-3">{{ localizeNumber($row['purchase_invoice_number']) }}</td>
                                 <td class="px-4 py-3">
                                     {{ $row['product_name'] }}
                                     @if ($row['product_code'])
@@ -150,17 +125,10 @@
                                 <td class="px-4 py-3">
                                     <span @class(['text-error' => $row['profit_in_period'] < 0])>{{ formatNumber($row['profit_in_period']) }}</span>
                                 </td>
-                                <td class="px-4 py-3">
-                                    <form action="{{ route('investors-capital.purchase-delete', [$investor, $row['id']]) }}" method="POST" onsubmit="return confirm('{{ __('Are you sure?') }}')">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn btn-xs btn-error">{{ __('Delete') }}</button>
-                                    </form>
-                                </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="9" class="px-4 py-8 text-center text-base-content/50">{{ __('No product purchases have been recorded yet.') }}</td>
+                                <td colspan="9" class="px-4 py-8 text-center text-base-content/50">{{ __('No purchase invoice lots have been financed by this capital yet.') }}</td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -168,13 +136,13 @@
                         <tfoot>
                             <tr>
                                 <th class="px-4 py-3" colspan="2">{{ __('Total') }}</th>
+                                <th class="px-4 py-3"></th>
                                 <th class="px-4 py-3">{{ localizeNumber($investment['totals']['purchased_quantity']) }}</th>
                                 <th class="px-4 py-3"></th>
                                 <th class="px-4 py-3">{{ formatNumber($investment['totals']['purchased_cost']) }}</th>
                                 <th class="px-4 py-3">{{ localizeNumber($investment['totals']['sold_quantity']) }}</th>
                                 <th class="px-4 py-3">{{ localizeNumber($investment['totals']['remaining_quantity']) }}</th>
                                 <th class="px-4 py-3">{{ formatNumber($investment['totals']['profit_in_period']) }}</th>
-                                <th class="px-4 py-3"></th>
                             </tr>
                         </tfoot>
                     @endif
@@ -203,7 +171,7 @@
                         @forelse ($investment['allocations'] as $allocation)
                             <tr>
                                 <td class="px-4 py-3">{{ convertToJalali($allocation['date']) }}</td>
-                                <td class="px-4 py-3">{{ localizeNumber($allocation['invoice_number']) }}</td>
+                                <td class="px-4 py-3">{{ localizeNumber($allocation['sale_invoice_number']) }}</td>
                                 <td class="px-4 py-3">{{ $allocation['product_name'] }}</td>
                                 <td class="px-4 py-3">{{ localizeNumber($allocation['quantity']) }}</td>
                                 <td class="px-4 py-3">{{ formatNumber($allocation['sale_unit_price']) }}</td>

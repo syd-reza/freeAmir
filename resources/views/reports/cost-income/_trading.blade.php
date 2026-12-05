@@ -27,7 +27,7 @@
             'value' => abs($tradingMargin),
             'suffix' => $tradingMargin >= 0 ? __('Profit') : __('Loss'),
             'tone' => $tradingMargin >= 0 ? 'primary' : 'error',
-            'detail' => __('Net sales minus net purchases'),
+            'detail' => __('Realised profit of sold purchase lots'),
             'icon' => 'profit',
         ],
     ];

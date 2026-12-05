@@ -39,6 +39,37 @@
             </div>
         </div>
         @include('invoices.forms.warehouse-select')
+        @php
+            $capitalOptions = $capitalTransactions->map(fn ($transaction) => [
+                'id' => $transaction->id,
+                'investor_id' => $transaction->investor_id,
+                'label' => trim(($transaction->investor?->name ?? '-').' - '.convertToJalali($transaction->date).' - '.formatNumber($transaction->amount)),
+            ])->values();
+        @endphp
+        <div class="flex w-full gap-2 xl:w-1/2" x-data="{
+            investorId: '{{ old('investor_id', $invoice->investor_id ?? '') }}',
+            capitalId: '{{ old('investor_capital_transaction_id', $invoice->investor_capital_transaction_id ?? '') }}',
+            capitals: @js($capitalOptions),
+        }">
+            <label class="fieldset w-full">
+                <span class="label text-gray-500">{{ __('Investor') }}</span>
+                <select name="investor_id" x-model="investorId" @change="capitalId = ''" class="select select-bordered w-full">
+                    <option value="">{{ __('None') }}</option>
+                    @foreach ($investors as $investor)
+                        <option value="{{ $investor->id }}">{{ $investor->name }}</option>
+                    @endforeach
+                </select>
+            </label>
+            <label class="fieldset w-full">
+                <span class="label text-gray-500">{{ __('Investor capital') }}</span>
+                <select name="investor_capital_transaction_id" x-model="capitalId" :disabled="!investorId" class="select select-bordered w-full">
+                    <option value="">{{ __('None') }}</option>
+                    <template x-for="capital in capitals.filter(c => String(c.investor_id) === String(investorId))" :key="capital.id">
+                        <option :value="capital.id" x-text="capital.label"></option>
+                    </template>
+                </select>
+            </label>
+        </div>
         <x-input id="invoice_type" name="invoice_type" value="buy" hidden />
         <div class="flex w-full xl:w-1/3">
             <x-text-input input_name="title" title="{{ __('Invoice Name') }}"

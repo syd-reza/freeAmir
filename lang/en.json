@@ -3751,5 +3751,16 @@
     "View investment details": "View investment details",
     "Spent from this capital": "Spent from this capital",
     "Remaining capital of this investment": "Remaining capital of this investment",
-    "Products purchased with this capital": "Products purchased with this capital"
+    "Products purchased with this capital": "Products purchased with this capital",
+    "Investor": "Investor",
+    "Investor capital": "Investor capital",
+    "Purchase invoice": "Purchase invoice",
+    "Purchase lot (optional)": "Purchase lot (optional)",
+    "Automatic (FIFO)": "Automatic (FIFO)",
+    "Purchase lots financed by this capital": "Purchase lots financed by this capital",
+    "Every purchase invoice line is a lot; profit is its sale amount minus the amount paid on that purchase invoice.": "Every purchase invoice line is a lot; profit is its sale amount minus the amount paid on that purchase invoice.",
+    "No purchase invoice lots have been financed by this capital yet.": "No purchase invoice lots have been financed by this capital yet.",
+    "Realised profit of sold purchase lots": "Realised profit of sold purchase lots",
+    "Select the investor who owns this capital deposit.": "Select the investor who owns this capital deposit.",
+    "The selected purchase lot does not belong to this product.": "The selected purchase lot does not belong to this product."
 }

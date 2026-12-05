@@ -5,8 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\FiscalYear;
 use App\Models\Investor;
 use App\Models\InvestorCapitalTransaction;
-use App\Models\InvestorPurchase;
-use App\Models\Product;
 use App\Services\InvestorPortfolioService;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
@@ -95,7 +93,6 @@ class InvestorController extends Controller
             'investor' => $investor,
             'capital' => $transaction,
             'investment' => $this->portfolio->investmentSummary($investor, $transaction, $start, $end),
-            'products' => Product::query()->orderBy('name')->get(['id', 'name', 'code']),
             'periodStart' => convertToJalali($start, true),
             'periodEnd' => convertToJalali($end, true),
         ]);
@@ -156,53 +153,6 @@ class InvestorController extends Controller
         });
 
         return redirect()->route('investors.show', $investor)->with('success', __('Capital transaction deleted successfully.'));
-    }
-
-    public function storePurchase(Request $request, Investor $investor): RedirectResponse
-    {
-        $validated = $request->validate([
-            'product_id' => ['required', 'integer', 'exists:products,id'],
-            'investor_capital_transaction_id' => ['required', 'integer'],
-            'quantity' => ['required', 'numeric', 'min:0.01'],
-            'unit_price' => ['required', 'numeric', 'min:0'],
-            'date' => ['required', 'string', 'max:20'],
-            'description' => ['nullable', 'string', 'max:200'],
-        ]);
-
-        $capitalId = (int) $validated['investor_capital_transaction_id'];
-
-        $belongsToInvestor = $investor->capitalTransactions()
-            ->whereKey($capitalId)
-            ->where('type', 'deposit')
-            ->exists();
-
-        if (! $belongsToInvestor) {
-            throw ValidationException::withMessages([
-                'investor_capital_transaction_id' => __('The selected capital deposit does not belong to this investor.'),
-            ]);
-        }
-
-        $investor->purchases()->create([
-            'investor_capital_transaction_id' => $capitalId,
-            'product_id' => $validated['product_id'],
-            'quantity' => (float) $validated['quantity'],
-            'unit_price' => (float) $validated['unit_price'],
-            'date' => jalaliInputToGregorian($validated['date']),
-            'description' => $validated['description'] ?? null,
-        ]);
-
-        return redirect()->route('investors.capital', [$investor, $capitalId])->with('success', __('Product purchase recorded successfully.'));
-    }
-
-    public function destroyPurchase(Investor $investor, InvestorPurchase $purchase): RedirectResponse
-    {
-        abort_unless((int) $purchase->investor_id === (int) $investor->id, 404);
-
-        $capitalId = (int) $purchase->investor_capital_transaction_id;
-
-        $purchase->delete();
-
-        return redirect()->route('investors.capital', [$investor, $capitalId])->with('success', __('Product purchase deleted successfully.'));
     }
 
     /**
