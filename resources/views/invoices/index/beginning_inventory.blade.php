@@ -99,7 +99,7 @@
                             @endcan
                             @can('invoices.destroy')
                                 @if(!$invoice->status->isApprovedOrSettled() && !$fiscalYearClosed)
-                                    <form action="{{ route('invoices.destroy', $invoice) }}" method="POST">
+                                    <form action="{{ route('invoices.destroy', $invoice) }}" method="POST" onsubmit="return confirm('{{ __('Are you sure?') }}')">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="btn btn-sm btn-error">{{ __('Delete') }}</button>

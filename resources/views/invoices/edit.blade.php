@@ -48,7 +48,7 @@
         </form>
         @if ($isBeginningInventory)
             @can('invoices.destroy')
-                <form id="delete-beginning-inventory-form" action="{{ route('invoices.destroy', $invoice) }}" method="POST">
+                <form id="delete-beginning-inventory-form" action="{{ route('invoices.destroy', $invoice) }}" method="POST" onsubmit="return confirm('{{ __('Are you sure?') }}')">
                     @csrf
                     @method('DELETE')
                 </form>

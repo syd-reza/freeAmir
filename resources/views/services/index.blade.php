@@ -134,7 +134,7 @@
                                     @if ($service->invoiceItems()->exists())
                                         <button class="btn btn-sm btn-info btn-disabled cursor-not-allowed" disabled title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : __('Cannot delete service that is used in invoice items') }}">{{ __('Delete') }}</button>
                                     @else
-                                        <form action="{{ route('services.destroy', $service) }}" method="POST">
+                                        <form action="{{ route('services.destroy', $service) }}" method="POST" onsubmit="return confirm('{{ __('Are you sure?') }}')">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="btn btn-sm btn-error" @disabled($fiscalYearClosed) title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : '' }}">{{ __('Delete') }}</button>

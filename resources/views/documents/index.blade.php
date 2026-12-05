@@ -236,7 +236,7 @@
                                             </button>
                                         </span>
                                     @elseif (!$document->approved_at)
-                                        <form action="{{ route('documents.destroy', $document) }}" method="POST" class="inline-block delete-form">
+                                        <form action="{{ route('documents.destroy', $document) }}" method="POST" class="inline-block delete-form" onsubmit="return confirm('{{ __('Are you sure?') }}')">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="btn btn-sm btn-error btn-square" title="{{ __('Delete') }}">

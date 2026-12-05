@@ -652,7 +652,7 @@
                                                         @if ($editDeleteAllowed)
                                                             <form class="inline-block"
                                                                 action="{{ route('invoices.ancillary-costs.destroy', [$invoice, $ancillaryCost]) }}"
-                                                                method="POST">
+                                                                method="POST" onsubmit="return confirm('{{ __('Are you sure?') }}')">
                                                                 @csrf
                                                                 @method('DELETE')
                                                                 <button type="submit" class="btn btn-xs btn-error">

@@ -89,7 +89,7 @@
                                             @endphp
                                             <button class="btn btn-sm btn-error" disabled title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : '' }}">{{ __('Delete') }}</button>
                                         @else
-                                            <form action="{{ route('subjects.destroy', $subject) }}" method="POST">
+                                            <form action="{{ route('subjects.destroy', $subject) }}" method="POST" onsubmit="return confirm('{{ __('Are you sure?') }}')">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="btn btn-sm btn-error" @disabled($fiscalYearClosed) title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : '' }}">{{ __('Delete') }}</button>

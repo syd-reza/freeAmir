@@ -22,7 +22,7 @@
                     <button type="button" class="btn btn-sm btn-error btn-disabled w-full cursor-not-allowed sm:w-auto" title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : $deleteDisabledReason }}">{{ __('Delete') }}</button>
                 </span>
             @else
-                <form method="POST" action="{{ route('warehouses.destroy', $warehouse) }}">
+                <form method="POST" action="{{ route('warehouses.destroy', $warehouse) }}" onsubmit="return confirm('{{ __('Are you sure?') }}')">
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="btn btn-sm btn-error w-full sm:w-auto" @disabled($fiscalYearClosed) title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : '' }}">{{ __('Delete') }}</button>

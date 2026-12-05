@@ -24,7 +24,7 @@
                                 <td class="px-4 py-2">
                                     <div class="inline-flex gap-2">
                                         <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('banks.edit', $bank) }}" class="btn btn-sm btn-info">{{ __('Edit') }}</x-closed-year-action-link>
-                                        <form action="{{ route('banks.destroy', $bank) }}" method="POST">
+                                        <form action="{{ route('banks.destroy', $bank) }}" method="POST" onsubmit="return confirm('{{ __('Are you sure?') }}')">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="btn btn-sm btn-error" @disabled($fiscalYearClosed) title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : '' }}">{{ __('Delete') }}</button>

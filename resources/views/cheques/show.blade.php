@@ -71,7 +71,7 @@
                                 {{ __('Edit') }}
                             </x-closed-year-action-link>
                         @endcan
-                        <form method="POST" action="{{ route('cheques.destroy', $cheque) }}">
+                        <form method="POST" action="{{ route('cheques.destroy', $cheque) }}" onsubmit="return confirm('{{ __('Are you sure?') }}')">
                             @csrf
                             @method('DELETE')
                             <button class="btn btn-error btn-outline btn-sm gap-1.5"
