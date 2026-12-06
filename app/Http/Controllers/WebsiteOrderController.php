@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\InvoiceItem;
 use App\Models\WebsiteCustomer;
 use App\Models\WebsiteOrder;
 use App\Services\WooCommerceStoreService;
@@ -36,6 +37,16 @@ class WebsiteOrderController extends Controller
             $query->invoiceable()->whereNull('invoice_id');
         }
 
+        // Orders whose sell invoice lines are not tied to a purchase invoice
+        // (purchase lot) leave the cost of goods undetermined.
+        $invoicedOrders = WebsiteOrder::query()->whereNotNull('invoice_id')->count();
+        $invoicedWithoutPurchaseInvoice = WebsiteOrder::query()
+            ->whereNotNull('invoice_id')
+            ->whereIn('invoice_id', InvoiceItem::query()
+                ->whereNull('purchase_invoice_item_id')
+                ->select('invoice_id'))
+            ->count();
+
         return view('website-orders.index', [
             'orders' => $query->orderByDesc('date_created')->paginate(25)->withQueryString(),
             'statuses' => $statuses,
@@ -46,6 +57,11 @@ class WebsiteOrderController extends Controller
             'totalOrders' => WebsiteOrder::query()->count(),
             'paidSales' => (float) WebsiteOrder::query()->paid()->sum('total'),
             'paidOrders' => WebsiteOrder::query()->paid()->count(),
+            'invoicedOrders' => $invoicedOrders,
+            'invoicedWithoutPurchaseInvoice' => $invoicedWithoutPurchaseInvoice,
+            'invoicedWithoutPurchaseInvoicePercent' => $invoicedOrders > 0
+                ? round($invoicedWithoutPurchaseInvoice * 100 / $invoicedOrders, 1)
+                : 0.0,
             'customersCount' => WebsiteCustomer::query()->count(),
         ]);
     }

@@ -3839,6 +3839,7 @@
     "Orders read directly from your WooCommerce store.": "سفارش‌هایی که مستقیماً از فروشگاه ووکامرس خوانده می‌شوند.",
     "Sync orders and customers": "همگام‌سازی سفارش‌ها و مشتریان",
     "All site orders": "کل سفارش‌های سایت",
+    ":percent of them have no purchase invoice (:count orders)": ":percent از آن‌ها فاکتور خرید ندارند (:count سفارش)",
     "paid orders": "سفارش پرداخت‌شده",
     "Order number, name or phone": "شماره سفارش، نام یا تلفن",
     "Order number": "شماره سفارش",

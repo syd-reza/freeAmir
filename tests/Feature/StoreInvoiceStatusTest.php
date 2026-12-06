@@ -2,8 +2,12 @@
 
 namespace Tests\Feature;
 
+use App\Enums\InvoiceStatus;
+use App\Enums\InvoiceType;
 use App\Http\Middleware\CheckPermission;
 use App\Models\FiscalYear;
+use App\Models\Invoice;
+use App\Models\InvoiceItem;
 use App\Models\User;
 use App\Models\Warehouse;
 use App\Models\WebsiteOrder;
@@ -38,6 +42,41 @@ class StoreInvoiceStatusTest extends TestCase
             ->assertOk()
             ->assertSee('#'.localizeNumber($completed->number), false)
             ->assertDontSee('#'.localizeNumber($processing->number), false);
+    }
+
+    public function test_invoiced_orders_card_counts_orders_without_purchase_invoice(): void
+    {
+        $year = FiscalYear::factory()->create();
+        config(['active-fiscal-year-id' => $year->id]);
+        $user = User::factory()->create();
+        $user->fiscalYears()->attach($year);
+        $this->actingAs($user)->withCookies(['active-fiscal-year-id' => (string) $year->id]);
+        $this->withoutMiddleware(CheckPermission::class);
+        Warehouse::create(['fiscal_year_id' => $year->id, 'name' => 'Central Warehouse', 'code' => 'CENTRAL']);
+
+        $withPurchase = Invoice::factory()->create([
+            'invoice_type' => InvoiceType::SELL,
+            'status' => InvoiceStatus::UNAPPROVED,
+        ]);
+        $withoutPurchase = Invoice::factory()->create([
+            'invoice_type' => InvoiceType::SELL,
+            'status' => InvoiceStatus::UNAPPROVED,
+        ]);
+
+        // One invoiced order has its sale lines tied to a purchase invoice, the
+        // other one does not; the third order has no sell invoice at all.
+        $purchaseItemId = $withoutPurchase->items()->value('id');
+        $withPurchase->items()->each(function (InvoiceItem $item) use ($purchaseItemId): void {
+            $item->update(['purchase_invoice_item_id' => $purchaseItemId]);
+        });
+
+        $this->order('completed', '920001')->update(['invoice_id' => $withPurchase->id]);
+        $this->order('completed', '920002')->update(['invoice_id' => $withoutPurchase->id]);
+        $this->order('completed', '920003');
+
+        $this->get(route('website-orders.index'))
+            ->assertOk()
+            ->assertSee(formatNumber(50).'%', false);
     }
 
     private function order(string $status, string $number): WebsiteOrder

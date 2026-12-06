@@ -12,7 +12,7 @@
         </form>
     </div>
 
-    <div class="mx-1 mb-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+    <div class="mx-1 mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <div class="card border border-base-200 bg-base-100 shadow-sm">
             <div class="card-body py-4">
                 <span class="text-sm text-base-content/60">{{ __('Site sales (Toman)') }}</span>
@@ -24,6 +24,18 @@
             <div class="card-body py-4">
                 <span class="text-sm text-base-content/60">{{ __('All site orders') }}</span>
                 <span class="text-2xl font-bold">{{ localizeNumber($totalOrders) }}</span>
+            </div>
+        </div>
+        <div class="card border border-base-200 bg-base-100 shadow-sm">
+            <div class="card-body py-4">
+                <span class="text-sm text-base-content/60">{{ __('Invoiced orders') }}</span>
+                <span class="text-2xl font-bold">{{ localizeNumber($invoicedOrders) }}</span>
+                <span class="text-xs text-base-content/50">
+                    {{ __(':percent of them have no purchase invoice (:count orders)', [
+                        'percent' => formatNumber($invoicedWithoutPurchaseInvoicePercent).'%',
+                        'count' => localizeNumber($invoicedWithoutPurchaseInvoice),
+                    ]) }}
+                </span>
             </div>
         </div>
         <div class="card border border-base-200 bg-base-100 shadow-sm">
