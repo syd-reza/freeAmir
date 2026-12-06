@@ -3935,7 +3935,7 @@
     "Pending invoice orders": "سفارش‌های در انتظار فاکتور",
     "View the orders waiting for a sales invoice": "مشاهدهٔ سفارش‌های در انتظار فاکتور",
     "Create sales invoices for these orders": "ساخت فاکتور فروش برای این سفارش‌ها",
-    "These paid orders have no sales invoice yet. The created invoices are unapproved; approve them to see them in the buy and sell dashboard.": "این سفارش‌های پرداخت‌شده هنوز فاکتور فروش ندارند. فاکتورهای ساخته‌شده تأییدنشده‌اند؛ برای دیدن آن‌ها در داشبورد خرید و فروش ابتدا تأییدشان کنید.",
+    "These completed orders have no sales invoice yet. Only completed orders can be invoiced; the created invoices are unapproved, so approve them to see them in the buy and sell dashboard.": "این سفارش‌های تکمیل‌شده هنوز فاکتور فروش ندارند. فقط سفارش‌های تکمیل‌شده می‌توانند فاکتور فروش بگیرند؛ فاکتورهای ساخته‌شده تأییدنشده‌اند، پس برای دیدنشان در داشبورد خرید و فروش ابتدا تأییدشان کنید.",
     "Sales invoices created: :created, skipped: :skipped.": "فاکتور فروش ساخته‌شده: :created، ردشده: :skipped.",
     "Invoiced orders": "سفارش‌های فاکتورشده",
     "Total orders": "کل سفارش‌ها",

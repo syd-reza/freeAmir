@@ -33,7 +33,7 @@ class StoreSyncController extends Controller
             'lastStockPush' => Cache::get('store-stock-push:last'),
             'paidOrders' => WebsiteOrder::query()->paid()->count(),
             'invoicedOrders' => WebsiteOrder::query()->whereNotNull('invoice_id')->count(),
-            'pendingInvoiceOrders' => WebsiteOrder::query()->paid()->whereNull('invoice_id')->count(),
+            'pendingInvoiceOrders' => WebsiteOrder::query()->invoiceable()->whereNull('invoice_id')->count(),
             'stockLogs' => WebsiteStockLog::query()->latest('id')->paginate(20)->withQueryString(),
         ]);
     }
@@ -74,7 +74,7 @@ class StoreSyncController extends Controller
 
         $pendingProducts = $products['created'] + $products['updated'];
         $pendingCustomers = $customers ? $customers['created'] + $customers['updated'] : 0;
-        $pendingInvoices = WebsiteOrder::query()->paid()->whereNull('invoice_id')->count();
+        $pendingInvoices = WebsiteOrder::query()->invoiceable()->whereNull('invoice_id')->count();
 
         $parts = array_values(array_filter([
             $pendingProducts > 0 ? __(':count products', ['count' => localizeNumber($pendingProducts)]) : null,

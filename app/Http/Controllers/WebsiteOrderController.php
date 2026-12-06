@@ -33,7 +33,7 @@ class WebsiteOrderController extends Controller
         }
 
         if ($pendingInvoicesOnly) {
-            $query->paid()->whereNull('invoice_id');
+            $query->invoiceable()->whereNull('invoice_id');
         }
 
         return view('website-orders.index', [
@@ -42,7 +42,7 @@ class WebsiteOrderController extends Controller
             'selectedStatus' => $selectedStatus,
             'search' => $search,
             'pendingInvoicesOnly' => $pendingInvoicesOnly,
-            'pendingInvoiceCount' => WebsiteOrder::query()->paid()->whereNull('invoice_id')->count(),
+            'pendingInvoiceCount' => WebsiteOrder::query()->invoiceable()->whereNull('invoice_id')->count(),
             'totalOrders' => WebsiteOrder::query()->count(),
             'paidSales' => (float) WebsiteOrder::query()->paid()->sum('total'),
             'paidOrders' => WebsiteOrder::query()->paid()->count(),

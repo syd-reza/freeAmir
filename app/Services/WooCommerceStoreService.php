@@ -706,8 +706,9 @@ class WooCommerceStoreService
     }
 
     /**
-     * Create unapproved SELL invoices for completed/paid website orders that
-     * have not yet been invoiced. Orders are linked to the created invoice.
+     * Create unapproved SELL invoices for completed website orders that have
+     * not yet been invoiced. Processing orders are still being fulfilled, so
+     * they wait until they are completed. Orders are linked to the invoice.
      *
      * @return array{created: int, skipped: int, errors: array<int, string>}
      */
@@ -725,7 +726,7 @@ class WooCommerceStoreService
             throw new RuntimeException(__('No warehouse is configured.'));
         }
 
-        $orders = WebsiteOrder::query()->paid()->whereNull('invoice_id')->get();
+        $orders = WebsiteOrder::query()->invoiceable()->whereNull('invoice_id')->get();
         $summary['total'] = $orders->count();
 
         foreach ($orders as $order) {

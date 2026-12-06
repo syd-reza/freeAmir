@@ -43,7 +43,7 @@
                         <div class="min-w-0">
                             <h2 class="text-sm font-bold">{{ __('Pending invoice orders') }}</h2>
                             <p class="mt-1 text-xs text-base-content/70">
-                                {{ __('These paid orders have no sales invoice yet. The created invoices are unapproved; approve them to see them in the buy and sell dashboard.') }}
+                                {{ __('These completed orders have no sales invoice yet. Only completed orders can be invoiced; the created invoices are unapproved, so approve them to see them in the buy and sell dashboard.') }}
                             </p>
                         </div>
                         <form action="{{ route('website-orders.invoices') }}" method="POST"

@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Builder;
-use App\Models\Invoice;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -14,6 +13,12 @@ class WebsiteOrder extends Model
      * Statuses that count as real sales for store reports.
      */
     public const PAID_STATUSES = ['completed', 'processing'];
+
+    /**
+     * Statuses whose orders may become a sell invoice. A processing order is
+     * still being fulfilled, so only a completed order is invoiced.
+     */
+    public const INVOICE_STATUSES = ['completed'];
 
     protected $fillable = [
         'website_id',
@@ -72,6 +77,11 @@ class WebsiteOrder extends Model
     public function scopePaid(Builder $query): void
     {
         $query->whereIn('status', self::PAID_STATUSES);
+    }
+
+    public function scopeInvoiceable(Builder $query): void
+    {
+        $query->whereIn('status', self::INVOICE_STATUSES);
     }
 
     /**
