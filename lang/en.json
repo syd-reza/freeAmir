@@ -3769,5 +3769,12 @@
     "View the orders waiting for a sales invoice": "View the orders waiting for a sales invoice",
     "Create sales invoices for these orders": "Create sales invoices for these orders",
     "These completed orders have no sales invoice yet. Only completed orders can be invoiced; the created invoices are unapproved, so approve them to see them in the buy and sell dashboard.": "These completed orders have no sales invoice yet. Only completed orders can be invoiced; the created invoices are unapproved, so approve them to see them in the buy and sell dashboard.",
-    "Sales invoices created: :created, skipped: :skipped.": "Sales invoices created: :created, skipped: :skipped."
+    "Sales invoices created: :created, skipped: :skipped.": "Sales invoices created: :created, skipped: :skipped.",
+    "Last update": "Last update",
+    "Sync all": "Sync all",
+    "Check status": "Check status",
+    "View details": "View details",
+    "View full report": "View full report",
+    "Manage invoices": "Manage invoices",
+    "View all changes": "View all changes"
 }
