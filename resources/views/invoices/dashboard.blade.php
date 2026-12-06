@@ -101,6 +101,27 @@
                 tone="warning" />
         </section>
 
+        @if ($pendingSales['count'] > 0)
+            <section class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-warning/40 bg-warning/10 p-4">
+                <div class="min-w-0">
+                    <h2 class="text-sm font-bold">
+                        {{ __(':count sell invoices are not approved yet and are not counted in the figures above', ['count' => localizeNumber($pendingSales['count'])]) }}
+                    </h2>
+                    <p class="mt-1 text-xs text-base-content/70">
+                        {{ __('Their total amount is :amount Rial', ['amount' => formatNumber($pendingSales['amount'])]) }}
+                        @foreach ($pendingSales['by_status'] as $row)
+                            · {{ $row['label'] }}: {{ localizeNumber($row['count']) }}
+                        @endforeach
+                    </p>
+                </div>
+                @can('invoices.index')
+                    <a href="{{ route('invoices.index', ['invoice_type' => 'sell']) }}" class="btn btn-sm btn-warning shrink-0">
+                        {{ __('Review sell invoices') }}
+                    </a>
+                @endcan
+            </section>
+        @endif
+
         <section class="grid grid-cols-1 gap-4 xl:grid-cols-2">
             <article class="card border border-base-300 bg-base-100/90 shadow-sm">
                 <div class="card-body">

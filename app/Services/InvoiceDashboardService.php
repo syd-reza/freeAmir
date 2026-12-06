@@ -39,6 +39,7 @@ class InvoiceDashboardService
             'invoiceTrend' => $this->invoiceTrend($from, $to),
             'latestSales' => $this->latestInvoices($from, $to, InvoiceType::SELL),
             'latestPurchases' => $this->latestInvoices($from, $to, InvoiceType::BUY),
+            'pendingSales' => $this->pendingSales($from, $to),
             'recentInvoices' => $this->recentInvoices($from, $to)
                 ->sortByDesc(fn (Invoice $invoice) => $invoice->date->format('Y-m-d').'-'.str_pad((string) $invoice->id, 12, '0', STR_PAD_LEFT))
                 ->take(8)
@@ -83,6 +84,33 @@ class InvoiceDashboardService
             ->whereBetween('date', [$from->toDateString(), $to->toDateString()])
             ->with('customer:id,name')
             ->get(['id', 'number', 'date', 'amount', 'invoice_type', 'status', 'customer_id']);
+    }
+
+    /**
+     * Sell invoices of the period that are still waiting for approval
+     * (pre-invoice, ready to approve, unapproved, rejected). Their postings are
+     * not part of the approved figures, so they are reported separately instead
+     * of silently disappearing from the dashboard.
+     */
+    private function pendingSales(Carbon $from, Carbon $to): array
+    {
+        $invoices = Invoice::query()
+            ->where('invoice_type', InvoiceType::SELL)
+            ->whereNotIn('status', InvoiceStatus::approvedOrSettled())
+            ->whereBetween('date', [$from->toDateString(), $to->toDateString()])
+            ->get(['id', 'status', 'amount']);
+
+        return [
+            'count' => $invoices->count(),
+            'amount' => round((float) $invoices->sum('amount'), 2),
+            'by_status' => $invoices
+                ->groupBy(fn (Invoice $invoice) => $invoice->status->valueName())
+                ->map(fn (Collection $group, string $status) => [
+                    'label' => InvoiceStatus::fromName($status)->label(),
+                    'count' => $group->count(),
+                ])
+                ->values(),
+        ];
     }
 
     /**

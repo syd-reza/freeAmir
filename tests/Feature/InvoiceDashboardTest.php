@@ -365,6 +365,36 @@ class InvoiceDashboardTest extends TestCase
         $this->assertSame(40.0, $row['profit_margin']);
     }
 
+    public function test_pending_sell_invoices_are_reported_separately_from_the_approved_figures(): void
+    {
+        $this->grant('invoices.dashboard', 'invoices.index');
+
+        $product = Product::factory()->create(['fiscal_year_id' => $this->fiscalYearId]);
+        $approved = $this->invoice(InvoiceType::SELL, InvoiceStatus::APPROVED, 1, '2026-08-10', 500);
+        $this->item($approved, $product, 1, 500, 500);
+
+        $this->invoice(InvoiceType::SELL, InvoiceStatus::PRE_INVOICE, 2, '2026-08-12', 700);
+        $this->invoice(InvoiceType::SELL, InvoiceStatus::UNAPPROVED, 3, '2026-08-13', 300);
+        $this->invoice(InvoiceType::BUY, InvoiceStatus::PENDING, 4, '2026-08-14', 900);
+
+        $data = app(InvoiceDashboardService::class)->dashboard();
+
+        $this->assertSame(500.0, $data['summary']['net_sales']);
+        $this->assertSame(2, $data['pendingSales']['count']);
+        $this->assertSame(1000.0, $data['pendingSales']['amount']);
+        $this->assertContains(
+            InvoiceStatus::PRE_INVOICE->label(),
+            collect($data['pendingSales']['by_status'])->pluck('label')->all()
+        );
+
+        $this->actingAs($this->user)
+            ->get(route('invoices.dashboard'))
+            ->assertOk()
+            ->assertSee(__(':count sell invoices are not approved yet and are not counted in the figures above', [
+                'count' => localizeNumber(2),
+            ]), false);
+    }
+
     private function invoice(InvoiceType $type, InvoiceStatus $status, int $number, string $date, float $amount): Invoice
     {
         return Invoice::create([
