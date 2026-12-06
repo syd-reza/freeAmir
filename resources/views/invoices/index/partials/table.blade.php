@@ -139,26 +139,26 @@
                             @if ($isSellWorkflow && ($invoice->status->isPreInvoice() || $invoice->status->isRejected()))
                                 @if ($fiscalYearClosed)
                                     <button class="btn btn-sm btn-success {{ $iconActions ? 'btn-square tooltip' : '' }} btn-disabled cursor-not-allowed" disabled
-                                        @if ($iconActions) data-tip="{{ __('Issue').' — '.$fiscalYearClosedMessage }}" aria-label="{{ __('Issue') }}" @else title="{{ $fiscalYearClosedMessage }}" @endif>
+                                        @if ($iconActions) data-tip="{{ __('Send for approval').' — '.$fiscalYearClosedMessage }}" aria-label="{{ __('Send for approval') }}" @else title="{{ $fiscalYearClosedMessage }}" @endif>
                                         @if ($iconActions)
                                             <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                                             </svg>
                                         @else
-                                            {{ __('Issue') }}
+                                            {{ __('Send for approval') }}
                                         @endif
                                     </button>
                                 @else
                                 <form action="{{ route('invoices.change-status', [$invoice, 'ready_to_approve']) }}" method="POST">
                                     @csrf
                                     <button type="submit" class="btn btn-sm btn-success {{ $iconActions ? 'btn-square tooltip' : '' }}"
-                                        @if ($iconActions) data-tip="{{ __('Issue') }}" aria-label="{{ __('Issue') }}" @endif>
+                                        @if ($iconActions) data-tip="{{ __('Send for approval') }}" aria-label="{{ __('Send for approval') }}" @endif>
                                         @if ($iconActions)
                                             <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                                             </svg>
                                         @else
-                                            {{ __('Issue') }}
+                                            {{ __('Send for approval') }}
                                         @endif
                                     </button>
                                 </form>

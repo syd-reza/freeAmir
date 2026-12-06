@@ -1363,7 +1363,7 @@
                             <form action="{{ route('invoices.change-status', [$invoice, 'ready_to_approve']) }}"
                                 method="POST" class="inline-block">
                                 @csrf
-                                <button type="submit" class="btn btn-sm lg:btn-md btn-success">{{ __('Ready to approve') }}</button>
+                                <button type="submit" class="btn btn-sm lg:btn-md btn-success">{{ __('Send for approval') }}</button>
                             </form>
                         @endif
 
