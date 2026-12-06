@@ -3765,5 +3765,9 @@
     "No purchase invoice lots have been financed by this capital yet.": "No purchase invoice lots have been financed by this capital yet.",
     "Realised profit of sold purchase lots": "Realised profit of sold purchase lots",
     "Select the investor who owns this capital deposit.": "Select the investor who owns this capital deposit.",
-    "The selected purchase lot does not belong to this product.": "The selected purchase lot does not belong to this product."
+    "The selected purchase lot does not belong to this product.": "The selected purchase lot does not belong to this product.",
+    "View the orders waiting for a sales invoice": "View the orders waiting for a sales invoice",
+    "Create sales invoices for these orders": "Create sales invoices for these orders",
+    "These paid orders have no sales invoice yet. The created invoices are unapproved; approve them to see them in the buy and sell dashboard.": "These paid orders have no sales invoice yet. The created invoices are unapproved; approve them to see them in the buy and sell dashboard.",
+    "Sales invoices created: :created, skipped: :skipped.": "Sales invoices created: :created, skipped: :skipped."
 }

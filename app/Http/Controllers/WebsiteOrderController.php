@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\WebsiteCustomer;
 use App\Models\WebsiteOrder;
+use App\Services\WooCommerceStoreService;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -14,6 +16,7 @@ class WebsiteOrderController extends Controller
         $statuses = WebsiteOrder::statusOptions();
         $selectedStatus = $request->string('status')->toString();
         $search = trim($request->string('search')->toString());
+        $pendingInvoicesOnly = $request->string('invoice')->toString() === 'pending';
         $query = WebsiteOrder::query();
 
         if (array_key_exists($selectedStatus, $statuses)) {
@@ -29,16 +32,44 @@ class WebsiteOrderController extends Controller
             });
         }
 
+        if ($pendingInvoicesOnly) {
+            $query->paid()->whereNull('invoice_id');
+        }
+
         return view('website-orders.index', [
             'orders' => $query->orderByDesc('date_created')->paginate(25)->withQueryString(),
             'statuses' => $statuses,
             'selectedStatus' => $selectedStatus,
             'search' => $search,
+            'pendingInvoicesOnly' => $pendingInvoicesOnly,
+            'pendingInvoiceCount' => WebsiteOrder::query()->paid()->whereNull('invoice_id')->count(),
             'totalOrders' => WebsiteOrder::query()->count(),
             'paidSales' => (float) WebsiteOrder::query()->paid()->sum('total'),
             'paidOrders' => WebsiteOrder::query()->paid()->count(),
             'customersCount' => WebsiteCustomer::query()->count(),
         ]);
+    }
+
+    /**
+     * Turn the paid orders that have no invoice yet into unapproved sell invoices.
+     * The orders themselves are left untouched; only the invoice link is recorded.
+     */
+    public function storePendingInvoices(WooCommerceStoreService $service): RedirectResponse
+    {
+        try {
+            $summary = $service->syncInvoices();
+        } catch (\Throwable $exception) {
+            report($exception);
+
+            return back()->with('error', __('Invoice sync failed: :message', ['message' => $exception->getMessage()]));
+        }
+
+        return redirect()
+            ->route('website-orders.index', ['invoice' => 'pending'])
+            ->with('success', __('Sales invoices created: :created, skipped: :skipped.', [
+                'created' => localizeNumber($summary['created']),
+                'skipped' => localizeNumber($summary['skipped']),
+            ]));
     }
 
     public function show(WebsiteOrder $websiteOrder): View

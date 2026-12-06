@@ -37,7 +37,30 @@
 
     <div class="card mx-1 border border-base-200 bg-base-100 shadow-sm">
         <div class="card-body gap-4">
+            @if ($pendingInvoicesOnly)
+                <div class="rounded-box border border-warning/40 bg-warning/10 p-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <h2 class="text-sm font-bold">{{ __('Pending invoice orders') }}</h2>
+                            <p class="mt-1 text-xs text-base-content/70">
+                                {{ __('These paid orders have no sales invoice yet. The created invoices are unapproved; approve them to see them in the buy and sell dashboard.') }}
+                            </p>
+                        </div>
+                        <form action="{{ route('website-orders.invoices') }}" method="POST"
+                            onsubmit="return confirm('{{ __('Are you sure?') }}')" class="shrink-0">
+                            @csrf
+                            <button type="submit" class="btn btn-primary btn-sm" @disabled($pendingInvoiceCount === 0)>
+                                {{ __('Create sales invoices for these orders') }} ({{ localizeNumber($pendingInvoiceCount) }})
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            @endif
+
             <form method="GET" class="flex flex-wrap items-end gap-3">
+                @if ($pendingInvoicesOnly)
+                    <input type="hidden" name="invoice" value="pending">
+                @endif
                 <label class="form-control">
                     <span class="label-text text-xs">{{ __('Status') }}</span>
                     <select name="status" class="select select-bordered select-sm">
@@ -52,7 +75,7 @@
                     <input type="search" name="search" value="{{ $search }}" class="input input-bordered input-sm" placeholder="{{ __('Order number, name or phone') }}">
                 </label>
                 <button type="submit" class="btn btn-sm btn-primary">{{ __('Filter') }}</button>
-                @if ($search !== '' || $selectedStatus !== '')
+                @if ($search !== '' || $selectedStatus !== '' || $pendingInvoicesOnly)
                     <a href="{{ route('website-orders.index') }}" class="btn btn-sm btn-ghost">{{ __('Clear') }}</a>
                 @endif
             </form>

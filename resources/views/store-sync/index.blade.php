@@ -239,10 +239,18 @@
                     <div class="text-xs text-base-content/60">{{ __('Invoiced orders') }}</div>
                     <div class="text-lg font-bold">{{ localizeNumber($invoicedOrders) }}</div>
                 </div>
-                <div class="rounded-lg bg-base-200/60 p-3">
-                    <div class="text-xs text-base-content/60">{{ __('Pending invoice orders') }}</div>
-                    <div class="text-lg font-bold">{{ localizeNumber($pendingInvoiceOrders) }}</div>
-                </div>
+                <a href="{{ route('website-orders.index', ['invoice' => 'pending']) }}"
+                    class="group rounded-lg bg-base-200/60 p-3 transition hover:bg-base-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    title="{{ __('View the orders waiting for a sales invoice') }}">
+                    <div class="flex items-center justify-between gap-2 text-xs text-base-content/60">
+                        <span>{{ __('Pending invoice orders') }}</span>
+                        <svg class="h-3.5 w-3.5 shrink-0 rtl:rotate-180" fill="none" stroke="currentColor" stroke-width="2"
+                            viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6" />
+                        </svg>
+                    </div>
+                    <div class="text-lg font-bold transition-colors group-hover:text-primary">{{ localizeNumber($pendingInvoiceOrders) }}</div>
+                </a>
             </div>
 
             <div class="mt-2 border-t border-base-200 pt-4">
