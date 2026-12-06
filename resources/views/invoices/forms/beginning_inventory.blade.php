@@ -185,7 +185,7 @@
         @can('invoices.destroy')
             <button type="submit" form="delete-beginning-inventory-form"
                 class="btn btn-sm lg:btn-md btn-error rounded-md"
-                onclick="return confirm('{{ __('Are you sure?') }}')">{{ __('Delete') }}</button>
+                data-confirm="{{ __('Are you sure?') }}">{{ __('Delete') }}</button>
         @endcan
     @endif
     <button id="submitForm" type="submit" class="btn btn-sm lg:btn-md text-white btn-primary rounded-md">{{ __('save') }}</button>

@@ -457,7 +457,7 @@
                     <a href="{{ route('comments.index', $customer) }}" class="btn btn-primary">{{ __('Comments') }}</a>
                     <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('customers.edit', $customer) }}" class="btn btn-primary">{{ __('Edit') }}</x-closed-year-action-link>
                     <form action="{{ route('customers.destroy', $customer) }}" method="POST"
-                        onsubmit="return confirm('{{ __('Are you sure you want to delete this customer?') }}')">
+                        data-confirm="{{ __('Are you sure you want to delete this customer?') }}">
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="btn btn-error" @disabled($fiscalYearClosed) title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : '' }}">{{ __('Delete') }}</button>

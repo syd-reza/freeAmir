@@ -18,7 +18,8 @@
                 <a href="{{ route('documents.create') }}" class="btn btn-primary btn-sm">{{ __('Create Document') }}</a>
             @endif
             @can('documents.approve')
-                <form action="{{ route('documents.approve-all') }}" method="POST" class="inline-block" id="approve-all-form">
+                <form action="{{ route('documents.approve-all') }}" method="POST" class="inline-block" id="approve-all-form"
+                    data-confirm="{{ __('Are you sure you want to approve all unapproved documents?') }}">
                     @csrf
                     <button type="submit" class="btn btn-success btn-sm" @disabled($fiscalYearClosed) title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : __('Approve All') }}">
                         {{ __('Approve All') }}
@@ -236,7 +237,7 @@
                                             </button>
                                         </span>
                                     @elseif (!$document->approved_at)
-                                        <form action="{{ route('documents.destroy', $document) }}" method="POST" class="inline-block delete-form" onsubmit="return confirm('{{ __('Are you sure?') }}')">
+                                        <form action="{{ route('documents.destroy', $document) }}" method="POST" class="inline-block delete-form" data-confirm="{{ __('Are you sure?') }}">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="btn btn-sm btn-error btn-square" title="{{ __('Delete') }}">
@@ -285,30 +286,4 @@
         </div>
     </div>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const deleteForms = document.querySelectorAll('.delete-form');
-
-            deleteForms.forEach(form => {
-                form.addEventListener('submit', function(e) {
-                    e.preventDefault();
-
-                    if (confirm('{{ __('Are you sure you want to delete this document?') }}')) {
-                        this.submit();
-                    }
-                });
-            });
-
-            const approveAllForm = document.getElementById('approve-all-form');
-            if (approveAllForm) {
-                approveAllForm.addEventListener('submit', function(e) {
-                    e.preventDefault();
-
-                    if (confirm('{{ __('Are you sure you want to approve all unapproved documents?') }}')) {
-                        this.submit();
-                    }
-                });
-            }
-        });
-    </script>
 </x-app-layout>

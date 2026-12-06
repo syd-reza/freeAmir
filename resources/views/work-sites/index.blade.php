@@ -58,7 +58,7 @@
                                         @endcan
                                         @can('salary.work-sites.delete')
                                             <form action="{{ route('salary.work-sites.destroy', $workSite) }}" method="POST" class="inline-block"
-                                                onsubmit="return confirm('{{ __('All of the employees in this work site will be removed. Are you sure?') }}')">
+                                                data-confirm="{{ __('All of the employees in this work site will be removed. Are you sure?') }}">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" @disabled($fiscalYearClosed) class="btn btn-sm btn-error {{ $fiscalYearClosed ? 'opacity-60' : '' }}" title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : __('Delete') }}">

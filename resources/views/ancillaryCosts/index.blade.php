@@ -95,7 +95,7 @@
                                             <a href="{{ route('invoices.ancillary-costs.edit', [$ancillaryCost->invoice_id, $ancillaryCost]) }}" class="btn btn-sm btn-info">
                                                 {{ __('Edit') }}</a>
                                             <form action="{{ route('invoices.ancillary-costs.destroy', [$ancillaryCost->invoice_id, $ancillaryCost]) }}"
-                                                method="POST" class="inline-block" onsubmit="return confirm('{{ __('Are you sure?') }}')"> 
+                                                method="POST" class="inline-block" data-confirm="{{ __('Are you sure?') }}"> 
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="btn btn-sm btn-error">{{ __('Delete') }}</button>

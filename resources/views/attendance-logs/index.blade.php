@@ -126,7 +126,7 @@
                                         @endcan
                                         @can('attendance.attendance-logs.edit')
                                             <form action="{{ route('attendance.attendance-logs.recalculate', $log) }}" method="POST" class="inline-block"
-                                                onsubmit="return confirm('{{ __('Recalculate this log?') }}')">
+                                                data-confirm="{{ __('Recalculate this log?') }}">
                                                 @csrf
                                                 <button type="submit" @disabled($fiscalYearClosed) class="btn btn-sm btn-warning {{ $fiscalYearClosed ? 'opacity-60' : '' }}" title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : __('Recalculate') }}">
                                                     {{ __('Recalculate') }}
@@ -135,7 +135,7 @@
                                         @endcan
                                         @can('attendance.attendance-logs.delete')
                                             <form action="{{ route('attendance.attendance-logs.destroy', array_merge(['attendance_log' => $log->id], request()->query()))  }}" method="POST" class="inline-block"
-                                                onsubmit="return confirm('{{ __('Are you sure?') }}')">
+                                                data-confirm="{{ __('Are you sure?') }}">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" @disabled($fiscalYearClosed) class="btn btn-sm btn-error {{ $fiscalYearClosed ? 'opacity-60' : '' }}" title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : __('Delete') }}">

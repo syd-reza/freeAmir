@@ -4,7 +4,7 @@
         <a href="{{ route('invoices.create', ['invoice_type' => 'return_sell']) }}" class="btn btn-primary">{{ __('Create return sell invoice') }}</a>
         @can('invoices.sort-numbers')
             <form method="POST" action="{{ route('invoices.sort-numbers') }}"
-                onsubmit="return confirm(@js(__('Sort all invoice numbers in the active fiscal year? Existing printed invoice numbers will change.')))">
+                data-confirm="('Sort all invoice numbers in the active fiscal year? Existing printed invoice numbers will change.')">
                 @csrf
                 <button class="btn btn-secondary" type="submit" @disabled(\App\Models\FiscalYear::find(getActiveFiscalYear())?->isClosed())>
                     {{ __('Sort invoice numbers') }}

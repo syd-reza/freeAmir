@@ -55,7 +55,7 @@
                                             </a>
                                         @endcan
                                         @can('fiscal-years.destroy')
-                                            <form action="{{ route('fiscal-years.destroy', $year) }}" method="POST" class="inline-block" onsubmit="return confirm('{{ __('Are you sure you want to delete this fiscal year?') }}');">
+                                            <form action="{{ route('fiscal-years.destroy', $year) }}" method="POST" class="inline-block" data-confirm="{{ __('Are you sure you want to delete this fiscal year?') }}">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" @disabled($year->closed_at) title="{{ $year->closed_at ? __('This fiscal year is already closed.') : __('Delete') }}" class="btn btn-sm btn-error">{{ __('Delete') }}</button>

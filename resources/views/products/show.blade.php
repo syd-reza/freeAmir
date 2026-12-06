@@ -267,7 +267,7 @@
                 <div class="flex flex-wrap gap-2">
                     @can('products.recalculate-quantity')
                         <form method="POST" action="{{ route('products.recalculate-quantity', $product) }}"
-                            onsubmit="return confirm('{{ __('Products stock will Recalculate from all fiscal years. are you sure?') }}')">
+                            data-confirm="{{ __('Products stock will Recalculate from all fiscal years. are you sure?') }}">
                             @csrf
                             <button type="submit" class="btn btn-outline gap-2" @disabled($fiscalYearClosed) title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : '' }}">{{ __('Recalculate stock') }}</button>
                         </form>

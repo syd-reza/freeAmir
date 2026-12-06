@@ -142,7 +142,7 @@
 
         @can('fiscal-years.destroy')
             <div class="flex justify-end pb-2">
-                <form action="{{ route('fiscal-years.destroy', $fiscalYear) }}" method="POST" onsubmit="return confirm(@js(__('Are you sure you want to delete this fiscal year?')))">
+                <form action="{{ route('fiscal-years.destroy', $fiscalYear) }}" method="POST" data-confirm="('Are you sure you want to delete this fiscal year?')">
                     @csrf
                     @method('DELETE')
                     <button type="submit" @disabled($fiscalYear->closed_at) title="{{ $fiscalYear->closed_at ? __('This fiscal year is already closed.') : __('Delete') }}" class="btn btn-error btn-outline btn-sm rounded-xl">{{ __('Delete') }}</button>

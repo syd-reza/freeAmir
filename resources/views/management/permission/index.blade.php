@@ -66,7 +66,7 @@
                         @endcan
                         @can('permissions.destroy')
                             <form action="{{ route('permissions.destroy', $permission) }}" method="POST"
-                                onsubmit="return confirm('{{ __('Are you sure?') }}')">@csrf @method('DELETE')<button
+                                data-confirm="{{ __('Are you sure?') }}">@csrf @method('DELETE')<button
                                     class="btn btn-ghost btn-xs text-error" type="submit">{{ __('Delete') }}</button>
                             </form>
                         @endcan

@@ -281,10 +281,13 @@
         <script>
             document.addEventListener('DOMContentLoaded', () => {
                 const message = @js($ledgerConfirmationPrompt);
-                if (window.confirm(message)) {
+
+                window.freeAmirConfirm(message).then((confirmed) => {
+                    if (!confirmed) return;
+
                     document.getElementById('ledger-confirmation').value = '1';
                     document.querySelector('form[action*="documents"]').submit();
-                }
+                });
             });
         </script>
     @endif

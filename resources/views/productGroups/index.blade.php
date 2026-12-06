@@ -81,7 +81,7 @@
                                         @if ($productGroup->delete_blocking_reason)
                                             <button disabled title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : '' }}" class="btn btn-sm btn-error btn-disabled cursor-not-allowed">{{ __('Delete') }}</button>
                                         @else
-                                            <form action="{{ route('product-groups.destroy', $productGroup) }}" method="POST" onsubmit="return confirm('{{ __('Are you sure?') }}')">
+                                            <form action="{{ route('product-groups.destroy', $productGroup) }}" method="POST" data-confirm="{{ __('Are you sure?') }}">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="btn btn-sm btn-error" @disabled($fiscalYearClosed) title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : '' }}">{{ __('Delete') }}</button>

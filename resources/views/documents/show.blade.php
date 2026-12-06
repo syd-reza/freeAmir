@@ -287,7 +287,7 @@
                                                 </a>
                                             @endif
                                             <form action="{{ route('documents.files.destroy', [$document, $documentFile]) }}" method="POST" class="inline-block"
-                                                onsubmit="return confirm('{{ __('Are you sure you want to delete this file?') }}')">
+                                                data-confirm="{{ __('Are you sure you want to delete this file?') }}">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="btn btn-sm btn-error btn-square" @disabled($fiscalYearClosed) title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : __('Delete') }}">
@@ -407,7 +407,7 @@
                         </span>
                     @else
                         <form action="{{ route('documents.destroy', $document) }}" method="POST" class="inline-block"
-                            onsubmit="return confirm('{{ __('Are you sure you want to delete this document?') }}')">
+                            data-confirm="{{ __('Are you sure you want to delete this document?') }}">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="btn btn-error gap-2">
@@ -430,7 +430,7 @@
                 <div class="modal-box">
                     <h3 class="font-bold text-lg">{{ __('Transfer to another Fiscal Year') }}</h3>
                     <p class="mt-2 text-sm">{{ __('You can transfer selected transactions instead of the whole document.') }}</p>
-                    <form id="document-transfer-form" action="{{ route('documents.transfer', $document) }}" method="POST" class="mt-4" onsubmit="return confirmTransfer()">
+                    <form id="document-transfer-form" action="{{ route('documents.transfer', $document) }}" method="POST" class="mt-4">
                         @csrf
                         <div class="form-control w-full">
                             <label class="label">
@@ -473,10 +473,18 @@
                 ? @json(__('Transferring entries can affect financial reports. Selected source entries will be deleted and approval may be revoked. Confirm to continue.'))
                 : @json(__('Transferring entries can affect financial reports. Confirm that you reviewed the selected entries before continuing.'));
         });
-        function confirmTransfer() {
-            return confirm(document.getElementById('remove-from-source')?.checked
+        const transferForm = document.getElementById('document-transfer-form');
+        const transferRemoveFromSource = document.getElementById('remove-from-source');
+
+        const syncTransferConfirmation = () => {
+            if (!transferForm) return;
+
+            transferForm.dataset.confirm = transferRemoveFromSource?.checked
                 ? @json(__('This may affect financial reports. Selected source entries will be deleted and approval may be revoked. Continue?'))
-                : @json(__('This may affect financial reports. Continue transferring the selected entries?')));
-        }
+                : @json(__('This may affect financial reports. Continue transferring the selected entries?'));
+        };
+
+        syncTransferConfirmation();
+        transferRemoveFromSource?.addEventListener('change', syncTransferConfirmation);
     </script>
 </x-app-layout>

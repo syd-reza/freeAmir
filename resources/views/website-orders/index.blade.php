@@ -47,7 +47,7 @@
                             </p>
                         </div>
                         <form action="{{ route('website-orders.invoices') }}" method="POST"
-                            onsubmit="return confirm('{{ __('Are you sure?') }}')" class="shrink-0">
+                            data-confirm="{{ __('Are you sure?') }}" class="shrink-0">
                             @csrf
                             <button type="submit" class="btn btn-primary btn-sm" @disabled($pendingInvoiceCount === 0)>
                                 {{ __('Create sales invoices for these orders') }} ({{ localizeNumber($pendingInvoiceCount) }})

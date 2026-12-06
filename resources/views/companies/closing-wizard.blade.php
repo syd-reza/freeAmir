@@ -116,14 +116,14 @@
                             <div class="w-full sm:w-auto sm:max-w-full">
                                 @if (!$check['pass'] && $key === 'gaps_in_numbers')
                                     @can('documents.sort-numbers.start')
-                                        <form action="{{ route('documents.sort-numbers.start') }}" method="POST" onsubmit="return confirm('{{ __('Are you sure you want to start sorting document numbers?') }}')">
+                                        <form action="{{ route('documents.sort-numbers.start') }}" method="POST" data-confirm="{{ __('Are you sure you want to start sorting document numbers?') }}">
                                             @csrf
                                             <button type="submit" class="btn btn-sm xl:btn-xs btn-error">{{ __('Sorting Numbers') }}</button>
                                         </form>
                                     @endcan
                                 @elseif (!$check['pass'] && $key === 'draft_docs')
                                     @can('documents.approve-all')
-                                        <form action="{{ route('documents.approve-all') }}" method="POST" onsubmit="return confirm('{{ __('Are you sure you want to approve all unapproved documents?') }}')">
+                                        <form action="{{ route('documents.approve-all') }}" method="POST" data-confirm="{{ __('Are you sure you want to approve all unapproved documents?') }}">
                                             @csrf
                                             <button type="submit" class="btn btn-sm xl:btn-xs btn-error">{{ __('Approve All') }}</button>
                                         </form>
@@ -146,7 +146,7 @@
                 @if ($fiscalYear->closed_at && $fiscalYear->closingDocument)
                     @can('companies.closing-wizard.recalculate')
                         <form action="{{ route('companies.closing-wizard.recalculate', $fiscalYear) }}" method="POST" class="flex justify-center"
-                            onsubmit="return confirm('{{ __('Remove all related closing documents? You must repeat all three closing steps, including the manual Income Summary adjustment.') }}')">
+                            data-confirm="{{ __('Remove all related closing documents? You must repeat all three closing steps, including the manual Income Summary adjustment.') }}">
                             @csrf
                             <button type="submit" class="btn btn-outline btn-warning mt-4">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -191,7 +191,7 @@
                         @if ($fiscalYear->closing_recalculation_step === 2)
                             @can('companies.closing-wizard.recalculate')
                                 <form action="{{ route('companies.closing-wizard.recalculate', $fiscalYear) }}" method="POST"
-                                    onsubmit="return confirm('{{ __('Restart closing recalculation from Step 1?') }}')">
+                                    data-confirm="{{ __('Restart closing recalculation from Step 1?') }}">
                                     @csrf
                                     <button type="submit" class="btn btn-outline btn-warning gap-2">
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -323,7 +323,7 @@
                                         @if ($fiscalYear->closing_recalculation_step === null)
                                             @can('companies.closing-wizard.recreate-opening')
                                                 <form action="{{ route('companies.closing-wizard.recreate-opening', $fiscalYear) }}" method="POST" class="md:px-3"
-                                                    onsubmit="return confirm('{{ __('Remove and recreate the Opening Document for fiscal year :year from the current Closing Document?', ['year' => localizeNumber($nextFiscalYear->year)]) }}')">
+                                                    data-confirm="{{ __('Remove and recreate the Opening Document for fiscal year :year from the current Closing Document?', ['year' => localizeNumber($nextFiscalYear->year)]) }}">
                                                     @csrf
                                                     <button type="submit" class="btn btn-sm btn-outline btn-warning h-auto min-h-8 whitespace-normal text-start">
                                                         {{ __('Remove and Recreate Opening Document') }}
@@ -358,7 +358,7 @@
                         @endif
 
                         <form action="{{ route('companies.closing-wizard.step3', $fiscalYear) }}" method="POST"
-                            onsubmit="return confirm('{{ $fiscalYear->closing_recalculation_step ? __('This will recalculate only the Closing Document for fiscal year :year. The next fiscal year will not be changed. Are you sure?', ['year' => localizeNumber($fiscalYear->year)]) : __('This will permanently close fiscal year :year and create year :next. Are you absolutely sure?', ['year' => localizeNumber($fiscalYear->year), 'next' => localizeNumber($fiscalYear->year + 1)]) }}')">
+                            data-confirm="{{ $fiscalYear->closing_recalculation_step ? __('This will recalculate only the Closing Document for fiscal year :year. The next fiscal year will not be changed. Are you sure?', ['year' => localizeNumber($fiscalYear->year)]) : __('This will permanently close fiscal year :year and create year :next. Are you absolutely sure?', ['year' => localizeNumber($fiscalYear->year), 'next' => localizeNumber($fiscalYear->year + 1)]) }}">
                             @csrf
                             <button type="submit" class="btn btn-warning gap-2 {{ !$step3Enabled ? 'btn-disabled' : '' }}" @disabled(!$step3Enabled)>
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">

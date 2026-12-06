@@ -48,7 +48,7 @@
                                 <div class="inline-flex gap-1">
                                     <a class="btn btn-sm btn-primary" href="{{ route('commercial-ledgers.download', $export) }}">{{ __('Download') }}</a>
                                     <a class="btn btn-sm" href="{{ route('commercial-ledgers.show', $export) }}">{{ __('Preview') }}</a>
-                                    <form method="POST" action="{{ route('commercial-ledgers.destroy', $export) }}" onsubmit="return confirm('{{ __('Are you sure you want to delete this commercial ledger?') }}')">
+                                    <form method="POST" action="{{ route('commercial-ledgers.destroy', $export) }}" data-confirm="{{ __('Are you sure you want to delete this commercial ledger?') }}">
                                         @csrf
                                         @method('DELETE')
                                         <button class="btn btn-sm btn-error btn-outline" type="submit">{{ __('Delete') }}</button>

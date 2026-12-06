@@ -652,7 +652,7 @@
                                                         @if ($editDeleteAllowed)
                                                             <form class="inline-block"
                                                                 action="{{ route('invoices.ancillary-costs.destroy', [$invoice, $ancillaryCost]) }}"
-                                                                method="POST" onsubmit="return confirm('{{ __('Are you sure?') }}')">
+                                                                method="POST" data-confirm="{{ __('Are you sure?') }}">
                                                                 @csrf
                                                                 @method('DELETE')
                                                                 <button type="submit" class="btn btn-xs btn-error">
@@ -787,7 +787,7 @@
                                                     @can('invoices.payments.destroy-document')
                                                         <form class="m-0" method="POST"
                                                             action="{{ route('invoices.payments.destroy-document', [$invoice, $payment]) }}"
-                                                            onsubmit="return confirm('{{ __('Remove this payment\'s accounting document? The payment will be kept but will no longer count toward the paid amount.') }}')">
+                                                            data-confirm="{{ __('Remove this payment\'s accounting document? The payment will be kept but will no longer count toward the paid amount.') }}">
                                                             @csrf
                                                             @method('DELETE')
                                                             <button type="submit" @disabled($fiscalYearClosed)
@@ -850,7 +850,7 @@
                                                 @endif
                                                 @can('invoices.payments.destroy')
                                                     <form class="m-0" method="POST" action="{{ route('invoices.payments.destroy', [$invoice, $payment]) }}"
-                                                        onsubmit="return confirm('{{ __('Are you sure you want to remove this payment? Its accounting document will be reversed.') }}')">
+                                                        data-confirm="{{ __('Are you sure you want to remove this payment? Its accounting document will be reversed.') }}">
                                                         @csrf
                                                         @method('DELETE')
                                                         <button type="submit" @disabled($fiscalYearClosed)
@@ -1655,11 +1655,11 @@
                 form.addEventListener('submit', function(e) {
                     e.preventDefault();
 
-                    if (confirm(
-                            '{{ __('This invoice has warnings for change its status, are you sure to change status?') }}'
-                        )) {
-                        this.submit();
-                    }
+                    window.freeAmirConfirm('{{ __('This invoice has warnings for change its status, are you sure to change status?') }}').then((confirmed) => {
+                        if (confirmed) {
+                            this.submit();
+                        }
+                    });
                 });
             });
         });

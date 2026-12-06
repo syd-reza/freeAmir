@@ -87,7 +87,7 @@
                                                 </a>
                                             </span>
                                         @endif
-                                        <form action="{{ route('investors-capital.destroy', [$investor, $transaction]) }}" method="POST" onsubmit="return confirm('{{ __('Are you sure?') }}')">
+                                        <form action="{{ route('investors-capital.destroy', [$investor, $transaction]) }}" method="POST" data-confirm="{{ __('Are you sure?') }}">
                                             @csrf
                                             @method('DELETE')
                                             <span class="tooltip" data-tip="{{ __('Delete') }}">

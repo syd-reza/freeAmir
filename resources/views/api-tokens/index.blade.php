@@ -36,7 +36,7 @@
                             <td class="px-4 py-2">{{ implode(', ', $token->abilities ?? []) }}</td>
                             <td class="px-4 py-2">{{ $token->last_used_at }}</td>
                             <td class="px-4 py-2">
-                                <form method="POST" action="{{ route('api-tokens.destroy', $token->id) }}" class="inline" onsubmit="return confirm('{{ __('Are you sure?') }}')">
+                                <form method="POST" action="{{ route('api-tokens.destroy', $token->id) }}" class="inline" data-confirm="{{ __('Are you sure?') }}">
                                     @csrf
                                     @method('DELETE')
                                     <button class="btn btn-sm btn-ghost text-red-600 hover:text-red-900">{{ __('Delete') }}</button>

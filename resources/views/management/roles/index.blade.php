@@ -84,7 +84,7 @@
                                     @endcan
                                     @can('roles.destroy')
                                         <form action="{{ route('roles.destroy', $role) }}" method="POST"
-                                            onsubmit="return confirm('{{ __('Are you sure?') }}')">@csrf
+                                            data-confirm="{{ __('Are you sure?') }}">@csrf
                                             @method('DELETE')<button type="submit"
                                                 class="btn btn-ghost btn-sm text-error">{{ __('Delete') }}</button></form>
                                     @endcan

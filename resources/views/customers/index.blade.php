@@ -194,7 +194,7 @@
                                                 </svg>
                                             </x-closed-year-action-link>
                                             <form action="{{ route('customers.destroy', $customer) }}" method="POST"
-                                                onsubmit="return confirm('{{ __('Are you sure?') }}')">
+                                                data-confirm="{{ __('Are you sure?') }}">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="btn btn-xs btn-ghost btn-square text-error"  @disabled($fiscalYearClosed) title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : '' }}">

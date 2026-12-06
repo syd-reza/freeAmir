@@ -1,5 +1,5 @@
 <x-app-layout :title="__('Void') . ' ' . __('Invoice')">
-    <form action="{{ route('invoices.void', $invoice) }}" method="POST" onsubmit="return confirm('{{ __('Are you sure?') }}')">
+    <form action="{{ route('invoices.void', $invoice) }}" method="POST" data-confirm="{{ __('Are you sure?') }}">
         @csrf
         <div class="card-body">
             <h2 class="card-title">{{ __('Void') . ' ' . __('Invoice') . ' ' . $invoice->invoice_type->label() }} 

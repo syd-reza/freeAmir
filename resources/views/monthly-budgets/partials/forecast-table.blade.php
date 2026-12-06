@@ -61,7 +61,7 @@
                     <td>
                         @if ($line['budget'])
                             @can('budgets.destroy')
-                                <form method="POST" action="{{ route('budgets.destroy', $line['budget']) }}" onsubmit="return confirm('{{ __('Are you sure?') }}')">
+                                <form method="POST" action="{{ route('budgets.destroy', $line['budget']) }}" data-confirm="{{ __('Are you sure?') }}">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-square btn-ghost btn-sm cursor-pointer text-base-content/60 hover:text-error" @disabled($fiscalYearClosed) aria-label="{{ __('Delete forecast for :subject', ['subject' => $line['subject']->name]) }}" title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : __('Delete') }}">

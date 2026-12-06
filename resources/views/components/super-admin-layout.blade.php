@@ -24,6 +24,7 @@
     class="admin-shell min-h-screen overflow-x-hidden bg-base-200 text-base-content antialiased dark:bg-slate-950 dark:text-slate-100"
     dir="{{ app()->getLocale() === 'fa' ? 'rtl' : 'ltr' }}">
     <x-toasts />
+    <x-confirm-dialog />
 
     <div class="drawer md:drawer-open">
         <input id="management-drawer" type="checkbox" class="drawer-toggle">

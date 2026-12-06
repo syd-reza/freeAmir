@@ -27,6 +27,7 @@
 
 <body class="relative min-h-screen overflow-x-hidden bg-base-200 text-base-content">
     <x-toasts />
+    <x-confirm-dialog />
 
     <div class="drawer xl:drawer-open">
         <input id="workspace-drawer" type="checkbox" class="drawer-toggle">

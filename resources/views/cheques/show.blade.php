@@ -71,11 +71,11 @@
                                 {{ __('Edit') }}
                             </x-closed-year-action-link>
                         @endcan
-                        <form method="POST" action="{{ route('cheques.destroy', $cheque) }}" onsubmit="return confirm('{{ __('Are you sure?') }}')">
+                        <form method="POST" action="{{ route('cheques.destroy', $cheque) }}">
                             @csrf
                             @method('DELETE')
                             <button class="btn btn-error btn-outline btn-sm gap-1.5"
-                                onclick="return confirm('{{ __('Delete this cheque and all of its accounting entries and payments?') }}')" @disabled($fiscalYearClosed) title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : '' }}">
+                                data-confirm="{{ __('Delete this cheque and all of its accounting entries and payments?') }}" @disabled($fiscalYearClosed) title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : '' }}">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
                                     viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -209,7 +209,7 @@
                                 </div>
                                 <div class="mt-3 flex justify-end">
                                     <button class="btn btn-primary btn-sm"
-                                        onclick="return confirm('{{ __('Continue with this action?') }}')" @disabled($fiscalYearClosed) title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : '' }}">
+                                        data-confirm="{{ __('Continue with this action?') }}" @disabled($fiscalYearClosed) title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : '' }}">
                                         {{ $actionLabels[$action] }}
                                     </button>
                                 </div>

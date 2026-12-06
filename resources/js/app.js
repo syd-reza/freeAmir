@@ -3,6 +3,7 @@ import '@majidh1/jalalidatepicker/dist/jalalidatepicker'
 import Alpine from 'alpinejs';
 import { startSpaNavigation } from './spa-navigation';
 import { initToasts } from './toasts';
+import { initConfirmDialog } from './confirm';
 import { Chart, registerables } from 'chart.js';
 
 window.Alpine = Alpine;
@@ -549,6 +550,8 @@ Alpine.store('utils', {
         });
     }
 });
+
+initConfirmDialog();
 
 const toasts = initToasts();
 

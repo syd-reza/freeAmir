@@ -498,7 +498,7 @@
                         </x-closed-year-action-link>
 
                         <form action="{{ route('attendance.attendance-logs.recalculate', $attendanceLog) }}" method="POST" class="inline-block"
-                            onsubmit="return confirm('{{ __('Recalculate this attendance log? Stored values will be overwritten with the computed values.') }}')">
+                            data-confirm="{{ __('Recalculate this attendance log? Stored values will be overwritten with the computed values.') }}">
                             @csrf
                             <button type="submit" @disabled($fiscalYearClosed) class="btn btn-warning gap-2 {{ $fiscalYearClosed ? 'opacity-60' : '' }}" title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : __('Recalculate') }}">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -512,7 +512,7 @@
 
                     @can('attendance.attendance-logs.delete')
                         <form action="{{ route('attendance.attendance-logs.destroy', $attendanceLog) }}" method="POST" class="inline-block"
-                            onsubmit="return confirm('{{ __('Are you sure you want to delete this attendance log?') }}')">
+                            data-confirm="{{ __('Are you sure you want to delete this attendance log?') }}">
                             @csrf
                             @method('DELETE')
                             <button type="submit" @disabled($fiscalYearClosed) class="btn btn-error gap-2 {{ $fiscalYearClosed ? 'opacity-60' : '' }}" title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : __('Delete') }}">

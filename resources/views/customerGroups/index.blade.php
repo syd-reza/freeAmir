@@ -79,7 +79,7 @@
                                         class="btn btn-sm btn-info">{{ __('View') }}</a>
                                     <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('customer-groups.edit', $customerGroup) }}"
                                         class="btn btn-sm btn-info">{{ __('Edit') }}</x-closed-year-action-link>
-                                    <form action="{{ route('customer-groups.destroy', $customerGroup) }}" method="POST" onsubmit="return confirm('{{ __('Are you sure?') }}')">
+                                    <form action="{{ route('customer-groups.destroy', $customerGroup) }}" method="POST" data-confirm="{{ __('Are you sure?') }}">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="btn btn-sm btn-error" @disabled($fiscalYearClosed) title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : '' }}">{{ __('Delete') }}</button>

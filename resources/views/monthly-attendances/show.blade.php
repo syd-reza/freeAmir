@@ -40,7 +40,7 @@
                         @endcan
                         @can('attendance.monthly-attendances.delete')
                             <form action="{{ route('attendance.monthly-attendances.destroy', $monthlyAttendance) }}" method="POST" class="inline-block"
-                                onsubmit="return confirm('{{ __('Are you sure?') }}')">
+                                data-confirm="{{ __('Are you sure?') }}">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" @disabled($fiscalYearClosed) class="btn btn-sm btn-error {{ $fiscalYearClosed ? 'opacity-60' : '' }}" title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : __('Delete') }}">
@@ -206,7 +206,7 @@
                                 @can('attendance.attendance-logs.edit')
                                     <th>
                                         <form action="{{ route('attendance.attendance-logs.recalculate-all', $monthlyAttendance) }}" method="POST" class="inline-block mb-0"
-                                            onsubmit="return confirm('{{ __('Recalculate all attendance logs? Stored values will be overwritten with the computed values.') }}')">
+                                            data-confirm="{{ __('Recalculate all attendance logs? Stored values will be overwritten with the computed values.') }}">
                                             @csrf
                                             <button type="submit" @disabled($fiscalYearClosed) class="btn btn-xs btn-primary {{ $fiscalYearClosed ? 'opacity-60' : '' }}" title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : __('Recalculate All') }}">{{ __('Recalculate All') }}</button>
                                         </form>
@@ -307,7 +307,7 @@
                                                     {{ __('Edit') }}
                                                 </x-closed-year-action-link>
                                                 <form action="{{ route('attendance.attendance-logs.recalculate', $log) }}" method="POST" class="inline-block mb-0"
-                                                    onsubmit="return confirm('{{ __('Recalculate this attendance log? Stored values will be overwritten with the computed values.') }}')">
+                                                    data-confirm="{{ __('Recalculate this attendance log? Stored values will be overwritten with the computed values.') }}">
                                                     @csrf
                                                     <button type="submit" @disabled($fiscalYearClosed) class="btn btn-xs btn-ghost" title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : __('Recalculate') }}">
                                                         {{ __('Recalculate') }}

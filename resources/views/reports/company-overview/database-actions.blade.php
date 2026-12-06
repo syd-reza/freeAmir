@@ -14,7 +14,7 @@
             <div class="w-full flex items-center gap-2">
                 <p>{{ __('Do you want to refresh your database?') }}</p>
                 <form method="POST" action="{{ route('reports.company-overview.refresh-database') }}"
-                    onsubmit="return confirm('{{ __('Are you sure you want to refresh the database? This will delete all current tables and data and rebuild the database with demo data.') }}')">
+                    data-confirm="{{ __('Are you sure you want to refresh the database? This will delete all current tables and data and rebuild the database with demo data.') }}">
                     @csrf
                     <button type="submit" class="btn btn-error btn-sm text-xs">{{ __('Refresh Database') }}</button>
                 </form>

@@ -49,7 +49,7 @@
                                         @endcan
                                         @can('hr.org-charts.delete')
                                             <form action="{{ route('hr.org-charts.destroy', $orgChart) }}" method="POST"
-                                                onsubmit="return confirm('{{ __('Are you sure?') }}')">
+                                                data-confirm="{{ __('Are you sure?') }}">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" @disabled($fiscalYearClosed) class="btn btn-sm btn-error {{ $fiscalYearClosed ? 'opacity-60' : '' }}" title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : __('Delete') }}">

@@ -138,7 +138,7 @@
                     </div>
 
                     @if (auth()->user()->canImpersonateUser($user))
-                        <form action="{{ route('users.impersonate', $user) }}" method="post" onsubmit="return confirm('{{ __('Are you sure you want to impersonate this user?') }}')">
+                        <form action="{{ route('users.impersonate', $user) }}" method="post" data-confirm="{{ __('Are you sure you want to impersonate this user?') }}">
                             @csrf
                             <button type="submit" class="btn btn-ghost btn-xs shrink-0 rounded-lg text-indigo-700 dark:text-indigo-300">{{ __('Impersonate') }}</button>
                         </form>

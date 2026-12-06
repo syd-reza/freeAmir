@@ -34,7 +34,7 @@
                                             <a href="{{ route('users.edit', $user) }}" class="btn btn-sm btn-ghost text-yellow-600 hover:text-yellow-900">{{ __('Edit') }}</a>
                                         @endcan
                                         @if (auth()->user()->canImpersonateUser($user))
-                                            <form action="{{ route('users.impersonate', $user) }}" method="post" onsubmit="return confirm('{{ __('Are you sure you want to impersonate this user?') }}')">
+                                            <form action="{{ route('users.impersonate', $user) }}" method="post" data-confirm="{{ __('Are you sure you want to impersonate this user?') }}">
                                                 @csrf
                                                 <button type="submit" class="whitespace-nowrap btn btn-sm btn-ghost text-violet-600 hover:text-violet-900">{{ __('Impersonate') }}</button>
                                             </form>
@@ -52,7 +52,7 @@
                                             @endcan
                                         @endif
                                         @can('users.destroy')
-                                            <form action="{{ route('users.destroy', $user) }}" method="post" class="inline" onsubmit="return confirm('{{ __('Are you sure you want to delete this user?') }}')">
+                                            <form action="{{ route('users.destroy', $user) }}" method="post" class="inline" data-confirm="{{ __('Are you sure you want to delete this user?') }}">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="btn btn-sm btn-ghost text-red-600 hover:text-red-900">{{ __('Delete') }}</button>

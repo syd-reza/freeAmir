@@ -263,7 +263,7 @@
                                             @endcan
                                             @can('hr.employees.delete')
                                                 <form action="{{ route('hr.employees.destroy', $employee) }}" method="POST"
-                                                    onsubmit="return confirm('{{ __('Are you sure?') }}')">
+                                                    data-confirm="{{ __('Are you sure?') }}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" @disabled($fiscalYearClosed) class="btn btn-xs btn-ghost btn-square text-error {{ $fiscalYearClosed ? 'opacity-60' : '' }}" title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : __('Delete') }}">

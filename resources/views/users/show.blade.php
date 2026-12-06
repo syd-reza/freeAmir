@@ -36,7 +36,7 @@
 
             <div class="flex flex-wrap gap-2">
                 @if (! $user->hasVerifiedEmail() && auth()->user()->can('access-super-admin-panel'))
-                    <form action="{{ route('users.verify', $user) }}" method="post" onsubmit="return confirm('{{ __('Are you sure you want to verify this user?') }}')">
+                    <form action="{{ route('users.verify', $user) }}" method="post" data-confirm="{{ __('Are you sure you want to verify this user?') }}">
                         @csrf
                         <button type="submit" class="btn btn-sm gap-1.5 border-emerald-500 bg-emerald-500 text-white shadow-sm shadow-emerald-950/20 hover:border-emerald-400 hover:bg-emerald-400">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m5 12 4 4L19 6" /></svg>
@@ -45,7 +45,7 @@
                     </form>
                 @endif
                 @if (auth()->user()->canImpersonateUser($user))
-                    <form action="{{ route('users.impersonate', $user) }}" method="post" onsubmit="return confirm('{{ __('Are you sure you want to impersonate this user?') }}')">
+                    <form action="{{ route('users.impersonate', $user) }}" method="post" data-confirm="{{ __('Are you sure you want to impersonate this user?') }}">
                         @csrf
                         <button type="submit" class="btn btn-sm gap-1.5 border-indigo-500 bg-indigo-500 text-white shadow-sm shadow-indigo-950/20 hover:border-indigo-400 hover:bg-indigo-400">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 19a6 6 0 0 0-12 0m6-8a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm12 8a6 6 0 0 0-9-5.2M17 3.1a4 4 0 0 1 0 7.8" /></svg>
@@ -60,7 +60,7 @@
                     </a>
                 @endcan
                 @can('users.destroy')
-                    <form action="{{ route('users.destroy', $user) }}" method="post" onsubmit="return confirm('{{ __('Are you sure you want to delete this user?') }}')">
+                    <form action="{{ route('users.destroy', $user) }}" method="post" data-confirm="{{ __('Are you sure you want to delete this user?') }}">
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="btn btn-sm gap-1.5 border border-rose-500 bg-rose-500 text-white shadow-sm shadow-rose-950/20 hover:border-rose-400 hover:bg-rose-400">

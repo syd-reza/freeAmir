@@ -176,7 +176,7 @@
                             return;
                         }
 
-                        if (!window.confirm(this.confirmMessage)) {
+                        if (!(await window.freeAmirConfirm(this.confirmMessage))) {
                             return;
                         }
 

@@ -36,17 +36,28 @@
         document.addEventListener('DOMContentLoaded', function() {
             document.querySelectorAll('.change-status-form').forEach(form => {
                 form.addEventListener('submit', function(e) {
-                    e.preventDefault();
-                    if (confirm(this.dataset.confirmMessage)) {
-                        this.submit();
+                    if (!this.dataset.confirmMessage) {
+                        return;
                     }
+
+                    e.preventDefault();
+
+                    window.freeAmirConfirm(this.dataset.confirmMessage).then((confirmed) => {
+                        if (confirmed) {
+                            this.submit();
+                        }
+                    });
                 });
             });
             document.querySelectorAll('.delete-settled-form').forEach(form => {
                 form.addEventListener('submit', function(e) {
-                    if (!confirm('{{ __('Deleting this paid or partially paid invoice will remove its payments and accounting documents. Are you sure?') }}')) {
-                        e.preventDefault();
-                    }
+                    e.preventDefault();
+
+                    window.freeAmirConfirm('{{ __('Deleting this paid or partially paid invoice will remove its payments and accounting documents. Are you sure?') }}').then((confirmed) => {
+                        if (confirmed) {
+                            this.submit();
+                        }
+                    });
                 });
             });
         });

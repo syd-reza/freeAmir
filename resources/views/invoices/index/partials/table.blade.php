@@ -184,7 +184,7 @@
                         @if (!$deleteDisabled)
                             <form action="{{ route('invoices.destroy', $invoice) }}{{ $isSettled ? '?confirm=1' : '' }}" method="POST"
                                 class="{{ $isSettled ? 'delete-settled-form' : '' }}"
-                                @if (! $isSettled) onsubmit="return confirm('{{ __('Are you sure?') }}')" @endif>
+                                @if (! $isSettled) data-confirm="{{ __('Are you sure?') }}" @endif>
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="btn btn-sm btn-error">{{ __('Delete') }}</button>

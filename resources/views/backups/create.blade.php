@@ -29,11 +29,15 @@
                             .then(data => { this.docFileSizeMb = data.size_mb; })
                             .catch(() => { this.docFileSizeMb = null; });
                     },
-                    handleSubmit(e) {
-                        if (this.showDepWarning) {
-                            if (!window.confirm('{{ __('Document Files requires Documents to be selected. If you proceed, Document Files will be excluded from the backup. Do you want to continue?') }}')) {
-                                e.preventDefault();
-                            }
+                    async handleSubmit(e) {
+                        if (!this.showDepWarning) {
+                            return;
+                        }
+
+                        e.preventDefault();
+
+                        if (await window.freeAmirConfirm('{{ __('Document Files requires Documents to be selected. If you proceed, Document Files will be excluded from the backup. Do you want to continue?') }}')) {
+                            this.$el.submit();
                         }
                     }
                 }"

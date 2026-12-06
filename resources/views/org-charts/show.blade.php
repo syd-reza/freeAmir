@@ -99,9 +99,9 @@
                             $html .=
                                 '<form action="' .
                                 $deleteUrl .
-                                '" method="POST" class="inline-block" onsubmit="return confirm(\'' .
+                                '" method="POST" class="inline-block" data-confirm="' .
                                 e(__('Are you sure?')) .
-                                '\')">';
+                                '">';
                             $html .= csrf_field();
                             $html .= method_field('DELETE');
                             $html .=

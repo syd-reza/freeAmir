@@ -18,7 +18,7 @@
         </div>
         <div class="flex items-center gap-2 max-md:w-full max-md:flex-wrap max-md:justify-end">
             @can('budgets.rollover')
-                <form method="POST" action="{{ route('budgets.rollover') }}" onsubmit="return confirm({{ Illuminate\Support\Js::from(__('Copy the previous month forecast into :month. Existing values for this month will be replaced.', ['month' => $selectedMonthLabel])) }})">
+                <form method="POST" action="{{ route('budgets.rollover') }}" data-confirm="{{ __('Copy the previous month forecast into :month. Existing values for this month will be replaced.', ['month' => $selectedMonthLabel]) }}">
                     @csrf
                     <x-input name="month" value="{{ $selectedMonth }}" hidden />
                     <button type="submit" class="btn btn-outline btn-sm" @disabled($fiscalYearClosed || ! $hasPreviousForecast) title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : (! $hasPreviousForecast ? __('No forecast exists for the previous month.') : '') }}">{{ __('Copy Previous Month') }}</button>

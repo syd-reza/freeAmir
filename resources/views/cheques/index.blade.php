@@ -175,7 +175,7 @@
 
                                             @can('cheques.destroy')
                                                 <form method="POST" action="{{ route('cheques.destroy', $cheque) }}"
-                                                    onsubmit="return confirm('{{ __('Delete this cheque and all of its accounting entries and payments?') }}')">
+                                                    data-confirm="{{ __('Delete this cheque and all of its accounting entries and payments?') }}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="btn btn-ghost btn-square btn-xs text-error"  @disabled($fiscalYearClosed) title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : '' }}">

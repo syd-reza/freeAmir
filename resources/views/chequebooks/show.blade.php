@@ -89,11 +89,11 @@
                         </x-closed-year-action-link>
                     @endcan
                     @can('chequebooks.destroy')
-                        <form method="POST" action="{{ route('chequebooks.destroy', $chequebook) }}" onsubmit="return confirm('{{ __('Are you sure?') }}')">
+                        <form method="POST" action="{{ route('chequebooks.destroy', $chequebook) }}">
                             @csrf
                             @method('DELETE')
                             <button class="btn btn-error btn-outline btn-sm gap-1.5"
-                                onclick="return confirm('{{ __('Delete this chequebook? Its cheques will be preserved and unlinked.') }}')" @disabled($fiscalYearClosed) title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : '' }}">
+                                data-confirm="{{ __('Delete this chequebook? Its cheques will be preserved and unlinked.') }}" @disabled($fiscalYearClosed) title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : '' }}">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21L18.16 19.673A2.25 2.25 0 0 1 15.916 21H8.084a2.25 2.25 0 0 1-2.244-1.827L4.772 5.79m14.456 0H4.772m10.978 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916" />
@@ -252,7 +252,7 @@
                                                 @endcan
                                                 @can('cheques.destroy')
                                                     <form method="POST" action="{{ route('cheques.destroy', $cheque) }}"
-                                                        onsubmit="return confirm('{{ __('Delete this cheque and all of its accounting entries and payments?') }}')">
+                                                        data-confirm="{{ __('Delete this cheque and all of its accounting entries and payments?') }}">
                                                         @csrf
                                                         @method('DELETE')
                                                         <button type="submit" class="btn btn-ghost btn-square btn-xs text-error"  @disabled($fiscalYearClosed) title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : '' }}">

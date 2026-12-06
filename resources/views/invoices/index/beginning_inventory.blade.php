@@ -12,7 +12,7 @@
     @endcan
     @can('invoices.sort-numbers')
         <form method="POST" action="{{ route('invoices.sort-numbers') }}"
-            onsubmit="return confirm(@js(__('Sort all invoice numbers in the active fiscal year? Existing printed invoice numbers will change.')))">
+            data-confirm="('Sort all invoice numbers in the active fiscal year? Existing printed invoice numbers will change.')">
             @csrf
             <button class="btn btn-secondary" type="submit" @disabled(\App\Models\FiscalYear::find(getActiveFiscalYear())?->isClosed())>
                 {{ __('Sort invoice numbers') }}
@@ -99,7 +99,7 @@
                             @endcan
                             @can('invoices.destroy')
                                 @if(!$invoice->status->isApprovedOrSettled() && !$fiscalYearClosed)
-                                    <form action="{{ route('invoices.destroy', $invoice) }}" method="POST" onsubmit="return confirm('{{ __('Are you sure?') }}')">
+                                    <form action="{{ route('invoices.destroy', $invoice) }}" method="POST" data-confirm="{{ __('Are you sure?') }}">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="btn btn-sm btn-error">{{ __('Delete') }}</button>
