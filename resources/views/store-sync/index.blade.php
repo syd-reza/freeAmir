@@ -134,7 +134,6 @@
                         </svg>
                     </span>
                 </div>
-                <a href="#detailed-report" class="{{ $pill }}">{{ __('View details') }} {!! $arrow !!}</a>
             </header>
 
             @if ($lastSync)
