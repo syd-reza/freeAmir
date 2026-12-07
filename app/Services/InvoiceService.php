@@ -470,12 +470,18 @@ class InvoiceService
 
     private static function normalizeInvoiceData(array $invoiceData): array
     {
+        // Only a purchase invoice is financed by investor capital, so an edit must keep
+        // (or replace) the investor attribution instead of silently dropping it.
+        $isBuy = ($invoiceData['invoice_type'] ?? null) === InvoiceType::BUY;
+
         $invoiceData = [
             'title' => $invoiceData['title'],
             'date' => $invoiceData['date'],
             'invoice_type' => $invoiceData['invoice_type'],
             'number' => isset($invoiceData['number']) ? (int) $invoiceData['number'] : null,
             'customer_id' => $invoiceData['customer_id'] ?? null,
+            'investor_id' => $isBuy ? ($invoiceData['investor_id'] ?? null) : null,
+            'investor_capital_transaction_id' => $isBuy ? ($invoiceData['investor_capital_transaction_id'] ?? null) : null,
             'warehouse_id' => $invoiceData['warehouse_id'],
             'returned_invoice_id' => $invoiceData['returned_invoice_id'] ?? null,
             'document_number' => $invoiceData['document_number'] ?? null,

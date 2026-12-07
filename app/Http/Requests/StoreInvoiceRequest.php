@@ -376,7 +376,12 @@ class StoreInvoiceRequest extends FormRequest
                 'integer',
                 Rule::exists('investors', 'id')->where('fiscal_year_id', getActiveFiscalYear()),
             ],
-            'investor_capital_transaction_id' => 'nullable|integer|exists:investor_capital_transactions,id',
+            // A purchase is funded by a capital deposit, never by a withdrawal.
+            'investor_capital_transaction_id' => [
+                'nullable',
+                'integer',
+                Rule::exists('investor_capital_transactions', 'id')->where('type', 'deposit'),
+            ],
             'invoice_id' => Rule::when($invoice !== null, ['required', 'integer', 'exists:invoices,id']),
             'include_last_years_invoices' => 'nullable|boolean',
             'returned_invoice_id' => 'nullable|integer|exists:invoices,id',
