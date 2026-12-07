@@ -15,7 +15,7 @@
                 <td class="date">{{ __('Report Date') }}: {{ localizeNumber($generatedAtTime) }}  {{ localizeNumber($generatedAtDate) }}</td>
             </tr>
         </table>
-        <div class="filters">
+        <div id="warehouse-report-pdf-1" class="filters">
             @foreach ($filterSummary as $item)
                 <span class="chip">{{ $item['label'] }}:</span> {{ $item['value'] }}
                 @if (!$loop->last)
@@ -26,7 +26,7 @@
     </htmlpageheader>
 
     <htmlpagefooter name="reportFooter">
-        <div class="page-footer">
+        <div id="warehouse-report-pdf-2" class="page-footer">
             {{ __('Page') }} {PAGENO} {{ __('of') }} {nbpg}
         </div>
     </htmlpagefooter>

@@ -1,12 +1,12 @@
 <article class="company-overview-chart card min-w-0 border border-base-300 bg-base-100/90 shadow-sm">
-    <div class="card-body p-3 lg:p-4">
-        <div class="flex flex-wrap items-start justify-between gap-2">
-            <div>
+    <div id="reports-company-overview-cash-and-banks-1" class="card-body p-3 lg:p-4">
+        <div id="reports-company-overview-cash-and-banks-2" class="flex flex-wrap items-start justify-between gap-2">
+            <div id="reports-company-overview-cash-and-banks-3">
                 <h2 class="card-title text-sm leading-5 lg:text-base lg:leading-normal">{{ __('Cash and banks balances') }}</h2>
                 <p class="text-xs text-base-content/55">{{ __('Trend across the selected period') }}</p>
             </div>
 
-            <div class="flex gap-2" x-data="cashTypesSelectHandler()" x-init="initializeCashBook()">
+            <div id="reports-company-overview-cash-and-banks-4" class="flex gap-2" x-data="cashTypesSelectHandler()" x-init="initializeCashBook()">
                 <select x-model="selectedCashType" x-on:change="handleCashBookChange" class="select select-xs select-bordered">
                     @foreach ($cashTypes as $cashTypeName)
                         <option value="{{ $cashTypeName }}" {{ $loop->first ? 'selected' : '' }}>{{ __($cashTypeName) }}</option>
@@ -22,7 +22,7 @@
             </div>
         </div>
 
-        <div class="mt-3">
+        <div id="reports-company-overview-cash-and-banks-5" class="mt-3">
             <x-charts.cash-balance-chart :labels="[]" :datas="[]" />
         </div>
     </div>

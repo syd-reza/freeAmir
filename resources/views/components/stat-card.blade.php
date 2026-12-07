@@ -44,11 +44,11 @@
     $iconSvg = $icons[$icon] ?? null;
 @endphp
 
-<div class="h-full p-3 rounded-xl border {{ $currentColor['border'] }} bg-white/90 shadow-sm shadow-slate-200/60 flex items-center justify-between transition-colors dark:bg-slate-800/80 dark:shadow-none dark:ring-1 dark:ring-white/5">
-    <div class="flex flex-col justify-center flex-grow pl-4">
+<div id="components-stat-card-1" class="h-full p-3 rounded-xl border {{ $currentColor['border'] }} bg-white/90 shadow-sm shadow-slate-200/60 flex items-center justify-between transition-colors dark:bg-slate-800/80 dark:shadow-none dark:ring-1 dark:ring-white/5">
+    <div id="components-stat-card-2" class="flex flex-col justify-center flex-grow pl-4">
         <span class="text-slate-500 dark:text-slate-300 font-medium text-sm mb-1">{{ $title }}</span>
 
-        <div class="font-bold text-slate-800 dark:text-slate-50 text-xl p-1 leading-none">
+        <div id="components-stat-card-3" class="font-bold text-slate-800 dark:text-slate-50 text-xl p-1 leading-none">
             @if ($value !== null)
                 {{ $value }}
             @else
@@ -61,8 +61,8 @@
         @endif
     </div>
     @if ($iconSvg)
-        <div class="flex-shrink-0">
-            <div class="w-12 h-12 rounded-xl flex items-center justify-center {{ $currentColor['text'] }} {{ $currentColor['iconBg'] }} ring-1 ring-inset ring-slate-900/5 dark:ring-white/10">
+        <div id="components-stat-card-4" class="flex-shrink-0">
+            <div id="components-stat-card-5" class="w-12 h-12 rounded-xl flex items-center justify-center {{ $currentColor['text'] }} {{ $currentColor['iconBg'] }} ring-1 ring-inset ring-slate-900/5 dark:ring-white/10">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="w-6 h-6 stroke-current">
                     {!! $iconSvg !!}
                 </svg>

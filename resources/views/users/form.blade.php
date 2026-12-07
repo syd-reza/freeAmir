@@ -3,7 +3,7 @@
     $oldFiscalYears = old('fiscal_year', $user?->fiscalYears->pluck('id')->map(fn ($id) => (string) $id)->toArray() ?? []);
 @endphp
 
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+<div id="users-form-1" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
     <x-input title="{{ __('Name') }}" name="name" :value="old('name', $user->name ?? '')" />
     <x-input title="{{ __('Email') }}" name="email" :value="old('email', $user->email ?? '')" type="email" />
     <x-input title="{{ __('Password') }}" type="password" name="password" />
@@ -14,11 +14,11 @@
     @endphp
 
     @if ($user && auth()->user()->cannot('access-super-admin-panel'))
-        <div>
+        <div id="users-form-2">
             <x-select name="employee_id" id="employee_id" title="{{ __('Employee') }}" :options="$employeeOptions"
                 :selected="old('employee_id') ?? $user?->employee?->id" :disabled="$user?->employee || !$hasEmployees" />
 
-            <div class="text-warning mt-1">
+            <div id="users-form-3" class="text-warning mt-1">
                 {{ $user?->employee ? __('The user is already linked to an employee.') : (!$hasEmployees ? __('There are no unlinked employees available. Please create a new employee first.') : '') }}
                 @if (! $user?->employee)
                     <a class="inline-flex items-center align-middle text-blue-500 hover:underline dark:text-sky-300" href="{{ route('hr.employees.create') }}" target="_blank">
@@ -33,9 +33,9 @@
 </div>
 
 @canany(['users.create', 'users.update'])
-    <div class="divider"></div>
+    <div id="users-form-4" class="divider"></div>
     <h3 class="label">{{ __('Roles') }}</h3>
-    <div class="grid !grid-cols-2 gap-2 md:!grid-cols-3 lg:!grid-cols-5">
+    <div id="users-form-5" class="grid !grid-cols-2 gap-2 md:!grid-cols-3 lg:!grid-cols-5">
         @foreach ($roles as $role)
             @continue($role->name === 'Super-Admin' && ! auth()->user()->hasRole('Super-Admin'))
             <x-checkbox :title="$role->name" name="role[]" :value="$role->name" id="role-{{ $role->id }}"
@@ -44,9 +44,9 @@
     </div>
 @endcanany
 
-<div class="divider"></div>
+<div id="users-form-6" class="divider"></div>
 <h3 class="label">{{ __('Companies') }}</h3>
-<div class="grid !grid-cols-2 gap-2 md:!grid-cols-3 lg:!grid-cols-5">
+<div id="users-form-7" class="grid !grid-cols-2 gap-2 md:!grid-cols-3 lg:!grid-cols-5">
     @foreach ($fiscalYears as $fiscalYear)
         <x-checkbox :title="$fiscalYear->company->name . ' - ' . localizeNumber($fiscalYear->year)" name="fiscal_year[]" :value="$fiscalYear->id" id="fiscal-year-{{ $fiscalYear->id }}"
             :checked="in_array((string) $fiscalYear->id, $oldFiscalYears)" />

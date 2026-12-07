@@ -1,8 +1,8 @@
 <x-app-layout :title="$productGroup->name">
     <x-show-message-bags />
 
-    <div class="card bg-base-100 shadow-xl">
-        <div
+    <div id="productgroups-show-1" class="card bg-base-100 shadow-xl">
+        <div id="productgroups-show-2"
             class="card-header bg-gradient-to-r from-emerald-50 to-teal-50 dark:from-gray-800 dark:to-gray-700 px-6 py-4 rounded-t-2xl border-b-2 border-success/20">
             <h2 class="text-2xl font-bold text-gray-800 dark:text-white"><a
                     href="{{ route('products.index', ['group_name' => $productGroup->name]) }}">
@@ -15,14 +15,14 @@
             </p>
         </div>
 
-        <div class="card-body">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-3">
+        <div id="productgroups-show-3" class="card-body">
+            <div id="productgroups-show-4" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-3">
                 <x-stat-card :title="__('VAT')" :value="formatNumber($productGroup->vat) . '%'" type="base" icon="vat" />
                 <x-stat-card :title="__('Products Count')" :value="formatNumber($productGroup->products_count ?? $productGroup->products()->count()) ?? '-'" type="base" icon="products" />
             </div>
 
             @can('reports.ledger')
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-3">
+                <div id="productgroups-show-5" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-3">
                     <x-stat-card-link :title="__('Income Subject')" :value="formatNumber(\App\Services\SubjectService::sumSubject($productGroup->incomeSubject))" :link="route('transactions.index', ['subject_id' => $productGroup->incomeSubject->id])" :currency="config('amir.currency') ?? __('Rial')" type="success"
                         icon="income" />
                     <x-stat-card-link :title="__('COGS Subject')" :value="formatNumber(\App\Services\SubjectService::sumSubject($productGroup->cogsSubject))" :link="route('transactions.index', ['subject_id' => $productGroup->cogsSubject->id])" :currency="config('amir.currency') ?? __('Rial')"
@@ -36,7 +36,7 @@
                 </div>
             @endcan
 
-            <div class="card-actions justify-between mt-8">
+            <div id="productgroups-show-6" class="card-actions justify-between mt-8">
                 <a href="{{ route('product-groups.index') }}" class="btn btn-ghost gap-2">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
                         stroke="currentColor">
@@ -45,7 +45,7 @@
                     </svg>
                     {{ __('Back') }}
                 </a>
-                <div class="flex flex-wrap items-center gap-2">
+                <div id="productgroups-show-7" class="flex flex-wrap items-center gap-2">
                     <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('product-groups.edit', $productGroup) }}" class="btn btn-primary gap-2">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />

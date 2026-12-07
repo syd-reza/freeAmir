@@ -2,13 +2,13 @@
     <x-show-message-bags />
 
     {{-- Page Header --}}
-    <div class="flex flex-wrap items-center justify-between gap-4 px-1 pb-5">
-        <div class="min-w-48">
+    <div id="customergroups-index-1" class="flex flex-wrap items-center justify-between gap-4 px-1 pb-5">
+        <div id="customergroups-index-2" class="min-w-48">
             <h1 class="text-xl font-bold text-base-content">{{ __('Customer Groups') }}</h1>
             <p class="text-sm text-base-content/50 mt-0.5">{{ __('Manage your customer groups and their accounts') }}</p>
         </div>
 
-        <div class="flex flex-wrap items-center justify-start gap-2">
+        <div id="customergroups-index-3" class="flex flex-wrap items-center justify-start gap-2">
             <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('customer-groups.create') }}" class="btn btn-primary btn-sm gap-1.5">{{ __('Create Customer Group') }}</x-closed-year-action-link>
         </div>
     </div>
@@ -19,11 +19,11 @@
     ]" />
 
     {{-- Customer Group List --}}
-    <div class="card bg-base-100 shadow-sm border border-base-200 mx-1 mb-6">
-        <div class="card-body p-0">
+    <div id="customergroups-index-4" class="card bg-base-100 shadow-sm border border-base-200 mx-1 mb-6">
+        <div id="customergroups-index-5" class="card-body p-0">
             {{-- Card Header --}}
-            <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-base-200">
-                <div class="flex flex-wrap items-center gap-3">
+            <div id="customergroups-index-6" class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-base-200">
+                <div id="customergroups-index-7" class="flex flex-wrap items-center gap-3">
                     <h2 class="text-base font-bold text-base-content">{{ __('Customer Groups') }}</h2>
                     <span class="badge badge-ghost">
                         {{ localizeNumber($customerGroups->total()) }} {{ __('records') }}
@@ -31,7 +31,7 @@
                 </div>
             </div>
 
-            <div class="overflow-x-auto p-4 sm:p-5">
+            <div id="customergroups-index-8" class="overflow-x-auto p-4 sm:p-5">
             <table class="table w-full min-w-max">
                 <thead>
                     <tr>
@@ -74,7 +74,7 @@
                             </td>
                             <td class="px-4 py-2">{{ $customerGroup->description }}</td>
                             <td class="px-4 py-2 whitespace-nowrap">
-                                <div class="flex flex-nowrap items-center gap-2">
+                                <div id="customergroups-index-9" class="flex flex-nowrap items-center gap-2">
                                     <a href="{{ route('customer-groups.show', $customerGroup) }}"
                                         class="btn btn-sm btn-info">{{ __('View') }}</a>
                                     <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('customer-groups.edit', $customerGroup) }}"
@@ -94,7 +94,7 @@
 
             {{-- Pagination --}}
             @if ($customerGroups->hasPages())
-                <div class="px-5 py-4 border-t border-base-200">
+                <div id="customergroups-index-10" class="px-5 py-4 border-t border-base-200">
                     {!! $customerGroups->links() !!}
                 </div>
             @endif

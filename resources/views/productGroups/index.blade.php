@@ -2,16 +2,16 @@
     <x-show-message-bags />
 
     {{-- Page Header --}}
-    <div class="flex flex-wrap items-center justify-between gap-4 px-1 pb-5">
-        <div class="min-w-48">
-            <div class="flex flex-wrap items-center">
+    <div id="productgroups-index-1" class="flex flex-wrap items-center justify-between gap-4 px-1 pb-5">
+        <div id="productgroups-index-2" class="min-w-48">
+            <div id="productgroups-index-3" class="flex flex-wrap items-center">
                 <h1 class="text-xl font-bold text-base-content">{{ __('Products Group') }}</h1>
                 <x-user-guide-link source="warehouse/products/products.md" />
             </div>
             <p class="text-sm text-base-content/50 mt-0.5">{{ __('Manage your product groups and their accounts') }}</p>
         </div>
 
-        <div class="flex flex-wrap items-center justify-start gap-2">
+        <div id="productgroups-index-4" class="flex flex-wrap items-center justify-start gap-2">
             <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('product-groups.create') }}" class="btn btn-sm btn-primary">{{ __('Create product group') }}</x-closed-year-action-link>
         </div>
     </div>
@@ -22,11 +22,11 @@
     ]" />
 
     {{-- Product Group List --}}
-    <div class="card bg-base-100 shadow-sm border border-base-200 mx-1 mb-6">
-        <div class="card-body p-0">
+    <div id="productgroups-index-5" class="card bg-base-100 shadow-sm border border-base-200 mx-1 mb-6">
+        <div id="productgroups-index-6" class="card-body p-0">
             {{-- Card Header --}}
-            <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-base-200">
-                <div class="flex flex-wrap items-center gap-3">
+            <div id="productgroups-index-7" class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-base-200">
+                <div id="productgroups-index-8" class="flex flex-wrap items-center gap-3">
                     <h2 class="text-base font-bold text-base-content">{{ __('Products Group') }}</h2>
                     <span class="badge badge-ghost">
                         {{ localizeNumber($productGroups->total()) }} {{ __('records') }}
@@ -34,7 +34,7 @@
                 </div>
             </div>
 
-            <div class="overflow-x-auto p-4">
+            <div id="productgroups-index-9" class="overflow-x-auto p-4">
                 <table class="table">
                     <thead>
                         <tr>
@@ -75,7 +75,7 @@
                                         href="{{ route('transactions.index', ['subject_id' => $productGroup->cogsSubject]) }}">{{ $productGroup->cogsSubject?->name }}</a>
                                 </td>
                                 <td class="px-4 py-2">
-                                    <div class="inline-flex gap-2 whitespace-nowrap">
+                                    <div id="productgroups-index-10" class="inline-flex gap-2 whitespace-nowrap">
                                         <a href="{{ route('product-groups.show', $productGroup) }}" class="btn btn-sm btn-info">{{ __('View') }}</a>
                                         <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('product-groups.edit', $productGroup) }}" class="btn btn-sm btn-info">{{ __('Edit') }}</x-closed-year-action-link>
                                         @if ($productGroup->delete_blocking_reason)
@@ -97,7 +97,7 @@
 
             {{-- Pagination --}}
             @if ($productGroups->hasPages())
-                <div class="px-5 py-4 border-t border-base-200">
+                <div id="productgroups-index-11" class="px-5 py-4 border-t border-base-200">
                     {!! $productGroups->links() !!}
                 </div>
             @endif

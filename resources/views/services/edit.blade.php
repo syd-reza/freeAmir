@@ -1,14 +1,14 @@
 <x-app-layout :title="__('Edit Services')">
-    <div class="card bg-base-100 shadow-xl">
+    <div id="services-edit-1" class="card bg-base-100 shadow-xl">
         <form action="{{ route('services.update', $service) }}" method="POST">
             @csrf
             @method('PUT')
-            <div class="card-body">
-                <div class="card-title">{{ __('Edit service') }}</div>
+            <div id="services-edit-2" class="card-body">
+                <div id="services-edit-3" class="card-title">{{ __('Edit service') }}</div>
                 <x-show-message-bags />
 
                 @include('services.form')
-                <div class="card-actions justify-end">
+                <div id="services-edit-4" class="card-actions justify-end">
                     <button class="btn btn-pr"> {{ __('Edit') }} </button>
                 </div>
             </div>

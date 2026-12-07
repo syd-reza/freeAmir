@@ -3,13 +3,13 @@
 
     @php $fiscalYearClosed = $invoice->fiscalYear?->isClosed() ?? false; @endphp
     @if ($fiscalYearClosed)
-        <div class="alert alert-warning mb-4">
+        <div id="invoices-conflicts-group-1" class="alert alert-warning mb-4">
             <span>{{ __('This fiscal year is already closed.') }} {{ __('Invoice and settlement operations are read-only.') }}</span>
         </div>
     @endif
 
-    <div class="card bg-base-100 shadow-xl">
-        <div class="card-body">
+    <div id="invoices-conflicts-group-2" class="card bg-base-100 shadow-xl">
+        <div id="invoices-conflicts-group-3" class="card-body">
             <x-show-messages type="warning" message="{{ __('conflict_notice') }}" />
 
             @include('invoices.conflicts.header', ['invoice' => $invoice])
@@ -26,7 +26,7 @@
                 ])
 
                 @if ($conflict->hasPages())
-                    <div class="px-4 py-2 text-center">
+                    <div id="invoices-conflicts-group-4" class="px-4 py-2 text-center">
                         <tr>
                             <td colspan="8" class="text-center py-4">
                                 <a href="{{ route('invoices.conflicts.more', [
@@ -43,7 +43,7 @@
             @endforeach
 
             @if ($allowedToResolve)
-                <div class="px-4 py-2 text-left">
+                <div id="invoices-conflicts-group-5" class="px-4 py-2 text-left">
                     <form method="POST" action="{{ route('invoices.group-action', $invoice) }}">
                         @csrf
                         <button type="submit" class="btn btn-primary {{ $fiscalYearClosed ? 'btn-disabled cursor-not-allowed' : '' }}"

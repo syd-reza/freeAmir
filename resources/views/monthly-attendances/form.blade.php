@@ -1,5 +1,5 @@
 {{-- Shared editable fields for MonthlyAttendance update --}}
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+<div id="monthly-attendances-form-1" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
 
     <x-input name="work_days" id="work_days" type="number" title="{{ __('Work Days') }}" :value="old('work_days', $monthlyAttendance->work_days)" required />
 

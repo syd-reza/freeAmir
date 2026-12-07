@@ -1,9 +1,9 @@
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-    <div class="col-span-2 md:col-span-1">
+<div id="org-charts-form-1" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+    <div id="org-charts-form-2" class="col-span-2 md:col-span-1">
         <x-input name="title" id="title" title="{{ __('Title') }}" :value="old('title', $orgChart->title ?? '')" placeholder="{{ __('e.g. CEO') }}" required />
     </div>
 
-    <div class="col-span-2 md:col-span-1">
+    <div id="org-charts-form-3" class="col-span-2 md:col-span-1">
         @php
             $selectedParentId = old('parent_id', $orgChart->parent_id ?? request('parent_id', ''));
         @endphp
@@ -23,7 +23,7 @@
         @enderror
     </div>
 
-    <div class="col-span-2">
+    <div id="org-charts-form-4" class="col-span-2">
         <label for="description" class="block text-sm font-medium label mb-1">
             {{ __('Description') }}
         </label>

@@ -56,7 +56,7 @@
     </style>
 @endPushOnce
 
-<div class="bg-white px-2 print:pl-8">
+<div id="documents-document-1" class="bg-white px-2 print:pl-8">
     <table class="document-print-table w-full border-collapse px-4 border-black max-w-full table-fixed">
         <thead>
             <tr>
@@ -68,12 +68,12 @@
             </tr>
             <tr>
                 <td colspan="5" class="pt-3">
-                    <div class="flex justify-between items-start p-4 border border-black rounded-lg">
-                        <div class="text-center w-full">
+                    <div id="documents-document-2" class="flex justify-between items-start p-4 border border-black rounded-lg">
+                        <div id="documents-document-3" class="text-center w-full">
                             <h1 class="text-xl font-bold">{{ config('active-company-name') }}</h1>
                             <p class="text-lg">{{ __('Accounting Document') }}</p>
                         </div>
-                        <div class="text-sm text-right w-1/4">
+                        <div id="documents-document-4" class="text-sm text-right w-1/4">
                             <p>{{ __('Document Date') }}: {{ $document->formatted_date }}</p>
                             <p>{{ __('Document Number:') }} {{ formatDocumentNumber($document->number) }}</p>
                         </div>
@@ -142,9 +142,9 @@
             </tr>
             <tr>
                 <td colspan="5">
-                    <div class="border border-black text-sm rounded-lg p-4">
+                    <div id="documents-document-5" class="border border-black text-sm rounded-lg p-4">
                         <p class="mb-2">{{ __('Document Description') }}: {{ $document->title }}</p>
-                        <div class="flex justify-between text-sm print:flex-wrap">
+                        <div id="documents-document-6" class="flex justify-between text-sm print:flex-wrap">
                             <p>{{ __('Creator') }}: {{ $document->creator->name }}</p>
                             <p>{{ __('Approver') }}: {{ $document->approver?->name }}</p>
                             <p>{{ __('Creation Date') }}: {{ formatDate($document->created_at) }}</p>

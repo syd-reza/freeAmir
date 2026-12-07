@@ -1,9 +1,9 @@
 <section data-home-variant="{{ $homeVariant }}" class="relative isolate overflow-hidden rounded-3xl border p-3 shadow-sm sm:p-4 border-info/25 bg-gradient-to-l from-info/10 via-base-100 to-base-100">
-    <div aria-hidden="true" class="absolute -end-20 -top-24 size-64 rounded-full blur-3xl bg-info/20"></div>
-    <div aria-hidden="true" class="absolute -bottom-24 start-1/3 size-48 rounded-full bg-base-200/50 blur-3xl"></div>
+    <div id="home-header-1" aria-hidden="true" class="absolute -end-20 -top-24 size-64 rounded-full blur-3xl bg-info/20"></div>
+    <div id="home-header-2" aria-hidden="true" class="absolute -bottom-24 start-1/3 size-48 rounded-full bg-base-200/50 blur-3xl"></div>
 
-    <div class="relative grid gap-3 md:grid-cols-[minmax(0,1fr)_19rem] lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-center">
-        <div class="flex min-w-0 items-center gap-3">
+    <div id="home-header-3" class="relative grid gap-3 md:grid-cols-[minmax(0,1fr)_19rem] lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-center">
+        <div id="home-header-4" class="flex min-w-0 items-center gap-3">
             <span class="inline-flex size-12 shrink-0 items-center justify-center rounded-2xl shadow-sm ring-1 ring-current/10 sm:size-14 bg-info/15 text-info">
                 @switch($homeVariant)
                     @case('platform')
@@ -54,8 +54,8 @@
                 @endswitch
             </span>
 
-            <div class="min-w-0 pt-0.5">
-                <div class="flex items-center gap-1">
+            <div id="home-header-5" class="min-w-0 pt-0.5">
+                <div id="home-header-6" class="flex items-center gap-1">
                     <h1 class="text-xl font-black tracking-tight text-base-content sm:text-2xl">{{ __('Welcome back, :name', ['name' => auth()->user()->name]) }}</h1>
                     <x-user-guide-link source="management/system/companies/getting-started-fiscal-year.md" />
                 </div>
@@ -78,13 +78,13 @@
         </div>
 
         <aside class="flex items-center justify-between gap-2 rounded-xl border border-base-content/10 bg-base-100/70 p-1.5 shadow-sm backdrop-blur-sm">
-            <div class="flex min-w-0 items-center gap-2">
+            <div id="home-header-7" class="flex min-w-0 items-center gap-2">
                 <span class="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-info/15 text-info">
                     <svg xmlns="http://www.w3.org/2000/svg" class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Z" />
                     </svg>
                 </span>
-                <div class="min-w-0 leading-tight">
+                <div id="home-header-8" class="min-w-0 leading-tight">
                     <p class="text-xs font-medium text-base-content/60">{{ __('Today') }}</p>
                     <time datetime="{{ now()->toDateString() }}" class="text-xs font-bold text-base-content">
                         {{ formatDate(now(), 'l') }}

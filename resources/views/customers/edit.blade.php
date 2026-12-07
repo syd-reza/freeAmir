@@ -1,13 +1,13 @@
 <x-app-layout :title="__('Edit customer')">
-    <div class="card-title">{{ __('Edit customer') }}</div>
+    <div id="customers-edit-1" class="card-title">{{ __('Edit customer') }}</div>
     <form action="{{ route('customers.update', $customer) }}" method="POST" class="relative">
-        <div class="card bg-base-100 shadow-xl rounded-xl">
+        <div id="customers-edit-2" class="card bg-base-100 shadow-xl rounded-xl">
             @csrf
             @method('PUT')
-            <div class="card-body p-4 ">
+            <div id="customers-edit-3" class="card-body p-4 ">
                 <x-show-message-bags />
                 @include('customers.form')
-                <div class="flex justify-end">
+                <div id="customers-edit-4" class="flex justify-end">
                     <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
                         {{ __('Edit') }}
                     </button>

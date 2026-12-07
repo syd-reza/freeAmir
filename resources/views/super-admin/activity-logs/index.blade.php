@@ -1,7 +1,7 @@
 <x-super-admin-layout :title="__('Activity log')">
-    <div class="min-w-0 max-w-full overflow-x-clip">
+    <div id="super-admin-activity-logs-index-1" class="min-w-0 max-w-full overflow-x-clip">
         <section class="mb-6 px-2 flex flex-col justify-between gap-4 sm:flex-row sm:items-end mt-2">
-            <div>
+            <div id="super-admin-activity-logs-index-2">
                 <p class="text-xs font-bold uppercase tracking-[0.16em] text-emerald-600 dark:text-emerald-400">
                     {{ __('System') }}</p>
                 <h1 class="mt-1 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
@@ -11,7 +11,7 @@
                     {{ __('Review user actions and model changes across every company.') }}</p>
             </div>
 
-            <div
+            <div id="super-admin-activity-logs-index-3"
                 class="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3 md:grid md:grid-cols-2 lg:flex">
                 <span
                     class="inline-flex min-w-0 items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-2 text-center text-xs font-semibold text-slate-700 shadow-sm sm:px-4 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
@@ -34,8 +34,8 @@
                 <article
                     class="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md sm:p-5 dark:border-slate-800 dark:bg-slate-900">
                     <span class="absolute inset-x-0 top-0 h-1 {{ $metric['accent'] }}"></span>
-                    <div class="flex items-start justify-between gap-4">
-                        <div>
+                    <div id="super-admin-activity-logs-index-4" class="flex items-start justify-between gap-4">
+                        <div id="super-admin-activity-logs-index-5">
                             <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">{{ $metric['label'] }}
                             </p>
                             <strong
@@ -57,8 +57,8 @@
             class="mb-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm sm:rounded-3xl dark:border-slate-800 dark:bg-slate-900">
             <header
                 class="flex flex-col justify-between gap-3 border-b border-slate-200 bg-slate-50/70 px-4 py-4 sm:flex-row sm:items-center sm:px-5 md:flex-col md:items-stretch lg:flex-row lg:items-center dark:border-slate-800 dark:bg-slate-950/30">
-                <div>
-                    <div class="flex items-center gap-2">
+                <div id="super-admin-activity-logs-index-6">
+                    <div id="super-admin-activity-logs-index-7" class="flex items-center gap-2">
                         <h2 class="font-bold text-slate-900 dark:text-white">{{ __('Filter activity') }}</h2>
                         @if ($activeFilterCount > 0)
                             <span
@@ -80,7 +80,7 @@
                 <label class="form-control sm:col-span-2 md:col-span-1 lg:col-span-2 xl:col-span-1">
                     <span
                         class="mb-2 block text-xs font-semibold text-slate-600 dark:text-slate-300">{{ __('Search activities') }}</span>
-                    <div class="relative">
+                    <div id="super-admin-activity-logs-index-8" class="relative">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="1.8"
                             class="pointer-events-none absolute end-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
@@ -151,21 +151,21 @@
                         placeholder="{{ __('Model number or ID') }}">
                 </label>
 
-                <div class="form-control">
+                <div id="super-admin-activity-logs-index-9" class="form-control">
                     <span
                         class="mb-2 block text-xs font-semibold text-slate-600 dark:text-slate-300">{{ __('From date') }}</span>
                     <x-date-picker name="date_from" id="date_from" title="" :value="$dateFromValue" :placeholder="__('Select date')"
                         x-bind:readonly="true" />
                 </div>
 
-                <div class="form-control">
+                <div id="super-admin-activity-logs-index-10" class="form-control">
                     <span
                         class="mb-2 block text-xs font-semibold text-slate-600 dark:text-slate-300">{{ __('To date') }}</span>
                     <x-date-picker name="date_to" id="date_to" title="" :value="$dateToValue" :placeholder="__('Select date')"
                         x-bind:readonly="true" />
                 </div>
 
-                <div
+                <div id="super-admin-activity-logs-index-11"
                     class="grid grid-cols-2 gap-2 sm:col-span-2 sm:flex sm:flex-wrap sm:items-center sm:justify-end md:col-span-1 md:grid md:grid-cols-2 lg:col-span-2 lg:flex xl:col-span-5">
                     <button type="submit" class="btn btn-primary w-full sm:w-auto sm:min-w-36 md:w-full lg:w-auto">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
@@ -187,9 +187,9 @@
             @forelse ($activities as $activity)
                 <article x-data="{ detailsOpen: false, requestInputOpen: false, detailsLoaded: false, detailsLoading: false, detailsHtml: '' }"
                     class="group min-w-0 max-w-full overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-sm transition duration-200 hover:border-slate-300 hover:shadow-md sm:p-4 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700">
-                    <div
+                    <div id="super-admin-activity-logs-index-12"
                         class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4 md:flex-col md:items-stretch lg:flex-row lg:items-center">
-                        <div class="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+                        <div id="super-admin-activity-logs-index-13" class="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
                             @if ($activity['contextUrl'])
                                 <a href="{{ $activity['contextUrl'] }}"
                                     class="max-w-full truncate font-mono text-xs font-semibold text-slate-600 hover:underline sm:max-w-80 md:max-w-full lg:max-w-80 dark:text-slate-300"
@@ -227,7 +227,7 @@
                             dir="ltr">{{ $activity['createdAtLabel'] }}</time>
                     </div>
 
-                    <div
+                    <div id="super-admin-activity-logs-index-14"
                         class="mt-3 flex flex-wrap items-center justify-end gap-1.5 border-t border-slate-100 pt-3 sm:gap-2 dark:border-slate-800">
                         <span
                             class="inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-bold ring-1 ring-inset {{ $activity['actionStyle'] }}">{{ $activity['actionLabel'] }}</span>
@@ -269,7 +269,7 @@
                                 <dl
                                     class="mb-3 grid gap-2 text-left text-xs sm:grid-cols-2 sm:gap-3 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-5">
                                     @foreach ($activity['requestContext'] as $context)
-                                        <div class="rounded-xl bg-slate-50 p-3 text-left dark:bg-slate-950/40">
+                                        <div id="super-admin-activity-logs-index-15" class="rounded-xl bg-slate-50 p-3 text-left dark:bg-slate-950/40">
                                             <dt class="text-right font-semibold text-slate-500" dir="rtl">
                                                 {{ $context['label'] }}</dt>
                                             <dd class="mt-1 break-all font-mono text-left" dir="ltr">
@@ -281,12 +281,12 @@
                             <template x-if="detailsLoading">
                                 <p class="text-sm text-slate-500">{{ __('Loading...') }}</p>
                             </template>
-                            <div x-show="detailsLoaded" x-html="detailsHtml"></div>
+                            <div id="super-admin-activity-logs-index-16" x-show="detailsLoaded" x-html="detailsHtml"></div>
                         </div>
                     @endif
                 </article>
             @empty
-                <div
+                <div id="super-admin-activity-logs-index-17"
                     class="rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-20 text-center dark:border-slate-700 dark:bg-slate-900">
                     <span
                         class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-400 dark:bg-slate-800">
@@ -309,7 +309,7 @@
         </section>
 
         @if ($activities->hasPages())
-            <div
+            <div id="super-admin-activity-logs-index-18"
                 class="mt-6 min-w-0 max-w-full overflow-x-auto rounded-2xl border border-slate-200 bg-white p-3 shadow-sm dark:border-slate-800 dark:bg-slate-900">
                 {{ $activities->links() }}</div>
         @endif

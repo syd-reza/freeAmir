@@ -4,13 +4,13 @@
     <main class="mt-4 space-y-3 text-[13px] sm:space-y-4 sm:text-sm lg:mt-8 lg:text-base">
         {{-- Header + shortcuts --}}
         <section class="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
-            <div>
+            <div id="crm-dashboard-1">
                 <h1 class="text-xl font-bold text-base-content lg:text-2xl">{{ __('CRM Dashboard') }}</h1>
                 <p class="text-xs text-base-content/60 lg:text-sm">
                     {{ __('Customer sales overview for fiscal year :year', ['year' => localizeNumber($fiscalYear)]) }}
                 </p>
             </div>
-            <div class="flex flex-wrap gap-2">
+            <div id="crm-dashboard-2" class="flex flex-wrap gap-2">
                 @can('customers.create')
                     <a href="{{ route('customers.create') }}" class="btn btn-sm btn-primary">{{ __('New Customer') }}</a>
                 @endcan
@@ -55,25 +55,25 @@
         {{-- Aging + Sales trend --}}
         <section class="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-[minmax(18rem,0.8fr)_minmax(0,1.6fr)]">
             <article class="card border border-base-300 bg-base-100/90 shadow-sm">
-                <div class="card-body">
+                <div id="crm-dashboard-3" class="card-body">
                     <h2 class="card-title text-sm lg:text-base">{{ __('Aging of unpaid invoices') }}</h2>
                     <p class="text-xs text-base-content/55">{{ __('Receivables grouped by age') }}</p>
                     @php $agingTotal = collect($aging)->sum('amount'); @endphp
-                    <div class="mt-3 space-y-4">
+                    <div id="crm-dashboard-4" class="mt-3 space-y-4">
                         @forelse ($aging as $bucket)
                             @php $percent = $agingTotal > 0 ? round($bucket['amount'] / $agingTotal * 100) : 0; @endphp
-                            <div>
-                                <div class="flex items-center justify-between gap-3 text-xs lg:text-sm">
+                            <div id="crm-dashboard-5">
+                                <div id="crm-dashboard-6" class="flex items-center justify-between gap-3 text-xs lg:text-sm">
                                     <span class="font-medium">{{ $bucket['label'] }}</span>
                                     <span class="text-xs text-base-content/70">{{ formatNumber($bucket['amount']) }} {{ __('Rial') }}</span>
                                 </div>
-                                <div class="flex items-center gap-3">
+                                <div id="crm-dashboard-7" class="flex items-center gap-3">
                                     <progress class="progress progress-error h-2" value="{{ $percent }}" max="100"></progress>
                                     <span class="w-10 shrink-0 text-xs text-base-content/60">{{ formatNumber($percent) }}{{ __('Percent sign') }}</span>
                                 </div>
                             </div>
                         @empty
-                            <div class="rounded-lg border border-dashed border-base-300 p-4 text-center text-sm text-base-content/60">
+                            <div id="crm-dashboard-8" class="rounded-lg border border-dashed border-base-300 p-4 text-center text-sm text-base-content/60">
                                 {{ __('No outstanding receivables') }}
                             </div>
                         @endforelse
@@ -82,11 +82,11 @@
             </article>
 
             <article class="card border border-base-300 bg-base-100/90 shadow-sm">
-                <div class="card-body">
+                <div id="crm-dashboard-9" class="card-body">
                     <h2 class="card-title text-sm lg:text-base">{{ __('Sales trend') }}</h2>
                     <p class="text-xs text-base-content/55">{{ __('Monthly net sales for the fiscal year') }}</p>
-                    <div class="mt-3 overflow-x-auto">
-                        <div class="h-56 min-w-[42rem] sm:h-64 sm:min-w-[48rem] lg:h-72 lg:min-w-0">
+                    <div id="crm-dashboard-10" class="mt-3 overflow-x-auto">
+                        <div id="crm-dashboard-11" class="h-56 min-w-[42rem] sm:h-64 sm:min-w-[48rem] lg:h-72 lg:min-w-0">
                             <canvas id="crmSalesTrendChart" class="h-full w-full"></canvas>
                         </div>
                     </div>
@@ -97,7 +97,7 @@
         {{-- Sales by category + Top buyers --}}
         <section class="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-3">
             <article class="card border border-base-300 bg-base-100/90 shadow-sm md:col-span-1">
-                <div class="card-body">
+                <div id="crm-dashboard-12" class="card-body">
                     <h2 class="card-title text-sm lg:text-base">{{ __('Sales by customer category') }}</h2>
                     @if (count($salesByCategory))
                         <x-charts.pie-chart
@@ -106,7 +106,7 @@
                             :label="__('Sales')"
                             heightClass="h-56 sm:h-64 lg:h-72" />
                     @else
-                        <div class="mt-3 rounded-lg border border-dashed border-base-300 p-4 text-center text-sm text-base-content/60">
+                        <div id="crm-dashboard-13" class="mt-3 rounded-lg border border-dashed border-base-300 p-4 text-center text-sm text-base-content/60">
                             {{ __('No sales recorded') }}
                         </div>
                     @endif
@@ -114,11 +114,11 @@
             </article>
 
             <article class="card border border-base-300 bg-base-100/90 shadow-sm md:col-span-1">
-                <div class="card-body p-0">
-                    <div class="border-b border-base-300 p-4">
+                <div id="crm-dashboard-14" class="card-body p-0">
+                    <div id="crm-dashboard-15" class="border-b border-base-300 p-4">
                         <h2 class="card-title text-sm lg:text-base">{{ __('Top buyers (year)') }}</h2>
                     </div>
-                    <div class="overflow-x-auto">
+                    <div id="crm-dashboard-16" class="overflow-x-auto">
                         <table class="table table-zebra">
                             <thead>
                                 <tr>
@@ -141,11 +141,11 @@
                 </div>
             </article>
             <article class="card border border-base-300 bg-base-100/90 shadow-sm md:col-span-1">
-                <div class="card-body p-0">
-                    <div class="border-b border-base-300 p-4">
+                <div id="crm-dashboard-17" class="card-body p-0">
+                    <div id="crm-dashboard-18" class="border-b border-base-300 p-4">
                         <h2 class="card-title text-sm lg:text-base">{{ __('Top buyers this month') }}</h2>
                     </div>
-                    <div class="overflow-x-auto">
+                    <div id="crm-dashboard-19" class="overflow-x-auto">
                         <table class="table table-zebra">
                             <thead>
                                 <tr>
@@ -172,11 +172,11 @@
         {{-- Recent invoices --}}
         <section class="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-2">
             <article class="card border border-base-300 bg-base-100/90 shadow-sm lg:col-span-2">
-                <div class="card-body p-0">
-                    <div class="border-b border-base-300 p-4">
+                <div id="crm-dashboard-20" class="card-body p-0">
+                    <div id="crm-dashboard-21" class="border-b border-base-300 p-4">
                         <h2 class="card-title text-sm lg:text-base">{{ __('Recent invoices') }}</h2>
                     </div>
-                    <div class="overflow-x-auto">
+                    <div id="crm-dashboard-22" class="overflow-x-auto">
                         <table class="table table-zebra">
                             <thead>
                                 <tr>

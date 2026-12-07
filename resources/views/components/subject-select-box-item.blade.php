@@ -1,5 +1,5 @@
 @if ($subject->children->count() > 0 && (is_null($level) || ($level = $level - 1) > 0))
-    <div class="w-full ps-2 mb-4">
+    <div id="components-subject-select-box-item-1" class="w-full ps-2 mb-4">
         @if ($allSelectable)
             <a href="javascript:void(0)" class="selfSelectBoxItems flex justify-between mb-4"
                 @click="updateSelection('{{ $subject->name }}', '{{ $subject->code }}', '{{ $subject->id }}')">
@@ -13,7 +13,7 @@
                 <span class="selfItemId hidden">{{ $subject->id }}</span>
             </a>
         @else
-            <div class="flex justify-between">
+            <div id="components-subject-select-box-item-2" class="flex justify-between">
                 <span>
                     {{ $subject->name }}
                 </span>
@@ -22,8 +22,8 @@
                 </span>
             </div>
         @endif
-        <div class="ps-1 mt-4">
-            <div class="border-[#ADB5BD]">
+        <div id="components-subject-select-box-item-3" class="ps-1 mt-4">
+            <div id="components-subject-select-box-item-4" class="border-[#ADB5BD]">
                 @foreach ($subject->children as $child)
                     @include('components.subject-select-box-item', [
                         'subject' => $child,
@@ -35,8 +35,8 @@
         </div>
     </div>
 @else
-    <div class="ps-1 mt-4">
-        <div class="border-s-[1px] ps-7 border-[#ADB5BD]">
+    <div id="components-subject-select-box-item-5" class="ps-1 mt-4">
+        <div id="components-subject-select-box-item-6" class="border-s-[1px] ps-7 border-[#ADB5BD]">
             <a href="javascript:void(0)" class="selfSelectBoxItems flex justify-between mb-4"
                 @click="updateSelection('{{ $subject->name }}', '{{ $subject->code }}', '{{ $subject->id }}')">
                 <span class="selfItemTitle">

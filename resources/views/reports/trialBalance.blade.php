@@ -1,9 +1,9 @@
 <x-app-layout :title="__('Trial Balance')">
     <x-show-message-bags />
-    <div class="card bg-base-100 shadow-xl">
-        <div class="card-body">
-            <div class="card-actions flex items-center justify-between mb-4">
-                <div class="flex items-center gap-2">
+    <div id="reports-trialbalance-1" class="card bg-base-100 shadow-xl">
+        <div id="reports-trialbalance-2" class="card-body">
+            <div id="reports-trialbalance-3" class="card-actions flex items-center justify-between mb-4">
+                <div id="reports-trialbalance-4" class="flex items-center gap-2">
                     <h3 class="text-lg font-bold">
                         @if($currentParent)
                             {{ __('Trial Balance') }} - {{ $currentParent->name }}
@@ -13,7 +13,7 @@
                     </h3>
                     <x-user-guide-link source="reports/accounting/documents/accounting-reports.md" />
                 </div>
-                <div class="flex items-center gap-2">
+                <div id="reports-trialbalance-5" class="flex items-center gap-2">
                     @if($currentParent)
                         <a href="{{ route('reports.trial-balance', array_merge(request()->query(), ['parent_id' => $currentParent->parent_id])) }}" class="btn btn-outline btn-sm">{{ __('Go Up').' - '.( !is_null($currentParent->parent) ? $currentParent->parent->name : __('General Level') ) }}</a>
                     @endif
@@ -27,32 +27,32 @@
                     <x-input name="parent_id" value="{{ $currentParent->id }}" hidden />
                 @endif
 
-                <div class="flex flex-wrap gap-2 items-center">
-                    <div class="[&_.input]:input-sm w-60">
+                <div id="reports-trialbalance-6" class="flex flex-wrap gap-2 items-center">
+                    <div id="reports-trialbalance-7" class="[&_.input]:input-sm w-60">
                         <x-input name="subject_name" value="{{ $subject_name }}" class="w-full" placeholder="{{ __('Subject Name') }}" />
                     </div>
-                    <div class="[&_.input]:input-sm w-30">
+                    <div id="reports-trialbalance-8" class="[&_.input]:input-sm w-30">
                         <x-date-picker name="start_date" value="{{ $start_date }}" class="w-full" placeholder="{{ __('Start date') }}" />
                     </div>
-                    <div class="[&_.input]:input-sm w-30">
+                    <div id="reports-trialbalance-9" class="[&_.input]:input-sm w-30">
                         <x-date-picker name="end_date" value="{{ $end_date }}" class="w-full" placeholder="{{ __('End date') }}" />
                     </div>
-                    <div class="[&_.input]:input-sm w-30">
+                    <div id="reports-trialbalance-10" class="[&_.input]:input-sm w-30">
                         <x-input name="start_document_number" value="{{ $start_document_number ?? 3 }}" class="w-full" placeholder="{{ __('Document start number') }}" />
                     </div>
-                    <div class="[&_.input]:input-sm w-30">
+                    <div id="reports-trialbalance-11" class="[&_.input]:input-sm w-30">
                         <x-input name="end_document_number" value="{{ $end_document_number }}" class="w-full" placeholder="{{ __('Document end number') }}" />
                     </div>
-                    <div class="col-span-1">
+                    <div id="reports-trialbalance-12" class="col-span-1">
                         <x-checkbox name="include_children" id="include_children" :title="__('Include 2 levels')" value="1" :checked="$include_children == '1'" />
                     </div>
-                    <div class="col-span-2 flex gap-2 justify-end">
+                    <div id="reports-trialbalance-13" class="col-span-2 flex gap-2 justify-end">
                         <button type="submit" class="btn btn-sm btn-neutral">{{ __('Search') }}</button>
                         <a href="{{ route('reports.trial-balance') }}" class="btn btn-sm btn-outline">{{ __('Clear') }}</a>
                     </div>
                 </div>
             </form>
-            <div class="mt-4 border border-gray-300 rounded-md overflow-auto">
+            <div id="reports-trialbalance-14" class="mt-4 border border-gray-300 rounded-md overflow-auto">
                 <table class="table w-full">
                     <thead>
                         <tr class="bg-base-200">
@@ -83,13 +83,13 @@
                                     </a>
                                 </td>
                                 <td class="px-4 py-2 border-r border-gray-300">
-                                    <div class="flex items-center gap-2" style="padding-left: {{ $depth * 12 }}px;">
+                                    <div id="reports-trialbalance-15" class="flex items-center gap-2" style="padding-left: {{ $depth * 12 }}px;">
                                         @if ($depth > 0)
                                             <span>-</span>
                                         @endif
                                         <a href="{{ route('reports.trial-balance', array_merge(request()->query(), ['parent_id' => $subject->id])) }}" class="text-primary">{{ $subject->name }}</a>
                                         @if ($subject->subjectable)
-                                            <div class="badge badge-primary badge-sm ml-2" title="{{ __('Related to') }}: {{ class_basename($subject->subjectable::class) }}">
+                                            <div id="reports-trialbalance-16" class="badge badge-primary badge-sm ml-2" title="{{ __('Related to') }}: {{ class_basename($subject->subjectable::class) }}">
                                                 <a href="{{ route(model_route($subject->subjectable, 'show'), $subject->subjectable) }}">
                                                 {{ __(class_basename($subject->subjectable::class)) }}
                                                 </a>
@@ -124,7 +124,7 @@
                 </table>
                 <div id="tb-sentinel"></div>
             </div>
-            <div class="flex justify-end mt-4">
+            <div id="reports-trialbalance-17" class="flex justify-end mt-4">
                 <form action="{{ route('reports.trial-balance.print') }}" method="get" target="_blank">
                     @foreach(request()->all() as $key => $value)
                         <x-input name="{{ $key }}" value="{{ $value }}" hidden />

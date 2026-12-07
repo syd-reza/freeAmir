@@ -1,13 +1,13 @@
 <x-app-layout :title="__('Create Subject')">
-    <div class="card bg-base-100 shadow-xl">
+    <div id="subjects-create-1" class="card bg-base-100 shadow-xl">
         <form action="{{ route('subjects.store') }}" method="POST">
             @csrf
-            <div class="card-body">
-                <div class="card-title">{{ __('Add subject') }}</div>
+            <div id="subjects-create-2" class="card-body">
+                <div id="subjects-create-3" class="card-title">{{ __('Add subject') }}</div>
                 <x-show-message-bags />
 
                 @include('subjects.form')
-                <div class="mb-6">
+                <div id="subjects-create-4" class="mb-6">
                     <button class="btn btn-pr"> {{ __('Create') }} </button>
                 </div>
             </div>

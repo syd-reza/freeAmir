@@ -28,7 +28,7 @@
 
 <nav id="bottom-nav" aria-label="{{ __('Mobile navigation') }}"
     class="fixed inset-x-0 bottom-0 z-40 border-t border-base-200 bg-base-100/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden">
-    <div class="grid grid-cols-5">
+    <div id="components-mobile-bottom-nav-1" class="grid grid-cols-5">
         @foreach ($items as $item)
             <a href="{{ $item['url'] }}" @class([
                 'flex flex-col items-center gap-1 py-2.5 text-[11px] transition-colors',

@@ -1,5 +1,5 @@
 <x-report-layout title="{{ __('Print Trial Balance') }}">
-    <div class="bg-white p-2">
+    <div id="reports-trialbalanceprint-1" class="bg-white p-2">
         <h1 class="mr-1 text-xl">
             {{ __('Trial Balance') }}
             @if ($currentParent)
@@ -9,7 +9,7 @@
             @endif
         </h1>
 
-        <div class="text-gray-700 text-xm mb-3">
+        <div id="reports-trialbalanceprint-2" class="text-gray-700 text-xm mb-3">
             {{ __('Date range') }}: {{ $start_date ?: __('All') }} {{ $end_date ? ' to ' . $end_date : '' }} |
             {{ __('Document range') }}: {{ __('From') }} {{ $start_document_number ?? 3 }}
             {{ $end_document_number ? ' to ' . $end_document_number : '' }}

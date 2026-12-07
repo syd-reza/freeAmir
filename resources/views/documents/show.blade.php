@@ -6,10 +6,10 @@
 @endphp
 
 <x-app-layout :title="__('Document') . ' #' . formatDocumentNumber($document->number)">
-    <div class="card bg-base-100 shadow-xl">
-        <div
+    <div id="documents-show-1" class="card bg-base-100 shadow-xl">
+        <div id="documents-show-2"
             class="card-header bg-gradient-to-r from-blue-50 to-indigo-50 dark:text-white dark:from-gray-800 dark:to-gray-700 px-6 py-4 rounded-t-2xl border-b-2 border-primary/20">
-            <div>
+            <div id="documents-show-3">
                 <h2 class="text-2xl font-bold text-gray-800 dark:text-white">
                     {{ __('Document') }} #{{ formatDocumentNumber($document->number) }}
                     @if ($document->title)
@@ -21,7 +21,7 @@
                     {{ __('Issued on :date', ['date' => $document->date ? formatDate($document->date) : __('Unknown')]) }}
                 </p>
             </div>
-            <div class="flex flex-wrap gap-2 mt-2 whitespace-nowrap">
+            <div id="documents-show-4" class="flex flex-wrap gap-2 mt-2 whitespace-nowrap">
                 <span class="badge badge-sm md:badge-md lg:badge-lg badge-primary gap-2">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -61,44 +61,44 @@
             </div>
         </div>
 
-        <div class="card-body space-y-8">
+        <div id="documents-show-5" class="card-body space-y-8">
             <x-show-message-bags />
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                <div
+            <div id="documents-show-6" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div id="documents-show-7"
                     class="stats shadow bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200/60 dark:from-slate-800 dark:to-sky-950/40 dark:border-sky-500/20 dark:shadow-none dark:ring-1 dark:ring-white/5">
-                    <div class="stat">
-                        <div class="stat-title text-blue-500 dark:text-sky-300">{{ __('Total Debit') }}
+                    <div id="documents-show-8" class="stat">
+                        <div id="documents-show-9" class="stat-title text-blue-500 dark:text-sky-300">{{ __('Total Debit') }}
                             ({{ config('amir.currency') ?? __('Rial') }})</div>
-                        <div class="stat-value text-blue-600 dark:text-sky-200 text-3xl">{{ formatNumber($sumDebit) }}</div>
-                        <div class="stat-desc text-blue-400 dark:text-sky-400/80">{{ __('Total debit in document') }}</div>
+                        <div id="documents-show-10" class="stat-value text-blue-600 dark:text-sky-200 text-3xl">{{ formatNumber($sumDebit) }}</div>
+                        <div id="documents-show-11" class="stat-desc text-blue-400 dark:text-sky-400/80">{{ __('Total debit in document') }}</div>
                     </div>
                 </div>
 
-                <div
+                <div id="documents-show-12"
                     class="stats shadow bg-gradient-to-br from-emerald-50 to-emerald-100 border border-emerald-200/60 dark:from-slate-800 dark:to-emerald-950/40 dark:border-emerald-500/20 dark:shadow-none dark:ring-1 dark:ring-white/5">
-                    <div class="stat">
-                        <div class="stat-title text-emerald-500 dark:text-emerald-300">{{ __('Total Credit') }}
+                    <div id="documents-show-13" class="stat">
+                        <div id="documents-show-14" class="stat-title text-emerald-500 dark:text-emerald-300">{{ __('Total Credit') }}
                             ({{ config('amir.currency') ?? __('Rial') }})</div>
-                        <div class="stat-value text-emerald-600 dark:text-emerald-200 text-3xl">{{ formatNumber($sumCredit) }}</div>
-                        <div class="stat-desc text-emerald-400 dark:text-emerald-400/80">{{ __('Total credit in document') }}</div>
+                        <div id="documents-show-15" class="stat-value text-emerald-600 dark:text-emerald-200 text-3xl">{{ formatNumber($sumCredit) }}</div>
+                        <div id="documents-show-16" class="stat-desc text-emerald-400 dark:text-emerald-400/80">{{ __('Total credit in document') }}</div>
                     </div>
                 </div>
 
-                <div
+                <div id="documents-show-17"
                     class="stats shadow bg-gradient-to-br from-indigo-50 to-indigo-100 border border-indigo-200/60 dark:from-slate-800 dark:to-indigo-950/40 dark:border-indigo-500/20 dark:shadow-none dark:ring-1 dark:ring-white/5">
-                    <div class="stat">
-                        <div class="stat-title text-indigo-500 dark:text-indigo-300">{{ __('Transactions') }}</div>
-                        <div class="stat-value text-indigo-600 dark:text-indigo-200 text-3xl">
+                    <div id="documents-show-18" class="stat">
+                        <div id="documents-show-19" class="stat-title text-indigo-500 dark:text-indigo-300">{{ __('Transactions') }}</div>
+                        <div id="documents-show-20" class="stat-value text-indigo-600 dark:text-indigo-200 text-3xl">
                             {{ formatNumber($document->transactions->count()) }}</div>
-                        <div class="stat-desc text-indigo-400 dark:text-indigo-400/80">{{ __('Entries in this document') }}</div>
+                        <div id="documents-show-21" class="stat-desc text-indigo-400 dark:text-indigo-400/80">{{ __('Entries in this document') }}</div>
                     </div>
                 </div>
             </div>
 
-            <div>
-                <div class="divider text-lg font-semibold">{{ __('Transactions') }}</div>
-                <div class="overflow-x-auto">
+            <div id="documents-show-22">
+                <div id="documents-show-23" class="divider text-lg font-semibold">{{ __('Transactions') }}</div>
+                <div id="documents-show-24" class="overflow-x-auto">
                     <table class="table w-full">
                         <thead>
                             <tr>
@@ -166,9 +166,9 @@
             </div>
 
             @if ($document->invoice)
-                <div>
-                    <div class="divider text-lg font-semibold">{{ __('Invoice') }}</div>
-                    <div class="overflow-x-auto">
+                <div id="documents-show-25">
+                    <div id="documents-show-26" class="divider text-lg font-semibold">{{ __('Invoice') }}</div>
+                    <div id="documents-show-27" class="overflow-x-auto">
                         <table class="table w-full">
                             <thead>
                                 <tr>
@@ -211,12 +211,12 @@
                 </div>
             @endif
 
-            <div>
-                <div class="divider text-lg font-semibold">{{ __('Document Files') }}</div>
+            <div id="documents-show-28">
+                <div id="documents-show-29" class="divider text-lg font-semibold">{{ __('Document Files') }}</div>
                 @if ($documentFiles->isNotEmpty())
-                    <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                    <div id="documents-show-30" class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4">
                         @foreach ($documentFiles as $documentFile)
-                            <div class="card bg-base-100 border border-gray-200 hover:shadow-md transition-shadow dark:border-slate-700 dark:shadow-none dark:ring-1 dark:ring-white/5">
+                            <div id="documents-show-31" class="card bg-base-100 border border-gray-200 hover:shadow-md transition-shadow dark:border-slate-700 dark:shadow-none dark:ring-1 dark:ring-white/5">
                                 <figure class="px-4 pt-4">
                                     <a href="{{ route('documents.files.view', [$document, $documentFile]) }}"
                                         class="block w-full h-48 overflow-hidden rounded-lg bg-gray-100 dark:bg-slate-800">
@@ -228,7 +228,7 @@
                                             <img src="{{ route('documents.files.view', [$document, $documentFile]) }}" alt="{{ $documentFile->title }}"
                                                 class="w-full h-full object-cover">
                                         @else
-                                            <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-gray-100 to-gray-200 dark:from-slate-800 dark:to-slate-900">
+                                            <div id="documents-show-32" class="w-full h-full flex items-center justify-center bg-gradient-to-br from-gray-100 to-gray-200 dark:from-slate-800 dark:to-slate-900">
                                                 @if ($extension === 'pdf')
                                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-20 w-20 text-red-500" fill="currentColor" viewBox="0 0 24 24">
                                                         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z" />
@@ -256,12 +256,12 @@
                                         @endif
                                     </a>
                                 </figure>
-                                <div class="card-body p-4">
+                                <div id="documents-show-33" class="card-body p-4">
                                     <h3 class="card-title text-base">{{ $documentFile->title ?? '—' }}</h3>
-                                    <div class="text-sm text-gray-500 dark:text-slate-400 space-y-1">
+                                    <div id="documents-show-34" class="text-sm text-gray-500 dark:text-slate-400 space-y-1">
                                         <p>{{ $documentFile->attachBy?->name ?? '—' }}, {{ formatDate($documentFile->created_at) ?? '—' }}</p>
                                     </div>
-                                    <div class="card-actions justify-between mt-3">
+                                    <div id="documents-show-35" class="card-actions justify-between mt-3">
                                         <a href="{{ route('documents.files.download', [$document, $documentFile]) }}" class="btn btn-sm btn-info gap-1"
                                             title="{{ __('Download') }}">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -270,7 +270,7 @@
                                             </svg>
                                             {{ __('Download') }}
                                         </a>
-                                        <div class="flex gap-1">
+                                        <div id="documents-show-36" class="flex gap-1">
                                             @if ($fiscalYearClosed)
                                                 <button type="button" class="btn btn-sm btn-warning btn-square btn-disabled" disabled title="{{ __('This fiscal year is already closed.') }}">
                                                     <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -304,7 +304,7 @@
                         @endforeach
                     </div>
                 @endif
-                <div class="mt-4 flex justify-end">
+                <div id="documents-show-37" class="mt-4 flex justify-end">
                     @if ($fiscalYearClosed)
                         <button type="button" class="btn btn-primary gap-2 btn-disabled" disabled title="{{ __('This fiscal year is already closed.') }}">
                     @else
@@ -322,7 +322,7 @@
                 </div>
             </div>
 
-            <div class="card-actions justify-between mt-4">
+            <div id="documents-show-38" class="card-actions justify-between mt-4">
                 <a href="{{ route('documents.index', request()->query()) }}" class="btn btn-ghost gap-2">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -330,7 +330,7 @@
                     {{ __('Back') }}
                 </a>
 
-                <div class="flex flex-wrap gap-2">
+                <div id="documents-show-39" class="flex flex-wrap gap-2">
                     @can('documents.transfer')
                         @if ($fiscalYears->isNotEmpty() && ! $document->documentable_type)
                             @if ($fiscalYearClosed)
@@ -427,12 +427,12 @@
     @can('documents.transfer')
         @if ($canTransfer)
             <dialog id="doc-transfer-modal" class="modal">
-                <div class="modal-box">
+                <div id="documents-show-40" class="modal-box">
                     <h3 class="font-bold text-lg">{{ __('Transfer to another Fiscal Year') }}</h3>
                     <p class="mt-2 text-sm">{{ __('You can transfer selected transactions instead of the whole document.') }}</p>
                     <form id="document-transfer-form" action="{{ route('documents.transfer', $document) }}" method="POST" class="mt-4">
                         @csrf
-                        <div class="form-control w-full">
+                        <div id="documents-show-41" class="form-control w-full">
                             <label class="label">
                                 <span class="label-text text-sm font-semibold">{{ __('Target Fiscal Year') }}</span>
                             </label>
@@ -451,10 +451,10 @@
                             <input type="checkbox" name="transfer_attachments" value="1" class="checkbox checkbox-sm">
                             <span class="label-text text-sm">{{ __('Transfer attachments') }}</span>
                         </label>
-                        <div class="alert alert-warning mt-3 text-sm">
+                        <div id="documents-show-42" class="alert alert-warning mt-3 text-sm">
                             {{ __('Transferring entries can affect financial reports. Confirm that you reviewed the selected entries before continuing.') }}
                         </div>
-                        <div class="modal-action">
+                        <div id="documents-show-43" class="modal-action">
                             <button type="button" onclick="document.getElementById('doc-transfer-modal').close()" class="btn btn-sm md:btn-sm lg:btn-md">{{ __('Cancel') }}</button>
                             <button type="submit" class="btn btn-sm md:btn-sm lg:btn-md btn-primary gap-2">{{ __('Transfer') }}</button>
                         </div>

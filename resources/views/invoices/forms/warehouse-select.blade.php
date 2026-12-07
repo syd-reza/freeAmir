@@ -3,7 +3,7 @@
     $singleWarehouse = $warehouses->count() === 1 ? $warehouses->first() : null;
 @endphp
 
-<div class="flex flex-wrap {{ $warehouseClass ?? 'w-full xl:w-1/4' }}">
+<div id="invoices-forms-warehouse-select-1" class="flex flex-wrap {{ $warehouseClass ?? 'w-full xl:w-1/4' }}">
     <label class="text-gray-500 w-full" for="warehouse_id">{{ __('Warehouse') }}</label>
 
     @if ($singleWarehouse)

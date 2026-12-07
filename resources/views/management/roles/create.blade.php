@@ -1,8 +1,8 @@
 <x-platform-layout :title="$role ? __('Edit Role') : __('Add Role')" :management-only="true">
     <x-show-message-bags />
 
-    <div class="mb-6 px-2 flex items-end justify-between gap-4 mt-2">
-        <div>
+    <div id="management-roles-create-1" class="mb-6 px-2 flex items-end justify-between gap-4 mt-2">
+        <div id="management-roles-create-2">
             <p class="text-xs font-bold uppercase tracking-[0.16em] text-sky-600 dark:text-sky-400">
                 {{ __('Access control') }}</p>
             <h1 class="mt-1 text-2xl font-bold tracking-tight">{{ $role ? __('Edit Role') : __('Create role') }}</h1>
@@ -22,7 +22,7 @@
         <section
             class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
             <h2 class="font-bold">{{ __('Role information') }}</h2>
-            <div class="mt-4 max-w-2xl"><x-input name="name" id="name" placeholder="{{ __('Role name') }}"
+            <div id="management-roles-create-3" class="mt-4 max-w-2xl"><x-input name="name" id="name" placeholder="{{ __('Role name') }}"
                     title="{{ __('Name') }}" :value="old('name', $role?->name ?? '')" required /></div>
         </section>
 
@@ -30,7 +30,7 @@
             class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
             <header
                 class="flex flex-col justify-between gap-3 border-b border-slate-200/80 p-5 dark:border-slate-800 sm:flex-row sm:items-center">
-                <div>
+                <div id="management-roles-create-4">
                     <h2 class="font-bold">{{ __('Granted permissions') }}</h2>
                     <p class="mt-1 text-xs text-slate-500">
                         {{ trans_choice(':count permission available|:count permissions available', $permissions->count(), ['count' => localizeNumber(number_format($permissions->count()))]) }}
@@ -45,9 +45,9 @@
                     </svg><input x-model="permissionSearch" type="search" class="grow"
                         placeholder="{{ __('Search permissions') }}"></label>
             </header>
-            <div class="grid gap-3 p-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div id="management-roles-create-5" class="grid gap-3 p-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 @foreach ($permissions as $permission)
-                    <div x-show="@js(strtolower($permission->name)).includes(permissionSearch.toLowerCase())"
+                    <div id="management-roles-create-6" x-show="@js(strtolower($permission->name)).includes(permissionSearch.toLowerCase())"
                         class="rounded-xl border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-950/30">
                         <x-checkbox title="{{ $permission->name }}" name="permissions[]"
                             id="permissions-{{ $permission->id }}" value="{{ $permission->id }}" :checked="$syncedPerms->contains($permission->id)" />
@@ -56,7 +56,7 @@
             </div>
         </section>
 
-        <div class="flex justify-end gap-2"><a href="{{ route('roles.index') }}"
+        <div id="management-roles-create-7" class="flex justify-end gap-2"><a href="{{ route('roles.index') }}"
                 class="btn btn-ghost">{{ __('Cancel') }}</a><button class="btn btn-primary min-w-32"
                 type="submit">{{ $role ? __('Save changes') : __('Create role') }}</button></div>
     </form>

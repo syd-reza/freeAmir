@@ -1,9 +1,9 @@
 <x-platform-layout :title="__('about.about_freeamir')">
 
-    <div class="mx-auto max-w-4xl space-y-4 px-4 py-6">
+    <div id="about-1" class="mx-auto max-w-4xl space-y-4 px-4 py-6">
 
         {{-- Page Header --}}
-        <div>
+        <div id="about-2">
             <h1 class="text-2xl font-bold text-base-content">{{ __('about.about_freeamir') }}</h1>
             <p class="mt-1 text-sm text-base-content/60">{{ __('about.description') }}</p>
         </div>
@@ -12,13 +12,13 @@
 
         {{-- Branding & Version --}}
         <section class="card border border-base-300 bg-base-100/90 shadow-sm">
-            <div class="card-body flex flex-col items-center gap-3 sm:flex-row sm:items-center sm:gap-5">
-                <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-primary/10">
+            <div id="about-3" class="card-body flex flex-col items-center gap-3 sm:flex-row sm:items-center sm:gap-5">
+                <div id="about-4" class="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-primary/10">
                     <img src="/images/logo.png" alt="MotoLavazem" class="h-10 w-10 object-contain">
                 </div>
-                <div class="text-center sm:text-start">
+                <div id="about-5" class="text-center sm:text-start">
                     <h2 class="text-xl font-bold">MotoLavazem</h2>
-                    <div class="mt-1 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+                    <div id="about-6" class="mt-1 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
                         <span class="badge badge-primary badge-sm font-mono">{{ __('about.version') }}: {{ $version }}</span>
                         <span @class([
                             'badge badge-sm',
@@ -31,24 +31,24 @@
             </div>
         </section>
 
-        <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div id="about-7" class="grid grid-cols-1 gap-4 lg:grid-cols-2">
 
             {{-- System Information --}}
             <section class="card border border-base-300 bg-base-100/90 shadow-sm">
-                <div class="card-body p-4">
+                <div id="about-8" class="card-body p-4">
                     <h2 class="flex items-center gap-2 text-base font-semibold">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                         </svg>
                         {{ __('about.system_information') }}
                     </h2>
-                    <div class="divider my-0"></div>
+                    <div id="about-9" class="divider my-0"></div>
                     <table class="table table-sm">
                         <tbody>
                             <tr>
                                 <td class="font-medium opacity-70">{{ __('about.debug_mode') }}</td>
                                 <td>
-                                    <div class="flex items-center gap-2">
+                                    <div id="about-10" class="flex items-center gap-2">
                                         @if($debugMode)
                                             <span class="badge badge-warning badge-sm">{{ __('about.enabled') }}</span>
                                         @else
@@ -76,7 +76,7 @@
                             <tr>
                                 <td class="font-medium opacity-70">{{ __('about.registration') }}</td>
                                 <td>
-                                    <div class="flex items-center gap-2">
+                                    <div id="about-11" class="flex items-center gap-2">
                                         @if(config('app.registration'))
                                             <span class="badge badge-success badge-sm">{{ __('about.enabled') }}</span>
                                         @else
@@ -88,7 +88,7 @@
                             <tr>
                                 <td class="font-medium opacity-70">{{ __('about.email_verification') }}</td>
                                 <td>
-                                    <div class="flex items-center gap-2">
+                                    <div id="about-12" class="flex items-center gap-2">
                                         @if(config('app.email_verification'))
                                             <span class="badge badge-success badge-sm">{{ __('about.enabled') }}</span>
                                         @else
@@ -124,34 +124,34 @@
 
             {{-- License & Developer --}}
             <section class="card border border-base-300 bg-base-100/90 shadow-sm">
-                <div class="card-body p-4">
+                <div id="about-13" class="card-body p-4">
                     <h2 class="flex items-center gap-2 text-base font-semibold">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
                         </svg>
                         {{ __('about.license') }}
                     </h2>
-                    <div class="divider my-0"></div>
-                    <div class="rounded-lg bg-base-200/60 p-3 text-sm leading-relaxed">
-                        <div class="mb-1 font-bold">GNU General Public License v3.0</div>
+                    <div id="about-14" class="divider my-0"></div>
+                    <div id="about-15" class="rounded-lg bg-base-200/60 p-3 text-sm leading-relaxed">
+                        <div id="about-16" class="mb-1 font-bold">GNU General Public License v3.0</div>
                         <p class="opacity-80">{{ __('about.license_text') }}</p>
                     </div>
 
-                    <div class="divider my-1"></div>
+                    <div id="about-17" class="divider my-1"></div>
 
-                    <div class="flex items-center gap-3">
-                        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                    <div id="about-18" class="flex items-center gap-3">
+                        <div id="about-19" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
                             </svg>
                         </div>
-                        <div>
-                            <div class="text-xs opacity-60">{{ __('about.developed_by') }}</div>
-                            <div class="font-semibold text-sm">{{ __('about.developer_name') }}</div>
+                        <div id="about-20">
+                            <div id="about-21" class="text-xs opacity-60">{{ __('about.developed_by') }}</div>
+                            <div id="about-22" class="font-semibold text-sm">{{ __('about.developer_name') }}</div>
                         </div>
                     </div>
 
-                    <div class="divider my-1"></div>
+                    <div id="about-23" class="divider my-1"></div>
 
                     {{-- Support Links --}}
                     <h3 class="flex items-center gap-2 text-sm font-semibold">
@@ -160,7 +160,7 @@
                         </svg>
                         {{ __('about.support') }}
                     </h3>
-                    <div class="flex flex-wrap gap-2">
+                    <div id="about-24" class="flex flex-wrap gap-2">
                         <a href="https://github.com/Jooyeshgar/FreeAmir" target="_blank" rel="noopener noreferrer"
                             class="btn btn-outline btn-sm gap-2">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">

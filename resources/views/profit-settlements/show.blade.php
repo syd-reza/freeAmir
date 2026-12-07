@@ -1,15 +1,15 @@
 <x-app-layout :title="__('Weekly settlement') . ' ' . $settlement->documentNumber()">
     <x-show-message-bags />
 
-    <div class="flex flex-wrap items-center justify-between gap-4 px-1 pb-5">
-        <div>
+    <div id="profit-settlements-show-1" class="flex flex-wrap items-center justify-between gap-4 px-1 pb-5">
+        <div id="profit-settlements-show-2">
             <h1 class="text-xl font-bold text-base-content">{{ __('Weekly settlement') }} {{ $settlement->documentNumber() }}</h1>
             <p class="mt-0.5 text-sm text-base-content/50">
                 {{ formatDate($settlement->week_start) }} - {{ formatDate($settlement->week_end) }}
                 <span class="badge badge-sm badge-ghost">{{ $settlement->statusLabel() }}</span>
             </p>
         </div>
-        <div class="flex flex-wrap gap-2">
+        <div id="profit-settlements-show-3" class="flex flex-wrap gap-2">
             <a href="{{ route('profit-settlements.index') }}" class="btn btn-ghost btn-sm">{{ __('Back') }}</a>
             <a href="{{ route('profit-settlements.print', [$settlement, 'team']) }}" target="_blank" class="btn btn-outline btn-sm">{{ __('Team invoice') }}</a>
             <a href="{{ route('profit-settlements.print', [$settlement, 'investor']) }}" target="_blank" class="btn btn-outline btn-sm">{{ __('Investor invoice') }}</a>
@@ -34,31 +34,31 @@
         </div>
     </div>
 
-    <div class="mx-1 grid grid-cols-1 gap-4 md:grid-cols-3">
-        <div class="card border border-base-200 bg-base-100 shadow-sm">
-            <div class="card-body py-4">
+    <div id="profit-settlements-show-4" class="mx-1 grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div id="profit-settlements-show-5" class="card border border-base-200 bg-base-100 shadow-sm">
+            <div id="profit-settlements-show-6" class="card-body py-4">
                 <span class="text-sm text-base-content/60">{{ __('Sales revenue') }}</span>
                 <span class="text-2xl font-bold">{{ formatNumber($settlement->sales_revenue) }}</span>
             </div>
         </div>
-        <div class="card border border-base-200 bg-base-100 shadow-sm">
-            <div class="card-body py-4">
+        <div id="profit-settlements-show-7" class="card border border-base-200 bg-base-100 shadow-sm">
+            <div id="profit-settlements-show-8" class="card-body py-4">
                 <span class="text-sm text-base-content/60">{{ __('Cost of goods') }}</span>
                 <span class="text-2xl font-bold">{{ formatNumber($settlement->sales_cost) }}</span>
             </div>
         </div>
-        <div class="card border border-base-200 bg-base-100 shadow-sm">
-            <div class="card-body py-4">
+        <div id="profit-settlements-show-9" class="card border border-base-200 bg-base-100 shadow-sm">
+            <div id="profit-settlements-show-10" class="card-body py-4">
                 <span class="text-sm text-base-content/60">{{ __('Gross profit') }}</span>
                 <span class="text-2xl font-bold">{{ formatNumber($settlement->gross_profit) }}</span>
             </div>
         </div>
     </div>
 
-    <div class="card mx-1 mt-4 border border-base-200 bg-base-100 shadow-sm">
-        <div class="card-body p-0">
+    <div id="profit-settlements-show-11" class="card mx-1 mt-4 border border-base-200 bg-base-100 shadow-sm">
+        <div id="profit-settlements-show-12" class="card-body p-0">
             <h2 class="px-4 pt-4 text-base font-bold">{{ __('Profit split') }}</h2>
-            <div class="overflow-auto">
+            <div id="profit-settlements-show-13" class="overflow-auto">
                 <table class="table w-full">
                     <thead>
                         <tr>
@@ -88,10 +88,10 @@
         </div>
     </div>
 
-    <div class="card mx-1 mt-4 border border-base-200 bg-base-100 shadow-sm">
-        <div class="card-body p-0">
+    <div id="profit-settlements-show-14" class="card mx-1 mt-4 border border-base-200 bg-base-100 shadow-sm">
+        <div id="profit-settlements-show-15" class="card-body p-0">
             <h2 class="px-4 pt-4 text-base font-bold">{{ __('Investor allocation') }}</h2>
-            <div class="overflow-auto">
+            <div id="profit-settlements-show-16" class="overflow-auto">
                 <table class="table w-full">
                     <thead>
                         <tr>
@@ -121,6 +121,6 @@
     </div>
 
     @if ($settlement->notes)
-        <div class="mx-1 mt-4 rounded-lg bg-base-200/60 p-4 text-sm">{{ $settlement->notes }}</div>
+        <div id="profit-settlements-show-17" class="mx-1 mt-4 rounded-lg bg-base-200/60 p-4 text-sm">{{ $settlement->notes }}</div>
     @endif
 </x-app-layout>

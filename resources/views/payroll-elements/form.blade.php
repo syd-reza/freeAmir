@@ -1,11 +1,11 @@
 @php($payrollElement = $payrollElement ?? null)
 
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-    <div class="col-span-2 md:col-span-1">
+<div id="payroll-elements-form-1" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+    <div id="payroll-elements-form-2" class="col-span-2 md:col-span-1">
         <x-input name="title" id="title" title="{{ __('Title') }}" :value="old('title', isset($payrollElement) ? $payrollElement->title : '')" placeholder="{{ __('e.g. Housing Allowance') }}" required />
     </div>
 
-    <div class="col-span-2 md:col-span-1">
+    <div id="payroll-elements-form-3" class="col-span-2 md:col-span-1">
         <label class="label" for="system_code">
             <span class=" font-medium">{{ __('System Code') }}</span>
         </label>
@@ -37,7 +37,7 @@
         @enderror
     </div>
 
-    <div class="col-span-2 md:col-span-1">
+    <div id="payroll-elements-form-4" class="col-span-2 md:col-span-1">
         <label class="label" for="category">
             <span class=" font-medium">{{ __('Category') }}</span>
         </label>
@@ -51,7 +51,7 @@
         @enderror
     </div>
 
-    <div class="col-span-2 md:col-span-1">
+    <div id="payroll-elements-form-5" class="col-span-2 md:col-span-1">
         <label class="label" for="calc_type">
             <span class=" font-medium">{{ __('Calculation Type') }}</span>
         </label>
@@ -67,7 +67,7 @@
     </div>
 
     {{-- Formula field: hidden from UI but kept for future use --}}
-    <div style="display: none;">
+    <div id="payroll-elements-form-6" style="display: none;">
         <x-input name="formula" id="formula" title="{{ __('Formula') }}" :value="old('formula', $payrollElement->formula ?? '')" placeholder="{{ __('e.g. BASE_SALARY * 0.1') }}" />
     </div>
 
@@ -102,22 +102,22 @@
     })();
     </script>
 
-    <div class="col-span-2 md:col-span-1">
+    <div id="payroll-elements-form-7" class="col-span-2 md:col-span-1">
         <x-input name="gl_account_code" id="gl_account_code" title="{{ __('GL Account Code') }}" :value="old('gl_account_code', $payrollElement->gl_account_code ?? '')" placeholder="{{ __('e.g. 3210') }}" />
     </div>
 
-    <div class="col-span-2 flex flex-wrap gap-6">
-        <div class="cursor-pointer gap-2">
+    <div id="payroll-elements-form-8" class="col-span-2 flex flex-wrap gap-6">
+        <div id="payroll-elements-form-9" class="cursor-pointer gap-2">
             <x-input name="is_taxable" value="0" hidden />
             <x-checkbox name="is_taxable" id="is_taxable" :title="__('Is Taxable')" value="1" :checked="old('is_taxable', $payrollElement->is_taxable ?? false)" />
         </div>
 
-        <div class="cursor-pointer gap-2">
+        <div id="payroll-elements-form-10" class="cursor-pointer gap-2">
             <x-input name="is_insurable" value="0" hidden />
             <x-checkbox name="is_insurable" id="is_insurable" :title="__('Is Insurable')" value="1" :checked="old('is_insurable', $payrollElement->is_insurable ?? false)" />
         </div>
 
-        <div class="cursor-pointer gap-2">
+        <div id="payroll-elements-form-11" class="cursor-pointer gap-2">
             <x-input name="show_in_payslip" value="0" hidden />
             <x-checkbox name="show_in_payslip" id="show_in_payslip" :title="__('Show in Payslip')" value="1" :checked="old('show_in_payslip', $payrollElement->show_in_payslip ?? true)" />
         </div>

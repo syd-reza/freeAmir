@@ -1,9 +1,9 @@
 <x-app-layout title="{{ $isBeginningInventory ? __('Edit Beginning Inventory') : __('Edit Invoice') }} #{{ formatDocumentNumber($invoice->number) }}">
-    <div>
+    <div id="invoices-edit-1">
         <form action="{{ route('invoices.update', $invoice) }}" method="POST">
             @csrf
             @method('PUT')
-            <div class="card-body">
+            <div id="invoices-edit-2" class="card-body">
                 <h2 class="card-title">
                     @if ($isBeginningInventory)
                         {{ __('Edit Beginning Inventory') }}

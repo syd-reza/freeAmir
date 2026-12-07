@@ -1,5 +1,5 @@
 <x-card class="rounded-2xl w-full" class_body="p-4">
-    <div class="grid grid-cols-1 gap-2 md:grid-cols-2 xl:flex xl:items-center xl:justify-start">
+    <div id="invoices-forms-return-buy-1" class="grid grid-cols-1 gap-2 md:grid-cols-2 xl:flex xl:items-center xl:justify-start">
         @php
             $initialReturnedInvoiceId = old(
                 'returned_invoice_id',
@@ -24,8 +24,8 @@
                 ...$returnInvoices,
             ];
         @endphp
-        <div class="flex w-full xl:w-1/3">
-            <div class="flex-wrap w-full" x-data="{
+        <div id="invoices-forms-return-buy-2" class="flex w-full xl:w-1/3">
+            <div id="invoices-forms-return-buy-3" class="flex-wrap w-full" x-data="{
                 returnedInvoiceId: '{{ $initialReturnedInvoiceId }}',
                 invoiceCustomers: @js(collect($returnInvoices)->pluck('customer_id', 'id')),
                 selectedValue: '{{ $initialSelectedValue }}',
@@ -78,13 +78,13 @@
         </div>
         @include('invoices.forms.warehouse-select')
         <x-input id="invoice_type" name="invoice_type" value="return_buy" hidden />
-        <div class="flex w-full xl:w-1/3">
+        <div id="invoices-forms-return-buy-4" class="flex w-full xl:w-1/3">
             <x-text-input input_name="title" title="{{ __('Invoice Name') }}"
                 input_value="{{ old('title') ?? ($invoice->title ?? '') }}" placeholder="{{ __('Invoice Name') }}"
                 label_text_class="text-gray-500" label_class="w-full xl:w-1/2"></x-text-input>
         </div>
 
-        <div class="flex w-full xl:w-1/4">
+        <div id="invoices-forms-return-buy-5" class="flex w-full xl:w-1/4">
             @php
                 $matchedReturnedInvoice = $initialReturnedInvoiceId
                     ? collect($returnInvoices)->firstWhere('id', (int) $initialReturnedInvoiceId)
@@ -94,7 +94,7 @@
                 $initialSelectedValue = $initialCustomerId ? "customer-$initialCustomerId" : null;
             @endphp
 
-            <div class="flex flex-wrap w-full xl:w-3/4" x-data="{
+            <div id="invoices-forms-return-buy-6" class="flex flex-wrap w-full xl:w-3/4" x-data="{
                 customer_id: '{{ $initialCustomerId }}',
                 selectedValue: '{{ $initialSelectedValue }}',
                 lastYearsInvoices: @js((bool) $includeLastYearsInvoices),
@@ -132,7 +132,7 @@
 
     <x-extension-slot :slot="$extensionSlot ?? 'invoice.create.fields'" :context="['invoice' => $invoice]" />
 
-    <div class="mt-2 grid grid-cols-1 gap-2 md:grid-cols-2 xl:flex xl:justify-start">
+    <div id="invoices-forms-return-buy-7" class="mt-2 grid grid-cols-1 gap-2 md:grid-cols-2 xl:flex xl:justify-start">
         <x-text-input input_value="{{ old('invoice_id') ?? ($invoice->id ?? '') }}" input_name="invoice_id"
             label_text_class="text-gray-500" label_class="w-full hidden"></x-text-input>
         @if (!$invoice->exists)
@@ -162,14 +162,14 @@
 </x-card>
 <x-card class="mt-4 min-w-0 max-w-full rounded-2xl w-full" class_body="p-0 pt-0 mt-4" x-data="transactionForm"
     x-on:include-last-years-invoices-changed.window="lastYearsInvoices = $event.detail.enabled">
-    <div class="invoice-transactions-scroll max-w-full">
-        <div class="w-max min-w-full">
-            <div class="flex w-max min-w-full gap-2 items-center px-4">
-        <div class="text-sm flex-1 max-w-8 text-center text-gray-500 pt-3">*</div>
-        <div class="text-sm flex-1 min-w-24 max-w-64 text-center text-gray-500 pt-3">
-            <div
+    <div id="invoices-forms-return-buy-8" class="invoice-transactions-scroll max-w-full">
+        <div id="invoices-forms-return-buy-9" class="w-max min-w-full">
+            <div id="invoices-forms-return-buy-10" class="flex w-max min-w-full gap-2 items-center px-4">
+        <div id="invoices-forms-return-buy-11" class="text-sm flex-1 max-w-8 text-center text-gray-500 pt-3">*</div>
+        <div id="invoices-forms-return-buy-12" class="text-sm flex-1 min-w-24 max-w-64 text-center text-gray-500 pt-3">
+            <div id="invoices-forms-return-buy-13"
                 class="text-sm flex-1 min-w-24 max-w-64 text-center text-gray-500 pt-3 flex items-center justify-center gap-2">
-                <div class="flex items-center gap-3 ml-1">
+                <div id="invoices-forms-return-buy-14" class="flex items-center gap-3 ml-1">
                     @if (!$isReturnServiceBuy)
                         {{ __('Product') }}
                     @else
@@ -178,19 +178,19 @@
                 </div>
             </div>
         </div>
-        <div class="text-sm flex-1 min-w-80 text-center text-gray-500 pt-3">{{ __('description') }}</div>
-        <div class="text-sm flex-1 min-w-32 max-w-32 text-center text-gray-500 pt-3">{{ __('Quantity') }}</div>
-        <div class="text-sm flex-1 min-w-32 max-w-32 text-center text-gray-500 pt-3">{{ __('OFF') }}</div>
-        <div class="text-sm flex-1 min-w-32 max-w-32 text-center text-gray-500 pt-3">{{ $invoice->exists ? __('VAT') : __('VAT') . ' (%)' }}</div>
-        <div class="text-sm flex-1 min-w-32 max-w-32 text-center text-gray-500 pt-3">{{ __('Unit') }}</div>
-        <div class="text-sm flex-1 min-w-32 max-w-32 text-center text-gray-500 pt-3">{{ __('Total') }}</div>
+        <div id="invoices-forms-return-buy-15" class="text-sm flex-1 min-w-80 text-center text-gray-500 pt-3">{{ __('description') }}</div>
+        <div id="invoices-forms-return-buy-16" class="text-sm flex-1 min-w-32 max-w-32 text-center text-gray-500 pt-3">{{ __('Quantity') }}</div>
+        <div id="invoices-forms-return-buy-17" class="text-sm flex-1 min-w-32 max-w-32 text-center text-gray-500 pt-3">{{ __('OFF') }}</div>
+        <div id="invoices-forms-return-buy-18" class="text-sm flex-1 min-w-32 max-w-32 text-center text-gray-500 pt-3">{{ $invoice->exists ? __('VAT') : __('VAT') . ' (%)' }}</div>
+        <div id="invoices-forms-return-buy-19" class="text-sm flex-1 min-w-32 max-w-32 text-center text-gray-500 pt-3">{{ __('Unit') }}</div>
+        <div id="invoices-forms-return-buy-20" class="text-sm flex-1 min-w-32 max-w-32 text-center text-gray-500 pt-3">{{ __('Total') }}</div>
     </div>
-    <div class="min-h-96">
+    <div id="invoices-forms-return-buy-21" class="min-h-96">
         <div id="transactions" x-data="{ activeTab: {{ $total }} }">
             <template x-for="(transaction, index) in transactions" :key="transaction.id">
-                <div :class="{ 'active z-[110]': activeTab === index }" class="transaction flex w-max min-w-full gap-2 items-center px-4 pb-3"
+                <div id="invoices-forms-return-buy-22" :class="{ 'active z-[110]': activeTab === index }" class="transaction flex w-max min-w-full gap-2 items-center px-4 pb-3"
                     @click="activeTab = index">
-                    <div class="relative flex-1 text-center max-w-8 pt-2 pb-2 transaction-count-container">
+                    <div id="invoices-forms-return-buy-23" class="relative flex-1 text-center max-w-8 pt-2 pb-2 transaction-count-container">
                         <span class="transaction-count block"
                             x-text="$store.utils.localizeNumber(String(index + 1))"></span>
                         <button @click.stop="transactions.splice(index, 1)" type="button"
@@ -204,7 +204,7 @@
                         </button>
                     </div>
 
-                    <div class="flex-1 min-w-24 max-w-64">
+                    <div id="invoices-forms-return-buy-24" class="flex-1 min-w-24 max-w-64">
                         <label class="sr-only">{{ __('Product/Service') }}</label>
 
                         @php
@@ -231,14 +231,14 @@
                         <x-input name="" x-bind:name="'transactions[' + index + '][service_id]'" x-bind:value="transaction.service_id || ''" hidden />
                         <x-input name="" x-bind:name="'transactions[' + index + '][item_id]'" x-bind:value="transaction.item_id || ''" hidden />
                     </div>
-                    <div class="flex-1 w-[200px]">
+                    <div id="invoices-forms-return-buy-25" class="flex-1 w-[200px]">
                         <x-text-input x-bind:value="transaction.desc" placeholder="{{ __('description') }}"
                             x-bind:name="'transactions[' + index + '][desc]'" label_text_class="text-gray-500"
                             label_class="w-full" input_class="border-white"
                             x-bind:disabled="!transaction.product_id && !transaction.service_id">
                         </x-text-input>
                     </div>
-                    <div class="flex-1 min-w-24 max-w-32">
+                    <div id="invoices-forms-return-buy-26" class="flex-1 min-w-24 max-w-32">
                         <x-text-input placeholder="{{ localizeNumber('0') }}" x-model.number="transaction.quantity"
                             x-bind:name="'transactions[' + index + '][quantity]'"
                             x-bind:disabled="(!transaction.product_id && !transaction.service_id)"
@@ -249,7 +249,7 @@
                             x-effect="$el.value = $store.utils.localizeNumber(($store.utils.cleanupNumber(transaction.quantity).split('.')[0]) || '')">
                         </x-text-input>
                     </div>
-                    <div class="flex-1 min-w-24 max-w-32">
+                    <div id="invoices-forms-return-buy-27" class="flex-1 min-w-24 max-w-32">
                         <x-text-input placeholder="{{ localizeNumber('0') }}" x-model.number="transaction.off"
                             x-bind:name="'transactions[' + index + '][off]'"
                             x-bind:disabled="!transaction.product_id && !transaction.service_id"
@@ -259,7 +259,7 @@
                             x-effect="$el.value = $store.utils.localizeNumber($store.utils.formatNumber(transaction.off))">
                         </x-text-input>
                     </div>
-                    <div class="flex-1 min-w-24 max-w-32">
+                    <div id="invoices-forms-return-buy-28" class="flex-1 min-w-24 max-w-32">
                         <x-text-input placeholder="{{ localizeNumber('0') }}" x-model.number="transaction.vat"
                             x-bind:name="'transactions[' + index + '][vat]'"
                             x-bind:disabled="!transaction.product_id && !transaction.service_id"
@@ -269,7 +269,7 @@
                             x-effect="$el.value = $store.utils.localizeNumber($store.utils.formatNumber(transaction.vat))">
                         </x-text-input>
                     </div>
-                    <div class="flex-1 min-w-24 max-w-32">
+                    <div id="invoices-forms-return-buy-29" class="flex-1 min-w-24 max-w-32">
                         <x-text-input placeholder="{{ localizeNumber('0') }}" x-model.number="transaction.unit"
                             x-bind:name="'transactions[' + index + '][unit]'"
                             x-bind:disabled="!transaction.product_id && !transaction.service_id"
@@ -279,7 +279,7 @@
                             x-effect="$el.value = $store.utils.localizeNumber($store.utils.formatNumber(transaction.unit))">
                         </x-text-input>
                     </div>
-                    <div class="flex-1 min-w-32 max-w-32">
+                    <div id="invoices-forms-return-buy-30" class="flex-1 min-w-32 max-w-32">
                         <x-text-input x-bind:value="calcTotal(transaction)"
                             x-bind:name="'transactions[' + index + '][total]'"
                             placeholder="{{ localizeNumber('0') }}" label_text_class="text-gray-500"
@@ -292,7 +292,7 @@
 
         <button class="flex justify-content gap-4 align-center w-max min-w-full px-4" id="addTransaction"
             x-show="lastYearsInvoices" @click="addTransaction" type="button">
-            <div
+            <div id="invoices-forms-return-buy-31"
                 class="bg-gray-200 max-h-10 min-h-10 hover:bg-gray-300 dark:bg-slate-700 dark:text-slate-100 dark:hover:bg-slate-600 border-none btn w-full rounded-md btn-active">
                 <span class="text-2xl">+</span>
                 {{ __('Add Transaction') }}
@@ -302,8 +302,8 @@
         </div>
     </div>
     <hr style="">
-    <div class="flex flex-col justify-between md:flex-row" x-data="{ subtractionsInput: '{{ old('subtraction') ?? ($invoice->subtraction ?? 0) }}' }">
-        <div class="flex justify-start px-4 gap-4 py-3 rounded-b-2xl">
+    <div id="invoices-forms-return-buy-32" class="flex flex-col justify-between md:flex-row" x-data="{ subtractionsInput: '{{ old('subtraction') ?? ($invoice->subtraction ?? 0) }}' }">
+        <div id="invoices-forms-return-buy-33" class="flex justify-start px-4 gap-4 py-3 rounded-b-2xl">
             <x-text-input placeholder="{{ localizeNumber('0') }}" label_text_class="text-gray-500"
                 label_class="w-full" input_name="subtraction" title="{{ __('Subtractions') }}"
                 input_value="{{ old('subtraction') ?? ($invoice->subtraction ?? 0) }}" input_class="locale-number"
@@ -312,15 +312,15 @@
                 x-effect="$el.value = $store.utils.localizeNumber($store.utils.formatNumber(subtractionsInput))">
             </x-text-input>
         </div>
-        <div class="flex flex-col justify-end px-4 gap-4 py-3 rounded-b-2xl md:flex-row">
-            <div
+        <div id="invoices-forms-return-buy-34" class="flex flex-col justify-end px-4 gap-4 py-3 rounded-b-2xl md:flex-row">
+            <div id="invoices-forms-return-buy-35"
                 class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-slate-800 dark:border-slate-700 dark:shadow-none shadow-sm rounded-xl border border-gray-200">
                 <span class="text-sm font-medium text-gray-500 dark:text-slate-300">{{ __('Total Quantity') }}:</span>
                 <span class="text-lg font-bold text-indigo-600 dark:text-indigo-300"
                     x-text="$store.utils.localizeNumber($store.utils.cleanupNumber(String(transactions.reduce((sum, t) => sum + (Number($store.utils.convertToEnglish(t.quantity)) || 0), 0))))">{{ localizeNumber('0') }}</span>
             </div>
 
-            <div
+            <div id="invoices-forms-return-buy-36"
                 class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-slate-800 dark:border-slate-700 dark:shadow-none shadow-sm rounded-xl border border-gray-200">
                 <span class="text-sm font-medium text-gray-500 dark:text-slate-300">{{ __('Total Sum') }}
                     ({{ config('amir.currency') ?? __('Rial') }}): </span>
@@ -338,12 +338,12 @@
 </x-card>
 
 <x-card class="rounded-2xl w-full" class_body="p-4">
-    <div class="flex justify-center gap-2 mt-2">
+    <div id="invoices-forms-return-buy-37" class="flex justify-center gap-2 mt-2">
         <x-textarea name="description" id="description" title="{{ __('description') }}" :value="old('description', $invoice->description ?? '')" />
     </div>
 </x-card>
 
-<div class="mt-4 flex gap-2 justify-start sm:justify-end">
+<div id="invoices-forms-return-buy-38" class="mt-4 flex gap-2 justify-start sm:justify-end">
     <a href="{{ route('invoices.index', ['invoice_type' => 'return_buy']) }}" type="submit"
         class="btn btn-sm lg:btn-md btn-default rounded-md dark:bg-slate-700 dark:text-slate-100 dark:border-slate-600 dark:hover:bg-slate-600">{{ __('cancel') }}</a>
     <button id="submitForm" type="submit" class="btn btn-sm lg:btn-md text-white btn-primary rounded-md">{{ __('save') }}

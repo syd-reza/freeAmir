@@ -1,10 +1,10 @@
 <x-app-layout :title="__('Sort Documents Number')">
     <x-show-message-bags />
-    <div class="card-title mb-4">{{ __('Sort Documents Number') }}
+    <div id="documents-sort-numbers-1" class="card-title mb-4">{{ __('Sort Documents Number') }}
         <x-user-guide-link source="management/finance/sort-numbers/sort-numbers.md" />
     </div>
 
-    <div class="card bg-base-100 shadow-xl" x-data="documentNumberSort({
+    <div id="documents-sort-numbers-2" class="card bg-base-100 shadow-xl" x-data="documentNumberSort({
         startUrl: @js(route('documents.sort-numbers.start')),
         processUrl: @js(route('documents.sort-numbers.process')),
         csrfToken: @js(csrf_token()),
@@ -19,14 +19,14 @@
         },
         shouldAutoRun: @js(($progress['status'] ?? '') === 'running'),
     })" x-init="init()">
-        <div class="card-body gap-6">
-            <div class="alert alert-warning">
+        <div id="documents-sort-numbers-3" class="card-body gap-6">
+            <div id="documents-sort-numbers-4" class="alert alert-warning">
                 {{ __('With changing documents number, the printed documents will no longer be valid. This may also affect accounting reports and render them invalid, and if accounting reports were printed, they will likewise be considered invalid.') }}
             </div>
 
-            <div>
+            <div id="documents-sort-numbers-5">
                 <h3 class="text-lg font-semibold mb-3">{{ __('Document Statistics') }}</h3>
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div id="documents-sort-numbers-6" class="grid grid-cols-2 md:grid-cols-4 gap-4">
                     <x-stat-card :title="__('Total Documents')" :value="formatNumber($statistics['total_documents_count'])" />
                     <x-stat-card :title="__('Automatic Documents')" :value="formatNumber($statistics['automatic_documents_count'])" />
                     <x-stat-card :title="__('Manual Documents')" :value="formatNumber($statistics['manual_documents_count'])" />
@@ -38,9 +38,9 @@
                 </div>
 
                 @if (!empty($statistics['unused_document_numbers_samples']))
-                    <div class="mt-4">
+                    <div id="documents-sort-numbers-7" class="mt-4">
                         <h4 class="font-medium mb-2">{{ __('Some Unused Document Numbers') }}</h4>
-                        <div class="flex flex-wrap gap-2">
+                        <div id="documents-sort-numbers-8" class="flex flex-wrap gap-2">
                             @foreach ($statistics['unused_document_numbers_samples'] as $missingNumber)
                                 <span class="badge badge-outline">{{ formatDocumentNumber($missingNumber) }}</span>
                             @endforeach
@@ -49,30 +49,30 @@
                 @endif
             </div>
 
-            <div class="card bg-base-100">
-                <div class="card-body p-0 md:p-6">
+            <div id="documents-sort-numbers-9" class="card bg-base-100">
+                <div id="documents-sort-numbers-10" class="card-body p-0 md:p-6">
                     <h3 class="text-lg font-semibold text-gray-500">{{ __('Sort Progress') }}</h3>
-                    <div class="bg-gray-200 rounded-full overflow-hidden relative h-5">
-                        <div class="bg-blue-600 transition-all duration-300 h-5" :style="`width: ${progress.percent}%`"></div>
-                        <div class="absolute inset-0 flex items-center justify-center text-xs font-semibold text-gray-500">
+                    <div id="documents-sort-numbers-11" class="bg-gray-200 rounded-full overflow-hidden relative h-5">
+                        <div id="documents-sort-numbers-12" class="bg-blue-600 transition-all duration-300 h-5" :style="`width: ${progress.percent}%`"></div>
+                        <div id="documents-sort-numbers-13" class="absolute inset-0 flex items-center justify-center text-xs font-semibold text-gray-500">
                             <span x-text="$store.utils.localizeNumber(progress.percent) + '%'"></span>
                         </div>
                     </div>
 
-                    <div class="flex flex-wrap items-center justify-between gap-2 text-sm text-gray-500">
+                    <div id="documents-sort-numbers-14" class="flex flex-wrap items-center justify-between gap-2 text-sm text-gray-500">
                         <span>{{ __('Processed') }}:
                             <span x-text="progress.processed_label"></span> /
                             <span x-text="progress.total_label"></span>
                         </span>
                     </div>
 
-                    <div class="text-sm text-gray-500">{{ __('Status') }}:
+                    <div id="documents-sort-numbers-15" class="text-sm text-gray-500">{{ __('Status') }}:
                         <span class="font-semibold text-gray-500" x-text="statusText"></span>
                     </div>
 
-                    <div class="flex justify-end mt-2 relative">
-                        <div class="relative group" x-show="isStartDisabled">
-                            <div class="absolute bottom-full mb-2 hidden group-hover:block bg-gray-500 text-white text-xs rounded py-1 px-2 whitespace-nowrap">
+                    <div id="documents-sort-numbers-16" class="flex justify-end mt-2 relative">
+                        <div id="documents-sort-numbers-17" class="relative group" x-show="isStartDisabled">
+                            <div id="documents-sort-numbers-18" class="absolute bottom-full mb-2 hidden group-hover:block bg-gray-500 text-white text-xs rounded py-1 px-2 whitespace-nowrap">
                                 {{ $fiscalYearClosed ? __('This fiscal year is already closed.') : __('No need to sort because document numbers are already sorted.') }}
                             </div>
                         </div>

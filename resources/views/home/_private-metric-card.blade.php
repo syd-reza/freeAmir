@@ -48,8 +48,8 @@
     x-init="init()"
     @home-private-reset.window="reset()"
     class="group rounded-2xl border p-4 transition duration-300 hover:-translate-y-0.5 hover:shadow-md {{ $metricTheme['card'] }}">
-    <div class="flex items-start justify-between gap-3">
-        <div>
+    <div id="home-private-metric-card-1" class="flex items-start justify-between gap-3">
+        <div id="home-private-metric-card-2">
             <h3 class="text-xs font-semibold text-base-content sm:text-sm">{{ $metric['title'] }}</h3>
             <p class="mt-1 text-[11px] text-base-content/50 sm:text-xs">{{ $metric['description'] }}</p>
         </div>
@@ -60,15 +60,15 @@
         </span>
     </div>
 
-    <div class="mt-5 flex items-center justify-between gap-2">
-        <div class="min-h-8 min-w-0" aria-live="polite">
+    <div id="home-private-metric-card-3" class="mt-5 flex items-center justify-between gap-2">
+        <div id="home-private-metric-card-4" class="min-h-8 min-w-0" aria-live="polite">
             <span x-show="!revealed" style="display: none" class="font-mono text-lg tracking-[0.3em] text-base-content/35 sm:text-xl">••••••</span>
             <span x-show="revealed && loading" class="loading loading-dots loading-sm {{ $metricTheme['loading'] }}"></span>
             <p x-show="revealed && loaded" style="display: none" class="text-lg font-bold text-base-content sm:text-xl">
                 <span x-text="formattedValue"></span>
                 <span class="text-xs font-normal text-base-content/55" x-text="unit"></span>
             </p>
-            <div x-show="revealed && error" style="display: none" class="text-xs text-error">
+            <div id="home-private-metric-card-5" x-show="revealed && error" style="display: none" class="text-xs text-error">
                 <span>{{ __('Could not load this value.') }}</span>
                 <button type="button" class="link ms-1" @click="retry()">{{ __('Try again') }}</button>
             </div>

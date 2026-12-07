@@ -5,13 +5,13 @@
     @endphp
 
     @if ($pagecount === 0)
-        <div class="bg-white px-2 print:pl-8">
-            <div class="border border-gray-300 p-4 rounded mb-6 flex">
-                <div class="flex-grow text-center mb-4">
+        <div id="reports-journalreport-1" class="bg-white px-2 print:pl-8">
+            <div id="reports-journalreport-2" class="border border-gray-300 p-4 rounded mb-6 flex">
+                <div id="reports-journalreport-3" class="flex-grow text-center mb-4">
                     <h1 class="text-xl font-bold">{{ config('active-company-name') }}</h1>
                     <p class="text-lg">{{ __('Journal Report') }}</p>
                 </div>
-                <div class="w-1/4 text-sm ">
+                <div id="reports-journalreport-4" class="w-1/4 text-sm ">
                     <p>{{ __('Report Date') }}: {{ formatDate(now()) }}</p>
                     <p>{{ __('Page :current of :total', ['current' => formatNumber($current), 'total' => formatNumber($pagecount)]) }}</p>
                 </div>
@@ -31,15 +31,15 @@
         </div>
     @else
         @foreach ($transactionsChunk as $transactions)
-            <div class="bg-white px-2 print:pl-8"
+            <div id="reports-journalreport-5" class="bg-white px-2 print:pl-8"
                 @if (!$loop->first) style="break-before: page; page-break-before: always;" @endif>
-                <div class="border border-gray-300 p-4 rounded mb-6 flex"
+                <div id="reports-journalreport-6" class="border border-gray-300 p-4 rounded mb-6 flex"
                     style="break-after: avoid-page; page-break-after: avoid;">
-                    <div class="flex-grow text-center mb-4">
+                    <div id="reports-journalreport-7" class="flex-grow text-center mb-4">
                         <h1 class="text-xl font-bold">{{ config('active-company-name') }}</h1>
                         <p class="text-lg">{{ __('Journal Report') }}</p>
                     </div>
-                    <div class="w-1/4 text-sm ">
+                    <div id="reports-journalreport-8" class="w-1/4 text-sm ">
                         <p>{{ __('Report Date') }}: {{ formatDate(now()) }}</p>
                         <p>{{ __('Page :current of :total', ['current' => formatNumber($current), 'total' => formatNumber($pagecount)]) }}</p>
                     </div>

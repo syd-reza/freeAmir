@@ -1,14 +1,14 @@
-<div x-data="ancillaryCostForm">
+<div id="ancillarycosts-form-1" x-data="ancillaryCostForm">
     <x-card class="rounded-2xl w-full" class_body="p-4">
-        <div class="grid grid-cols-1 gap-2 md:grid-cols-2 lg:flex lg:items-center lg:justify-start">
-            <div class="flex w-full lg:w-1/4">
+        <div id="ancillarycosts-form-2" class="grid grid-cols-1 gap-2 md:grid-cols-2 lg:flex lg:items-center lg:justify-start">
+            <div id="ancillarycosts-form-3" class="flex w-full lg:w-1/4">
                 @php
                     $initialCustomerId = old('customer_id', $ancillaryCost->customer_id ?? null);
                     $initialSelectedValue = $initialCustomerId ? "customer-$initialCustomerId" : null;
                     $hint = '<a class="link text-blue-500 hover:underline" href="' .route('customers.create') .'">' . __('Add Customer') . '</a>';
                 @endphp
 
-                <div class="flex flex-wrap w-full lg:w-3/4" x-data="{
+                <div id="ancillarycosts-form-4" class="flex flex-wrap w-full lg:w-3/4" x-data="{
                         customer_id: '{{ $initialCustomerId }}',
                         selectedValue: '{{ $initialSelectedValue }}',
                     }">
@@ -31,13 +31,13 @@
                     <x-input x-bind:value="customer_id" name="customer_id" hidden />
                 </div>
             </div>
-            <div class="flex w-1/8 hidden">
-                <div class="flex flex-wrap w-full">
+            <div id="ancillarycosts-form-5" class="flex w-1/8 hidden">
+                <div id="ancillarycosts-form-6" class="flex flex-wrap w-full">
                     @php
                         $initialInvoiceId = old('invoice_id', $ancillaryCost->invoice_id ?? null);
                         $initialSelectedValue = $initialInvoiceId ? "invoice-$initialInvoiceId" : null;
                     @endphp
-                    <div class="flex flex-wrap w-full" x-data="{
+                    <div id="ancillarycosts-form-7" class="flex flex-wrap w-full" x-data="{
                             invoice_id: '{{ $initialInvoiceId }}',
                             selectedValue: '{{ $initialSelectedValue }}',
                         }">
@@ -52,8 +52,8 @@
                     </div>
                 </div>
             </div>
-            <div class="flex w-full lg:w-1/4">
-                <div class="flex-wrap w-full">
+            <div id="ancillarycosts-form-8" class="flex w-full lg:w-1/4">
+                <div id="ancillarycosts-form-9" class="flex-wrap w-full">
                     <span class="text-gray-500 w-full"> {{ __('Cost Type') }} </span>
                     <select name="type" id="type" x-model="selectedCostType"
                         class="h-10 min-h-10 border border-slate-400 w-full rounded-md text-gray-500 px-2">
@@ -64,12 +64,12 @@
                     </select>
                 </div>
             </div>
-            <div class="flex w-full lg:w-1/8">
+            <div id="ancillarycosts-form-10" class="flex w-full lg:w-1/8">
                 <x-text-input placeholder="0" title="{{ __('VAT') }} (%)" input_name="vat" x-model="vat"
                     input_value="{{ old('vat') ?? $ancillaryCost->vat }}" label_text_class="text-gray-500"
                     label_class="w-full" input_class="border-gray-300"></x-text-input>
             </div>
-            <div class="flex w-1/8 hidden">
+            <div id="ancillarycosts-form-11" class="flex w-1/8 hidden">
                 <x-text-input data-jdp class="w-3/4" title="{{ __('date') }}" input_name="date"
                     placeholder="{{ __('date') }}" input_value="{{ old('date') ?? convertToJalali($invoice->date ?? now()) }}"
                     label_text_class="text-gray-500 text-nowrap" input_class="datePicker w-full"></x-text-input>
@@ -77,42 +77,42 @@
     </x-card>
 
     <x-card class="mt-4 rounded-2xl w-full" class_body="p-0 pt-0 mt-4">
-        <div class="overflow-x-auto overflow-y-hidden lg:overflow-visible">
-            <div class="w-max min-w-full">
-        <div class="flex w-max min-w-full gap-2 items-center px-4 pb-2">
-            <div class="text-sm flex-1 max-w-8 text-center text-gray-500">
+        <div id="ancillarycosts-form-12" class="overflow-x-auto overflow-y-hidden lg:overflow-visible">
+            <div id="ancillarycosts-form-13" class="w-max min-w-full">
+        <div id="ancillarycosts-form-14" class="flex w-max min-w-full gap-2 items-center px-4 pb-2">
+            <div id="ancillarycosts-form-15" class="text-sm flex-1 max-w-8 text-center text-gray-500">
                 #
             </div>
-            <div class="text-sm flex-1 min-w-48 text-center text-gray-500">
+            <div id="ancillarycosts-form-16" class="text-sm flex-1 min-w-48 text-center text-gray-500">
                 {{ __('Product') }}
             </div>
-            <div class="text-sm flex-1 min-w-32 max-w-32 text-center text-gray-500">
+            <div id="ancillarycosts-form-17" class="text-sm flex-1 min-w-32 max-w-32 text-center text-gray-500">
                 {{ __('Quantity') }}
             </div>
-            <div class="text-sm flex-1 min-w-32 max-w-48 text-center text-gray-500">
+            <div id="ancillarycosts-form-18" class="text-sm flex-1 min-w-32 max-w-48 text-center text-gray-500">
                 {{ __('Amount per unit') }}
             </div>
-            <div class="text-sm flex-1 min-w-32 max-w-48 text-center text-gray-500">
+            <div id="ancillarycosts-form-19" class="text-sm flex-1 min-w-32 max-w-48 text-center text-gray-500">
                 {{ __('Amount') }}
             </div>
         </div>
         <hr>
-        <div class="max-h-96 overflow-y-auto">
+        <div id="ancillarycosts-form-20" class="max-h-96 overflow-y-auto">
             <template x-if="!availableProducts || availableProducts.length === 0">
-                <div class="text-center py-8 text-gray-500">
+                <div id="ancillarycosts-form-21" class="text-center py-8 text-gray-500">
                     <p>{{ __('Please select an invoice to see its products') }}</p>
                 </div>
             </template>
 
             <template x-if="availableProducts && availableProducts.length > 0">
-                <div>
+                <div id="ancillarycosts-form-22">
                     <template x-for="(product, index) in availableProducts" :key="product.id">
-                        <div class="flex w-max min-w-full gap-2 items-center px-4 py-3 border-b">
-                            <div class="flex-1 text-center max-w-8">
+                        <div id="ancillarycosts-form-23" class="flex w-max min-w-full gap-2 items-center px-4 py-3 border-b">
+                            <div id="ancillarycosts-form-24" class="flex-1 text-center max-w-8">
                                 <span class="text-gray-500" x-text="$store.utils.localizeNumber(index + 1)"></span>
                             </div>
 
-                            <div class="flex-1 min-w-48 text-center">
+                            <div id="ancillarycosts-form-25" class="flex-1 min-w-48 text-center">
                                 <span class="text-gray-500" x-text="product.name"></span>
                                 <x-input name="" x-bind:name="'ancillaryCosts[' + index + '][product_id]'"
                                     x-bind:value="product.id" hidden />
@@ -120,17 +120,17 @@
                                     x-bind:value="selectedCostType" hidden />
                             </div>
 
-                            <div class="flex-1 min-w-32 max-w-32">
+                            <div id="ancillarycosts-form-26" class="flex-1 min-w-32 max-w-32">
                                 <x-text-input x-bind:value="product.quantity ?? 0" readonly
                                     label_class="w-full" input_class="border-gray-200 text-gray-500 text-center" />
                             </div>
 
-                            <div class="flex-1 min-w-32 max-w-48">
+                            <div id="ancillarycosts-form-27" class="flex-1 min-w-32 max-w-48">
                                 <x-text-input x-bind:value="calculateAmountPerUnit(product.id, product.quantity)" readonly
                                     label_class="w-full" input_class="border-gray-200 text-gray-500 text-center" />
                             </div>
 
-                            <div class="flex-1 min-w-32 max-w-48">
+                            <div id="ancillarycosts-form-28" class="flex-1 min-w-32 max-w-48">
                                 <x-text-input placeholder="0" ::value="productAmounts[product.id] || 0"
                                     x-bind:name="'ancillaryCosts[' + index + '][amount]'"
                                     x-bind:disabled="!selectedCostType" label_text_class="text-gray-500"
@@ -146,15 +146,15 @@
             </div>
         </div>
         <hr>
-        <div class="flex flex-row flex-wrap justify-end">
-            <div class="flex flex-wrap justify-end px-4 gap-4 py-3">
-                <div class="flex items-center gap-2 px-4 py-2 shadow-sm rounded-xl border border-gray-200 max-w-full">
+        <div id="ancillarycosts-form-29" class="flex flex-row flex-wrap justify-end">
+            <div id="ancillarycosts-form-30" class="flex flex-wrap justify-end px-4 gap-4 py-3">
+                <div id="ancillarycosts-form-31" class="flex items-center gap-2 px-4 py-2 shadow-sm rounded-xl border border-gray-200 max-w-full">
                     <span class="text-sm font-medium text-gray-500">{{ __('Total') }} ({{ config('amir.currency') ?? __('Rial') }}):</span>
                     <span class="text-lg font-bold text-green-600" x-text="calculateTotal().toLocaleString('fa-IR')">
                         0
                     </span>
                 </div>
-                <div class="flex items-center gap-2 px-4 py-2 shadow-sm rounded-xl border border-gray-200 max-w-full">
+                <div id="ancillarycosts-form-32" class="flex items-center gap-2 px-4 py-2 shadow-sm rounded-xl border border-gray-200 max-w-full">
                     <span class="text-sm font-medium text-gray-500">{{ __('Total with VAT') }} ({{ config('amir.currency') ?? __('Rial') }}):</span>
                     <span class="text-lg font-bold text-green-600"
                         x-text="calculateTotalWithVat(Number(vat)).toLocaleString('fa-IR')">
@@ -166,7 +166,7 @@
     </x-card>
 </div>
 
-<div class="mt-4 flex gap-2 justify-end">
+<div id="ancillarycosts-form-33" class="mt-4 flex gap-2 justify-end">
     <a href="{{ isset($invoice) && $invoice ? route('invoices.show', $invoice) : route('ancillary-costs.index') }}" type="submit" class="btn btn-default rounded-md">
         {{ __('cancel') }}
     </a>

@@ -2,13 +2,13 @@
     <x-show-message-bags />
 
     {{-- Page Header --}}
-    <div class="flex flex-wrap items-center justify-between gap-4 px-1 pb-5">
-        <div class="min-w-48">
+    <div id="customers-index-1" class="flex flex-wrap items-center justify-between gap-4 px-1 pb-5">
+        <div id="customers-index-2" class="min-w-48">
             <h1 class="text-xl font-bold text-base-content">{{ __('Customers') }}</h1>
             <p class="text-sm text-base-content/50 mt-0.5">{{ __('Manage your customers and their accounts') }}</p>
         </div>
 
-        <div class="flex flex-wrap items-center justify-start gap-2">
+        <div id="customers-index-3" class="flex flex-wrap items-center justify-start gap-2">
             <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('customers.create') }}" class="btn btn-sm btn-primary">{{ __('Create Customer') }}</x-closed-year-action-link>
             <x-export-delivery-choice id="customers-export-delivery" export="customers_csv" :formats="['xlsx', 'csv']" />
             <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('customers.import') }}" class="btn btn-sm btn-outline">{{ __('Import CSV') }}</x-closed-year-action-link>
@@ -21,11 +21,11 @@
     ]" />
 
     {{-- Customer List --}}
-    <div class="card bg-base-100 shadow-sm border border-base-200 mx-1 mb-6">
-        <div class="card-body p-0">
+    <div id="customers-index-4" class="card bg-base-100 shadow-sm border border-base-200 mx-1 mb-6">
+        <div id="customers-index-5" class="card-body p-0">
             {{-- Card Header: title + filters --}}
-            <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-base-200">
-                <div class="flex flex-wrap items-center gap-3">
+            <div id="customers-index-6" class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-base-200">
+                <div id="customers-index-7" class="flex flex-wrap items-center gap-3">
                     <h2 class="text-base font-bold text-base-content">
                         @switch($balanceFilter)
                             @case('debt')
@@ -47,7 +47,7 @@
                 </div>
 
                 <form action="{{ route('customers.index') }}" method="GET" class="flex flex-wrap items-center gap-2">
-                    <div class="relative w-60 max-w-full [&_.input]:input-sm">
+                    <div id="customers-index-8" class="relative w-60 max-w-full [&_.input]:input-sm">
                         <x-input type="text" name="name" value="{{ request('name') }}" placeholder="{{ __('Customer Name') }}" />
                         <button type="submit" aria-label="{{ __('Search') }}" class="absolute inset-y-0 left-2 flex cursor-pointer items-center text-base-content/40 hover:text-base-content">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -56,7 +56,7 @@
                         </button>
                     </div>
 
-                    <div class="relative w-44 max-w-full [&_.input]:input-sm">
+                    <div id="customers-index-9" class="relative w-44 max-w-full [&_.input]:input-sm">
                         <x-input type="text" name="phone" value="{{ request('phone') }}" placeholder="{{ __('Phone number') }}" />
                         <button type="submit" aria-label="{{ __('Search') }}" class="absolute inset-y-0 left-2 flex cursor-pointer items-center text-base-content/40 hover:text-base-content">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -85,9 +85,9 @@
             </div>
 
             {{-- Cards --}}
-            <div class="p-4 sm:p-5">
+            <div id="customers-index-10" class="p-4 sm:p-5">
                 @if ($customers->count())
-                    <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+                    <div id="customers-index-11" class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
                         @foreach ($customers as $customer)
                             @php
                                 $avatarTones = [
@@ -100,17 +100,17 @@
                                 ];
                                 $avatarTone = $avatarTones[$customer->id % count($avatarTones)];
                             @endphp
-                            <div
+                            <div id="customers-index-12"
                                 class="card rounded-lg border border-base-200 bg-base-100 dark:bg-base-200/40 shadow-sm transition hover:border-primary/30 hover:shadow-md">
-                                <div class="card-body gap-4 p-4">
-                                    <div class="flex items-center gap-3">
-                                        <div class="avatar placeholder shrink-0">
-                                            <div class="{{ $avatarTone }} flex h-14 w-14 items-center justify-center rounded-2xl text-center">
+                                <div id="customers-index-13" class="card-body gap-4 p-4">
+                                    <div id="customers-index-14" class="flex items-center gap-3">
+                                        <div id="customers-index-15" class="avatar placeholder shrink-0">
+                                            <div id="customers-index-16" class="{{ $avatarTone }} flex h-14 w-14 items-center justify-center rounded-2xl text-center">
                                                 <span class="text-lg font-bold leading-none">{{ mb_substr($customer->name, 0, 2) }}</span>
                                             </div>
                                         </div>
 
-                                        <div class="min-w-0 space-y-1">
+                                        <div id="customers-index-17" class="min-w-0 space-y-1">
                                             <h3 class="truncate text-base font-bold text-base-content">
                                                 <a href="{{ route('customers.show', $customer) }}" class="hover:text-primary">{{ $customer->name }}</a>
                                             </h3>
@@ -119,8 +119,8 @@
                                         </div>
                                     </div>
 
-                                    <div class="space-y-2 text-sm text-base-content/65">
-                                        <div class="flex items-center gap-2">
+                                    <div id="customers-index-18" class="space-y-2 text-sm text-base-content/65">
+                                        <div id="customers-index-19" class="flex items-center gap-2">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-base-content/35" fill="none" viewBox="0 0 24 24"
                                                 stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -128,7 +128,7 @@
                                             </svg>
                                             <span>{{ localizeNumber($customer->phone) ?: __('No phone number') }}</span>
                                         </div>
-                                        <div class="flex items-center gap-2">
+                                        <div id="customers-index-20" class="flex items-center gap-2">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-base-content/35" fill="none" viewBox="0 0 24 24"
                                                 stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -143,7 +143,7 @@
                                                 @endif
                                             </span>
                                         </div>
-                                        <div class="flex items-center gap-2">
+                                        <div id="customers-index-21" class="flex items-center gap-2">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-base-content/35" fill="none" viewBox="0 0 24 24"
                                                 stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -161,7 +161,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="flex flex-wrap items-center gap-2">
+                                    <div id="customers-index-22" class="flex flex-wrap items-center gap-2">
                                         <a href="{{ route('comments.index', $customer) }}" class="badge badge-ghost gap-1 hover:badge-primary">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -171,7 +171,7 @@
                                         </a>
                                     </div>
 
-                                    <div class="card-actions items-center justify-between border-t border-base-200 pt-3">
+                                    <div id="customers-index-23" class="card-actions items-center justify-between border-t border-base-200 pt-3">
                                         <button type="button" class="btn btn-xs btn-ghost gap-1 js-add-comment" data-customer-id="{{ $customer->id }}"
                                             data-customer-name="{{ $customer->name }}">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -179,7 +179,7 @@
                                             </svg>
                                             {{ __('Add Comment') }}
                                         </button>
-                                        <div class="flex items-center gap-1 text-base-content/45" dir="ltr">
+                                        <div id="customers-index-24" class="flex items-center gap-1 text-base-content/45" dir="ltr">
                                             <a href="{{ route('customers.show', $customer) }}" class="btn btn-xs btn-ghost btn-square" title="{{ __('View') }}">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -211,7 +211,7 @@
                         @endforeach
                     </div>
                 @else
-                    <div class="flex flex-col items-center justify-center py-16 text-base-content/35">
+                    <div id="customers-index-25" class="flex flex-col items-center justify-center py-16 text-base-content/35">
                         <svg xmlns="http://www.w3.org/2000/svg" class="mb-4 h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M17 20h5v-2a3 3 0 0 0-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 0 1 5.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 0 1 9.288 0M15 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
@@ -224,7 +224,7 @@
 
             {{-- Pagination --}}
             @if ($customers->hasPages())
-                <div class="px-5 py-4 border-t border-base-200">
+                <div id="customers-index-26" class="px-5 py-4 border-t border-base-200">
                     {!! $customers->links() !!}
                 </div>
             @endif
@@ -233,7 +233,7 @@
 
     {{-- Add Comment Dialog --}}
     <dialog id="add-comment-modal" class="modal">
-        <div class="modal-box">
+        <div id="customers-index-27" class="modal-box">
             <form method="dialog">
                 <button class="btn btn-sm btn-circle btn-ghost absolute end-3 top-3" aria-label="{{ __('Close') }}">✕</button>
             </form>
@@ -246,17 +246,17 @@
                 <x-input type="hidden" name="user_id" :value="Auth::id()" />
                 <x-input type="hidden" name="customer_id" value="" />
 
-                <div>
+                <div id="customers-index-28">
                     <label class="label" for="add-comment-content">{{ __('Content') }}</label>
                     <textarea name="content" id="add-comment-content" rows="4" required maxlength="500" class="textarea textarea-bordered w-full"
                         placeholder="{{ __('Content') }}"></textarea>
                 </div>
 
-                <div>
+                <div id="customers-index-29">
                     <label class="label">{{ __('Rating') }}</label>
-                    <div class="flex items-center gap-3">
+                    <div id="customers-index-30" class="flex items-center gap-3">
                         <button type="button" class="text-xs text-base-content/60 hover:underline" @click="rating = 0">{{ __('Reset') }}</button>
-                        <div class="rating rating-sm rating-half">
+                        <div id="customers-index-31" class="rating rating-sm rating-half">
                             <input type="radio" class="rating-hidden" name="rating" value="0" x-model="rating" />
                             @for ($i = 1; $i <= 10; $i++)
                                 @php $starValue = $i * 0.5; @endphp
@@ -267,7 +267,7 @@
                     </div>
                 </div>
 
-                <div class="modal-action">
+                <div id="customers-index-32" class="modal-action">
                     <button type="button" class="btn btn-sm md:btn-sm lg:btn-md" onclick="document.getElementById('add-comment-modal').close()">{{ __('cancel') }}</button>
                     <button type="submit" class="btn btn-sm md:btn-sm lg:btn-md btn-primary">{{ __('Create') }}</button>
                 </div>

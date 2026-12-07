@@ -1,11 +1,11 @@
 <x-app-layout :title="__('Transactions') . ($currentSubject ? ' - ' . $currentSubject->name . ' (' . $currentSubject->formattedCode() . ')' : '')">
     <x-show-message-bags />
-    <div class="card bg-base-100 shadow-xl">
-        <div class="card-body">
+    <div id="transactions-index-1" class="card bg-base-100 shadow-xl">
+        <div id="transactions-index-2" class="card-body">
             @if ($currentSubject)
-                <div class="p-4 bg-info/10 border border-info/20 rounded-lg">
-                    <div class="flex items-center justify-between">
-                        <div>
+                <div id="transactions-index-3" class="p-4 bg-info/10 border border-info/20 rounded-lg">
+                    <div id="transactions-index-4" class="flex items-center justify-between">
+                        <div id="transactions-index-5">
                             <h3 class="text-lg font-medium text-base-content">{{ __('Filtered by Subject') }} - {{ $currentSubject->formattedCode() }} </h3>
                             <p class="text-base-content/70">{{ $currentSubject->fullname() }}</p>
                         </div>
@@ -17,8 +17,8 @@
             @endif
 
             <form action="{{ route('transactions.index') }}" method="GET">
-                <div class="grid grid-cols-12 gap-4 items-end">
-                    <div class="col-span-12 lg:col-span-3" x-data="{
+                <div id="transactions-index-6" class="grid grid-cols-12 gap-4 items-end">
+                    <div id="transactions-index-7" class="col-span-12 lg:col-span-3" x-data="{
                         selectedName: '{{ $currentSubject ? $currentSubject->name : '' }}',
                         selectedCode: '{{ $currentSubject ? $currentSubject->code : '' }}',
                         selectedId: @js(old('subject_id', $currentSubject?->id)),
@@ -31,32 +31,32 @@
                             " />
                         <x-input name="subject_id" x-bind:value="selectedId" hidden />
                     </div>
-                    <div class="col-span-6 sm:col-span-3 lg:col-span-2">
+                    <div id="transactions-index-8" class="col-span-6 sm:col-span-3 lg:col-span-2">
                         <x-date-picker name="start_date" value="{{ request('start_date') }}" class="w-full" placeholder="{{ __('Start date') }}" />
                     </div>
-                    <div class="col-span-6 sm:col-span-3 lg:col-span-2">
+                    <div id="transactions-index-9" class="col-span-6 sm:col-span-3 lg:col-span-2">
                         <x-date-picker name="end_date" value="{{ request('end_date') }}" class="w-full" placeholder="{{ __('End date') }}" />
                     </div>
-                    <div class="col-span-6 sm:col-span-3 lg:col-span-2">
+                    <div id="transactions-index-10" class="col-span-6 sm:col-span-3 lg:col-span-2">
                         <x-input name="start_document_number" value="{{ request('start_document_number') }}" class="w-full"
                             placeholder="{{ __('Document start number') }}" />
                     </div>
-                    <div class="col-span-6 sm:col-span-3 lg:col-span-2">
+                    <div id="transactions-index-11" class="col-span-6 sm:col-span-3 lg:col-span-2">
                         <x-input name="end_document_number" value="{{ request('end_document_number') }}" class="w-full" placeholder="{{ __('Document end number') }}" />
                     </div>
-                    <div class="col-span-12 lg:col-span-3">
+                    <div id="transactions-index-12" class="col-span-12 lg:col-span-3">
                         <x-input name="search" value="{{ request('search') }}" class="w-full" placeholder="{{ __('Search for documents') }}" />
                     </div>
-                    <div class="col-span-6 sm:col-span-3 lg:col-span-1 flex gap-2">
+                    <div id="transactions-index-13" class="col-span-6 sm:col-span-3 lg:col-span-1 flex gap-2">
                         <button type="submit" class="btn btn-sm btn-primary w-full">{{ __('Search') }}</button>
                     </div>
-                    <div class="col-span-6 sm:col-span-3 lg:col-span-1 flex gap-2">
+                    <div id="transactions-index-14" class="col-span-6 sm:col-span-3 lg:col-span-1 flex gap-2">
                         <a href="{{ route('transactions.index') }}" class="btn btn-sm btn-outline w-full">{{ __('Reset') }}</a>
                     </div>
                 </div>
             </form>
 
-            <div class="overflow-auto">
+            <div id="transactions-index-15" class="overflow-auto">
                 <table class="table w-full mt-4">
                     <thead>
                         <th class="p-2 w-12">{{ __('Date') }}</th>

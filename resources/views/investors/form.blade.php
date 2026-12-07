@@ -1,27 +1,27 @@
-<div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
-    <div class="col-span-2 md:col-span-1">
+<div id="investors-form-1" class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+    <div id="investors-form-2" class="col-span-2 md:col-span-1">
         <x-input name="name" id="name" title="{{ __('Name') }}" :value="old('name', $investor->name ?? '')" placeholder="{{ __('Investor name') }}" />
     </div>
 
-    <div class="col-span-2 md:col-span-1">
+    <div id="investors-form-3" class="col-span-2 md:col-span-1">
         <x-input name="phone" id="phone" title="{{ __('Phone') }}" :value="old('phone', $investor->phone ?? '')" placeholder="09xxxxxxxxx" />
     </div>
 
-    <div class="col-span-2 md:col-span-1">
+    <div id="investors-form-4" class="col-span-2 md:col-span-1">
         <x-input name="national_id" id="national_id" title="{{ __('National ID') }}" :value="old('national_id', $investor->national_id ?? '')" placeholder="{{ __('National ID') }}" />
     </div>
 
-    <div class="col-span-2 md:col-span-1">
+    <div id="investors-form-5" class="col-span-2 md:col-span-1">
         <x-input name="share_percent" id="share_percent" title="{{ __('Profit share percent') }}" :value="old('share_percent', $investor->share_percent ?? 50)" placeholder="50" />
     </div>
 
     @unless ($investor->exists)
-        <div class="col-span-2 md:col-span-1">
+        <div id="investors-form-6" class="col-span-2 md:col-span-1">
             <x-input name="initial_capital" id="initial_capital" title="{{ __('Initial capital') }}" :value="old('initial_capital', 0)" placeholder="0" />
         </div>
     @endunless
 
-    <div class="col-span-2 md:col-span-1 flex items-end">
+    <div id="investors-form-7" class="col-span-2 md:col-span-1 flex items-end">
         <input type="hidden" name="is_active" value="0">
         <label class="label cursor-pointer gap-3">
             <span class="label-text">{{ __('Active') }}</span>
@@ -29,7 +29,7 @@
         </label>
     </div>
 
-    <div class="col-span-2">
+    <div id="investors-form-8" class="col-span-2">
         <label class="fieldset w-full">
             <span class="label">{{ __('Notes') }}</span>
             <textarea name="notes" rows="3" class="textarea textarea-bordered w-full">{{ old('notes', $investor->notes ?? '') }}</textarea>

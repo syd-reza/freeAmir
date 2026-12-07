@@ -1,7 +1,7 @@
 <x-platform-layout :title="__('Company overview') . ' - ' . $business->name">
     <x-show-message-bags />
 
-    <div class="mb-4">
+    <div id="companies-show-1" class="mb-4">
         <a href="{{ route('companies.index') }}" class="group inline-flex items-center gap-2 rounded-lg px-1 py-1 text-sm font-medium text-slate-500 transition hover:text-emerald-700 dark:text-slate-400 dark:hover:text-emerald-300">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform group-hover:-translate-x-0.5 rtl:rotate-180 rtl:group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 19-7-7 7-7" /></svg>
             {{ __('Back to Companies') }}
@@ -9,23 +9,23 @@
     </div>
 
     <section class="relative overflow-hidden rounded-3xl border border-emerald-200/70 bg-slate-950 p-5 text-white shadow-xl shadow-emerald-950/10 sm:p-7">
-        <div class="pointer-events-none absolute inset-y-0 end-0 w-2/5 bg-linear-to-l from-emerald-500/20 to-transparent"></div>
-        <div class="pointer-events-none absolute -end-12 -top-20 h-64 w-64 rounded-full border-[38px] border-emerald-300/10"></div>
+        <div id="companies-show-2" class="pointer-events-none absolute inset-y-0 end-0 w-2/5 bg-linear-to-l from-emerald-500/20 to-transparent"></div>
+        <div id="companies-show-3" class="pointer-events-none absolute -end-12 -top-20 h-64 w-64 rounded-full border-[38px] border-emerald-300/10"></div>
 
-        <div class="relative flex flex-col justify-between gap-7 lg:flex-row lg:items-end">
-            <div class="min-w-0">
+        <div id="companies-show-4" class="relative flex flex-col justify-between gap-7 lg:flex-row lg:items-end">
+            <div id="companies-show-5" class="min-w-0">
                 <p class="text-xs font-bold uppercase tracking-[0.18em] text-emerald-300">{{ __('Company overview') }}</p>
                 <h1 class="mt-2 truncate text-3xl font-black tracking-tight sm:text-4xl">{{ $business->name }}</h1>
-                <div class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-slate-300">
+                <div id="companies-show-6" class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-slate-300">
                     <span>{{ __('National Code') }}: <bdi class="font-mono text-white" dir="ltr">{{ $business->national_code ?: '—' }}</bdi></span>
                     <span>{{ __('Economical Code') }}: <bdi class="font-mono text-white" dir="ltr">{{ $business->economical_code ?: '—' }}</bdi></span>
                     <span>{{ __('Phone') }}: <bdi class="font-mono text-white" dir="ltr">{{ $business->phone_number ?: '—' }}</bdi></span>
                 </div>
             </div>
 
-            <div class="flex max-w-full gap-2 overflow-x-auto pb-1" aria-label="{{ __('Fiscal years') }}">
+            <div id="companies-show-7" class="flex max-w-full gap-2 overflow-x-auto pb-1" aria-label="{{ __('Fiscal years') }}">
                 @foreach ($fiscalYears as $fiscalYear)
-                    <div @class([
+                    <div id="companies-show-8" @class([
                         'min-w-24 rounded-xl border px-3 py-2 text-center backdrop-blur',
                         'border-emerald-300/40 bg-emerald-400/15' => !$fiscalYear->closed_at,
                         'border-white/10 bg-white/5' => $fiscalYear->closed_at,
@@ -55,11 +55,11 @@
 
     <section class="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <header class="flex flex-col gap-1 border-b border-slate-200 px-5 py-4 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between">
-            <div>
+            <div id="companies-show-9">
                 <h2 class="font-bold text-slate-900 dark:text-white">{{ __('Fiscal-year breakdown') }}</h2>
                 <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">{{ __('Usage and access for each company record.') }}</p>
             </div>
-            <div class="flex items-center gap-3">
+            <div id="companies-show-10" class="flex items-center gap-3">
                 <span class="text-xs font-medium text-slate-500">{{ trans_choice(':count record|:count records', $fiscalYears->count(), ['count' => localizeNumber(number_format($fiscalYears->count()))]) }}</span>
                 @can('fiscal-years.create')
                     <a href="{{ route('fiscal-years.create', ['company_id' => $business->id]) }}" class="btn btn-primary btn-sm">+ {{ __('Create Fiscal Year') }}</a>
@@ -67,7 +67,7 @@
             </div>
         </header>
 
-        <div class="overflow-x-auto">
+        <div id="companies-show-11" class="overflow-x-auto">
             <table class="table min-w-[52rem]">
                 <thead class="bg-slate-50/80 dark:bg-slate-950/30">
                     <tr>
@@ -112,22 +112,22 @@
 
     <section class="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <header class="flex flex-col gap-1 border-b border-slate-200 px-5 py-4 dark:border-slate-800 sm:flex-row sm:items-center sm:justify-between">
-            <div>
+            <div id="companies-show-12">
                 <h2 class="font-bold text-slate-900 dark:text-white">{{ __('Assigned users') }}</h2>
                 <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">{{ __('People with access to at least one fiscal year for this business.') }}</p>
             </div>
             <span class="text-xs font-medium text-slate-500">{{ trans_choice(':count user|:count users', $users->count(), ['count' => localizeNumber(number_format($users->count()))]) }}</span>
         </header>
 
-        <div class="grid gap-px bg-slate-200 dark:bg-slate-800 sm:grid-cols-2 xl:grid-cols-3">
+        <div id="companies-show-13" class="grid gap-px bg-slate-200 dark:bg-slate-800 sm:grid-cols-2 xl:grid-cols-3">
             @forelse ($users as $user)
                 <article class="flex items-start justify-between gap-4 bg-white p-5 dark:bg-slate-900">
-                    <div class="flex min-w-0 gap-3">
+                    <div id="companies-show-14" class="flex min-w-0 gap-3">
                         <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-100 font-bold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">{{ mb_strtoupper(mb_substr($user->name, 0, 1)) }}</span>
-                        <div class="min-w-0">
+                        <div id="companies-show-15" class="min-w-0">
                             <a href="{{ route('users.show', $user) }}" class="block truncate font-bold text-slate-900 transition hover:text-indigo-700 hover:underline dark:text-white dark:hover:text-indigo-300">{{ $user->name }}</a>
                             <p class="mt-0.5 truncate text-xs text-slate-500">{{ $user->email }}</p>
-                            <div class="mt-2 flex flex-wrap gap-1">
+                            <div id="companies-show-16" class="mt-2 flex flex-wrap gap-1">
                                 @forelse ($user->roles as $role)
                                     <span class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">{{ $role->name }}</span>
                                 @empty
@@ -145,7 +145,7 @@
                     @endif
                 </article>
             @empty
-                <div class="bg-white px-6 py-14 text-center text-sm text-slate-500 dark:bg-slate-900 dark:text-slate-400 sm:col-span-2 xl:col-span-3">
+                <div id="companies-show-17" class="bg-white px-6 py-14 text-center text-sm text-slate-500 dark:bg-slate-900 dark:text-slate-400 sm:col-span-2 xl:col-span-3">
                     {{ __('No users are assigned to this business.') }}
                 </div>
             @endforelse

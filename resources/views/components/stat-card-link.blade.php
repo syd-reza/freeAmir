@@ -54,11 +54,11 @@
     $iconSvg = $icons[$icon] ?? null;
 @endphp
 
-<div class="card bg-gray-50 border border-gray-100 {{ $classes['cardDark'] }} dark:bg-slate-800/80 dark:shadow-none dark:ring-1 dark:ring-white/5">
-    <div class="card-body p-3">
-        <div class="flex items-center gap-2 mb-3">
+<div id="components-stat-card-link-1" class="card bg-gray-50 border border-gray-100 {{ $classes['cardDark'] }} dark:bg-slate-800/80 dark:shadow-none dark:ring-1 dark:ring-white/5">
+    <div id="components-stat-card-link-2" class="card-body p-3">
+        <div id="components-stat-card-link-3" class="flex items-center gap-2 mb-3">
             @if ($iconSvg)
-                <div class=" p-2 rounded-lg {{ $classes['iconDarkBg'] }}">
+                <div id="components-stat-card-link-4" class=" p-2 rounded-lg {{ $classes['iconDarkBg'] }}">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 {{ $classes['text'] }}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         {!! $iconSvg !!}
                     </svg>

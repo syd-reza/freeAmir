@@ -5,7 +5,7 @@
     $compactCurrency = fn($amount) => formatCompactCurrency($amount, $currency);
 @endphp
 
-<div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+<div id="monthly-budgets-partials-overview-1" class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
     <x-metric-card :title="__('Accounting Net Profit or Loss')" icon="profit"
         :tone="is_null($accountingNetAmount) ? 'placeholder' : ($profitability['accountingNet'] >= 0 ? 'success' : 'error')"
         :value="$accountingNetAmount['value'] ?? '—'" :suffix="$accountingNetAmount['unit'] ?? null"
@@ -26,7 +26,7 @@
     @endforeach
 </div>
 
-<div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+<div id="monthly-budgets-partials-overview-2" class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
     @foreach ([
         ['sales', __('Net Product Sales'), 'success', 'sales', true],
         ['cogs', __('Cost of Goods Sold'), 'error', 'cost', false],

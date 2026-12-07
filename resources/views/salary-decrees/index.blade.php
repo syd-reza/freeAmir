@@ -1,11 +1,11 @@
 <x-app-layout :title="__('Salary Decrees')">
     <x-show-message-bags />
 
-    <div class="card bg-base-100 shadow-xl">
-        <div class="card-body">
-            <div class="flex items-center justify-between gap-3">
+    <div id="salary-decrees-index-1" class="card bg-base-100 shadow-xl">
+        <div id="salary-decrees-index-2" class="card-body">
+            <div id="salary-decrees-index-3" class="flex items-center justify-between gap-3">
                 <form action="{{ route('salary.salary-decrees.index') }}" method="GET" class="flex items-center gap-2 flex-wrap w-3/4">
-                    <div class="w-60 [&_.input]:input-sm">
+                    <div id="salary-decrees-index-4" class="w-60 [&_.input]:input-sm">
                         <x-input type="text" name="search" value="{{ request('search') }}" placeholder="{{ __('Filter by name') }}" />
                     </div>
 
@@ -30,7 +30,7 @@
                 @endcan
             </div>
 
-            <div class="overflow-auto">
+            <div id="salary-decrees-index-5" class="overflow-auto">
                 <table class="table w-full mt-4">
                     <thead>
                         <tr>
@@ -57,7 +57,7 @@
                                     @endif
                                 </td>
                                 <td>
-                                    <div class="inline-flex gap-2">
+                                    <div id="salary-decrees-index-6" class="inline-flex gap-2">
                                         @can('salary.salary-decrees.edit')
                                             <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('salary.salary-decrees.edit', $decree) }}" class="btn btn-sm btn-info">
                                                 {{ __('Edit') }}

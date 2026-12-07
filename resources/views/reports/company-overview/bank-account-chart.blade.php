@@ -1,12 +1,12 @@
 <article class="company-overview-chart card min-w-0 border border-base-300 bg-base-100/90 shadow-sm">
-    <div class="card-body p-3 lg:p-4">
-        <div class="flex flex-wrap items-start justify-between gap-2">
-            <div>
+    <div id="reports-company-overview-bank-account-chart-1" class="card-body p-3 lg:p-4">
+        <div id="reports-company-overview-bank-account-chart-2" class="flex flex-wrap items-start justify-between gap-2">
+            <div id="reports-company-overview-bank-account-chart-3">
                 <h2 class="card-title text-sm leading-5 lg:text-base lg:leading-normal">{{ __('Bank Account Balance') }}</h2>
                 <p class="text-xs text-base-content/55">{{ __('Per-account balance over time') }}</p>
             </div>
 
-            <div class="flex gap-2" x-data="bankSelectHandler()" x-init="initializeBank()">
+            <div id="reports-company-overview-bank-account-chart-4" class="flex gap-2" x-data="bankSelectHandler()" x-init="initializeBank()">
                 <select class="select select-xs select-bordered" x-model="selectedBankAccount" @change="handleBankChange">
                     @foreach ($bankAccounts as $bankAccount)
                         <option value="{{ $bankAccount->id }}" {{ $loop->first ? 'selected' : '' }}>{{ $bankAccount->name }}</option>
@@ -22,7 +22,7 @@
             </div>
         </div>
 
-        <div class="mt-3">
+        <div id="reports-company-overview-bank-account-chart-5" class="mt-3">
             <x-charts.account-balance :labels="[]" :datas="[]" />
         </div>
     </div>

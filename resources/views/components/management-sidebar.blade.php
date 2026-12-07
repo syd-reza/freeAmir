@@ -13,8 +13,8 @@
         'max-h-[calc(100vh-7rem)] rounded-2xl shadow-xl' => $embedded,
     ])
     aria-label="{{ __('Super-Admin navigation') }}">
-    <div class="grid-paper-ink pointer-events-none absolute inset-0 opacity-30"></div>
-    <div class="relative flex h-20 items-center gap-3 border-b border-base-content/10 mr-1">
+    <div id="components-management-sidebar-1" class="grid-paper-ink pointer-events-none absolute inset-0 opacity-30"></div>
+    <div id="components-management-sidebar-2" class="relative flex h-20 items-center gap-3 border-b border-base-content/10 mr-1">
         <a href="{{ route('management.dashboard') }}" class="flex min-w-0 flex-1 items-center gap-3 mt-2">
             <span class="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-primary text-primary-content">
                 <img src="/images/logo.png" alt="" class="h-7 w-7 object-contain brightness-0 invert">
@@ -32,11 +32,11 @@
             </label>
         @endif
     </div>
-    <div class="scrollbar relative flex-1 overflow-y-auto px-4 py-3">
+    <div id="components-management-sidebar-3" class="scrollbar relative flex-1 overflow-y-auto px-4 py-3">
         <x-sidebar-menu label="Super-Admin navigation" />
     </div>
-    <div class="relative m-4 rounded-2xl border border-base-content/10 bg-base-content/5 p-4">
-        <div class="mb-3 flex items-center justify-between text-xs">
+    <div id="components-management-sidebar-4" class="relative m-4 rounded-2xl border border-base-content/10 bg-base-content/5 p-4">
+        <div id="components-management-sidebar-5" class="mb-3 flex items-center justify-between text-xs">
             <span class="text-base-content/60">{{ __('Service health') }}</span>
             <span class="flex items-center gap-1.5 text-success"><i class="h-2 w-2 rounded-full bg-success"></i>{{ __('Stable') }}</span>
         </div>

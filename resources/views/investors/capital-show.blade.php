@@ -1,61 +1,61 @@
 <x-app-layout :title="__('Investment details') . ' - ' . $investor->name">
     <x-show-message-bags />
 
-    <div class="flex flex-wrap items-center justify-between gap-4 px-1 pb-5">
-        <div>
+    <div id="investors-capital-show-1" class="flex flex-wrap items-center justify-between gap-4 px-1 pb-5">
+        <div id="investors-capital-show-2">
             <h1 class="text-xl font-bold text-base-content">{{ $investor->name }}</h1>
             <p class="mt-0.5 text-sm text-base-content/50">
                 {{ __('Investment details') }} - {{ formatDate($capital->date) }} - {{ formatNumber($capital->amount) }}
             </p>
         </div>
-        <div class="flex gap-2">
+        <div id="investors-capital-show-3" class="flex gap-2">
             <a href="{{ route('investors.show', $investor) }}" class="btn btn-ghost btn-sm">{{ __('Back') }}</a>
             <a href="{{ route('investors.index') }}" class="btn btn-ghost btn-sm">{{ __('Investors') }}</a>
         </div>
     </div>
 
-    <div class="mx-1 grid grid-cols-1 gap-4 md:grid-cols-4">
-        <div class="card border border-base-200 bg-base-100 shadow-sm">
-            <div class="card-body py-4">
+    <div id="investors-capital-show-4" class="mx-1 grid grid-cols-1 gap-4 md:grid-cols-4">
+        <div id="investors-capital-show-5" class="card border border-base-200 bg-base-100 shadow-sm">
+            <div id="investors-capital-show-6" class="card-body py-4">
                 <span class="text-sm text-base-content/60">{{ __('Investment amount') }}</span>
                 <span class="text-2xl font-bold">{{ formatNumber($investment['totals']['capital']) }}</span>
             </div>
         </div>
-        <div class="card border border-base-200 bg-base-100 shadow-sm">
-            <div class="card-body py-4">
+        <div id="investors-capital-show-7" class="card border border-base-200 bg-base-100 shadow-sm">
+            <div id="investors-capital-show-8" class="card-body py-4">
                 <span class="text-sm text-base-content/60">{{ __('Spent from this capital') }}</span>
                 <span class="text-2xl font-bold">{{ formatNumber($investment['totals']['purchased_cost']) }}</span>
             </div>
         </div>
-        <div class="card border border-base-200 bg-base-100 shadow-sm">
-            <div class="card-body py-4">
+        <div id="investors-capital-show-9" class="card border border-base-200 bg-base-100 shadow-sm">
+            <div id="investors-capital-show-10" class="card-body py-4">
                 <span class="text-sm text-base-content/60">{{ __('Remaining capital of this investment') }}</span>
                 <span @class(['text-2xl font-bold', 'text-error' => $investment['totals']['capital_remaining'] < 0])>{{ formatNumber($investment['totals']['capital_remaining']) }}</span>
             </div>
         </div>
-        <div class="card border border-base-200 bg-base-100 shadow-sm">
-            <div class="card-body py-4">
+        <div id="investors-capital-show-11" class="card border border-base-200 bg-base-100 shadow-sm">
+            <div id="investors-capital-show-12" class="card-body py-4">
                 <span class="text-sm text-base-content/60">{{ __('Profit in period') }}</span>
                 <span @class(['text-2xl font-bold', 'text-error' => $investment['totals']['profit_in_period'] < 0])>{{ formatNumber($investment['totals']['profit_in_period']) }}</span>
             </div>
         </div>
     </div>
 
-    <div class="mx-1 mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
-        <div class="card border border-base-200 bg-base-100 shadow-sm">
-            <div class="card-body py-4">
+    <div id="investors-capital-show-13" class="mx-1 mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div id="investors-capital-show-14" class="card border border-base-200 bg-base-100 shadow-sm">
+            <div id="investors-capital-show-15" class="card-body py-4">
                 <span class="text-sm text-base-content/60">{{ __('Sales revenue in period') }}</span>
                 <span class="text-2xl font-bold">{{ formatNumber($investment['totals']['revenue_in_period']) }}</span>
             </div>
         </div>
-        <div class="card border border-base-200 bg-base-100 shadow-sm">
-            <div class="card-body py-4">
+        <div id="investors-capital-show-16" class="card border border-base-200 bg-base-100 shadow-sm">
+            <div id="investors-capital-show-17" class="card-body py-4">
                 <span class="text-sm text-base-content/60">{{ __('Cost of goods sold in period') }}</span>
                 <span class="text-2xl font-bold">{{ formatNumber($investment['totals']['cost_in_period']) }}</span>
             </div>
         </div>
-        <div class="card border border-base-200 bg-base-100 shadow-sm">
-            <div class="card-body py-4">
+        <div id="investors-capital-show-18" class="card border border-base-200 bg-base-100 shadow-sm">
+            <div id="investors-capital-show-19" class="card-body py-4">
                 <span class="text-sm text-base-content/60">{{ __('Remaining inventory value') }}</span>
                 <span class="text-2xl font-bold">{{ formatNumber($investment['totals']['remaining_value']) }}</span>
                 <span class="text-xs text-base-content/50">{{ __('Remaining quantity') }}: {{ localizeNumber($investment['totals']['remaining_quantity']) }}</span>
@@ -63,18 +63,18 @@
         </div>
     </div>
 
-    <div class="card mx-1 mt-4 border border-base-200 bg-base-100 shadow-sm">
-        <div class="card-body">
+    <div id="investors-capital-show-20" class="card mx-1 mt-4 border border-base-200 bg-base-100 shadow-sm">
+        <div id="investors-capital-show-21" class="card-body">
             <h2 class="card-title text-base">{{ __('Filter period') }}</h2>
             <p class="text-xs text-base-content/50">
                 {{ __('The earliest purchase of a product is settled first (FIFO).') }}
                 {{ __('Remaining inventory is calculated up to the end of the selected period.') }}
             </p>
             <form action="{{ route('investors.capital', [$investor, $capital]) }}" method="GET" class="mt-2 flex flex-wrap items-end gap-3">
-                <div class="w-44">
+                <div id="investors-capital-show-22" class="w-44">
                     <x-input name="start_date" title="{{ __('Start date') }}" :value="$periodStart" placeholder="1405/01/01" />
                 </div>
-                <div class="w-44">
+                <div id="investors-capital-show-23" class="w-44">
                     <x-input name="end_date" title="{{ __('End date') }}" :value="$periodEnd" placeholder="1405/12/29" />
                 </div>
                 <button type="submit" class="btn btn-primary btn-sm">{{ __('Apply filter') }}</button>
@@ -83,10 +83,10 @@
         </div>
     </div>
 
-    <div class="card mx-1 mt-4 border border-base-200 bg-base-100 shadow-sm">
-        <div class="card-body p-0">
-            <div class="flex flex-wrap items-start justify-between gap-3 px-4 pt-4">
-                <div class="min-w-0">
+    <div id="investors-capital-show-24" class="card mx-1 mt-4 border border-base-200 bg-base-100 shadow-sm">
+        <div id="investors-capital-show-25" class="card-body p-0">
+            <div id="investors-capital-show-26" class="flex flex-wrap items-start justify-between gap-3 px-4 pt-4">
+                <div id="investors-capital-show-27" class="min-w-0">
                     <h2 class="text-base font-bold">{{ __('Purchase lots financed by this capital') }}</h2>
                     <p class="text-xs text-base-content/50">{{ __('Every purchase invoice line is a lot; profit is its sale amount minus the amount paid on that purchase invoice.') }}</p>
                 </div>
@@ -101,7 +101,7 @@
                     </a>
                 @endcan
             </div>
-            <div class="overflow-auto">
+            <div id="investors-capital-show-28" class="overflow-auto">
                 <table class="table w-full">
                     <thead>
                         <tr>
@@ -124,7 +124,7 @@
                                 <td class="px-4 py-3">
                                     {{ $row['product_name'] }}
                                     @if ($row['product_code'])
-                                        <div class="text-xs text-base-content/40">{{ $row['product_code'] }}</div>
+                                        <div id="investors-capital-show-29" class="text-xs text-base-content/40">{{ $row['product_code'] }}</div>
                                     @endif
                                 </td>
                                 <td class="px-4 py-3">{{ localizeNumber($row['quantity']) }}</td>
@@ -165,10 +165,10 @@
         </div>
     </div>
 
-    <div class="card mx-1 mt-4 border border-base-200 bg-base-100 shadow-sm">
-        <div class="card-body p-0">
+    <div id="investors-capital-show-30" class="card mx-1 mt-4 border border-base-200 bg-base-100 shadow-sm">
+        <div id="investors-capital-show-31" class="card-body p-0">
             <h2 class="px-4 pt-4 text-base font-bold">{{ __('Product sales allocated to this investor') }}</h2>
-            <div class="overflow-auto">
+            <div id="investors-capital-show-32" class="overflow-auto">
                 <table class="table w-full">
                     <thead>
                         <tr>

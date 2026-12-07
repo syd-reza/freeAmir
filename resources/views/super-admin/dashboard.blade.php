@@ -4,7 +4,7 @@
     <section
         class="admin-rise my-2 flex flex-col justify-between gap-5 rounded-2xl px-4 py-5 md:flex-row md:items-center md:px-6 md:py-6"
         aria-labelledby="management-welcome">
-        <div>
+        <div id="super-admin-dashboard-1">
             <h2 id="management-welcome"
                 class="text-2xl font-extrabold tracking-tight text-[#111826] sm:text-3xl dark:text-white">
                 {{ __('Welcome back, :name', ['name' => auth()->user()->name]) }}
@@ -13,8 +13,8 @@
                 {{ __('A live overview of the platform during the last 30 days.') }}
             </p>
         </div>
-        <div class="flex flex-wrap items-center gap-3 md:justify-end">
-            <div class="flex items-center gap-2 whitespace-nowrap text-xs font-semibold text-[#006aee]">
+        <div id="super-admin-dashboard-2" class="flex flex-wrap items-center gap-3 md:justify-end">
+            <div id="super-admin-dashboard-3" class="flex items-center gap-2 whitespace-nowrap text-xs font-semibold text-[#006aee]">
                 <span class="h-px w-7 bg-[#006aee]"></span>
                 {{ formatDate(now(), 'l، j F Y') }}
             </div>
@@ -30,7 +30,7 @@
     </section>
 
     @if ($metrics['unassignedUsers'] > 0)
-        <div role="alert"
+        <div id="super-admin-dashboard-4" role="alert"
             class="mb-5 flex flex-col gap-3 rounded-xl border border-amber-200 bg-amber-50/80 p-4 text-xs text-amber-900 sm:flex-row sm:items-center">
             <span
                 class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-amber-100 font-bold text-amber-600">!</span>
@@ -57,8 +57,8 @@
     <section class="mt-5 grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1.65fr)_minmax(18rem,1fr)]">
         <x-management.card>
             <header class="flex flex-wrap items-start justify-between gap-3">
-                <div>
-                    <div class="flex items-center gap-2">
+                <div id="super-admin-dashboard-5">
+                    <div id="super-admin-dashboard-6" class="flex items-center gap-2">
                         <h2 class="font-bold text-[#111826] dark:text-white">{{ __('Growth and usage') }}</h2>
                         <span @class([
                             'rounded-full px-2 py-1 text-[10px] font-bold',
@@ -72,7 +72,7 @@
                         {{ __('Compare registration, new companies, and documents') }}
                     </p>
                 </div>
-                <div class="scrollbar flex max-w-full overflow-x-auto rounded-xl bg-slate-100 p-1 text-[11px] dark:bg-slate-800"
+                <div id="super-admin-dashboard-7" class="scrollbar flex max-w-full overflow-x-auto rounded-xl bg-slate-100 p-1 text-[11px] dark:bg-slate-800"
                     role="tablist">
                     @foreach ([['registrations', __('Registration')], ['companies', __('New company')], ['documents', __('Documents')]] as [$tab, $label])
                         <button type="button" role="tab" data-chart-target="management-growth-chart"
@@ -87,7 +87,7 @@
         </x-management.card>
         <x-management.card variant="dark">
             <header class="flex items-center justify-between">
-                <div>
+                <div id="super-admin-dashboard-8">
                     <h2 class="font-bold">{{ __('Active users') }}</h2>
                     <p class="mt-1 text-xs text-slate-400">{{ __('Current platform engagement') }}</p>
                 </div>
@@ -103,31 +103,31 @@
     <section class="mt-5 grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(18rem,1fr)]">
         <x-management.card class="overflow-hidden">
             <header class="flex flex-wrap items-start justify-between gap-3">
-                <div>
+                <div id="super-admin-dashboard-9">
                     <h2 class="font-bold text-[#111826] dark:text-white">{{ __('Activation funnel') }}</h2>
                     <p class="mt-1 text-xs text-slate-400">{{ __('From registration to first real value') }}</p>
                 </div>
-                <div class="text-end">
+                <div id="super-admin-dashboard-10" class="text-end">
                     <b
                         class="block text-2xl text-[#111826] dark:text-white">{{ localizeNumber($viewModel['activationSteps'][3]['percentage']) }}٪</b>
                     <span class="text-[10px] font-medium text-amber-600">{{ __('Activation rate') }}</span>
                 </div>
             </header>
-            <div class="mt-7 grid gap-3 sm:grid-cols-4">
+            <div id="super-admin-dashboard-11" class="mt-7 grid gap-3 sm:grid-cols-4">
                 @foreach ($viewModel['activationSteps'] as $step)
-                    <div class="relative">
-                        <div @class([
+                    <div id="super-admin-dashboard-12" class="relative">
+                        <div id="super-admin-dashboard-13" @class([
                             'rounded-xl border p-4',
                             'border-[#006aee] bg-[#006aee] text-white' => $loop->last,
                             'border-slate-100 bg-slate-50 text-[#111826] dark:border-slate-800 dark:bg-slate-950/40 dark:text-white' => !$loop->last,
                         ])>
-                            <div class="flex items-center justify-between"><span
+                            <div id="super-admin-dashboard-14" class="flex items-center justify-between"><span
                                     class="text-[10px] font-medium">{{ $step['label'] }}</span>
                                 <span class="text-[10px] opacity-60">{{ localizeNumber($step['percentage']) }}٪</span>
                             </div>
                             <b class="mt-2 block text-xl">{{ localizeNumber(number_format($step['count'])) }}</b>
-                            <div class="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-200/60 dark:bg-slate-700">
-                                <div @class([
+                            <div id="super-admin-dashboard-15" class="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-200/60 dark:bg-slate-700">
+                                <div id="super-admin-dashboard-16" @class([
                                     'h-full rounded-full',
                                     'bg-white' => $loop->last,
                                     'bg-[#006aee]' => !$loop->last,
@@ -143,9 +143,9 @@
                 @endforeach
             </div>
             @if ($metrics['unassignedUsers'] > 0)
-                <div
+                <div id="super-admin-dashboard-17"
                     class="mt-5 flex flex-col gap-3 rounded-xl border border-amber-200 bg-amber-50/70 p-4 sm:flex-row sm:items-center">
-                    <div class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-amber-100 text-amber-600">!</div>
+                    <div id="super-admin-dashboard-18" class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-amber-100 text-amber-600">!</div>
                     <p class="text-xs text-amber-900">
                         <b>{{ __(':count users without a company', ['count' => localizeNumber($metrics['unassignedUsers'])]) }}:</b>
                         {{ __('The largest funnel drop is between email verification and company creation.') }}
@@ -160,17 +160,17 @@
                 <h2 class="font-bold">{{ __('Time to first value') }}</h2>
                 <p class="mt-1 text-xs text-slate-400">{{ __('Operational readiness indicators') }}</p>
             </header>
-            <div class="mt-8 text-center">
+            <div id="super-admin-dashboard-19" class="mt-8 text-center">
                 <b
                     class="text-4xl font-extrabold text-[#111826] dark:text-white">{{ localizeNumber($metrics['activationRate']) }}٪</b>
                 <p class="mt-2 text-xs text-slate-400">{{ __('Users assigned to a company') }}</p>
             </div>
-            <div class="mt-7 grid grid-cols-2 divide-x divide-x-reverse divide-slate-100 text-center">
-                <div>
+            <div id="super-admin-dashboard-20" class="mt-7 grid grid-cols-2 divide-x divide-x-reverse divide-slate-100 text-center">
+                <div id="super-admin-dashboard-21">
                     <b class="block text-lg">{{ localizeNumber($metrics['openFiscalYears']) }}</b>
                     <span class="text-[10px] text-slate-400">{{ __('Open fiscal years') }}</span>
                 </div>
-                <div>
+                <div id="super-admin-dashboard-22">
                     <b class="block text-lg">{{ localizeNumber($metrics['verifiedUsers']) }}</b>
                     <span class="text-[10px] text-slate-400">{{ __('Verified users') }}</span>
                 </div>
@@ -184,26 +184,26 @@
                 <h2 class="font-bold">{{ __('Engagement and retention') }}</h2>
                 <p class="mt-1 text-xs text-slate-400">{{ __('Activity across key time windows') }}</p>
             </header>
-            <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div id="super-admin-dashboard-23" class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 @foreach ([[__('DAU'), $metrics['dailyActiveUsers']], [__('WAU'), $metrics['weeklyActiveUsers']], [__('MAU'), $metrics['monthlyActiveUsers']], [__('Active businesses'), $metrics['activeBusinesses']]] as $item)
-                    <div class="rounded-xl bg-slate-50 p-4 dark:bg-slate-950/40">
+                    <div id="super-admin-dashboard-24" class="rounded-xl bg-slate-50 p-4 dark:bg-slate-950/40">
                         <span class="text-[10px] text-slate-400">{{ $item[0] }}</span>
                         <b class="mt-1 block text-xl">{{ localizeNumber(number_format($item[1])) }}</b>
                     </div>
                 @endforeach
             </div>
-            <div class="mt-4 grid gap-3 sm:grid-cols-3">
-                <div class="rounded-xl border border-slate-100 p-4">
+            <div id="super-admin-dashboard-25" class="mt-4 grid gap-3 sm:grid-cols-3">
+                <div id="super-admin-dashboard-26" class="rounded-xl border border-slate-100 p-4">
                     <span class="text-[10px] text-slate-400">{{ __('DAU/MAU stickiness') }}</span>
                     <b
                         class="mt-1 block text-lg">{{ localizeNumber($metrics['monthlyActiveUsers'] > 0 ? round(($metrics['dailyActiveUsers'] / $metrics['monthlyActiveUsers']) * 100, 1) : 0) }}٪</b>
                 </div>
-                <div class="rounded-xl border border-slate-100 p-4">
+                <div id="super-admin-dashboard-27" class="rounded-xl border border-slate-100 p-4">
                     <span class="text-[10px] text-slate-400">{{ __('Documents this month') }}</span>
                     <b
                         class="mt-1 block text-lg">{{ localizeNumber(number_format($metrics['monthlyDocuments'])) }}</b>
                 </div>
-                <div class="rounded-xl border border-rose-300 bg-rose-100 p-4">
+                <div id="super-admin-dashboard-28" class="rounded-xl border border-rose-300 bg-rose-100 p-4">
                     <span class="text-[10px] text-rose-500">{{ __('Churn rate') }}</span>
                     <b class="mt-1 block text-lg text-rose-600">{{ localizeNumber($metrics['churnRate']) }}٪</b>
                 </div>
@@ -216,10 +216,10 @@
                     {{ __('Activity trend') }} · {{ __('Activity volume over the last seven days') }}
                 </p>
             </header>
-            <div class="mt-6 grid grid-cols-7 gap-1 sm:gap-2">
+            <div id="super-admin-dashboard-29" class="mt-6 grid grid-cols-7 gap-1 sm:gap-2">
                 @foreach ($activityTrend as $day)
-                    <div class="text-center">
-                        <div class="grid h-16 place-items-center rounded-lg bg-[#006aee] text-[10px] font-bold text-white"
+                    <div id="super-admin-dashboard-30" class="text-center">
+                        <div id="super-admin-dashboard-31" class="grid h-16 place-items-center rounded-lg bg-[#006aee] text-[10px] font-bold text-white"
                             style="opacity: {{ max(0.18, $day['count'] / $viewModel['maximumActivity']) }}">
                             {{ localizeNumber($day['count']) }}
                         </div>
@@ -235,41 +235,41 @@
     <section class="mt-5 grid min-w-0 gap-5 lg:grid-cols-3">
         <x-management.card class="lg:col-span-2">
             <header class="flex flex-wrap items-start justify-between gap-3">
-                <div>
+                <div id="super-admin-dashboard-32">
                     <h2 class="font-bold">{{ __('Usage depth') }}</h2>
                     <p class="mt-1 text-xs text-slate-400">
                         {{ __('Companies with the highest usage and usage trend') }}
                     </p>
                 </div>
-                <div class="text-end">
+                <div id="super-admin-dashboard-33" class="text-end">
                     <b class="text-lg">{{ localizeNumber($metrics['documentsPerActiveBusiness']) }}</b>
                     <span class="block text-[10px] text-slate-400">{{ __('Documents / active business') }}</span>
                 </div>
             </header>
-            <div class="mt-5 grid gap-4 sm:grid-cols-3">
-                <div class="rounded-xl bg-slate-50 p-4 dark:bg-slate-950/40">
+            <div id="super-admin-dashboard-34" class="mt-5 grid gap-4 sm:grid-cols-3">
+                <div id="super-admin-dashboard-35" class="rounded-xl bg-slate-50 p-4 dark:bg-slate-950/40">
                     <span class="text-[10px] text-slate-400">{{ __('Documents this month') }}</span>
                     <b
                         class="mt-1 block text-2xl">{{ localizeNumber(number_format($metrics['monthlyDocuments'])) }}</b>
                 </div>
-                <div class="rounded-xl bg-slate-50 p-4 dark:bg-slate-950/40">
+                <div id="super-admin-dashboard-36" class="rounded-xl bg-slate-50 p-4 dark:bg-slate-950/40">
                     <span class="text-[10px] text-slate-400">{{ __('Invoices this month') }}</span>
                     <b
                         class="mt-1 block text-2xl">{{ localizeNumber(number_format($metrics['monthlyInvoices'])) }}</b>
                 </div>
-                <div class="rounded-xl bg-slate-50 p-4 dark:bg-slate-950/40">
+                <div id="super-admin-dashboard-37" class="rounded-xl bg-slate-50 p-4 dark:bg-slate-950/40">
                     <span class="text-[10px] text-slate-400">{{ __('Activity records') }}</span>
                     <b class="mt-1 block text-2xl">{{ localizeNumber(number_format($activityMetrics['total'])) }}</b>
                 </div>
             </div>
-            <div class="mt-6 grid gap-6 border-t border-slate-100 pt-5 sm:grid-cols-2 dark:border-slate-800">
-                <div>
+            <div id="super-admin-dashboard-38" class="mt-6 grid gap-6 border-t border-slate-100 pt-5 sm:grid-cols-2 dark:border-slate-800">
+                <div id="super-admin-dashboard-39">
                     <p class="mb-3 text-[10px] font-bold text-slate-400">{{ __('Highest usage') }}</p>
                     @forelse ($topUsageCompanies as $company)
-                        <div class="mb-3 flex items-center gap-3 text-xs">
+                        <div id="super-admin-dashboard-40" class="mb-3 flex items-center gap-3 text-xs">
                             <a href="{{ route('companies.show', $company['id']) }}" class="w-24 truncate transition hover:text-[#006aee] hover:underline" title="{{ $company['name'] }}">{{ $company['name'] }}</a>
-                            <div class="h-2 flex-1 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
-                                <div class="h-full rounded-full bg-[#006aee]"
+                            <div id="super-admin-dashboard-41" class="h-2 flex-1 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                                <div id="super-admin-dashboard-42" class="h-full rounded-full bg-[#006aee]"
                                     style="width: {{ $company['percentage'] }}%">
                                 </div>
                             </div>
@@ -281,11 +281,11 @@
                             {{ __('No usage data for this month.') }}</p>
                     @endforelse
                 </div>
-                <div>
+                <div id="super-admin-dashboard-43">
                     <p class="mb-3 text-[10px] font-bold text-rose-500">
                         {{ __('Usage decline compared with last month') }}</p>
                     @forelse ($fallingUsageCompanies as $company)
-                        <div
+                        <div id="super-admin-dashboard-44"
                             class="mb-3 flex items-center justify-between rounded-lg bg-rose-50/60 px-3 py-2 text-xs dark:bg-rose-950/20">
                             <a href="{{ route('companies.show', $company['id']) }}" class="min-w-0 truncate transition hover:text-rose-700 hover:underline dark:hover:text-rose-300"
                                 title="{{ $company['name'] }}">{{ $company['name'] }}</a><b
@@ -301,7 +301,7 @@
         </x-management.card>
         <x-management.card variant="dark">
             <header class="flex items-center justify-between">
-                <div>
+                <div id="super-admin-dashboard-45">
                     <h2 class="font-bold">{{ __('System health') }}</h2>
                     <p class="mt-1 text-xs text-slate-400">{{ __('Current application status') }}</p>
                 </div>
@@ -309,9 +309,9 @@
                     <i class="h-2 w-2 rounded-full bg-emerald-400"></i>{{ __('Stable') }}
                 </span>
             </header>
-            <div class="mt-5 space-y-3">
+            <div id="super-admin-dashboard-46" class="mt-5 space-y-3">
                 @foreach ([[__('Environment'), __(config('app.env'))], [__('Version'), localizeNumber(config('app.version'))], [__('Registration'), config('app.registration') ? __('Enabled') : __('Disabled')], [__('Email verification'), config('app.email_verification') ? __('Enabled') : __('Disabled')]] as $health)
-                    <div class="flex items-center justify-between rounded-xl bg-white/5 p-3">
+                    <div id="super-admin-dashboard-47" class="flex items-center justify-between rounded-xl bg-white/5 p-3">
                         <span class="text-xs text-slate-300">{{ $health[0] }}</span>
                         <b class="text-sm">{{ $health[1] }}</b>
                     </div>
@@ -324,7 +324,7 @@
         <x-management.card class="overflow-hidden" :padded="false">
             <header
                 class="flex items-center justify-between border-b border-slate-100 p-5 sm:px-6 dark:border-slate-800">
-                <div>
+                <div id="super-admin-dashboard-48">
                     <h2 class="font-bold">{{ __('Latest fiscal years') }}</h2>
                     <p class="mt-1 text-xs text-slate-400">{{ __('Recently added company records') }}</p>
                 </div>
@@ -332,7 +332,7 @@
                     {{ __('View all') }} ←
                 </a>
             </header>
-            <div class="scrollbar overflow-x-auto">
+            <div id="super-admin-dashboard-49" class="scrollbar overflow-x-auto">
                 <table class="table min-w-[620px]">
                     <thead>
                         <tr>
@@ -375,7 +375,7 @@
                 <h2 class="font-bold">{{ __('Users by role') }}</h2>
                 <p class="mt-1 text-xs text-slate-400">{{ __('Current access distribution') }}</p>
             </header>
-            <div class="p-5">
+            <div id="super-admin-dashboard-50" class="p-5">
                 @if ($roles->isNotEmpty())
                     <x-charts.bar-chart chart-id="management-users-by-role-chart" height-class="h-56 sm:h-64 lg:h-72"
                         :datas="$viewModel['roleChartData']" :label="__('Users')" background-color="#006aee" border-color="#004fbd"
@@ -395,14 +395,14 @@
         <x-management.card class="overflow-hidden" :padded="false">
             <header
                 class="flex items-center justify-between border-b border-slate-100 p-5 sm:px-6 dark:border-slate-800">
-                <div>
+                <div id="super-admin-dashboard-51">
                     <h2 class="font-bold">{{ __('New users') }}</h2>
                     <p class="mt-1 text-xs text-slate-400">{{ __('Newest platform accounts') }}</p>
                 </div>
                 <a href="{{ route('users.index') }}" class="text-xs font-bold text-[#006aee]">{{ __('View all') }}
                     ←</a>
             </header>
-            <div class="scrollbar overflow-x-auto">
+            <div id="super-admin-dashboard-52" class="scrollbar overflow-x-auto">
                 <table class="table min-w-[760px]">
                     <thead>
                         <tr>
@@ -430,7 +430,7 @@
                                         ])>{{ $recentUser->hasVerifiedEmail() ? __('Verified') : __('Pending') }}</span>
                                 </td>
                                 <td>
-                                    <div class="flex items-center justify-end gap-2">
+                                    <div id="super-admin-dashboard-53" class="flex items-center justify-end gap-2">
                                         @unless ($recentUser->hasVerifiedEmail())
                                             <form action="{{ route('users.verify', $recentUser) }}" method="post">
                                                 @csrf
@@ -465,10 +465,10 @@
                 </table>
             </div>
         </x-management.card>
-        <div class="space-y-5">
+        <div id="super-admin-dashboard-54" class="space-y-5">
             <x-management.card>
                 <h2 class="font-bold">{{ __('Quick access') }}</h2>
-                <div class="mt-4 grid grid-cols-2 gap-3">
+                <div id="super-admin-dashboard-55" class="mt-4 grid grid-cols-2 gap-3">
                     @foreach ([[__('Add user'), route('users.create'), 'M12 5v14M5 12h14'], [__('Companies'), route('companies.index'), 'M3 21h18M6 21V7l6-4 6 4v14'], [__('Access control'), route('roles.index'), 'M12 3 4 7v5c0 5 3.4 8 8 9'], [__('Settings'), route('management.settings'), 'M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z']] as $action)
                         <a href="{{ $action[1] }}"
                             class="rounded-xl border border-slate-100 bg-slate-50 p-3 transition hover:border-[#006aee]/30 hover:bg-[#006aee]/5 dark:border-slate-800 dark:bg-slate-950/40"><span
@@ -481,18 +481,18 @@
                 </div>
             </x-management.card>
             <x-management.card>
-                <div class="flex justify-between">
-                    <div>
+                <div id="super-admin-dashboard-56" class="flex justify-between">
+                    <div id="super-admin-dashboard-57">
                         <h2 class="font-bold">{{ __('Fiscal year status') }}</h2>
                         <p class="mt-1 text-[10px] text-slate-400">{{ __('Open and closed periods') }}</p>
                     </div><a href="{{ route('companies.index') }}"
                         class="text-[10px] text-[#006aee]">{{ __('View all') }}</a>
                 </div>
-                <div class="mt-5 grid grid-cols-2 text-center">
-                    <div><b class="block text-xl">{{ localizeNumber($metrics['openFiscalYears']) }}</b>
+                <div id="super-admin-dashboard-58" class="mt-5 grid grid-cols-2 text-center">
+                    <div id="super-admin-dashboard-59"><b class="block text-xl">{{ localizeNumber($metrics['openFiscalYears']) }}</b>
                         <span class="text-[10px] text-slate-400">{{ __('Open') }}</span>
                     </div>
-                    <div class="border-s border-slate-100">
+                    <div id="super-admin-dashboard-60" class="border-s border-slate-100">
                         <b class="block text-xl">{{ localizeNumber($metrics['closedFiscalYears']) }}</b><span
                             class="text-[10px] text-slate-400">{{ __('Closed') }}</span>
                     </div>

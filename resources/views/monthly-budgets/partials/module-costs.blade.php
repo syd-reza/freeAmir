@@ -7,7 +7,7 @@
         @php($cost = $moduleCostShares[$module])
         <article class="flex items-center gap-3 min-w-0 px-5 py-4 [&+&]:border-s [&+&]:border-s-base-300
             [&+&]:max-md:border-s-0 [&+&]:max-md:border-t [&+&]:max-md:border-t-base-300" data-module-cost="{{ $module }}">
-            <div class="min-w-0 [&_strong]:block [&_strong]:text-xs [&_small]:block [&_small]:overflow-hidden
+            <div id="monthly-budgets-partials-module-costs-1" class="min-w-0 [&_strong]:block [&_strong]:text-xs [&_small]:block [&_small]:overflow-hidden
                 [&_small]:text-base-content/60 [&_small]:text-ellipsis [&_small]:whitespace-nowrap [&_small]:text-xs">
                 <strong>{{ $label }}</strong>
                 <small>{{ is_null($cost['share']) ? ($module === 'cogs' ? __('No cost accounts are configured for this module.') : $caption) : localizeNumber(number_format($cost['share'], 1)).'% · '.$caption }}</small>

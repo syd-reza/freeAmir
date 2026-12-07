@@ -1,45 +1,45 @@
 <x-app-layout :title="__('Create Attendance Log')">
-    <div class="card bg-base-100 shadow-xl">
+    <div id="attendance-logs-create-1" class="card bg-base-100 shadow-xl">
         <form action="{{ route('attendance.attendance-logs.store') }}" method="POST">
             @csrf
-            <div class="card-body">
+            <div id="attendance-logs-create-2" class="card-body">
                 <h2 class="card-title">{{ __('Add Attendance Log') }}</h2>
                 <x-show-message-bags />
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div id="attendance-logs-create-3" class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
-                    <div class="md:col-span-2">
+                    <div id="attendance-logs-create-4" class="md:col-span-2">
                         <x-select name="employee_id" id="employee_id" title="{{ __('Employee') }}" :options="$employees->mapWithKeys(fn($e) => [$e->id => $e->first_name . ' ' . $e->last_name])->toArray()" :selected="old('employee_id', '')" required />
                     </div>
 
-                    <div>
+                    <div id="attendance-logs-create-5">
                         <x-date-picker name="log_date" id="log_date" title="{{ __('Date') }}" :value="old('log_date', '')" required />
                     </div>
 
-                    <div>{{-- spacer --}}</div>
+                    <div id="attendance-logs-create-6">{{-- spacer --}}</div>
 
-                    <div>
+                    <div id="attendance-logs-create-7">
                         <x-input name="entry_time" id="entry_time" placeholder="08:00" type="text" title="{{ __('Entry Time') }}" :value="old('entry_time', '')" />
                     </div>
 
-                    <div>
+                    <div id="attendance-logs-create-8">
                         <x-input name="exit_time" id="exit_time" placeholder="16:00" type="text" title="{{ __('Exit Time') }}" :value="old('exit_time', '')" />
                     </div>
 
-                    <div class="md:col-span-2 flex items-center gap-3 mt-1">
+                    <div id="attendance-logs-create-9" class="md:col-span-2 flex items-center gap-3 mt-1">
                         <label class="cursor-pointer gap-2">
                             <x-input name="is_manual" value="0" hidden />
                             <x-checkbox name="is_manual" id="is_manual" :title="__('Manually Corrected')" value="1" :checked="old('is_manual', true)" />
                         </label>
                     </div>
 
-                    <div class="md:col-span-2">
+                    <div id="attendance-logs-create-10" class="md:col-span-2">
                         <x-textarea name="description" id="description" title="{{ __('Description') }}" :value="old('description', '')" placeholder="{{ __('Optional notes…') }}" />
                     </div>
 
                 </div>
 
-                <div class="card-actions justify-end">
+                <div id="attendance-logs-create-11" class="card-actions justify-end">
                     <a href="{{ route('attendance.attendance-logs.index') }}" class="btn btn-ghost">
                         {{ __('Cancel') }}
                     </a>

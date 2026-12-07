@@ -4,10 +4,10 @@
     <x-show-message-bags />
 
     {{-- Summary card --}}
-    <div class="card bg-base-100 shadow-xl mb-6">
-        <div class="card-header bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-gray-800 dark:to-gray-700 px-6 py-4 rounded-t-2xl border-b-2 border-primary/20">
-            <div class="flex flex-wrap items-center justify-between gap-4">
-                <div>
+    <div id="monthly-attendances-show-1" class="card bg-base-100 shadow-xl mb-6">
+        <div id="monthly-attendances-show-2" class="card-header bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-gray-800 dark:to-gray-700 px-6 py-4 rounded-t-2xl border-b-2 border-primary/20">
+            <div id="monthly-attendances-show-3" class="flex flex-wrap items-center justify-between gap-4">
+                <div id="monthly-attendances-show-4">
                     <h2 class="card-title text-lg">
                         {{ $monthlyAttendance->employee?->first_name }}
                         {{ $monthlyAttendance->employee?->last_name }}
@@ -31,7 +31,7 @@
                     </p>
                 </div>
 
-                <div class="flex gap-2 flex-wrap">
+                <div id="monthly-attendances-show-5" class="flex gap-2 flex-wrap">
                     @if ($isAdminView ?? false)
                         @can('attendance.monthly-attendances.edit')
                             <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('attendance.monthly-attendances.edit', $monthlyAttendance) }}" class="btn btn-sm btn-warning">
@@ -56,61 +56,61 @@
             </div>
         </div>
 
-        <div class="card-body">
+        <div id="monthly-attendances-show-6" class="card-body">
             {{-- Stats grid --}}
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mt-4">
-                <div class="stat bg-base-200 rounded-box p-3">
-                    <div class="stat-title text-xs">{{ __('Work Days') }}</div>
-                    <div class="stat-value text-base">{{ localizeNumber($monthlyAttendance->work_days) }}</div>
+            <div id="monthly-attendances-show-7" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mt-4">
+                <div id="monthly-attendances-show-8" class="stat bg-base-200 rounded-box p-3">
+                    <div id="monthly-attendances-show-9" class="stat-title text-xs">{{ __('Work Days') }}</div>
+                    <div id="monthly-attendances-show-10" class="stat-value text-base">{{ localizeNumber($monthlyAttendance->work_days) }}</div>
                 </div>
-                <div class="stat bg-success/20 rounded-box p-3">
-                    <div class="stat-title text-xs">{{ __('Present') }}</div>
-                    <div class="stat-value text-base text-success">{{ localizeNumber($monthlyAttendance->present_days) }}</div>
+                <div id="monthly-attendances-show-11" class="stat bg-success/20 rounded-box p-3">
+                    <div id="monthly-attendances-show-12" class="stat-title text-xs">{{ __('Present') }}</div>
+                    <div id="monthly-attendances-show-13" class="stat-value text-base text-success">{{ localizeNumber($monthlyAttendance->present_days) }}</div>
                 </div>
-                <div class="stat bg-error/20 rounded-box p-3">
-                    <div class="stat-title text-xs">{{ __('Absent') }}</div>
-                    <div class="stat-value text-base text-error">{{ localizeNumber($monthlyAttendance->absent_days) }}</div>
+                <div id="monthly-attendances-show-14" class="stat bg-error/20 rounded-box p-3">
+                    <div id="monthly-attendances-show-15" class="stat-title text-xs">{{ __('Absent') }}</div>
+                    <div id="monthly-attendances-show-16" class="stat-value text-base text-error">{{ localizeNumber($monthlyAttendance->absent_days) }}</div>
                 </div>
-                <div class="stat bg-warning/20 rounded-box p-3">
-                    <div class="stat-title text-xs">{{ __('Overtime') }}</div>
-                    <div class="stat-value text-base text-warning">{{ formatMinutesAsTime($monthlyAttendance->overtime + $monthlyAttendance->auto_overtime) }}</div>
+                <div id="monthly-attendances-show-17" class="stat bg-warning/20 rounded-box p-3">
+                    <div id="monthly-attendances-show-18" class="stat-title text-xs">{{ __('Overtime') }}</div>
+                    <div id="monthly-attendances-show-19" class="stat-value text-base text-warning">{{ formatMinutesAsTime($monthlyAttendance->overtime + $monthlyAttendance->auto_overtime) }}</div>
                 </div>
-                <div class="stat bg-error/20 rounded-box p-3">
-                    <div class="stat-title text-xs">{{ __('Undertime') }}</div>
-                    <div class="stat-value text-base text-error">{{ formatMinutesAsTime($monthlyAttendance->undertime) }}</div>
+                <div id="monthly-attendances-show-20" class="stat bg-error/20 rounded-box p-3">
+                    <div id="monthly-attendances-show-21" class="stat-title text-xs">{{ __('Undertime') }}</div>
+                    <div id="monthly-attendances-show-22" class="stat-value text-base text-error">{{ formatMinutesAsTime($monthlyAttendance->undertime) }}</div>
                 </div>
-                <div class="stat bg-info/20 rounded-box p-3">
-                    <div class="stat-title text-xs">{{ __('Mission') }}</div>
-                    <div class="stat-value text-base text-info">{{ formatMinutesAsTime($monthlyAttendance->mission) }}</div>
+                <div id="monthly-attendances-show-23" class="stat bg-info/20 rounded-box p-3">
+                    <div id="monthly-attendances-show-24" class="stat-title text-xs">{{ __('Mission') }}</div>
+                    <div id="monthly-attendances-show-25" class="stat-value text-base text-info">{{ formatMinutesAsTime($monthlyAttendance->mission) }}</div>
                 </div>
-                <div class="stat bg-base-200 rounded-box p-3">
-                    <div class="stat-title text-xs">{{ __('Paid Leave') }}</div>
-                    <div class="stat-value text-base">{{ formatMinutesAsTime($monthlyAttendance->paid_leave) }}</div>
+                <div id="monthly-attendances-show-26" class="stat bg-base-200 rounded-box p-3">
+                    <div id="monthly-attendances-show-27" class="stat-title text-xs">{{ __('Paid Leave') }}</div>
+                    <div id="monthly-attendances-show-28" class="stat-value text-base">{{ formatMinutesAsTime($monthlyAttendance->paid_leave) }}</div>
                 </div>
-                <div class="stat bg-base-200 rounded-box p-3">
-                    <div class="stat-title text-xs">{{ __('Unpaid Leave') }}</div>
-                    <div class="stat-value text-base">{{ formatMinutesAsTime($monthlyAttendance->unpaid_leave) }}</div>
+                <div id="monthly-attendances-show-29" class="stat bg-base-200 rounded-box p-3">
+                    <div id="monthly-attendances-show-30" class="stat-title text-xs">{{ __('Unpaid Leave') }}</div>
+                    <div id="monthly-attendances-show-31" class="stat-value text-base">{{ formatMinutesAsTime($monthlyAttendance->unpaid_leave) }}</div>
                 </div>
-                <div class="stat bg-base-200 rounded-box p-3">
-                    <div class="stat-title text-xs">{{ __('Friday Work') }}</div>
-                    <div class="stat-value text-base">{{ formatMinutesAsTime($monthlyAttendance->friday) }}</div>
+                <div id="monthly-attendances-show-32" class="stat bg-base-200 rounded-box p-3">
+                    <div id="monthly-attendances-show-33" class="stat-title text-xs">{{ __('Friday Work') }}</div>
+                    <div id="monthly-attendances-show-34" class="stat-value text-base">{{ formatMinutesAsTime($monthlyAttendance->friday) }}</div>
                 </div>
-                <div class="stat bg-base-200 rounded-box p-3">
-                    <div class="stat-title text-xs">{{ __('Holiday Work') }}</div>
-                    <div class="stat-value text-base">{{ formatMinutesAsTime($monthlyAttendance->holiday) }}</div>
+                <div id="monthly-attendances-show-35" class="stat bg-base-200 rounded-box p-3">
+                    <div id="monthly-attendances-show-36" class="stat-title text-xs">{{ __('Holiday Work') }}</div>
+                    <div id="monthly-attendances-show-37" class="stat-value text-base">{{ formatMinutesAsTime($monthlyAttendance->holiday) }}</div>
                 </div>
             </div>
 
             {{-- Recalculate sub-form --}}
             @if ($isAdminView ?? false)
                 @can('attendance.monthly-attendances.edit')
-                    <div class="divider">{{ __('Recalculate from Logs') }}</div>
+                    <div id="monthly-attendances-show-38" class="divider">{{ __('Recalculate from Logs') }}</div>
                     <form action="{{ route('attendance.monthly-attendances.recalculate', $monthlyAttendance) }}" method="POST" class="flex flex-wrap items-end gap-4">
                         @csrf
-                        <div class="w-44">
+                        <div id="monthly-attendances-show-39" class="w-44">
                             <x-date-picker name="start_date" id="start_date" title="{{ __('Start Date') }}" :value="old('start_date') ?? formatDate($monthlyAttendance->start_date, 'Y/m/d')" required />
                         </div>
-                        <div class="w-44">
+                        <div id="monthly-attendances-show-40" class="w-44">
                             <x-input name="duration" id="duration" type="number" title="{{ __('Duration (days)') }}" :value="old('duration') ?? $monthlyAttendance->duration" required />
                         </div>
                         <button type="submit" @disabled($fiscalYearClosed) class="btn btn-sm btn-accent self-end {{ $fiscalYearClosed ? 'opacity-60' : '' }}" title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : __('Recalculate') }}">
@@ -122,9 +122,9 @@
 
             {{-- Payroll section --}}
             @if ($isAdminView ?? false)
-                <div class="divider">{{ __('Payroll') }}</div>
+                <div id="monthly-attendances-show-41" class="divider">{{ __('Payroll') }}</div>
                 @if ($monthlyAttendance->payroll)
-                    <div class="overflow-x-auto">
+                    <div id="monthly-attendances-show-42" class="overflow-x-auto">
                         <table class="table table-sm w-full">
                             <thead>
                                 <tr>
@@ -175,7 +175,7 @@
                                         fn($d) => [$d->id => ($d->name ?? __('Decree') . ' #' . $d->id) . ' (' . formatDate($d->start_date) . ')'],
                                     );
                                 @endphp
-                                <div class="w-64">
+                                <div id="monthly-attendances-show-43" class="w-64">
                                     <x-select name="decree_id" id="decree_id" title="" :options="$decreeOptions" required />
                                 </div>
                                 <button type="submit" @disabled($fiscalYearClosed) class="btn btn-sm btn-success self-end {{ $fiscalYearClosed ? 'opacity-60' : '' }}" title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : __('Create Payroll') }}">
@@ -187,9 +187,9 @@
                 @endif
             @endif {{-- isAdminView --}}
 
-            <div class="divider">{{ __('Daily Attendance Logs') }}</div>
+            <div id="monthly-attendances-show-44" class="divider">{{ __('Daily Attendance Logs') }}</div>
 
-            <div>
+            <div id="monthly-attendances-show-45">
                 <table class="table table-sm w-full">
                     <thead class="sticky top-[65px] z-20 border-b-2 card-header bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-gray-800 dark:to-gray-700">
                         <tr>

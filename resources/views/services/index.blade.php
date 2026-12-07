@@ -2,16 +2,16 @@
     <x-show-message-bags />
 
     {{-- Page Header --}}
-    <div class="flex flex-wrap items-center justify-between gap-4 px-1 pb-5">
-        <div class="min-w-48">
-            <div class="flex flex-wrap items-center">
+    <div id="services-index-1" class="flex flex-wrap items-center justify-between gap-4 px-1 pb-5">
+        <div id="services-index-2" class="min-w-48">
+            <div id="services-index-3" class="flex flex-wrap items-center">
                 <h1 class="text-xl font-bold text-base-content">{{ __('Services') }}</h1>
                 <x-user-guide-link source="warehouse/products/products.md" />
             </div>
             <p class="text-sm text-base-content/50 mt-0.5">{{ __('Manage your services and their accounts') }}</p>
         </div>
 
-        <div class="flex flex-wrap items-center justify-start gap-2">
+        <div id="services-index-4" class="flex flex-wrap items-center justify-start gap-2">
             <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('services.create') }}" class="btn btn-primary btn-sm">{{ __('Create service') }}</x-closed-year-action-link>
             <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('service-csv-modal').showModal()">{{ __('Receive Report') }}</button>
             <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('services.import') }}" class="btn btn-outline btn-sm">{{ __('Import CSV') }}</x-closed-year-action-link>
@@ -24,7 +24,7 @@
     ]" />
 
     <dialog id="service-csv-modal" class="modal">
-        <div class="modal-box max-w-2xl">
+        <div id="services-index-5" class="modal-box max-w-2xl">
             <h3 class="text-lg font-bold">{{ __('Receive Report') }}</h3>
 
             <form id="service-csv-export-form" action="{{ route('services.export') }}" method="GET">
@@ -32,21 +32,21 @@
                 <input type="hidden" name="export" value="services_csv">
                 <x-input name="cols_submitted" value="1" hidden />
 
-                <div class="mt-2 text-info">{{ __('The name column is always exported.') }}</div>
+                <div id="services-index-6" class="mt-2 text-info">{{ __('The name column is always exported.') }}</div>
 
-                <div class="mt-4">
-                    <div class="mb-2 flex items-center justify-between">
+                <div id="services-index-7" class="mt-4">
+                    <div id="services-index-8" class="mb-2 flex items-center justify-between">
                         <span class="text-sm font-semibold">{{ __('Optional columns') }}</span>
-                        <div class="text-xs [&_.fieldset]:m-0 [&_.label]:p-0 [&_.checkbox]:checkbox-sm">
+                        <div id="services-index-9" class="text-xs [&_.fieldset]:m-0 [&_.label]:p-0 [&_.checkbox]:checkbox-sm">
                             <x-checkbox name="" id="service-csv-cols-toggle" :title="__('Select All')" :checked="true"
                                 onchange="document.querySelectorAll('#service-csv-modal input[name=&quot;columns[]&quot;]').forEach(cb => cb.checked = this.checked)" />
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 gap-1 sm:grid-cols-2">
+                    <div id="services-index-10" class="grid grid-cols-1 gap-1 sm:grid-cols-2">
                         @foreach ($csvColumns as $key => $label)
                             @continue($key === 'name')
-                            <div class="[&_.fieldset]:m-0 [&_.label]:p-0 [&_.checkbox]:checkbox-sm">
+                            <div id="services-index-11" class="[&_.fieldset]:m-0 [&_.label]:p-0 [&_.checkbox]:checkbox-sm">
                                 <x-checkbox name="columns[]" :id="'service-csv-column-'.$key" :value="$key" :title="$label" :checked="true"
                                     onchange="document.getElementById('service-csv-cols-toggle').checked = document.querySelectorAll('#service-csv-modal input[name=&quot;columns[]&quot;]:checked').length === document.querySelectorAll('#service-csv-modal input[name=&quot;columns[]&quot;]').length" />
                             </div>
@@ -68,7 +68,7 @@
                 </label>
                 <p class="mt-2 text-sm text-base-content/70">{{ __('You can replace your email address to send this report to someone else. The email will identify you as the requester.') }}</p>
 
-                <div class="modal-action">
+                <div id="services-index-12" class="modal-action">
                     <button type="button" class="btn btn-sm md:btn-sm lg:btn-md btn-ghost" onclick="document.getElementById('service-csv-modal').close()">{{ __('Cancel') }}</button>
                     <button type="submit" name="delivery" value="download" formaction="{{ route('report') }}" formmethod="POST" formnovalidate class="btn btn-sm md:btn-sm lg:btn-md btn-primary">{{ __('Download') }}</button>
                     <button type="submit" name="delivery" value="email" formaction="{{ route('report') }}" formmethod="POST" class="btn btn-sm md:btn-sm lg:btn-md btn-secondary">{{ __('Send to email') }}</button>
@@ -80,11 +80,11 @@
         </form>
     </dialog>
     {{-- Service List --}}
-    <div class="card bg-base-100 shadow-sm border border-base-200 mx-1 mb-6">
-        <div class="card-body p-0">
+    <div id="services-index-13" class="card bg-base-100 shadow-sm border border-base-200 mx-1 mb-6">
+        <div id="services-index-14" class="card-body p-0">
             {{-- Card Header: title + filters --}}
-            <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-base-200">
-                <div class="flex flex-wrap items-center gap-3">
+            <div id="services-index-15" class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-base-200">
+                <div id="services-index-16" class="flex flex-wrap items-center gap-3">
                     <h2 class="text-base font-bold text-base-content">{{ __('Services') }}</h2>
                     <span class="badge badge-ghost">
                         {{ localizeNumber($services->total()) }} {{ __('records') }}
@@ -92,11 +92,11 @@
                 </div>
 
                 <form action="{{ route('services.index') }}" method="GET" class="flex flex-wrap items-center gap-2">
-                    <div class="relative w-44 max-w-full [&_.input]:input-sm">
+                    <div id="services-index-17" class="relative w-44 max-w-full [&_.input]:input-sm">
                         <x-input type="text" name="name" value="{{ request('name') }}" placeholder="{{ __('Service Name') }}" />
                     </div>
 
-                    <div class="relative w-44 max-w-full [&_.input]:input-sm">
+                    <div id="services-index-18" class="relative w-44 max-w-full [&_.input]:input-sm">
                         <x-input type="text" name="group_name" value="{{ request('group_name') }}" placeholder="{{ __('Service Group Name') }}" />
                     </div>
 
@@ -104,7 +104,7 @@
                 </form>
             </div>
 
-            <div class="p-4 sm:p-5 overflow-auto">
+            <div id="services-index-19" class="p-4 sm:p-5 overflow-auto">
             <table class="table w-full">
                 <thead>
                     <tr>
@@ -134,7 +134,7 @@
                                     href="{{ route('service-groups.show', $service->serviceGroup) }}">{{ $service->serviceGroup ? $service->serviceGroup->name : '' }}</a>
                             </td>
                             <td class="px-4 py-2">
-                                <div class="inline-flex gap-2">
+                                <div id="services-index-20" class="inline-flex gap-2">
                                     <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('services.edit', $service) }}" class="btn btn-sm btn-info">{{ __('Edit') }}</x-closed-year-action-link>
                                     @if ($service->invoiceItems()->exists())
                                         <button class="btn btn-sm btn-info btn-disabled cursor-not-allowed" disabled title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : __('Cannot delete service that is used in invoice items') }}">{{ __('Delete') }}</button>
@@ -156,7 +156,7 @@
 
             {{-- Pagination --}}
             @if ($services->hasPages())
-                <div class="px-5 py-4 border-t border-base-200">
+                <div id="services-index-21" class="px-5 py-4 border-t border-base-200">
                     {!! $services->withQueryString()->links() !!}
                 </div>
             @endif

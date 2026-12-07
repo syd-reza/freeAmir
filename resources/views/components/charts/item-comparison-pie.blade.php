@@ -12,11 +12,11 @@
 @endphp
 
 @if ($hasValues)
-    <div class="relative {{ $heightClass }}">
+    <div id="components-charts-item-comparison-pie-1" class="relative {{ $heightClass }}">
         <canvas id="{{ $chartId }}"></canvas>
     </div>
 @else
-    <div
+    <div id="components-charts-item-comparison-pie-2"
         class="flex {{ $heightClass }} items-center justify-center rounded-lg border border-dashed border-base-300 text-sm text-base-content/50">
         {{ __('No data available.') }}
     </div>

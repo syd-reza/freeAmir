@@ -29,7 +29,7 @@
         ->all();
 @endphp
 
-<div class="relative {{ $heightClass }}">
+<div id="components-charts-monthly-budget-comparison-1" class="relative {{ $heightClass }}">
     <canvas id="{{ $chartId }}"></canvas>
 </div>
 

@@ -1,10 +1,10 @@
 <x-app-layout :title="__('Edit accounting document')">
-    <div class="font-bold text-gray-600 py-6 text-2xl">
+    <div id="documents-edit-1" class="font-bold text-gray-600 py-6 text-2xl">
         <span>
             {{ __('Edit accounting document') }}
         </span>
     </div>
-    <div>
+    <div id="documents-edit-2">
 
         <form action="{{ route('documents.update', $document) }}" method="POST">
             <x-show-message-bags />

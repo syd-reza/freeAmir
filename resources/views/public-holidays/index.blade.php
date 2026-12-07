@@ -1,11 +1,11 @@
 <x-app-layout :title="__('Public Holidays')">
     <x-show-message-bags />
 
-    <div class="card bg-base-100 shadow-xl">
-        <div class="card-body">
-            <div class="flex items-center justify-between gap-3">
+    <div id="public-holidays-index-1" class="card bg-base-100 shadow-xl">
+        <div id="public-holidays-index-2" class="card-body">
+            <div id="public-holidays-index-3" class="flex items-center justify-between gap-3">
                 <form action="{{ route('salary.public-holidays.index') }}" method="GET" class="flex items-center gap-2">
-                    <div class="[&_.input]:input-sm">
+                    <div id="public-holidays-index-4" class="[&_.input]:input-sm">
                         <x-input type="text" name="name" value="{{ request('name') }}" placeholder="{{ __('Filter by name') }}" />
                     </div>
                     <button type="submit" class="btn btn-sm btn-neutral">{{ __('Search') }}</button>
@@ -20,7 +20,7 @@
                 @endcan
             </div>
 
-            <div class="overflow-auto">
+            <div id="public-holidays-index-5" class="overflow-auto">
                 <table class="table w-full mt-4">
                     <thead>
                         <tr>
@@ -35,7 +35,7 @@
                                 <td>{{ formatDate($publicHoliday->date) }}</td>
                                 <td>{{ $publicHoliday->name }}</td>
                                 <td>
-                                    <div class="inline-flex gap-2">
+                                    <div id="public-holidays-index-6" class="inline-flex gap-2">
                                         @can('salary.public-holidays.edit')
                                             <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('salary.public-holidays.edit', $publicHoliday) }}" class="btn btn-sm btn-info">
                                                 {{ __('Edit') }}

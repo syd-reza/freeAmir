@@ -6,9 +6,9 @@
 
 <x-app-layout :title="__('Ancillary Cost') . ' #' . formatDocumentNumber($ancillaryCost->number ?? $ancillaryCost->id)">
 
-    <div class="card bg-base-100 shadow-xl">
-        <div class="card-header bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-gray-800 dark:to-gray-700 px-6 py-4 rounded-t-2xl border-b-2 border-primary/20">
-            <div>
+    <div id="ancillarycosts-show-1" class="card bg-base-100 shadow-xl">
+        <div id="ancillarycosts-show-2" class="card-header bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-gray-800 dark:to-gray-700 px-6 py-4 rounded-t-2xl border-b-2 border-primary/20">
+            <div id="ancillarycosts-show-3">
                 <h2 class="text-2xl font-bold text-gray-800 dark:text-white">
                     {{ __('Ancillary Cost') }} #{{ formatDocumentNumber($ancillaryCost->number ?? $ancillaryCost->id) }}
                     @if ($ancillaryCost->type)
@@ -20,7 +20,7 @@
                 </p>
             </div>
 
-            <div class="flex flex-wrap gap-2 mt-2">
+            <div id="ancillarycosts-show-4" class="flex flex-wrap gap-2 mt-2">
                 <span class="badge badge-lg badge-primary gap-2">
                     {{ $ancillaryCost->type?->label() ?? __('Ancillary Cost') }}
                 </span>
@@ -30,35 +30,35 @@
             </div>
         </div>
 
-        <div class="card-body space-y-8">
+        <div id="ancillarycosts-show-5" class="card-body space-y-8">
             <x-show-message-bags />
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="stats shadow bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200/60">
-                    <div class="stat">
-                        <div class="stat-title text-blue-500">{{ __('Amount') }} ({{ config('amir.currency') ?? __('Rial') }})</div>
-                        <div class="stat-value text-blue-600 text-3xl">{{ formatNumber((float) ($ancillaryCost->amount ?? 0) - ($ancillaryCost->vat ?? 0)) }}</div>
+            <div id="ancillarycosts-show-6" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div id="ancillarycosts-show-7" class="stats shadow bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200/60">
+                    <div id="ancillarycosts-show-8" class="stat">
+                        <div id="ancillarycosts-show-9" class="stat-title text-blue-500">{{ __('Amount') }} ({{ config('amir.currency') ?? __('Rial') }})</div>
+                        <div id="ancillarycosts-show-10" class="stat-value text-blue-600 text-3xl">{{ formatNumber((float) ($ancillaryCost->amount ?? 0) - ($ancillaryCost->vat ?? 0)) }}</div>
                     </div>
                 </div>
 
-                <div class="stats shadow bg-gradient-to-br from-emerald-50 to-emerald-100 border border-emerald-200/60">
-                    <div class="stat">
-                        <div class="stat-title text-emerald-500">{{ __('VAT') }} ({{ config('amir.currency') ?? __('Rial') }})</div>
-                        <div class="stat-value text-emerald-600 text-3xl">{{ formatNumber((float) ($ancillaryCost->vat ?? 0)) }}</div>
+                <div id="ancillarycosts-show-11" class="stats shadow bg-gradient-to-br from-emerald-50 to-emerald-100 border border-emerald-200/60">
+                    <div id="ancillarycosts-show-12" class="stat">
+                        <div id="ancillarycosts-show-13" class="stat-title text-emerald-500">{{ __('VAT') }} ({{ config('amir.currency') ?? __('Rial') }})</div>
+                        <div id="ancillarycosts-show-14" class="stat-value text-emerald-600 text-3xl">{{ formatNumber((float) ($ancillaryCost->vat ?? 0)) }}</div>
                     </div>
                 </div>
 
-                <div class="stats shadow bg-gradient-to-br from-indigo-50 to-indigo-100 border border-indigo-200/60">
-                    <div class="stat">
-                        <div class="stat-title text-indigo-500">{{ __('Total') }} ({{ config('amir.currency') ?? __('Rial') }})</div>
-                        <div class="stat-value text-indigo-600 text-3xl">{{ formatNumber((float) (($ancillaryCost->amount ?? 0))) }}</div>
+                <div id="ancillarycosts-show-15" class="stats shadow bg-gradient-to-br from-indigo-50 to-indigo-100 border border-indigo-200/60">
+                    <div id="ancillarycosts-show-16" class="stat">
+                        <div id="ancillarycosts-show-17" class="stat-title text-indigo-500">{{ __('Total') }} ({{ config('amir.currency') ?? __('Rial') }})</div>
+                        <div id="ancillarycosts-show-18" class="stat-value text-indigo-600 text-3xl">{{ formatNumber((float) (($ancillaryCost->amount ?? 0))) }}</div>
                     </div>
                 </div>
 
-                <div class="stats shadow bg-gradient-to-br from-amber-50 to-amber-100 border border-amber-200/60">
-                    <div class="stat">
-                        <div class="stat-title text-amber-500">{{ __('Invoice') }}</div>
-                        <div class="stat-value text-amber-600 text-2xl">
+                <div id="ancillarycosts-show-19" class="stats shadow bg-gradient-to-br from-amber-50 to-amber-100 border border-amber-200/60">
+                    <div id="ancillarycosts-show-20" class="stat">
+                        <div id="ancillarycosts-show-21" class="stat-title text-amber-500">{{ __('Invoice') }}</div>
+                        <div id="ancillarycosts-show-22" class="stat-value text-amber-600 text-2xl">
                             <a class="link link-hover link-primary" href="{{ route('invoices.show', $ancillaryCost->invoice_id) }}">
                                 {{ formatDocumentNumber($ancillaryCost->invoice?->number ?? $ancillaryCost->invoice_id) }}
                             </a>
@@ -68,10 +68,10 @@
 
                 @can('ancillary-costs.approve')
                     @if (!empty($changeStatusValidation) && ($changeStatusValidation['allowed'] ?? false))
-                        <div class="border col-span-1 md:col-span-2 lg:col-span-4">
-                            <div class="stat">
-                                <div class="stat-title">{{ __('Status') }}</div>
-                                <div class="stat-value">
+                        <div id="ancillarycosts-show-23" class="border col-span-1 md:col-span-2 lg:col-span-4">
+                            <div id="ancillarycosts-show-24" class="stat">
+                                <div id="ancillarycosts-show-25" class="stat-title">{{ __('Status') }}</div>
+                                <div id="ancillarycosts-show-26" class="stat-value">
                                     <form method="POST" action="{{ route('ancillary-costs.change-status', [$ancillaryCost, $ancillaryCost->status?->isApproved() ? 'unapprove' : 'approve']) }}" class="inline-block">
                                         @csrf
                                         <button type="submit" x-data="{}" class="btn {{ $ancillaryCost->status?->isApproved() ? 'btn-warning' : 'btn-success' }}">
@@ -82,10 +82,10 @@
                             </div>
                         </div>
                     @elseif (!empty($changeStatusValidation) && !($changeStatusValidation['allowed'] ?? true))
-                        <div class="border col-span-1 md:col-span-2 lg:col-span-4">
-                            <div class="stat">
-                                <div class="stat-title">{{ __('Status') }}</div>
-                                <div class="stat-value">
+                        <div id="ancillarycosts-show-27" class="border col-span-1 md:col-span-2 lg:col-span-4">
+                            <div id="ancillarycosts-show-28" class="stat">
+                                <div id="ancillarycosts-show-29" class="stat-title">{{ __('Status') }}</div>
+                                <div id="ancillarycosts-show-30" class="stat-value">
                                     <span class="tooltip" data-tip="{{ $changeStatusValidation['reason'] ?? '' }}">
                                         <button class="btn {{ $ancillaryCost->status?->isApproved() ? 'btn-warning' : 'btn-success' }} btn-disabled cursor-not-allowed" disabled title="{{ $changeStatusValidation['reason'] ?? '' }}">
                                             {{ __($ancillaryCost->status?->isApproved() ? 'Unapprove' : 'Approve') }}
@@ -98,42 +98,42 @@
                 @endcan
             </div>
 
-            <div>
-                <div class="divider text-lg font-semibold">{{ __('Customer Details') }}</div>
+            <div id="ancillarycosts-show-31">
+                <div id="ancillarycosts-show-32" class="divider text-lg font-semibold">{{ __('Customer Details') }}</div>
                 @if ($ancillaryCost->customer)
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                        <div class="card bg-base-200 shadow">
-                            <div class="card-body p-4">
+                    <div id="ancillarycosts-show-33" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div id="ancillarycosts-show-34" class="card bg-base-200 shadow">
+                            <div id="ancillarycosts-show-35" class="card-body p-4">
                                 <h3 class="card-title text-xs uppercase tracking-wide text-gray-500">{{ __('Customer') }}</h3>
                                 <p class="text-lg font-semibold text-gray-800">{{ $ancillaryCost->customer->name }}</p>
                             </div>
                         </div>
-                        <div class="card bg-base-200 shadow">
-                            <div class="card-body p-4">
+                        <div id="ancillarycosts-show-36" class="card bg-base-200 shadow">
+                            <div id="ancillarycosts-show-37" class="card-body p-4">
                                 <h3 class="card-title text-xs uppercase tracking-wide text-gray-500">{{ __('Phone') }}</h3>
                                 <p class="text-lg font-semibold text-gray-800">
                                     {{ $ancillaryCost->customer->phone ? localizeNumber($ancillaryCost->customer->phone) : '—' }}
                                 </p>
                             </div>
                         </div>
-                        <div class="card bg-base-200 shadow">
-                            <div class="card-body p-4">
+                        <div id="ancillarycosts-show-38" class="card bg-base-200 shadow">
+                            <div id="ancillarycosts-show-39" class="card-body p-4">
                                 <h3 class="card-title text-xs uppercase tracking-wide text-gray-500">{{ __('Economic code') }}</h3>
                                 <p class="text-lg font-semibold text-gray-800">
                                     {{ $ancillaryCost->customer->ecnmcs_code ? localizeNumber($ancillaryCost->customer->ecnmcs_code) : '—' }}
                                 </p>
                             </div>
                         </div>
-                        <div class="card bg-base-200 shadow">
-                            <div class="card-body p-4">
+                        <div id="ancillarycosts-show-40" class="card bg-base-200 shadow">
+                            <div id="ancillarycosts-show-41" class="card-body p-4">
                                 <h3 class="card-title text-xs uppercase tracking-wide text-gray-500">{{ __('Postal code') }}</h3>
                                 <p class="text-lg font-semibold text-gray-800">
                                     {{ $ancillaryCost->customer->postal_code ? localizeNumber($ancillaryCost->customer->postal_code) : '—' }}
                                 </p>
                             </div>
                         </div>
-                        <div class="card bg-base-200 shadow md:col-span-2 lg:col-span-4">
-                            <div class="card-body p-4">
+                        <div id="ancillarycosts-show-42" class="card bg-base-200 shadow md:col-span-2 lg:col-span-4">
+                            <div id="ancillarycosts-show-43" class="card-body p-4">
                                 <h3 class="card-title text-xs uppercase tracking-wide text-gray-500">{{ __('Address') }}</h3>
                                 <p class="text-sm font-medium text-gray-700 leading-relaxed">
                                     {{ $ancillaryCost->customer->address ?: '—' }}
@@ -142,17 +142,17 @@
                         </div>
                     </div>
                 @else
-                    <div class="alert bg-emerald-50 border border-emerald-200 text-emerald-700">
+                    <div id="ancillarycosts-show-44" class="alert bg-emerald-50 border border-emerald-200 text-emerald-700">
                         <span>{{ __('No customer is attached to this ancillary cost.') }}</span>
                     </div>
                 @endif
             </div>
 
-            <div>
-                <div class="divider text-lg font-semibold">{{ __('Document') }}</div>
+            <div id="ancillarycosts-show-45">
+                <div id="ancillarycosts-show-46" class="divider text-lg font-semibold">{{ __('Document') }}</div>
                 @if ($ancillaryCost->document_id)
-                    <div class="alert bg-base-200 shadow-sm">
-                        <div class="flex flex-wrap gap-2 items-center">
+                    <div id="ancillarycosts-show-47" class="alert bg-base-200 shadow-sm">
+                        <div id="ancillarycosts-show-48" class="flex flex-wrap gap-2 items-center">
                             <span>{{ __('Doc Number') }}:</span>
                             @can('documents.show')
                                 <a class="link link-hover link-primary" href="{{ route('documents.show', $ancillaryCost->document_id) }}">{{ formatDocumentNumber($ancillaryCost->document?->number ?? $ancillaryCost->document_id) }}</a>
@@ -162,16 +162,16 @@
                         </div>
                     </div>
                 @else
-                    <div class="alert bg-base-200 shadow-sm">
-                        <div>
+                    <div id="ancillarycosts-show-49" class="alert bg-base-200 shadow-sm">
+                        <div id="ancillarycosts-show-50">
                             <span>{{ __('No document is attached to this ancillary cost.') }}</span>
                         </div>
                     </div>
                 @endif
             </div>
 
-            <div>
-                <div class="divider text-lg font-semibold">{{ __('Items') }}</div>
+            <div id="ancillarycosts-show-51">
+                <div id="ancillarycosts-show-52" class="divider text-lg font-semibold">{{ __('Items') }}</div>
 
                 @if ($ancillaryCost->items->isNotEmpty())
                     <table class="table w-full">
@@ -201,20 +201,20 @@
                         </tbody>
                     </table>
                 @else
-                    <div class="alert bg-base-200 shadow-sm">
-                        <div>
+                    <div id="ancillarycosts-show-53" class="alert bg-base-200 shadow-sm">
+                        <div id="ancillarycosts-show-54">
                             <span>{{ __('There are no items on this ancillary cost yet.') }}</span>
                         </div>
                     </div>
                 @endif
             </div>
 
-            <div class="card-actions justify-between mt-4">
+            <div id="ancillarycosts-show-55" class="card-actions justify-between mt-4">
                 <a href="{{ isset($invoice) && $invoice ? route('invoices.show', $invoice) : route('ancillary-costs.index') }}" class="btn btn-ghost gap-2">
                     {{ __('Back') }}
                 </a>
 
-                <div class="flex flex-wrap gap-2">
+                <div id="ancillarycosts-show-56" class="flex flex-wrap gap-2">
                     @can('ancillary-costs.edit')
                         @if (!empty($editDeleteStatus) && ($editDeleteStatus['allowed'] ?? false) && !$ancillaryCost->status?->isApproved())
                             <a href="{{ route('invoices.ancillary-costs.edit', [$invoice ?? $ancillaryCost->invoice_id, $ancillaryCost]) }}" class="btn btn-primary gap-2">

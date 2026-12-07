@@ -1,11 +1,11 @@
 <x-app-layout :title="$orgChart->title">
-    <div class="card bg-base-100">
-        <div class="card-body" x-data="{ allExpanded: true }">
+    <div id="org-charts-show-1" class="card bg-base-100">
+        <div id="org-charts-show-2" class="card-body" x-data="{ allExpanded: true }">
 
-            <div class="flex flex-wrap items-center justify-between gap-2">
+            <div id="org-charts-show-3" class="flex flex-wrap items-center justify-between gap-2">
                 <h2 class="font-semibold text-xl">{{ __('Organization Chart') }}</h2>
 
-                <div class="flex gap-2">
+                <div id="org-charts-show-4" class="flex gap-2">
                     <button type="button" class="btn" @click="allExpanded = true; $dispatch('toggle-all', { state: true })">
                         {{ __('Expand all') }}
                     </button>
@@ -16,7 +16,7 @@
             </div>
 
             @if ($roots->isEmpty())
-                <div class="border border-gray-200 bg-gray-50 p-3 text-xs text-gray-500">
+                <div id="org-charts-show-5" class="border border-gray-200 bg-gray-50 p-3 text-xs text-gray-500">
                     {{ __('No organization chart nodes found.') }}
                 </div>
             @else
@@ -137,7 +137,7 @@
                     };
                 @endphp
 
-                <div class="mt-4 overflow-x-auto p-3">
+                <div id="org-charts-show-6" class="mt-4 overflow-x-auto p-3">
                     <ul class="space-y-2 min-w-max">
                         @foreach ($roots as $node)
                             {!! $renderTreeNode($node, $orgChart->id) !!}
@@ -146,7 +146,7 @@
                 </div>
             @endif
 
-            <div class="flex justify-end mt-3">
+            <div id="org-charts-show-7" class="flex justify-end mt-3">
                 <a href="{{ route('hr.org-charts.index') }}" class="btn btn-primary">{{ __('Back') }}</a>
             </div>
 

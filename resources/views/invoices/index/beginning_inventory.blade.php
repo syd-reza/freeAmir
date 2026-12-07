@@ -1,4 +1,4 @@
-<div class="card-actions flex flex-wrap gap-2">
+<div id="invoices-index-beginning-inventory-1" class="card-actions flex flex-wrap gap-2">
     @can('invoices.create')
         @if ($canCreateBeginningInventory)
             <a href="{{ route('invoices.create', ['invoice_type' => 'beginning_inventory']) }}" class="btn btn-primary">
@@ -29,12 +29,12 @@
     'showVoided' => false,
 ])
 
-<div class="grid grid-cols-2 md:grid-cols-4 gap-4 my-6">
+<div id="invoices-index-beginning-inventory-2" class="grid grid-cols-2 md:grid-cols-4 gap-4 my-6">
     <x-stat-card :title="__('Total Quantity')" :value="formatNumber($invoices->totalProductsQuantity)" />
     <x-stat-card :title="__('Total Value')" :value="formatNumber($invoices->totalAmount)" />
 </div>
 
-<div class="overflow-x-auto">
+<div id="invoices-index-beginning-inventory-3" class="overflow-x-auto">
     <table class="table">
         <thead>
             <tr>
@@ -75,7 +75,7 @@
                     <td>{{ formatNumber($invoice->items->sum('quantity')) }}</td>
                     <td>{{ $invoice->status->label() }}</td>
                     <td>
-                        <div class="inline-flex gap-2">
+                        <div id="invoices-index-beginning-inventory-4" class="inline-flex gap-2">
                             <a href="{{ route('invoices.show', $invoice) }}" class="btn btn-sm btn-primary">{{ __('Show') }}</a>
                             @can('invoices.approve')
                                 @if ($invoice->changeStatusValidation->hasErrors())

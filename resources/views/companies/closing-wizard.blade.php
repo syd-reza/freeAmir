@@ -1,17 +1,17 @@
 <x-platform-layout title="{{ __('Year-End Closing Wizard') }}">
-    <div class="card bg-base-100 shadow-xl">
+    <div id="companies-closing-wizard-1" class="card bg-base-100 shadow-xl">
 
         {{-- Header --}}
-        <div class="card-header bg-gradient-to-r from-amber-50 to-orange-50 dark:from-gray-800 dark:to-gray-700 px-4 sm:px-6 py-4 rounded-t-2xl border-b-2 border-warning/30">
-            <div class="flex flex-wrap items-start justify-between gap-4">
-                <div>
-                    <div class="flex flex-wrap items-center gap-1">
+        <div id="companies-closing-wizard-2" class="card-header bg-gradient-to-r from-amber-50 to-orange-50 dark:from-gray-800 dark:to-gray-700 px-4 sm:px-6 py-4 rounded-t-2xl border-b-2 border-warning/30">
+            <div id="companies-closing-wizard-3" class="flex flex-wrap items-start justify-between gap-4">
+                <div id="companies-closing-wizard-4">
+                    <div id="companies-closing-wizard-5" class="flex flex-wrap items-center gap-1">
                         <h2 class="text-xl sm:text-2xl font-bold text-gray-800 dark:text-white">
                             {{ __('Year-End Closing Wizard') }}  – {{ $fiscalYear->company->name }} {{ localizeNumber($fiscalYear->year) }}
                         </h2>
                         <x-user-guide-link source="management/system/companies/getting-started-fiscal-year.md" />
                     </div>
-                    <div class="flex flex-wrap gap-2 mt-2">
+                    <div id="companies-closing-wizard-6" class="flex flex-wrap gap-2 mt-2">
                         <span class="badge badge-md lg:badge-lg badge-warning gap-2">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -33,7 +33,7 @@
                         @endif
                     </div>
                 </div>
-                <div class="flex gap-2 shrink-0">
+                <div id="companies-closing-wizard-7" class="flex gap-2 shrink-0">
                     <a href="{{ route('companies.index') }}" class="btn btn-ghost btn-md gap-2">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -44,11 +44,11 @@
             </div>
         </div>
 
-        <div class="card-body space-y-8">
+        <div id="companies-closing-wizard-8" class="card-body space-y-8">
 
             {{-- Flash messages --}}
             @if (session('success'))
-                <div class="alert alert-success">
+                <div id="companies-closing-wizard-9" class="alert alert-success">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
@@ -56,7 +56,7 @@
                 </div>
             @endif
             @if (session('error'))
-                <div class="alert alert-error">
+                <div id="companies-closing-wizard-10" class="alert alert-error">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
@@ -64,7 +64,7 @@
                 </div>
             @endif
             @if ($errors->any())
-                <div class="alert alert-error">
+                <div id="companies-closing-wizard-11" class="alert alert-error">
                     <ul class="list-disc list-inside">
                         @foreach ($errors->all() as $error)
                             <li>{{ $error }}</li>
@@ -76,11 +76,11 @@
             {{-- ═══════════════════════════════════════════════════════ --}}
             {{-- PRE-FLIGHT VALIDATIONS                                  --}}
             {{-- ═══════════════════════════════════════════════════════ --}}
-            <div class="min-w-0 [&_button]:max-w-full [&_button]:h-auto [&_button]:whitespace-normal">
-                <div class="divider text-lg font-semibold">{{ __('Pre-flight Checks') }}</div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 text-base">
+            <div id="companies-closing-wizard-12" class="min-w-0 [&_button]:max-w-full [&_button]:h-auto [&_button]:whitespace-normal">
+                <div id="companies-closing-wizard-13" class="divider text-lg font-semibold">{{ __('Pre-flight Checks') }}</div>
+                <div id="companies-closing-wizard-14" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 text-base">
                     @foreach ($validations as $key => $check)
-                        <div class="bg-base-200 rounded-lg px-4 py-4 flex flex-wrap items-start gap-3 min-w-0">
+                        <div id="companies-closing-wizard-15" class="bg-base-200 rounded-lg px-4 py-4 flex flex-wrap items-start gap-3 min-w-0">
                             @if ($check['pass'])
                                 <span class="text-success mt-0.5">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -95,8 +95,8 @@
                                     </svg>
                                 </span>
                             @endif
-                            <div class="min-w-0 flex-1 break-words">
-                                <div class="font-semibold {{ $check['pass'] ? 'text-success' : 'text-error' }}">
+                            <div id="companies-closing-wizard-16" class="min-w-0 flex-1 break-words">
+                                <div id="companies-closing-wizard-17" class="font-semibold {{ $check['pass'] ? 'text-success' : 'text-error' }}">
                                     @if (!$check['pass'] && $key === 'gaps_in_numbers')
                                         @can('documents.sort-numbers')
                                             <a href="{{ route('documents.sort-numbers') }}" class="link">{{ $check['label'] }}</a>
@@ -110,10 +110,10 @@
                                     @endif
                                 </div>
                                 @if ($check['detail'])
-                                    <div class="text-sm text-gray-500 mt-1">{{ $check['detail'] }}</div>
+                                    <div id="companies-closing-wizard-18" class="text-sm text-gray-500 mt-1">{{ $check['detail'] }}</div>
                                 @endif
                             </div>
-                            <div class="w-full sm:w-auto sm:max-w-full">
+                            <div id="companies-closing-wizard-19" class="w-full sm:w-auto sm:max-w-full">
                                 @if (!$check['pass'] && $key === 'gaps_in_numbers')
                                     @can('documents.sort-numbers.start')
                                         <form action="{{ route('documents.sort-numbers.start') }}" method="POST" data-confirm="{{ __('Are you sure you want to start sorting document numbers?') }}">
@@ -134,7 +134,7 @@
                     @endforeach
                 </div>
                 @if (!$allPass)
-                    <div class="alert alert-warning mt-4 min-w-0">
+                    <div id="companies-closing-wizard-20" class="alert alert-warning mt-4 min-w-0">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
@@ -162,8 +162,8 @@
             {{-- ═══════════════════════════════════════════════════════ --}}
             {{-- STEP 1 – CLOSE TEMPORARY ACCOUNTS                      --}}
             {{-- ═══════════════════════════════════════════════════════ --}}
-            <div>
-                <div class="divider text-base sm:text-lg font-semibold">
+            <div id="companies-closing-wizard-21">
+                <div id="companies-closing-wizard-22" class="divider text-base sm:text-lg font-semibold">
                     <span class="hidden md:block badge badge-success badge-sm {{ $plDocument ? 'badge-success' : 'badge-neutral' }} me-2">1</span>
                     {{ __('Step 1: Close Temporary Accounts') }}
                     @if ($plDocument)
@@ -171,17 +171,17 @@
                     @endif
                 </div>
 
-                <div class="bg-base-200 rounded-lg px-4 py-4 text-base space-y-3">
+                <div id="companies-closing-wizard-23" class="bg-base-200 rounded-lg px-4 py-4 text-base space-y-3">
                     <p class="text-gray-600 dark:text-gray-300">
                         {{ __('This step generates the Income Summary document, closing all revenue and expense (temporary) accounts to the "Current Profit and Loss Summary" subject.') }}
                     </p>
 
                     @if ($plDocument)
-                        <div class="flex items-center gap-3 bg-success/10 border border-success/30 rounded-lg px-4 py-3">
+                        <div id="companies-closing-wizard-24" class="flex items-center gap-3 bg-success/10 border border-success/30 rounded-lg px-4 py-3">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-success" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
-                            <div>
+                            <div id="companies-closing-wizard-25">
                                 <span class="font-semibold text-success">{{ __('Income Summary document created:') }}</span>
                                 <a href="{{ route('documents.show', $plDocument) }}" class="link link-primary ms-2 text-sm md:px-3">
                                     {{ __('Document') }} #{{ formatDocumentNumber($plDocument->number) }} – {{ $plDocument->title }}
@@ -221,27 +221,27 @@
             {{-- ═══════════════════════════════════════════════════════ --}}
             {{-- STEP 2 – MANUAL ADJUSTMENTS (TAXES / DIVIDENDS)        --}}
             {{-- ═══════════════════════════════════════════════════════ --}}
-            <div>
-                <div class="divider text-base sm:text-lg font-semibold">
+            <div id="companies-closing-wizard-26">
+                <div id="companies-closing-wizard-27" class="divider text-base sm:text-lg font-semibold">
                     <span class="hidden md:block badge badge-success badge-sm {{ $plDocument ? 'badge-warning' : 'badge-neutral' }} me-2">2</span>
                     {{ __('Step 2: Manual Adjustments') }}
                 </div>
 
-                <div class="bg-base-200 rounded-lg px-4 py-4 text-base space-y-3">
+                <div id="companies-closing-wizard-28" class="bg-base-200 rounded-lg px-4 py-4 text-base space-y-3">
                     <p class="text-gray-600 dark:text-gray-300">
                         {{ __('Manually zero out the Income Summary account (taxes, dividends, retained earnings, etc.). The balance must reach exactly 0 before Step 3 can proceed.') }}
                     </p>
 
                     @if ($plDocument)
                         {{-- Income Summary balance indicator --}}
-                        <div
+                        <div id="companies-closing-wizard-29"
                             class="flex items-center gap-3 {{ $incomeSummaryBalance === 0.0 ? 'bg-success/10 border-success/30' : 'bg-warning/10 border-warning/30' }} border rounded-lg px-4 py-3">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 {{ $incomeSummaryBalance === 0.0 ? 'text-success' : 'text-warning' }}"
                                 fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
                             </svg>
-                            <div>
+                            <div id="companies-closing-wizard-30">
                                 <span class="font-semibold">{{ __('Income Summary balance:') }}</span>
                                 <span class="font-mono ms-2 {{ $incomeSummaryBalance === 0.0 ? 'text-success font-bold' : 'text-warning font-bold' }}">
                                     {{ formatNumber($incomeSummaryBalance) }}
@@ -262,7 +262,7 @@
                             </a>
                         @endif
                     @else
-                        <div class="text-gray-400 italic">{{ __('Complete Step 1 first to unlock this step.') }}</div>
+                        <div id="companies-closing-wizard-31" class="text-gray-400 italic">{{ __('Complete Step 1 first to unlock this step.') }}</div>
                     @endif
                 </div>
             </div>
@@ -270,8 +270,8 @@
             {{-- ═══════════════════════════════════════════════════════ --}}
             {{-- STEP 3 – CLOSE PERMANENT ACCOUNTS & OPEN NEW YEAR      --}}
             {{-- ═══════════════════════════════════════════════════════ --}}
-            <div>
-                <div class="divider text-xs md:text-lg font-semibold">
+            <div id="companies-closing-wizard-32">
+                <div id="companies-closing-wizard-33" class="divider text-xs md:text-lg font-semibold">
                     <span class="hidden md:block badge badge-success badge-sm {{ $fiscalYear->closed_at ? 'badge-success' : ($step3Enabled ? 'badge-error' : 'badge-neutral') }} me-2">3</span>
                     {{ $fiscalYear->closing_recalculation_step ? __('Step 3: Recalculate Closing Document') : __('Step 3: Close Permanent Accounts & Open New Year') }}
                     @if ($fiscalYear->closed_at)
@@ -279,7 +279,7 @@
                     @endif
                 </div>
 
-                <div class="bg-base-200 rounded-lg px-4 py-4 text-base space-y-3">
+                <div id="companies-closing-wizard-34" class="bg-base-200 rounded-lg px-4 py-4 text-base space-y-3">
                     @if ($fiscalYear->closing_recalculation_step)
                         <p class="text-gray-600 dark:text-gray-300">
                             {{ __('This step recalculates only the Closing Document for fiscal year :year.', ['year' => localizeNumber($fiscalYear->year)]) }}
@@ -299,16 +299,16 @@
                     @endif
 
                     @if ($fiscalYear->closed_at)
-                        <div class="flex items-start gap-3 bg-success/10 border border-success/30 rounded-lg px-4 py-3">
+                        <div id="companies-closing-wizard-35" class="flex items-start gap-3 bg-success/10 border border-success/30 rounded-lg px-4 py-3">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 shrink-0 text-success" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>
-                            <div class="min-w-0">
-                                <div>
+                            <div id="companies-closing-wizard-36" class="min-w-0">
+                                <div id="companies-closing-wizard-37">
                                     <span class="font-semibold text-success">{{ __('Fiscal year closed on') }}</span>
                                     <span class="ms-1">{{ formatDate($fiscalYear->closed_at) }}</span>
                                 </div>
-                                <div class="mt-2 flex flex-col items-start gap-2 md:flex-row md:items-center md:gap-0 md:divide-x md:divide-base-content/20">
+                                <div id="companies-closing-wizard-38" class="mt-2 flex flex-col items-start gap-2 md:flex-row md:items-center md:gap-0 md:divide-x md:divide-base-content/20">
                                     @if ($fiscalYear->closingDocument)
                                         <a href="{{ route('documents.show', $fiscalYear->closingDocument) }}" class="link link-primary text-sm md:px-3">
                                             {{ __('Closing Document') }} #{{ formatDocumentNumber($fiscalYear->closingDocument->number) }}
@@ -337,9 +337,9 @@
                         </div>
                     @else
                         @if (!$step3Enabled)
-                            <div class="text-sm text-gray-500 space-y-1">
+                            <div id="companies-closing-wizard-39" class="text-sm text-gray-500 space-y-1">
                                 @if (!$plDocument)
-                                    <div class="flex items-center gap-1 text-error">
+                                    <div id="companies-closing-wizard-40" class="flex items-center gap-1 text-error">
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                                         </svg>
@@ -347,7 +347,7 @@
                                     </div>
                                 @endif
                                 @if ($incomeSummaryBalance !== null && $incomeSummaryBalance !== 0.0)
-                                    <div class="flex items-center gap-1 text-error">
+                                    <div id="companies-closing-wizard-41" class="flex items-center gap-1 text-error">
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                                         </svg>
@@ -373,7 +373,7 @@
             </div>
 
             {{-- Bottom navigation --}}
-            <div class="card-actions justify-start mt-4">
+            <div id="companies-closing-wizard-42" class="card-actions justify-start mt-4">
                 <a href="{{ route('companies.index') }}" class="btn btn-ghost gap-2">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />

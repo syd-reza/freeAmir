@@ -1,6 +1,6 @@
 <x-app-layout :title="__('Commercial Ledgers')">
-    <div class="flex flex-wrap items-center justify-between gap-3 py-3">
-        <div>
+    <div id="commercial-ledgers-index-1" class="flex flex-wrap items-center justify-between gap-3 py-3">
+        <div id="commercial-ledgers-index-2">
             <h1 class="text-xl font-bold text-base-content">{{ __('Commercial Ledgers') }}</h1>
             <p class="text-sm text-base-content/50 mt-0.5">{{ __('Create and manage commercial ledger files for tax reporting.') }}</p>
         </div>
@@ -12,7 +12,7 @@
     <x-show-message-bags />
 
     <x-card class_body="p-4">
-        <div class="overflow-x-auto">
+        <div id="commercial-ledgers-index-3" class="overflow-x-auto">
             <table class="table">
                 <thead>
                     <tr>
@@ -45,7 +45,7 @@
                             </td>
                             <td><span class="badge badge-sm badge-success badge-outline whitespace-nowrap">{{ __('Ready to Send') }}</span></td>
                             <td>
-                                <div class="inline-flex gap-1">
+                                <div id="commercial-ledgers-index-4" class="inline-flex gap-1">
                                     <a class="btn btn-sm btn-primary" href="{{ route('commercial-ledgers.download', $export) }}">{{ __('Download') }}</a>
                                     <a class="btn btn-sm" href="{{ route('commercial-ledgers.show', $export) }}">{{ __('Preview') }}</a>
                                     <form method="POST" action="{{ route('commercial-ledgers.destroy', $export) }}" data-confirm="{{ __('Are you sure you want to delete this commercial ledger?') }}">
@@ -63,17 +63,17 @@
             </table>
         </div>
         @if($exports->hasPages())
-            <div class="border-t p-2">{{ $exports->links() }}</div>
+            <div id="commercial-ledgers-index-5" class="border-t p-2">{{ $exports->links() }}</div>
         @endif
     </x-card>
 
     <dialog id="commercial-ledger-settings" class="modal">
-        <div class="modal-box w-11/12 max-w-3xl overflow-visible">
+        <div id="commercial-ledgers-index-6" class="modal-box w-11/12 max-w-3xl overflow-visible">
             <form method="dialog"><button class="btn btn-sm btn-circle btn-ghost absolute left-2 top-2" aria-label="{{ __('Close') }}">✕</button></form>
             <h2 class="text-xl font-bold">{{ __('Create Commercial Ledger') }}</h2>
             <form method="POST" action="{{ route('commercial-ledgers.store') }}" class="mt-5 space-y-4">
                 @csrf
-                <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <div id="commercial-ledgers-index-7" class="grid grid-cols-1 gap-4 md:grid-cols-2">
                     <x-text-input data-jdp title="{{ __('From Date') }}" input_name="from_date" id_input="from_date"
                         placeholder="{{ __('From Date') }}" readonly required
                         input_value="{{ old('from_date') ?? $defaultFromDate }}"
@@ -84,11 +84,11 @@
                         label_text_class="text-gray-500 text-nowrap" input_class="datePicker"></x-text-input>
                 </div>
                 @if($unapprovedDocumentsCount > 0)
-                    <div class="alert alert-warning text-sm">
+                    <div id="commercial-ledgers-index-8" class="alert alert-warning text-sm">
                         {{ trans_choice(':count document is not approved yet.|:count documents are not approved yet.', $unapprovedDocumentsCount, ['count' => localizeNumber($unapprovedDocumentsCount)]) }}
                     </div>
                 @endif
-                <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <div id="commercial-ledgers-index-9" class="grid grid-cols-1 gap-4 md:grid-cols-2">
                     <fieldset class="form-control w-full">
                         <label class="label" for="format">{{ __('Export Format') }}*</label>
                         <select id="format" name="format" class="select select-bordered w-full" required>
@@ -108,7 +108,7 @@
                     </select>
                     @error('ledger_type')<span class="label text-xs text-error">{{ $message }}</span>@enderror
                 </fieldset>
-                <div class="modal-action">
+                <div id="commercial-ledgers-index-10" class="modal-action">
                     <button type="button" class="btn btn-sm lg:btn-md" onclick="document.getElementById('commercial-ledger-settings').close()">{{ __('Cancel') }}</button>
                     <button type="submit" class="btn btn-sm lg:btn-md btn-primary">{{ __('Create Commercial Ledger') }}</button>
                 </div>

@@ -1,9 +1,9 @@
 @can('home.summary')
     @if (($hasBusinessPerms && ($canFinancial || $canSales || $canInventory)) || ($canSeePersonalPortal && $hasPersonalData))
         <section aria-labelledby="private-summary-title" class="relative overflow-hidden rounded-3xl border border-base-300 bg-base-100 p-5 shadow-sm sm:p-6">
-            <div aria-hidden="true" class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary via-success to-info"></div>
-            <div class="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-                <div>
+            <div id="home-financial-values-1" aria-hidden="true" class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary via-success to-info"></div>
+            <div id="home-financial-values-2" class="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+                <div id="home-financial-values-3">
                     <h2 id="private-summary-title" class="text-base font-bold text-base-content">{{ __('Financial values') }}</h2>
                     <p class="mt-1 text-xs leading-5 text-base-content/55">
                         {{ __('Financial values stay hidden until you reveal them.') }}
@@ -48,7 +48,7 @@
                 $privateMetricGridClass = $privateMetricCount >= 5 ? 'xl:grid-cols-5' : 'xl:grid-cols-4';
             @endphp
 
-            <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 {{ $privateMetricGridClass }}">
+            <div id="home-financial-values-4" class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 {{ $privateMetricGridClass }}">
                 @foreach ($basePrivateMetrics as $metric)
                     @include('home._private-metric-card', compact('metric'))
                 @endforeach

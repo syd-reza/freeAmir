@@ -1,6 +1,6 @@
 <x-app-layout :title="__('Moadian Histories')">
-    <div class="card bg-base-100">
-        <div class="card-body">
+    <div id="moadian-histories-index-1" class="card bg-base-100">
+        <div id="moadian-histories-index-2" class="card-body">
             <h2 class="card-title flex-wrap">
                 @if(isset($invoice))
                     {{ __('Moadian Histories') }}
@@ -14,9 +14,9 @@
             </h2>
 
             <x-show-message-bags />
-            <div>
+            <div id="moadian-histories-index-3">
                 <form method="GET" action="{{ route('invoices.moadian-histories.index') }}" class="flex flex-wrap items-end gap-4">
-                    <div>
+                    <div id="moadian-histories-index-4">
                         <label for="status" class="label text-sm">{{ __('Status') }}</label>
                         <select name="status" id="status" class="select select-sm w-full">
                             <option value="">{{ __('All') }}</option>
@@ -27,19 +27,19 @@
 
                     <x-text-input input_name="invoice_number" id_input="invoice_number" title="{{ __('Invoice Number') }}" input_class="input-sm" input_value="{{ request('invoice_number') }}" placeholder="{{ __('Invoice Number') }}" label_text_class="text-gray-500 text-nowrap" />
 
-                    <div class="[&_.input]:input-sm">
+                    <div id="moadian-histories-index-5" class="[&_.input]:input-sm">
                         <label for="date" class="label text-sm">{{ __('Date') }}</label>
                         <x-date-picker name="date" id="date" value="{{ request('date') }}" class="mt-1 block w-full" placeholder="{{ __('Date') }}" />
                     </div>
 
-                    <div class="flex flex-nowrap gap-2">
+                    <div id="moadian-histories-index-6" class="flex flex-nowrap gap-2">
                         <button type="submit" class="btn btn-sm btn-primary">{{ __('Filter') }}</button>
                         <a href="{{ route('invoices.moadian-histories.index') }}" class="btn btn-sm">{{ __('Clear') }}</a>
                     </div>
                 </form>
             </div>
 
-            <div class="overflow-x-auto">
+            <div id="moadian-histories-index-7" class="overflow-x-auto">
                 <table class="table min-w-[48rem] w-full">
                     <thead>
                         <tr>
@@ -80,7 +80,7 @@
                                 <td class="text-gray-500">{{ localizeNumber($history->created_at->format('Y/m/d H:i')) }}</td>
                                 <td>@include('moadian-histories._details', ['history' => $history])</td>
                                 <td>
-                                    <div class="flex items-center justify-center gap-2 py-2">
+                                    <div id="moadian-histories-index-8" class="flex items-center justify-center gap-2 py-2">
                                         @if($isLatest)
                                             @if($history->invoice?->moadianReferenceNumber())
                                                 @can('invoices.moadian-check-status')
@@ -114,7 +114,7 @@
             </div>
 
             @if(isset($invoice))
-                <div class="card-actions justify-end">
+                <div id="moadian-histories-index-9" class="card-actions justify-end">
                     <a href="{{ route('invoices.show', $invoice) }}" class="btn btn-ghost gap-2">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -124,7 +124,7 @@
                 </div>
             @endif
 
-            <div class="border-gray-200">
+            <div id="moadian-histories-index-10" class="border-gray-200">
                 {{ $moadianHistories->links() }}
             </div>
         </div>

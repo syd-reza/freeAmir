@@ -1,16 +1,16 @@
 <x-app-layout :title="__('Warehouses')">
     <x-show-message-bags />
 
-    <div class="flex flex-col gap-4 px-1 pb-5 lg:flex-row lg:items-center lg:justify-between">
-        <div class="min-w-48">
-            <div class="flex flex-wrap items-center">
+    <div id="warehouses-index-1" class="flex flex-col gap-4 px-1 pb-5 lg:flex-row lg:items-center lg:justify-between">
+        <div id="warehouses-index-2" class="min-w-48">
+            <div id="warehouses-index-3" class="flex flex-wrap items-center">
                 <h1 class="text-xl font-bold text-base-content">{{ __('Warehouses') }}</h1>
                 <x-user-guide-link source="warehouse/warehouses/warehouses.md" />
             </div>
             <p class="text-sm text-base-content/50 mt-0.5">{{ __('Manage your warehouses and stock locations') }}</p>
         </div>
 
-        <div class="grid w-full grid-cols-2 gap-2 md:flex md:w-auto md:justify-end">
+        <div id="warehouses-index-4" class="grid w-full grid-cols-2 gap-2 md:flex md:w-auto md:justify-end">
             <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" class="btn btn-sm btn-primary shadow-sm" href="{{ route('warehouses.create') }}">{{ __('Create warehouse') }}</x-closed-year-action-link>
             <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" class="btn btn-sm btn-outline" href="{{ route('warehouses.transfer') }}">{{ __('Transfer Product') }}</x-closed-year-action-link>
             @can('warehouses.transfer-history')
@@ -19,10 +19,10 @@
         </div>
     </div>
 
-    <div class="card bg-base-100 shadow-sm border border-base-200 mx-1 mb-6">
-        <div class="card-body p-0">
-            <div class="flex flex-col gap-3 border-b border-base-200 px-4 py-4 lg:flex-row lg:items-center lg:justify-between lg:px-5">
-                <div class="flex flex-wrap items-center gap-3">
+    <div id="warehouses-index-5" class="card bg-base-100 shadow-sm border border-base-200 mx-1 mb-6">
+        <div id="warehouses-index-6" class="card-body p-0">
+            <div id="warehouses-index-7" class="flex flex-col gap-3 border-b border-base-200 px-4 py-4 lg:flex-row lg:items-center lg:justify-between lg:px-5">
+                <div id="warehouses-index-8" class="flex flex-wrap items-center gap-3">
                     <h2 class="text-base font-bold text-base-content">{{ __('Warehouse List') }}</h2>
                     <span class="badge badge-ghost">
                         {{ localizeNumber($warehouses->total()) }} {{ __('records') }}
@@ -30,22 +30,22 @@
                 </div>
 
                 <form action="{{ route('warehouses.index') }}" method="GET" class="grid w-full grid-cols-2 items-end gap-2 sm:grid-cols-4 lg:w-auto lg:grid-cols-[12.5rem_5rem_7.5rem_auto]">
-                    <div class="relative w-full [&_.input]:input-sm">
+                    <div id="warehouses-index-9" class="relative w-full [&_.input]:input-sm">
                         <x-input type="text" name="name" value="{{ request('name') }}" placeholder="{{ __('Warehouse name') }}" />
                     </div>
 
-                    <div class="relative w-full [&_.input]:input-sm">
+                    <div id="warehouses-index-10" class="relative w-full [&_.input]:input-sm">
                         <x-input type="text" name="code" value="{{ request('code') }}" placeholder="{{ __('Code') }}" />
                     </div>
 
-                    <div class="relative w-full [&_.input]:input-sm">
+                    <div id="warehouses-index-11" class="relative w-full [&_.input]:input-sm">
                         <x-input type="number" min="0" name="Warehouse_inventory" value="{{ request('Warehouse_inventory', request('warehouse_inventory')) }}" placeholder="{{ __('Warehouse inventory') }}" />
                     </div>
 
                     <button type="submit" class="btn btn-sm btn-neutral w-full">{{ __('Search') }}</button>
                 </form>
             </div>
-            <div class="overflow-x-auto">
+            <div id="warehouses-index-12" class="overflow-x-auto">
                 <table class="table min-w-[52rem]">
                     <thead>
                         <tr>
@@ -94,7 +94,7 @@
                 </table>
             </div>
             @if ($warehouses->hasPages())
-                <div class="border-t border-base-200 px-4 py-4 sm:px-5">{{ $warehouses->links() }}</div>
+                <div id="warehouses-index-13" class="border-t border-base-200 px-4 py-4 sm:px-5">{{ $warehouses->links() }}</div>
             @endif
         </div>
     </div>

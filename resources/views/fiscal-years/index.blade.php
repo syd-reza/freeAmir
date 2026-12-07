@@ -1,10 +1,10 @@
 <x-platform-layout :title="__('Fiscal years')">
     <x-show-message-bags />
 
-    <div class="mb-6 px-2 flex flex-wrap items-center justify-between gap-4 mt-2">
-        <div>
+    <div id="fiscal-years-index-1" class="mb-6 px-2 flex flex-wrap items-center justify-between gap-4 mt-2">
+        <div id="fiscal-years-index-2">
             <p class="text-xs font-bold uppercase tracking-[0.16em] text-emerald-600 dark:text-emerald-400">{{ __('Organization') }}</p>
-            <div class="mt-1 flex items-center gap-1">
+            <div id="fiscal-years-index-3" class="mt-1 flex items-center gap-1">
                 <h1 class="text-2xl font-bold tracking-tight">{{ __('Fiscal years') }}</h1>
                 <x-user-guide-link source="management/system/companies/fiscal-year.md" />
             </div>
@@ -18,7 +18,7 @@
     </div>
 
     <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <div class="flex flex-col justify-between gap-2 border-b border-slate-200/80 p-3 dark:border-slate-800 sm:flex-row sm:items-center">
+        <div id="fiscal-years-index-4" class="flex flex-col justify-between gap-2 border-b border-slate-200/80 p-3 dark:border-slate-800 sm:flex-row sm:items-center">
             <form action="{{ route('fiscal-years.index') }}" method="GET" class="flex w-full min-w-0 flex-nowrap items-center gap-1.5 overflow-x-auto pb-1 sm:flex-1">
                 <label class="input input-bordered flex h-9 w-[19.5rem] max-w-full shrink-0 items-center gap-1.5 rounded-lg bg-slate-50 text-sm dark:bg-slate-950/50 sm:w-[21rem]">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -40,7 +40,7 @@
                 {{ trans_choice(':count record|:count records', $years->total(), ['count' => localizeNumber(number_format($years->total()))]) }}
             </span>
         </div>
-        <div class="overflow-x-auto">
+        <div id="fiscal-years-index-5" class="overflow-x-auto">
             <table class="table table-lg">
                 <thead class="bg-slate-50/80 dark:bg-slate-950/30">
                     <tr>
@@ -56,11 +56,11 @@
                     @forelse ($years as $year)
                         <tr class="border-slate-100 transition-colors hover:bg-slate-50/70 dark:border-slate-800 dark:hover:bg-slate-800/30">
                             <td>
-                                <div class="flex min-w-48 items-center gap-3">
+                                <div id="fiscal-years-index-6" class="flex min-w-48 items-center gap-3">
                                     <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-emerald-100 to-teal-100 font-bold text-emerald-700 dark:from-emerald-950 dark:to-teal-950 dark:text-emerald-300">
                                         {{ mb_strtoupper(mb_substr($year->company->name, 0, 1)) }}
                                     </span>
-                                    <div>
+                                    <div id="fiscal-years-index-7">
                                         <span class="font-semibold text-slate-900 dark:text-white">{{ $year->company->name }}</span>
                                         <p class="mt-0.5 max-w-56 truncate text-xs text-slate-500">
                                             {{ $year->company->address ? localizeNumber($year->company->address) : __('No address') }}
@@ -84,7 +84,7 @@
                                 </span>
                             </td>
                             <td class="text-end">
-                                <div class="flex justify-end gap-1">
+                                <div id="fiscal-years-index-8" class="flex justify-end gap-1">
                                     @can('fiscal-years.edit')
                                         @if ($year->closed_at)
                                             <button type="button" disabled title="{{ __('This fiscal year is already closed.') }}" class="btn btn-ghost btn-sm rounded-lg opacity-60">{{ __('Edit') }}</button>
@@ -109,7 +109,7 @@
             </table>
         </div>
         @if ($years->hasPages())
-            <div class="border-t border-slate-200 p-4 dark:border-slate-800">{{ $years->links() }}</div>
+            <div id="fiscal-years-index-9" class="border-t border-slate-200 p-4 dark:border-slate-800">{{ $years->links() }}</div>
         @endif
     </section>
 </x-platform-layout>

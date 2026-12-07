@@ -1,9 +1,9 @@
 <x-app-layout :title="__('Organization Units')">
     <x-show-message-bags />
 
-    <div class="card bg-base-100 shadow-xl">
-        <div class="card-body">
-            <div class="flex flex-wrap items-end justify-between gap-3">
+    <div id="organization-units-index-1" class="card bg-base-100 shadow-xl">
+        <div id="organization-units-index-2" class="card-body">
+            <div id="organization-units-index-3" class="flex flex-wrap items-end justify-between gap-3">
                 <form action="{{ route('hr.organization-units.index') }}" method="GET" class="flex flex-wrap gap-2 w-full">
                     <x-text-input input_class="input-sm w-80" name="search" value="{{ request('search') }}" placeholder="{{ __('Search by name or code') }}" />
 
@@ -21,7 +21,7 @@
                 @endcan
             </div>
 
-            <div class="overflow-x-auto mt-4">
+            <div id="organization-units-index-4" class="overflow-x-auto mt-4">
                 <table class="table table-zebra w-full">
                     <thead>
                         <tr>
@@ -56,7 +56,7 @@
                                     @endif
                                 </td>
                                 <td>
-                                    <div class="inline-flex gap-2">
+                                    <div id="organization-units-index-5" class="inline-flex gap-2">
                                         @can('hr.organization-units.edit')
                                             <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('hr.organization-units.edit', $organizationUnit) }}" class="btn btn-sm btn-info">
                                                 {{ __('Edit') }}

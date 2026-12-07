@@ -1,4 +1,4 @@
-<div {{ $attributes->except(['url', 'subjects', 'placeholder', 'disabled', 'class', 'title'])->merge(['class' => 'relative ' . $class]) }}
+<div id="components-subject-select-1" {{ $attributes->except(['url', 'subjects', 'placeholder', 'disabled', 'class', 'title'])->merge(['class' => 'relative ' . $class]) }}
     x-data="searchSelect({
         url: '{{ $url }}',
         options: @js($finalLocalOptions),
@@ -6,7 +6,7 @@
         disabled: @js($disabled),
     })" @click.outside="close()" x-cloak>
     @if ($title !== '')
-        <div class="label">
+        <div id="components-subject-select-2" class="label">
             <span>{{ $title }}</span>
         </div>
     @endif
@@ -22,9 +22,9 @@
         </svg>
     </button>
 
-    <div x-show="open" x-transition.opacity.duration.200ms x-ref="panel" :class="dropUp ? 'bottom-full mb-1' : 'top-full mt-1'"
+    <div id="components-subject-select-3" x-show="open" x-transition.opacity.duration.200ms x-ref="panel" :class="dropUp ? 'bottom-full mb-1' : 'top-full mt-1'"
         class="absolute left-0 right-0 z-[100] w-full bg-base-100 border border-base-300 rounded-box shadow-xl max-h-60 flex flex-col overflow-hidden">
-        <div class="p-2 bg-base-100 border-b border-base-200 sticky top-0 z-10">
+        <div id="components-subject-select-4" class="p-2 bg-base-100 border-b border-base-200 sticky top-0 z-10">
             <input x-ref="searchInput" x-model="search" @input.debounce.300ms="handleSearch()"
                 @keydown="onKeydown($event)" type="text" class="input input-sm w-full"
                 placeholder="{{ __('Search') }}">

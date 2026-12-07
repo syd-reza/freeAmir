@@ -1,6 +1,6 @@
 @props(['title', 'name', 'id', 'value' => 1, 'checked' => false])
 
-<div class="fieldset">
+<div id="components-checkbox-1" class="fieldset">
     <label class="cursor-pointer justify-start gap-3">
         <span class="label">{{ $title }}</span>
         <input {{ $attributes->merge() }} name="{{ $name }}" id="{{ $id }}"

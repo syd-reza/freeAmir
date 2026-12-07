@@ -17,8 +17,8 @@
 </button>
 
 <dialog id="moadian-history-details-{{ $history->id }}" class="modal">
-    <div class="modal-box relative max-h-[90vh] w-11/12 max-w-3xl overflow-y-auto">
-        <div class="mb-4 flex items-center justify-between gap-4">
+    <div id="moadian-histories-details-1" class="modal-box relative max-h-[90vh] w-11/12 max-w-3xl overflow-y-auto">
+        <div id="moadian-histories-details-2" class="mb-4 flex items-center justify-between gap-4">
             <h3 class="text-lg font-semibold">{{ __('Details') }}</h3>
             <form method="dialog">
                 <button type="submit" class="btn btn-sm btn-ghost" aria-label="{{ __('Close') }}">{{ __('Close') }}</button>
@@ -26,28 +26,28 @@
         </div>
 
         <dl class="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
-            <div>
+            <div id="moadian-histories-details-3">
                 <dt class="font-medium text-base-content/60">{{ __('Status') }}</dt>
                 <dd>{{ __($responseStatus) }}</dd>
             </div>
-            <div>
+            <div id="moadian-histories-details-4">
                 <dt class="font-medium text-base-content/60">{{ __('Reference Number') }}</dt>
                 <dd class="break-all">{{ $response['referenceNumber'] ?? '-' }}</dd>
             </div>
-            <div>
+            <div id="moadian-histories-details-5">
                 <dt class="font-medium text-base-content/60">{{ __('UID') }}</dt>
                 <dd class="break-all">{{ $response['uid'] ?? '-' }}</dd>
             </div>
-            <div>
+            <div id="moadian-histories-details-6">
                 <dt class="font-medium text-base-content/60">{{ __('Packet Type') }}</dt>
                 <dd class="break-all">{{ $response['packetType'] ?? '-' }}</dd>
             </div>
-            <div>
+            <div id="moadian-histories-details-7">
                 <dt class="font-medium text-base-content/60">{{ __('Fiscal ID') }}</dt>
                 <dd class="break-all">{{ $response['fiscalId'] ?? '-' }}</dd>
             </div>
             @if(array_key_exists('success', $responseData))
-                <div>
+                <div id="moadian-histories-details-8">
                     <dt class="font-medium text-base-content/60">{{ __('Success') }}</dt>
                     <dd>{{ $responseData['success'] ? __('Yes') : __('No') }}</dd>
                 </div>
@@ -62,7 +62,7 @@
                         @foreach(is_array($items) ? $items : [$items] as $item)
                             @php $item = is_array($item) ? $item : ['message' => $item]; @endphp
                             <li class="rounded-box bg-base-200 p-3 text-sm">
-                                <div class="flex flex-wrap gap-x-4 gap-y-1">
+                                <div id="moadian-histories-details-9" class="flex flex-wrap gap-x-4 gap-y-1">
                                     @if(isset($item['code']))
                                         <span><span class="font-medium">{{ __('Code') }}:</span> {{ $item['code'] }}</span>
                                     @endif

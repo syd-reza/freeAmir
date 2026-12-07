@@ -1,10 +1,10 @@
 <x-platform-layout :title="__('Companies')">
     <x-show-message-bags />
 
-    <div class="mb-6 px-2 flex justify-between gap-4 mt-2">
-        <div>
+    <div id="companies-index-1" class="mb-6 px-2 flex justify-between gap-4 mt-2">
+        <div id="companies-index-2">
             <p class="text-xs font-bold uppercase tracking-[0.16em] text-emerald-600 dark:text-emerald-400">{{ __('Organization') }}</p>
-            <div class="mt-1 flex items-center gap-1">
+            <div id="companies-index-3" class="mt-1 flex items-center gap-1">
                 <h2 class="text-2xl font-bold tracking-tight">{{ __('Companies and fiscal years') }}</h2>
                 <x-user-guide-link source="management/system/companies/getting-started-fiscal-year.md" />
             </div>
@@ -26,7 +26,7 @@
     </div>
 
     <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <div
+        <div id="companies-index-4"
             class="flex flex-col justify-between gap-2 border-b border-slate-200/80 p-3 dark:border-slate-800 sm:flex-row sm:items-center">
             <form action="{{ route('companies.index') }}" method="GET" class="flex flex-wrap w-full min-w-0 flex-nowrap items-center gap-1.5 overflow-x-auto pb-1 sm:flex-1">
                 <label class="input input-bordered flex h-9 w-[19.5rem] max-w-full shrink-0 items-center gap-1.5 rounded-lg bg-slate-50 text-sm dark:bg-slate-950/50 sm:w-[21rem]">
@@ -51,7 +51,7 @@
             </span>
         </div>
 
-        <div class="overflow-x-auto">
+        <div id="companies-index-5" class="overflow-x-auto">
             <table class="table table-lg">
                 <thead class="bg-slate-50/80 dark:bg-slate-950/30">
                     <tr>
@@ -68,12 +68,12 @@
                         <tr
                             class="border-slate-100 transition-colors hover:bg-slate-50/70 dark:border-slate-800 dark:hover:bg-slate-800/30">
                             <td>
-                                <div class="flex min-w-48 items-center gap-3">
+                                <div id="companies-index-6" class="flex min-w-48 items-center gap-3">
                                     <span
                                         class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-emerald-100 to-teal-100 font-bold text-emerald-700 dark:from-emerald-950 dark:to-teal-950 dark:text-emerald-300">
                                         {{ mb_strtoupper(mb_substr($fiscalYear->name, 0, 1)) }}
                                     </span>
-                                    <div>
+                                    <div id="companies-index-7">
                                         <a href="{{ route('companies.show', $fiscalYear->company_id) }}"
                                             class="font-semibold text-slate-900 transition hover:text-emerald-700 hover:underline dark:text-white dark:hover:text-emerald-300">{{ $fiscalYear->name }}</a>
                                         <p class="mt-0.5 max-w-56 truncate text-xs text-slate-500">
@@ -89,7 +89,7 @@
                                     class="badge badge-ghost">{{ localizeNumber(number_format($fiscalYear->users_count)) }}</span>
                             </td>
                             <td>
-                                <div class="space-y-1 text-xs">
+                                <div id="companies-index-8" class="space-y-1 text-xs">
                                     <p><span class="text-slate-400">{{ __('National Code') }}:</span>
                                         {{ $fiscalYear->national_code ? localizeNumber($fiscalYear->national_code) : '—' }}
                                     </p>
@@ -113,7 +113,7 @@
                                 </span>
                             </td>
                             <td>
-                                <div class="flex justify-end gap-1">
+                                <div id="companies-index-9" class="flex justify-end gap-1">
                                     @can('fiscal-years.show')
                                         <a href="{{ route('fiscal-years.show', $fiscalYear) }}" class="btn btn-ghost btn-sm rounded-lg">{{ __('Fiscal year') }}</a>
                                     @endcan
@@ -160,7 +160,7 @@
         </div>
 
         @if ($fiscalYears->hasPages())
-            <div class="border-t border-slate-200 p-4 dark:border-slate-800">{{ $fiscalYears->links() }}</div>
+            <div id="companies-index-10" class="border-t border-slate-200 p-4 dark:border-slate-800">{{ $fiscalYears->links() }}</div>
         @endif
     </section>
 </x-platform-layout>

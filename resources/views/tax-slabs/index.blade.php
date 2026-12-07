@@ -1,9 +1,9 @@
 <x-app-layout :title="__('Yearly Tax Slabs')">
     <x-show-message-bags />
 
-    <div class="card bg-base-100 shadow-xl">
-        <div class="card-body">
-            <div class="card-actions">
+    <div id="tax-slabs-index-1" class="card bg-base-100 shadow-xl">
+        <div id="tax-slabs-index-2" class="card-body">
+            <div id="tax-slabs-index-3" class="card-actions">
                 @can('salary.tax-slabs.create')
                     <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('salary.tax-slabs.create') }}" class="btn btn-sm btn-primary">
                         {{ __('Create Yearly Tax Slab') }}
@@ -11,7 +11,7 @@
                 @endcan
             </div>
 
-            <div class="overflow-auto">
+            <div id="tax-slabs-index-4" class="overflow-auto">
                 <table class="table w-full mt-4">
                     <thead>
                         <tr>
@@ -33,7 +33,7 @@
                                 <td>{{ $taxSlab->income_to !== null ? formatNumber($taxSlab->income_to) : '∞' }}</td>
                                 <td>{{ $taxSlab->tax_rate }}</td>
                                 <td>
-                                    <div class="inline-flex gap-2">
+                                    <div id="tax-slabs-index-5" class="inline-flex gap-2">
                                         @can('salary.tax-slabs.edit')
                                             <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('salary.tax-slabs.edit', $taxSlab) }}" class="btn btn-sm btn-info">
                                                 {{ __('Edit') }}

@@ -9,29 +9,29 @@
     </style>
 </head>
 <body>
-    <div class="draft-invoice">
-        <div class="invoice-meta">
-            <div>{{ __('Invoice Number') }}: {{ localizeNumber(intval($invoice->number ?? 0)) ?? '' }}</div>
-            <div>{{ __('Date') }}: {{ formatDate($invoice->created_at) }}</div>
+    <div id="invoices-pdf-draft-1" class="draft-invoice">
+        <div id="invoices-pdf-draft-2" class="invoice-meta">
+            <div id="invoices-pdf-draft-3">{{ __('Invoice Number') }}: {{ localizeNumber(intval($invoice->number ?? 0)) ?? '' }}</div>
+            <div id="invoices-pdf-draft-4">{{ __('Date') }}: {{ formatDate($invoice->created_at) }}</div>
         </div>
 
-        <div class="invoice-title">
+        <div id="invoices-pdf-draft-5" class="invoice-title">
             {{ $invoice->invoice_type->isBeginningInventory() ? __('Beginning Inventory') : __('Pre Invoice').' '.$invoice->invoice_type->label() }}
         </div>
 
         <table class="customer-details"><tr>
             <td class="customer-column">
-                <div>
+                <div id="invoices-pdf-draft-6">
                     <span>{{ __('Name') }} {{ __('Customer') }}:</span>
                     <span>{{ $invoice->customer?->name ?? __('Beginning Inventory') }}</span>
                 </div>
-                <div>
+                <div id="invoices-pdf-draft-7">
                     <span>{{ __('Address') }}:</span>
                     <span class="address">{{ $invoice->customer?->address }}</span>
                 </div>
             </td>
             <td class="customer-column">
-                <div>
+                <div id="invoices-pdf-draft-8">
                     @if ($invoice->customer?->mobile)
                         <span>{{ __('Mobile') }}:</span>
                         <span>{{ localizeNumber($invoice->customer?->mobile) }}</span>
@@ -43,7 +43,7 @@
                         <span>-</span>
                     @endif
                 </div>
-                <div>
+                <div id="invoices-pdf-draft-9">
                     <span>{{ __('Postal Code') }}:</span>
                     <span>{{ localizeNumber($invoice->customer?->postal_code) }}</span>
                 </div>

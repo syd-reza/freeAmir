@@ -15,8 +15,8 @@
 
     {{-- Store status --}}
     <section class="rounded-3xl border border-base-200 bg-gradient-to-l from-success/10 via-base-100 to-primary/5 p-5 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-4">
-            <div class="flex min-w-0 items-center gap-3">
+        <div id="store-sync-index-1" class="flex flex-wrap items-center justify-between gap-4">
+            <div id="store-sync-index-2" class="flex min-w-0 items-center gap-3">
                 <div id="store-sync-status" data-status-url="{{ route('store-sync.status') }}"
                     class="grid size-12 shrink-0 place-items-center rounded-full bg-success text-success-content shadow-sm transition-colors"
                     aria-live="polite">
@@ -25,7 +25,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
                     </svg>
                 </div>
-                <div class="min-w-0">
+                <div id="store-sync-index-3" class="min-w-0">
                     <h1 id="store-sync-status-text" class="text-lg font-bold text-base-content">
                         {{ __('Checking store status…') }}
                     </h1>
@@ -36,7 +36,7 @@
                 </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2">
+            <div id="store-sync-index-4" class="flex flex-wrap items-center gap-2">
                 <form action="{{ route('store-sync.store') }}" method="POST">
                     @csrf
                     <button type="submit" class="btn btn-primary rounded-full">
@@ -59,9 +59,9 @@
     </section>
 
     {{-- Address and linked products --}}
-    <div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+    <div id="store-sync-index-5" class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
         <article class="card rounded-3xl border border-base-200 bg-base-100 shadow-sm">
-            <div class="card-body gap-4">
+            <div id="store-sync-index-6" class="card-body gap-4">
                 <header class="flex items-center justify-between gap-3">
                     <h2 class="text-sm font-bold text-base-content">{{ __('Store address') }}</h2>
                     <span class="{{ $chip }}">
@@ -72,9 +72,9 @@
                     </span>
                 </header>
 
-                <div class="space-y-2">
+                <div id="store-sync-index-7" class="space-y-2">
                     @foreach ([['value' => $baseUrl, 'href' => $baseUrl], ['value' => $apiUrl, 'href' => $apiUrl]] as $address)
-                        <div class="flex items-center gap-2 rounded-xl bg-base-200/60 px-3 py-2" x-data>
+                        <div id="store-sync-index-8" class="flex items-center gap-2 rounded-xl bg-base-200/60 px-3 py-2" x-data>
                             <button type="button" class="text-base-content/45 transition hover:text-primary"
                                 data-copy="{{ $address['value'] }}"
                                 x-on:click="navigator.clipboard?.writeText($el.dataset.copy)"
@@ -93,7 +93,7 @@
         </article>
 
         <article class="card rounded-3xl border border-base-200 bg-base-100 shadow-sm">
-            <div class="card-body gap-4">
+            <div id="store-sync-index-9" class="card-body gap-4">
                 <header class="flex items-center justify-between gap-3">
                     <h2 class="text-sm font-bold text-base-content">{{ __('Products linked to the store') }}</h2>
                     <span class="{{ $chip }}">
@@ -104,18 +104,18 @@
                     </span>
                 </header>
 
-                <div class="flex items-baseline justify-center gap-1 text-2xl font-bold text-base-content">
+                <div id="store-sync-index-10" class="flex items-baseline justify-center gap-1 text-2xl font-bold text-base-content">
                     <span>{{ localizeNumber($syncedProducts) }}</span>
                     <span class="text-base-content/35">/</span>
                     <span>{{ localizeNumber($totalProducts) }}</span>
                 </div>
 
-                <div>
-                    <div class="flex items-center justify-between text-[11px] text-success">
+                <div id="store-sync-index-11">
+                    <div id="store-sync-index-12" class="flex items-center justify-between text-[11px] text-success">
                         <span>{{ localizeNumber($linkedPercent) }}%</span>
                     </div>
-                    <div class="mt-1 h-2 w-full overflow-hidden rounded-full bg-base-200">
-                        <div class="h-full rounded-full bg-success" style="width: {{ $linkedPercent }}%"></div>
+                    <div id="store-sync-index-13" class="mt-1 h-2 w-full overflow-hidden rounded-full bg-base-200">
+                        <div id="store-sync-index-14" class="h-full rounded-full bg-success" style="width: {{ $linkedPercent }}%"></div>
                     </div>
                 </div>
 
@@ -128,9 +128,9 @@
 
     {{-- Last sync result --}}
     <article class="card mt-4 rounded-3xl border border-base-200 bg-base-100 shadow-sm">
-        <div class="card-body gap-4">
+        <div id="store-sync-index-15" class="card-body gap-4">
             <header class="flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-2">
+                <div id="store-sync-index-16" class="flex items-center gap-2">
                     <h2 class="text-sm font-bold text-base-content">{{ __('Last sync result') }}</h2>
                     <span class="{{ $chip }}">
                         <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -142,58 +142,58 @@
             </header>
 
             @if ($lastSync)
-                <div class="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
-                    <div class="{{ $tile }}">
+                <div id="store-sync-index-17" class="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
+                    <div id="store-sync-index-18" class="{{ $tile }}">
                         <span class="{{ $tileIcon }} bg-success/10 text-success">
                             <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
                                 <path stroke-linecap="round" d="M12 5v14M5 12h14" />
                             </svg>
                         </span>
-                        <div class="mt-2 text-xl font-bold">{{ localizeNumber($lastSync['created'] ?? 0) }}</div>
-                        <div class="mt-0.5 text-[11px] text-base-content/60">{{ __('Created') }}</div>
+                        <div id="store-sync-index-19" class="mt-2 text-xl font-bold">{{ localizeNumber($lastSync['created'] ?? 0) }}</div>
+                        <div id="store-sync-index-20" class="mt-0.5 text-[11px] text-base-content/60">{{ __('Created') }}</div>
                     </div>
-                    <div class="{{ $tile }}">
+                    <div id="store-sync-index-21" class="{{ $tile }}">
                         <span class="{{ $tileIcon }} bg-info/10 text-info">
                             <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="m16 4 4 4-4 4M20 8H8a4 4 0 0 0-4 4M8 20l-4-4 4-4M4 16h12a4 4 0 0 0 4-4" />
                             </svg>
                         </span>
-                        <div class="mt-2 text-xl font-bold">{{ localizeNumber($lastSync['updated'] ?? 0) }}</div>
-                        <div class="mt-0.5 text-[11px] text-base-content/60">{{ __('Updated') }}</div>
+                        <div id="store-sync-index-22" class="mt-2 text-xl font-bold">{{ localizeNumber($lastSync['updated'] ?? 0) }}</div>
+                        <div id="store-sync-index-23" class="mt-0.5 text-[11px] text-base-content/60">{{ __('Updated') }}</div>
                     </div>
-                    <div class="{{ $tile }}">
+                    <div id="store-sync-index-24" class="{{ $tile }}">
                         <span class="{{ $tileIcon }} bg-warning/10 text-warning">
                             <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                 <path stroke-linecap="round" d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13M10 11v6M14 11v6" />
                             </svg>
                         </span>
-                        <div class="mt-2 text-xl font-bold">{{ localizeNumber($lastSync['skipped'] ?? 0) }}</div>
-                        <div class="mt-0.5 text-[11px] text-base-content/60">{{ __('Skipped') }}</div>
+                        <div id="store-sync-index-25" class="mt-2 text-xl font-bold">{{ localizeNumber($lastSync['skipped'] ?? 0) }}</div>
+                        <div id="store-sync-index-26" class="mt-0.5 text-[11px] text-base-content/60">{{ __('Skipped') }}</div>
                     </div>
-                    <div class="{{ $tile }}">
+                    <div id="store-sync-index-27" class="{{ $tile }}">
                         <span class="{{ $tileIcon }} bg-primary/10 text-primary">
                             <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="m12 3 9 5-9 5-9-5 9-5ZM3 13l9 5 9-5M3 17l9 5 9-5" />
                             </svg>
                         </span>
-                        <div class="mt-2 text-xl font-bold">{{ localizeNumber($lastSync['pages'] ?? 0) }}</div>
-                        <div class="mt-0.5 text-[11px] text-base-content/60">{{ __('Pages') }}</div>
+                        <div id="store-sync-index-28" class="mt-2 text-xl font-bold">{{ localizeNumber($lastSync['pages'] ?? 0) }}</div>
+                        <div id="store-sync-index-29" class="mt-0.5 text-[11px] text-base-content/60">{{ __('Pages') }}</div>
                     </div>
-                    <div class="{{ $tile }}">
+                    <div id="store-sync-index-30" class="{{ $tile }}">
                         <span class="{{ $tileIcon }} bg-primary/10 text-primary">
                             <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" />
                                 <path stroke-linecap="round" stroke-linejoin="round" d="m4 7.5 8 4.5 8-4.5M12 12v9" />
                             </svg>
                         </span>
-                        <div class="mt-2 text-xl font-bold">{{ localizeNumber($lastSync['total'] ?? 0) }}</div>
-                        <div class="mt-0.5 text-[11px] text-base-content/60">{{ __('Store products') }}</div>
+                        <div id="store-sync-index-31" class="mt-2 text-xl font-bold">{{ localizeNumber($lastSync['total'] ?? 0) }}</div>
+                        <div id="store-sync-index-32" class="mt-0.5 text-[11px] text-base-content/60">{{ __('Store products') }}</div>
                     </div>
                 </div>
 
                 @if (! empty($lastSync['errors']))
-                    <div class="rounded-2xl bg-warning/10 p-3 text-xs leading-6">
-                        <div class="mb-1 font-semibold">{{ __('Skipped rows') }}</div>
+                    <div id="store-sync-index-33" class="rounded-2xl bg-warning/10 p-3 text-xs leading-6">
+                        <div id="store-sync-index-34" class="mb-1 font-semibold">{{ __('Skipped rows') }}</div>
                         <ul class="list-inside list-disc space-y-1">
                             @foreach (array_slice($lastSync['errors'], 0, 10) as $error)
                                 <li>{{ $error }}</li>
@@ -209,9 +209,9 @@
 
     {{-- Site orders and customers --}}
     <article class="card mt-4 rounded-3xl border border-base-200 bg-base-100 shadow-sm">
-        <div class="card-body gap-4">
+        <div id="store-sync-index-35" class="card-body gap-4">
             <header class="flex flex-wrap items-start justify-between gap-3">
-                <div class="min-w-0">
+                <div id="store-sync-index-36" class="min-w-0">
                     <h2 class="text-sm font-bold text-base-content">{{ __('Site orders and customers') }}</h2>
                     @if ($ordersConfigured)
                         <p class="mt-1 text-xs text-base-content/55">
@@ -231,7 +231,7 @@
             </header>
 
             @if ($ordersConfigured)
-                <div class="flex flex-wrap items-center justify-end gap-2">
+                <div id="store-sync-index-37" class="flex flex-wrap items-center justify-end gap-2">
                     <form action="{{ route('store-sync.orders') }}" method="POST">
                         @csrf
                         <button type="submit" class="btn btn-primary rounded-full">
@@ -264,7 +264,7 @@
                     </form>
                 </div>
 
-                <div class="flex items-start gap-2 rounded-2xl bg-primary/5 p-3 text-[11px] leading-6 text-base-content/70">
+                <div id="store-sync-index-38" class="flex items-start gap-2 rounded-2xl bg-primary/5 p-3 text-[11px] leading-6 text-base-content/70">
                     <span class="mt-0.5 grid size-4 shrink-0 place-items-center rounded-full bg-primary text-[10px] font-bold text-primary-content">i</span>
                     <p>{{ __('Approved sell invoices that were not created from site orders reduce the website stock of their products. Unapproving an invoice restores it.') }}</p>
                 </div>
@@ -290,7 +290,7 @@
     {{-- Detailed report --}}
     <details id="detailed-report" class="group card mt-4 scroll-mt-24 rounded-3xl border border-base-200 bg-base-100 shadow-sm" open>
         <summary class="flex cursor-pointer list-none flex-wrap items-center justify-between gap-3 p-5 [&::-webkit-details-marker]:hidden">
-            <div class="flex items-center gap-2">
+            <div id="store-sync-index-39" class="flex items-center gap-2">
                 <h2 class="text-sm font-bold text-base-content">{{ __('Detailed sync report') }}</h2>
                 <span class="{{ $chip }}">
                     <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -307,10 +307,10 @@
             </span>
         </summary>
 
-        <div class="px-5 pb-5">
-            <div class="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
-                <div class="rounded-2xl border border-base-200 p-4">
-                    <div class="mb-3 flex items-center justify-between gap-2">
+        <div id="store-sync-index-40" class="px-5 pb-5">
+            <div id="store-sync-index-41" class="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
+                <div id="store-sync-index-42" class="rounded-2xl border border-base-200 p-4">
+                    <div id="store-sync-index-43" class="mb-3 flex items-center justify-between gap-2">
                         <h3 class="text-xs font-bold text-base-content">{{ __('Product sync') }}</h3>
                         <span class="grid size-8 place-items-center rounded-lg bg-primary/10 text-primary">
                             <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -321,23 +321,23 @@
                     </div>
                     @if ($lastSync)
                         <p class="text-[11px] text-base-content/50">{{ __('Last sync') }}: {{ $lastSync['finished_at'] ?? '-' }}</p>
-                        <div class="mt-2 space-y-1.5">
-                            <div class="{{ $row }}"><span>{{ __('Created') }}</span><span class="{{ $rowValue }}">{{ localizeNumber($lastSync['created'] ?? 0) }}</span></div>
-                            <div class="{{ $row }}"><span>{{ __('Updated') }}</span><span class="{{ $rowValue }}">{{ localizeNumber($lastSync['updated'] ?? 0) }}</span></div>
-                            <div class="{{ $row }}"><span>{{ __('Skipped') }}</span><span class="{{ $rowValue }}">{{ localizeNumber($lastSync['skipped'] ?? 0) }}</span></div>
-                            <div class="{{ $row }}"><span>{{ __('Pages') }}</span><span class="{{ $rowValue }}">{{ localizeNumber($lastSync['pages'] ?? 0) }}</span></div>
-                            <div class="{{ $row }}"><span>{{ __('Store products') }}</span><span class="{{ $rowValue }}">{{ localizeNumber($lastSync['total'] ?? 0) }}</span></div>
+                        <div id="store-sync-index-44" class="mt-2 space-y-1.5">
+                            <div id="store-sync-index-45" class="{{ $row }}"><span>{{ __('Created') }}</span><span class="{{ $rowValue }}">{{ localizeNumber($lastSync['created'] ?? 0) }}</span></div>
+                            <div id="store-sync-index-46" class="{{ $row }}"><span>{{ __('Updated') }}</span><span class="{{ $rowValue }}">{{ localizeNumber($lastSync['updated'] ?? 0) }}</span></div>
+                            <div id="store-sync-index-47" class="{{ $row }}"><span>{{ __('Skipped') }}</span><span class="{{ $rowValue }}">{{ localizeNumber($lastSync['skipped'] ?? 0) }}</span></div>
+                            <div id="store-sync-index-48" class="{{ $row }}"><span>{{ __('Pages') }}</span><span class="{{ $rowValue }}">{{ localizeNumber($lastSync['pages'] ?? 0) }}</span></div>
+                            <div id="store-sync-index-49" class="{{ $row }}"><span>{{ __('Store products') }}</span><span class="{{ $rowValue }}">{{ localizeNumber($lastSync['total'] ?? 0) }}</span></div>
                         </div>
                         @if (! empty($lastSync['errors']))
-                            <div class="mt-2 text-[11px] text-warning">{{ __('Errors') }}: {{ localizeNumber(count($lastSync['errors'])) }}</div>
+                            <div id="store-sync-index-50" class="mt-2 text-[11px] text-warning">{{ __('Errors') }}: {{ localizeNumber(count($lastSync['errors'])) }}</div>
                         @endif
                     @else
                         <p class="text-[11px] text-base-content/45">{{ __('Never') }}</p>
                     @endif
                 </div>
 
-                <div class="rounded-2xl border border-base-200 p-4">
-                    <div class="mb-3 flex items-center justify-between gap-2">
+                <div id="store-sync-index-51" class="rounded-2xl border border-base-200 p-4">
+                    <div id="store-sync-index-52" class="mb-3 flex items-center justify-between gap-2">
                         <h3 class="text-xs font-bold text-base-content">{{ __('Orders sync') }}</h3>
                         <span class="grid size-8 place-items-center rounded-lg bg-primary/10 text-primary">
                             <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -348,23 +348,23 @@
                     </div>
                     @if ($lastOrderSync)
                         <p class="text-[11px] text-base-content/50">{{ __('Last orders sync') }}: {{ $lastOrderSync['finished_at'] ?? '-' }}</p>
-                        <div class="mt-2 space-y-1.5">
-                            <div class="{{ $row }}"><span>{{ __('Created') }}</span><span class="{{ $rowValue }}">{{ localizeNumber($lastOrderSync['created'] ?? 0) }}</span></div>
-                            <div class="{{ $row }}"><span>{{ __('Updated') }}</span><span class="{{ $rowValue }}">{{ localizeNumber($lastOrderSync['updated'] ?? 0) }}</span></div>
-                            <div class="{{ $row }}"><span>{{ __('Items') }}</span><span class="{{ $rowValue }}">{{ localizeNumber($lastOrderSync['items'] ?? 0) }}</span></div>
-                            <div class="{{ $row }}"><span>{{ __('Pages') }}</span><span class="{{ $rowValue }}">{{ localizeNumber($lastOrderSync['pages'] ?? 0) }}</span></div>
-                            <div class="{{ $row }}"><span>{{ __('Total orders') }}</span><span class="{{ $rowValue }}">{{ localizeNumber($lastOrderSync['total'] ?? 0) }}</span></div>
+                        <div id="store-sync-index-53" class="mt-2 space-y-1.5">
+                            <div id="store-sync-index-54" class="{{ $row }}"><span>{{ __('Created') }}</span><span class="{{ $rowValue }}">{{ localizeNumber($lastOrderSync['created'] ?? 0) }}</span></div>
+                            <div id="store-sync-index-55" class="{{ $row }}"><span>{{ __('Updated') }}</span><span class="{{ $rowValue }}">{{ localizeNumber($lastOrderSync['updated'] ?? 0) }}</span></div>
+                            <div id="store-sync-index-56" class="{{ $row }}"><span>{{ __('Items') }}</span><span class="{{ $rowValue }}">{{ localizeNumber($lastOrderSync['items'] ?? 0) }}</span></div>
+                            <div id="store-sync-index-57" class="{{ $row }}"><span>{{ __('Pages') }}</span><span class="{{ $rowValue }}">{{ localizeNumber($lastOrderSync['pages'] ?? 0) }}</span></div>
+                            <div id="store-sync-index-58" class="{{ $row }}"><span>{{ __('Total orders') }}</span><span class="{{ $rowValue }}">{{ localizeNumber($lastOrderSync['total'] ?? 0) }}</span></div>
                         </div>
                         @if (! empty($lastOrderSync['errors']))
-                            <div class="mt-2 text-[11px] text-warning">{{ __('Errors') }}: {{ localizeNumber(count($lastOrderSync['errors'])) }}</div>
+                            <div id="store-sync-index-59" class="mt-2 text-[11px] text-warning">{{ __('Errors') }}: {{ localizeNumber(count($lastOrderSync['errors'])) }}</div>
                         @endif
                     @else
                         <p class="text-[11px] text-base-content/45">{{ __('Never') }}</p>
                     @endif
                 </div>
 
-                <div class="rounded-2xl border border-base-200 p-4">
-                    <div class="mb-3 flex items-center justify-between gap-2">
+                <div id="store-sync-index-60" class="rounded-2xl border border-base-200 p-4">
+                    <div id="store-sync-index-61" class="mb-3 flex items-center justify-between gap-2">
                         <h3 class="text-xs font-bold text-base-content">{{ __('Customers sync') }}</h3>
                         <span class="grid size-8 place-items-center rounded-lg bg-primary/10 text-primary">
                             <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -375,22 +375,22 @@
                     </div>
                     @if ($lastCustomerSync)
                         <p class="text-[11px] text-base-content/50">{{ __('Last customer sync') }}: {{ $lastCustomerSync['finished_at'] ?? '-' }}</p>
-                        <div class="mt-2 space-y-1.5">
-                            <div class="{{ $row }}"><span>{{ __('Created') }}</span><span class="{{ $rowValue }}">{{ localizeNumber($lastCustomerSync['created'] ?? 0) }}</span></div>
-                            <div class="{{ $row }}"><span>{{ __('Updated') }}</span><span class="{{ $rowValue }}">{{ localizeNumber($lastCustomerSync['updated'] ?? 0) }}</span></div>
-                            <div class="{{ $row }}"><span>{{ __('Pages') }}</span><span class="{{ $rowValue }}">{{ localizeNumber($lastCustomerSync['pages'] ?? 0) }}</span></div>
-                            <div class="{{ $row }}"><span>{{ __('Total customers') }}</span><span class="{{ $rowValue }}">{{ localizeNumber($lastCustomerSync['total'] ?? 0) }}</span></div>
+                        <div id="store-sync-index-62" class="mt-2 space-y-1.5">
+                            <div id="store-sync-index-63" class="{{ $row }}"><span>{{ __('Created') }}</span><span class="{{ $rowValue }}">{{ localizeNumber($lastCustomerSync['created'] ?? 0) }}</span></div>
+                            <div id="store-sync-index-64" class="{{ $row }}"><span>{{ __('Updated') }}</span><span class="{{ $rowValue }}">{{ localizeNumber($lastCustomerSync['updated'] ?? 0) }}</span></div>
+                            <div id="store-sync-index-65" class="{{ $row }}"><span>{{ __('Pages') }}</span><span class="{{ $rowValue }}">{{ localizeNumber($lastCustomerSync['pages'] ?? 0) }}</span></div>
+                            <div id="store-sync-index-66" class="{{ $row }}"><span>{{ __('Total customers') }}</span><span class="{{ $rowValue }}">{{ localizeNumber($lastCustomerSync['total'] ?? 0) }}</span></div>
                         </div>
                         @if (! empty($lastCustomerSync['errors']))
-                            <div class="mt-2 text-[11px] text-warning">{{ __('Errors') }}: {{ localizeNumber(count($lastCustomerSync['errors'])) }}</div>
+                            <div id="store-sync-index-67" class="mt-2 text-[11px] text-warning">{{ __('Errors') }}: {{ localizeNumber(count($lastCustomerSync['errors'])) }}</div>
                         @endif
                     @else
                         <p class="text-[11px] text-base-content/45">{{ __('Never') }}</p>
                     @endif
                 </div>
 
-                <div class="rounded-2xl border border-base-200 p-4">
-                    <div class="mb-3 flex items-center justify-between gap-2">
+                <div id="store-sync-index-68" class="rounded-2xl border border-base-200 p-4">
+                    <div id="store-sync-index-69" class="mb-3 flex items-center justify-between gap-2">
                         <h3 class="text-xs font-bold text-base-content">{{ __('Invoice sync') }}</h3>
                         <span class="grid size-8 place-items-center rounded-lg bg-primary/10 text-primary">
                             <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -401,13 +401,13 @@
                     </div>
                     @if ($lastInvoiceSync)
                         <p class="text-[11px] text-base-content/50">{{ __('Last invoice sync') }}: {{ $lastInvoiceSync['finished_at'] ?? '-' }}</p>
-                        <div class="mt-2 space-y-1.5">
-                            <div class="{{ $row }}"><span>{{ __('Created') }}</span><span class="{{ $rowValue }}">{{ localizeNumber($lastInvoiceSync['created'] ?? 0) }}</span></div>
-                            <div class="{{ $row }}"><span>{{ __('Skipped') }}</span><span class="{{ $rowValue }}">{{ localizeNumber($lastInvoiceSync['skipped'] ?? 0) }}</span></div>
-                            <div class="{{ $row }}"><span>{{ __('Total orders') }}</span><span class="{{ $rowValue }}">{{ localizeNumber($lastInvoiceSync['total'] ?? 0) }}</span></div>
+                        <div id="store-sync-index-70" class="mt-2 space-y-1.5">
+                            <div id="store-sync-index-71" class="{{ $row }}"><span>{{ __('Created') }}</span><span class="{{ $rowValue }}">{{ localizeNumber($lastInvoiceSync['created'] ?? 0) }}</span></div>
+                            <div id="store-sync-index-72" class="{{ $row }}"><span>{{ __('Skipped') }}</span><span class="{{ $rowValue }}">{{ localizeNumber($lastInvoiceSync['skipped'] ?? 0) }}</span></div>
+                            <div id="store-sync-index-73" class="{{ $row }}"><span>{{ __('Total orders') }}</span><span class="{{ $rowValue }}">{{ localizeNumber($lastInvoiceSync['total'] ?? 0) }}</span></div>
                         </div>
                         @if (! empty($lastInvoiceSync['errors']))
-                            <div class="mt-2 text-[11px] text-warning">{{ __('Errors') }}: {{ localizeNumber(count($lastInvoiceSync['errors'])) }}</div>
+                            <div id="store-sync-index-74" class="mt-2 text-[11px] text-warning">{{ __('Errors') }}: {{ localizeNumber(count($lastInvoiceSync['errors'])) }}</div>
                         @endif
                     @else
                         <p class="text-[11px] text-base-content/45">{{ __('Never') }}</p>
@@ -419,11 +419,11 @@
                 </div>
             </div>
 
-            <div class="mt-3 grid grid-cols-2 gap-3 xl:grid-cols-4">
-                <div class="flex items-center justify-between gap-2 rounded-2xl bg-primary/5 px-4 py-3">
-                    <div>
-                        <div class="text-[11px] text-base-content/55">{{ __('Total orders') }}</div>
-                        <div class="mt-1 text-xl font-bold">{{ localizeNumber($syncedOrders) }}</div>
+            <div id="store-sync-index-75" class="mt-3 grid grid-cols-2 gap-3 xl:grid-cols-4">
+                <div id="store-sync-index-76" class="flex items-center justify-between gap-2 rounded-2xl bg-primary/5 px-4 py-3">
+                    <div id="store-sync-index-77">
+                        <div id="store-sync-index-78" class="text-[11px] text-base-content/55">{{ __('Total orders') }}</div>
+                        <div id="store-sync-index-79" class="mt-1 text-xl font-bold">{{ localizeNumber($syncedOrders) }}</div>
                     </div>
                     <span class="grid size-8 place-items-center rounded-lg bg-primary/10 text-primary">
                         <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -432,10 +432,10 @@
                         </svg>
                     </span>
                 </div>
-                <div class="flex items-center justify-between gap-2 rounded-2xl bg-success/10 px-4 py-3">
-                    <div>
-                        <div class="text-[11px] text-base-content/55">{{ __('Paid orders') }}</div>
-                        <div class="mt-1 text-xl font-bold">{{ localizeNumber($paidOrders) }}</div>
+                <div id="store-sync-index-80" class="flex items-center justify-between gap-2 rounded-2xl bg-success/10 px-4 py-3">
+                    <div id="store-sync-index-81">
+                        <div id="store-sync-index-82" class="text-[11px] text-base-content/55">{{ __('Paid orders') }}</div>
+                        <div id="store-sync-index-83" class="mt-1 text-xl font-bold">{{ localizeNumber($paidOrders) }}</div>
                     </div>
                     <span class="grid size-8 place-items-center rounded-lg bg-success/15 text-success">
                         <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
@@ -443,10 +443,10 @@
                         </svg>
                     </span>
                 </div>
-                <div class="flex items-center justify-between gap-2 rounded-2xl bg-warning/10 px-4 py-3">
-                    <div>
-                        <div class="text-[11px] text-base-content/55">{{ __('Invoiced orders') }}</div>
-                        <div class="mt-1 text-xl font-bold">{{ localizeNumber($invoicedOrders) }}</div>
+                <div id="store-sync-index-84" class="flex items-center justify-between gap-2 rounded-2xl bg-warning/10 px-4 py-3">
+                    <div id="store-sync-index-85">
+                        <div id="store-sync-index-86" class="text-[11px] text-base-content/55">{{ __('Invoiced orders') }}</div>
+                        <div id="store-sync-index-87" class="mt-1 text-xl font-bold">{{ localizeNumber($invoicedOrders) }}</div>
                     </div>
                     <span class="grid size-8 place-items-center rounded-lg bg-warning/15 text-warning">
                         <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -457,9 +457,9 @@
                 </div>
                 <a href="{{ route('website-orders.index', ['invoice' => 'pending']) }}"
                     class="flex items-center justify-between gap-2 rounded-2xl bg-info/10 px-4 py-3 transition hover:bg-info/15">
-                    <div>
-                        <div class="text-[11px] text-base-content/55">{{ __('Pending invoice orders') }}</div>
-                        <div class="mt-1 text-xl font-bold">{{ localizeNumber($pendingInvoiceOrders) }}</div>
+                    <div id="store-sync-index-88">
+                        <div id="store-sync-index-89" class="text-[11px] text-base-content/55">{{ __('Pending invoice orders') }}</div>
+                        <div id="store-sync-index-90" class="mt-1 text-xl font-bold">{{ localizeNumber($pendingInvoiceOrders) }}</div>
                     </div>
                     <span class="grid size-8 place-items-center rounded-lg bg-info/15 text-info">
                         <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -473,10 +473,10 @@
 
     {{-- Website stock changes --}}
     <article class="card mt-4 rounded-3xl border border-base-200 bg-base-100 shadow-sm">
-        <div class="card-body gap-4">
-            <div class="flex flex-wrap items-start justify-between gap-3">
-                <div class="min-w-0">
-                    <div class="flex items-center gap-2">
+        <div id="store-sync-index-91" class="card-body gap-4">
+            <div id="store-sync-index-92" class="flex flex-wrap items-start justify-between gap-3">
+                <div id="store-sync-index-93" class="min-w-0">
+                    <div id="store-sync-index-94" class="flex items-center gap-2">
                         <h2 class="text-sm font-bold text-base-content">{{ __('Website stock changes') }}</h2>
                         <span class="{{ $chip }}">
                             <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -554,7 +554,7 @@
             </div>
 
             @if ($stockLogs->hasPages())
-                <div class="border-t border-base-200 pt-3">{{ $stockLogs->links() }}</div>
+                <div id="store-sync-index-95" class="border-t border-base-200 pt-3">{{ $stockLogs->links() }}</div>
             @endif
         </div>
     </article>

@@ -1,23 +1,23 @@
 <x-app-layout :title="__('Transfer History')">
     <x-show-message-bags />
 
-    <div class="flex flex-col gap-4 px-1 pb-5 sm:flex-row sm:items-center sm:justify-between">
-        <div class="min-w-48">
+    <div id="warehouses-transfer-history-1" class="flex flex-col gap-4 px-1 pb-5 sm:flex-row sm:items-center sm:justify-between">
+        <div id="warehouses-transfer-history-2" class="min-w-48">
             <h1 class="text-xl font-bold text-base-content">{{ __('Transfer History') }}</h1>
             <p class="mt-0.5 text-sm text-base-content/50">{{ __('Review product transfers between warehouses') }}</p>
         </div>
 
-        <div class="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap">
+        <div id="warehouses-transfer-history-3" class="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap">
             <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('warehouses.transfer') }}" class="btn btn-sm btn-primary w-full sm:w-auto">{{ __('Transfer Product') }}</x-closed-year-action-link>
             <a href="{{ route('warehouses.index') }}" class="btn btn-sm btn-outline w-full sm:w-auto">{{ __('Warehouses') }}</a>
         </div>
     </div>
 
-    <div class="card mx-1 mb-6 border border-base-200 bg-base-100 shadow-sm">
-        <div class="card-body p-0">
-            <div class="border-b border-base-200 px-4 py-4 sm:px-5">
+    <div id="warehouses-transfer-history-4" class="card mx-1 mb-6 border border-base-200 bg-base-100 shadow-sm">
+        <div id="warehouses-transfer-history-5" class="card-body p-0">
+            <div id="warehouses-transfer-history-6" class="border-b border-base-200 px-4 py-4 sm:px-5">
                 <form action="{{ route('warehouses.transfer-history') }}" method="GET" class="grid grid-cols-1 items-end gap-3 sm:grid-cols-3 lg:grid-cols-6">
-                    <div class="relative w-full [&_.input]:input-sm">
+                    <div id="warehouses-transfer-history-7" class="relative w-full [&_.input]:input-sm">
                         <x-input type="text" name="product_name" value="{{ request('product_name') }}" title="{{ __('Product') }}" placeholder="{{ __('Product Name') }}" />
                     </div>
 
@@ -41,27 +41,27 @@
                         </select>
                     </label>
 
-                    <div class="[&_.input]:input-sm">
+                    <div id="warehouses-transfer-history-8" class="[&_.input]:input-sm">
                         <x-date-picker name="date_from" id="date_from" title="{{ __('From Date') }}" :value="request('date_from')" />
                     </div>
 
-                    <div class="[&_.input]:input-sm">
+                    <div id="warehouses-transfer-history-9" class="[&_.input]:input-sm">
                         <x-date-picker name="date_to" id="date_to" title="{{ __('To Date') }}" :value="request('date_to')" />
                     </div>
 
-                    <div class="w-full sm:w-auto">
+                    <div id="warehouses-transfer-history-10" class="w-full sm:w-auto">
                         <button type="submit" class="btn btn-sm btn-neutral">{{ __('Search') }}</button>
                         <a href="{{ route('warehouses.transfer-history') }}" class="btn btn-sm btn-ghost">{{ __('Reset') }}</a>
                     </div>
                 </form>
             </div>
 
-            <div class="flex flex-wrap items-center gap-3 px-4 py-4 sm:px-5">
+            <div id="warehouses-transfer-history-11" class="flex flex-wrap items-center gap-3 px-4 py-4 sm:px-5">
                 <h2 class="text-base font-bold text-base-content">{{ __('Transfer History') }}</h2>
                 <span class="badge badge-ghost">{{ localizeNumber($transfers->total()) }} {{ __('records') }}</span>
             </div>
 
-            <div class="overflow-x-auto">
+            <div id="warehouses-transfer-history-12" class="overflow-x-auto">
                 <table class="table min-w-[64rem]">
                     <thead>
                         <tr>
@@ -103,7 +103,7 @@
             </div>
 
             @if ($transfers->hasPages())
-                <div class="border-t border-base-200 px-5 py-4">{{ $transfers->links() }}</div>
+                <div id="warehouses-transfer-history-13" class="border-t border-base-200 px-5 py-4">{{ $transfers->links() }}</div>
             @endif
         </div>
     </div>

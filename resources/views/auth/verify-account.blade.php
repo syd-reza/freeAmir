@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ __('Verify Your Account') }}</title>
 </head>
-<div style="background-color: #f3f4f6; padding: 16px; color: #111827;" dir="{{ app()->getLocale() === 'fa' ? 'rtl' : 'ltr' }}">
+<div id="auth-verify-account-1" style="background-color: #f3f4f6; padding: 16px; color: #111827;" dir="{{ app()->getLocale() === 'fa' ? 'rtl' : 'ltr' }}">
     <table role="presentation" cellspacing="0" cellpadding="0" style="background-color: #ffffff;" align="center">
         <tr>
             <td style="background-color: #111827;">

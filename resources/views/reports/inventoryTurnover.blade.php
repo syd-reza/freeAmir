@@ -1,11 +1,11 @@
 <x-app-layout :title="__('Product Inventory Turnover')">
     <x-show-message-bags />
-    <div class="card bg-base-100 shadow-xl">
-        <div class="card-body">
-            <div class="flex flex-wrap items-center justify-between gap-2">
+    <div id="reports-inventoryturnover-1" class="card bg-base-100 shadow-xl">
+        <div id="reports-inventoryturnover-2" class="card-body">
+            <div id="reports-inventoryturnover-3" class="flex flex-wrap items-center justify-between gap-2">
                 <h1 class="card-title">{{ __('Product Inventory Turnover') }}</h1>
                 @can('reports.inventory-turnover.pdf')
-                    <div class="flex flex-wrap items-center gap-2">
+                    <div id="reports-inventoryturnover-4" class="flex flex-wrap items-center gap-2">
                         <x-export-delivery-choice id="inventory-turnover-xlsx-delivery" export="inventory_turnover_xlsx"
                             :filters="request()->query()" :label="__('Excel (XLSX)')" :title="__('Receive Report')" />
                         <x-export-delivery-choice id="inventory-turnover-pdf-delivery" export="inventory_turnover_pdf"
@@ -16,13 +16,13 @@
 
             <form action="{{ route('reports.inventory-turnover') }}" method="get"
                 class="mt-3 flex flex-wrap items-end gap-2">
-                <div class="w-40 [&_.input]:input-sm">
+                <div id="reports-inventoryturnover-5" class="w-40 [&_.input]:input-sm">
                     <x-text-input data-jdp title="{{ __('Start date') }}" input_name="start_date"
                         placeholder="{{ __('Start date') }}" readonly label_class="text-sm"
                         input_value="{{ old('start_date') ?? convertToJalali($filters['start_date'], true) }}"
                         label_text_class="text-gray-500 text-nowrap" input_class="datePicker"></x-text-input>
                 </div>
-                <div class="w-40 [&_.input]:input-sm">
+                <div id="reports-inventoryturnover-6" class="w-40 [&_.input]:input-sm">
                     <x-text-input data-jdp title="{{ __('End date') }}" input_name="end_date"
                         placeholder="{{ __('End date') }}" readonly label_class="text-sm"
                         input_value="{{ old('end_date') ?? convertToJalali($filters['end_date'], true) }}"
@@ -36,7 +36,7 @@
                     $selectedWarehouseValue = $selectedWarehouseId !== '' ? "warehouse-{$selectedWarehouseId}" : '';
                     $warehouseOptions = collect([(object) ['id' => '', 'name' => __('All Warehouses')]])->concat($warehouses);
                 @endphp
-                <div class="form-control w-48" x-data="{
+                <div id="reports-inventoryturnover-7" class="form-control w-48" x-data="{
                     productGroupId: @js($selectedProductGroupId),
                     selectedProductGroup: @js($selectedProductGroupValue),
                 }">
@@ -48,7 +48,7 @@
                         @selected="productGroupId = String($event.detail.id)" />
                     <input type="hidden" name="product_group" x-bind:value="productGroupId">
                 </div>
-                <div class="form-control w-48" x-data="{
+                <div id="reports-inventoryturnover-8" class="form-control w-48" x-data="{
                     warehouseId: @js($selectedWarehouseId),
                     selectedWarehouse: @js($selectedWarehouseValue),
                 }">
@@ -65,7 +65,7 @@
                     class="btn btn-sm btn-outline">{{ __('Clear') }}</a>
             </form>
 
-            <div class="mt-4 overflow-auto rounded-md border border-gray-300">
+            <div id="reports-inventoryturnover-9" class="mt-4 overflow-auto rounded-md border border-gray-300">
                 <table class="table table-sm w-full text-xs [&_th]:text-xs [&_td]:text-xs">
                     <thead class="text-xs">
                         <tr class="bg-base-200">

@@ -1,4 +1,4 @@
-<div class="relative w-full min-w-0 overflow-hidden {{ $heightClass }}">
+<div id="components-charts-bar-chart-1" class="relative w-full min-w-0 overflow-hidden {{ $heightClass }}">
     <canvas id="{{ $resolvedChartId }}" class="max-w-full"></canvas>
 </div>
 

@@ -3,9 +3,9 @@
 
     <main class="mt-8 space-y-4" data-invoice-dashboard>
         <section class="rounded-xl border border-base-300 bg-base-100 shadow-sm">
-            <div class="grid gap-5 p-5 xl:grid-cols-[minmax(0,1fr)_auto] xl:items-end">
-                <div class="max-w-3xl">
-                    <div class="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-300">
+            <div id="invoices-dashboard-1" class="grid gap-5 p-5 xl:grid-cols-[minmax(0,1fr)_auto] xl:items-end">
+                <div id="invoices-dashboard-2" class="max-w-3xl">
+                    <div id="invoices-dashboard-3" class="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-300">
                         <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
                         {{ __('Sales and purchasing control room') }}
                     </div>
@@ -18,19 +18,19 @@
                 </div>
 
                 <form action="{{ route('invoices.dashboard') }}" method="GET" class="grid w-full max-w-md grid-cols-2 gap-2 sm:grid-cols-3 xl:justify-self-end">
-                    <div class="w-full [&_.input]:input-sm">
+                    <div id="invoices-dashboard-4" class="w-full [&_.input]:input-sm">
                         <x-text-input data-jdp title="{{ __('Start date') }}" input_name="start_date"
                             placeholder="{{ __('Start date') }}" readonly label_class="text-sm"
                             input_value="{{ old('start_date') ?? convertToJalali($filters['start_date'], true) }}"
                             label_text_class="text-gray-500 text-nowrap" input_class="datePicker"></x-text-input>
                     </div>
-                    <div class="w-full [&_.input]:input-sm">
+                    <div id="invoices-dashboard-5" class="w-full [&_.input]:input-sm">
                         <x-text-input data-jdp title="{{ __('End date') }}" input_name="end_date"
                             placeholder="{{ __('End date') }}" readonly label_class="text-sm"
                             input_value="{{ old('end_date') ?? convertToJalali($filters['end_date'], true) }}"
                             label_text_class="text-gray-500 text-nowrap" input_class="datePicker"></x-text-input>
                     </div>
-                    <div class="flex items-end gap-2 sm:col-span-1">
+                    <div id="invoices-dashboard-6" class="flex items-end gap-2 sm:col-span-1">
                         <button type="submit" class="btn btn-sm flex-1 btn-neutral sm:flex-none">{{ __('Apply') }}</button>
                         <a href="{{ route('invoices.dashboard') }}" class="btn btn-sm flex-1 btn-ghost sm:flex-none">{{ __('Reset') }}</a>
                     </div>
@@ -103,7 +103,7 @@
 
         @if ($pendingSales['count'] > 0)
             <section class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-warning/40 bg-warning/10 p-4">
-                <div class="min-w-0">
+                <div id="invoices-dashboard-7" class="min-w-0">
                     <h2 class="text-sm font-bold">
                         {{ __(':count sell invoices are not approved yet and are not counted in the figures above', ['count' => localizeNumber($pendingSales['count'])]) }}
                     </h2>
@@ -124,12 +124,12 @@
 
         <section class="grid grid-cols-1 gap-4 xl:grid-cols-2">
             <article class="card border border-base-300 bg-base-100/90 shadow-sm">
-                <div class="card-body">
-                    <div>
+                <div id="invoices-dashboard-8" class="card-body">
+                    <div id="invoices-dashboard-9">
                         <h2 class="card-title text-base">{{ __('Product sell and buy trend') }}</h2>
                         <p class="text-xs text-base-content/55">{{ __('Net invoice-item amount after returns and voids') }}</p>
                     </div>
-                    <div class="overflow-x-auto pb-2">
+                    <div id="invoices-dashboard-10" class="overflow-x-auto pb-2">
                         <x-charts.line-chart
                             chart-id="productInvoiceTrendChart"
                             class="mt-3"
@@ -146,12 +146,12 @@
             </article>
 
             <article class="card border border-base-300 bg-base-100/90 shadow-sm">
-                <div class="card-body">
-                    <div>
+                <div id="invoices-dashboard-11" class="card-body">
+                    <div id="invoices-dashboard-12">
                         <h2 class="card-title text-base">{{ __('Service sell and buy trend') }}</h2>
                         <p class="text-xs text-base-content/55">{{ __('Net service invoice-item amount after returns') }}</p>
                     </div>
-                    <div class="overflow-x-auto pb-2">
+                    <div id="invoices-dashboard-13" class="overflow-x-auto pb-2">
                         <x-charts.line-chart
                             chart-id="serviceInvoiceTrendChart"
                             class="mt-3"
@@ -170,7 +170,7 @@
 
         <section class="grid grid-cols-1 gap-4 md:grid-cols-2">
             <article class="card border border-base-300 bg-base-100/90 shadow-sm">
-                <div class="card-body">
+                <div id="invoices-dashboard-14" class="card-body">
                     <h2 class="card-title text-base">{{ __('Product sales breakdown') }}</h2>
                     <p class="text-xs text-base-content/55">{{ __('Share of net product sales by product') }}</p>
                     <x-charts.pie-chart
@@ -184,7 +184,7 @@
             </article>
 
             <article class="card border border-base-300 bg-base-100/90 shadow-sm">
-                <div class="card-body">
+                <div id="invoices-dashboard-15" class="card-body">
                     <h2 class="card-title text-base">{{ __('Service sales breakdown') }}</h2>
                     <p class="text-xs text-base-content/55">{{ __('Share of net service sales by service') }}</p>
                     <x-charts.pie-chart
@@ -200,12 +200,12 @@
 
         <section class="grid grid-cols-1 items-start gap-4 xl:grid-cols-2">
             <article class="card border border-base-300 bg-base-100/90 shadow-sm">
-                <div class="card-body p-0">
-                    <div class="border-b border-base-300 p-4">
+                <div id="invoices-dashboard-16" class="card-body p-0">
+                    <div id="invoices-dashboard-17" class="border-b border-base-300 p-4">
                         <h2 class="card-title text-base">{{ __('Top selling products and services') }}</h2>
                         <p class="text-xs text-base-content/55">{{ __('Ranked by net sales amount') }}</p>
                     </div>
-                    <div class="overflow-x-auto">
+                    <div id="invoices-dashboard-18" class="overflow-x-auto">
                         <table class="table table-zebra">
                             <thead>
                                 <tr>
@@ -243,9 +243,9 @@
                 </div>
             </article>
             <article class="card border border-base-300 bg-base-100/90 shadow-sm">
-                <div class="card-body p-0">
-                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-base-300 p-4">
-                        <div>
+                <div id="invoices-dashboard-19" class="card-body p-0">
+                    <div id="invoices-dashboard-20" class="flex flex-wrap items-center justify-between gap-3 border-b border-base-300 p-4">
+                        <div id="invoices-dashboard-21">
                             <h2 class="card-title text-base">{{ __('Recent invoices') }}</h2>
                             <p class="text-xs text-base-content/55">{{ __('Latest approved and settled invoices in this period') }}</p>
                         </div>
@@ -253,7 +253,7 @@
                             <a href="{{ route('invoices.index', ['invoice_type' => 'sell']) }}" class="btn btn-sm btn-ghost">{{ __('Open invoice list') }}</a>
                         @endcan
                     </div>
-                    <div class="overflow-x-auto">
+                    <div id="invoices-dashboard-22" class="overflow-x-auto">
                         <table class="table table-zebra">
                             <thead>
                                 <tr>

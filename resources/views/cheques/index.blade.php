@@ -2,16 +2,16 @@
     <x-show-message-bags />
 
     {{-- Page Header --}}
-    <div class="flex flex-wrap items-center justify-between gap-4 px-1 pb-5">
-        <div class="min-w-48">
-            <div class="flex items-center gap-2">
+    <div id="cheques-index-1" class="flex flex-wrap items-center justify-between gap-4 px-1 pb-5">
+        <div id="cheques-index-2" class="min-w-48">
+            <div id="cheques-index-3" class="flex items-center gap-2">
                 <h1 class="text-xl font-bold text-base-content">{{ __('Cheque Management') }}</h1>
                 <x-user-guide-link source="accounting/cheque-management/cheques.md" />
             </div>
             <p class="mt-0.5 text-sm text-base-content/50">{{ __('Manage cheques and their lifecycle') }}</p>
         </div>
 
-        <div class="flex flex-wrap items-center justify-start gap-2">
+        <div id="cheques-index-4" class="flex flex-wrap items-center justify-start gap-2">
             <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('cheques.create', ['direction' => \App\Enums\ChequeType::RECEIVABLE->value]) }}"
                 class="btn btn-sm border-emerald-600 bg-emerald-600 text-white hover:border-emerald-700 hover:bg-emerald-700 dark:border-emerald-500 dark:bg-emerald-500 dark:text-emerald-950 dark:hover:border-emerald-400 dark:hover:bg-emerald-400">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -34,11 +34,11 @@
     </div>
 
     {{-- Cheque List --}}
-    <div class="card mx-1 mb-6 border border-base-200 bg-base-100 shadow-sm">
-        <div class="card-body p-0">
+    <div id="cheques-index-5" class="card mx-1 mb-6 border border-base-200 bg-base-100 shadow-sm">
+        <div id="cheques-index-6" class="card-body p-0">
             {{-- Card Header: title + filters --}}
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-base-200 px-5 py-4">
-                <div class="flex flex-wrap items-center gap-3">
+            <div id="cheques-index-7" class="flex flex-wrap items-center justify-between gap-3 border-b border-base-200 px-5 py-4">
+                <div id="cheques-index-8" class="flex flex-wrap items-center gap-3">
                     <h2 class="text-base font-bold text-base-content">{{ __('Cheque list') }}</h2>
                     <span class="badge badge-ghost">
                         {{ localizeNumber($cheques->total()) }} {{ __('records') }}
@@ -46,7 +46,7 @@
                 </div>
 
                 <form action="{{ route('cheques.index') }}" method="GET" class="flex flex-wrap items-center gap-2">
-                    <div class="relative w-64 max-w-full [&_.input]:input-sm">
+                    <div id="cheques-index-9" class="relative w-64 max-w-full [&_.input]:input-sm">
                         <x-input type="search" name="q" id="q" :value="request('q')"
                             :placeholder="__('Number, serial, Sayad, or account side…')" />
                         <button type="submit" aria-label="{{ __('Search') }}"
@@ -79,21 +79,21 @@
                         @endforeach
                     </select>
 
-                    <div class="w-32 [&_.input]:input-sm">
+                    <div id="cheques-index-10" class="w-32 [&_.input]:input-sm">
                         <x-input name="amount_min" id="amount_min" :value="request('amount_min')"
                             :placeholder="__('Minimum amount')" inputmode="decimal" />
                     </div>
 
-                    <div class="w-32 [&_.input]:input-sm">
+                    <div id="cheques-index-11" class="w-32 [&_.input]:input-sm">
                         <x-input name="amount_max" id="amount_max" :value="request('amount_max')"
                             :placeholder="__('Maximum amount')" inputmode="decimal" />
                     </div>
 
-                    <div class="w-24 [&_.input]:input-sm">
+                    <div id="cheques-index-12" class="w-24 [&_.input]:input-sm">
                         <x-date-picker name="due_from" id="due_from" :value="request('due_from')" :placeholder="__('Due from')" />
                     </div>
 
-                    <div class="w-24 [&_.input]:input-sm">
+                    <div id="cheques-index-13" class="w-24 [&_.input]:input-sm">
                         <x-date-picker name="due_to" id="due_to" :value="request('due_to')" :placeholder="__('Due to')" />
                     </div>
 
@@ -105,14 +105,14 @@
             </div>
 
             {{-- Cards --}}
-            <div class="p-4 sm:p-5">
+            <div id="cheques-index-14" class="p-4 sm:p-5">
                 @if ($cheques->count())
-                    <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+                    <div id="cheques-index-15" class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
                         @foreach ($cheques as $cheque)
-                            <div class="card rounded-lg border border-base-200 bg-base-100 shadow-sm transition hover:border-primary/30 hover:shadow-md dark:bg-base-200/40">
-                                <div class="card-body gap-4 p-4">
-                                    <div class="flex items-start justify-between gap-3">
-                                        <div class="min-w-0">
+                            <div id="cheques-index-16" class="card rounded-lg border border-base-200 bg-base-100 shadow-sm transition hover:border-primary/30 hover:shadow-md dark:bg-base-200/40">
+                                <div id="cheques-index-17" class="card-body gap-4 p-4">
+                                    <div id="cheques-index-18" class="flex items-start justify-between gap-3">
+                                        <div id="cheques-index-19" class="min-w-0">
                                             <h3 class="truncate text-base font-bold text-base-content">
                                                 <a href="{{ route('cheques.show', $cheque) }}" class="hover:text-primary">
                                                     {{ $cheque->title }}
@@ -128,12 +128,12 @@
                                         <span class="badge badge-{{ $cheque->status->color() }} badge-sm shrink-0">{{ $cheque->status->label() }}</span>
                                     </div>
 
-                                    <div class="space-y-2 text-sm text-base-content/65">
-                                        <div class="flex items-center justify-between gap-3">
+                                    <div id="cheques-index-20" class="space-y-2 text-sm text-base-content/65">
+                                        <div id="cheques-index-21" class="flex items-center justify-between gap-3">
                                             <span>{{ __('Account side') }}</span>
                                             <span class="truncate font-medium text-base-content">{{ $cheque->customer?->name ?? '—' }}</span>
                                         </div>
-                                        <div class="flex items-center justify-between gap-3">
+                                        <div id="cheques-index-22" class="flex items-center justify-between gap-3">
                                             <span>{{ __('Direction') }}</span>
                                             <span class="flex flex-wrap items-center justify-end gap-1 font-medium text-base-content">
                                                 {{ $cheque->direction->label() }}
@@ -142,18 +142,18 @@
                                                 @endif
                                             </span>
                                         </div>
-                                        <div class="flex items-center justify-between gap-3">
+                                        <div id="cheques-index-23" class="flex items-center justify-between gap-3">
                                             <span>{{ __('Due date') }}</span>
                                             <span class="font-medium {{ $overdueByChequeId[$cheque->id] ? 'text-error' : 'text-base-content' }}">{{ formatDate($cheque->due_date) }}</span>
                                         </div>
-                                        <div class="flex items-center justify-between gap-3 border-t border-base-200 pt-2">
+                                        <div id="cheques-index-24" class="flex items-center justify-between gap-3 border-t border-base-200 pt-2">
                                             <span>{{ __('Amount') }}</span>
                                             <span class="font-bold text-base-content">{{ formatNumber($cheque->amount) }}</span>
                                         </div>
                                     </div>
 
-                                    <div class="card-actions justify-end border-t border-base-200 pt-3">
-                                        <div class="flex items-center gap-1" dir="ltr">
+                                    <div id="cheques-index-25" class="card-actions justify-end border-t border-base-200 pt-3">
+                                        <div id="cheques-index-26" class="flex items-center gap-1" dir="ltr">
                                             <a href="{{ route('cheques.show', $cheque) }}"
                                                 class="btn btn-ghost btn-square btn-xs" title="{{ __('View') }}">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -193,14 +193,14 @@
                         @endforeach
                     </div>
                 @else
-                    <div class="py-12 text-center text-base-content/50">
+                    <div id="cheques-index-27" class="py-12 text-center text-base-content/50">
                         <p>{{ __('No cheques found.') }}</p>
                     </div>
                 @endif
             </div>
 
             @if ($cheques->hasPages())
-                <div class="border-t border-base-200 px-5 py-4">
+                <div id="cheques-index-28" class="border-t border-base-200 px-5 py-4">
                     {{ $cheques->links() }}
                 </div>
             @endif

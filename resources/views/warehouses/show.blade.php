@@ -1,13 +1,13 @@
 <x-app-layout :title="$warehouse->name">
-    <div class="mb-6 flex gap-4 rounded-2xl bg-gradient-to-br from-primary/10 via-base-100 to-secondary/10 p-4 shadow-sm ring-1 ring-base-200 flex-row items-center justify-between">
-        <div class="min-w-0">
+    <div id="warehouses-show-1" class="mb-6 flex gap-4 rounded-2xl bg-gradient-to-br from-primary/10 via-base-100 to-secondary/10 p-4 shadow-sm ring-1 ring-base-200 flex-row items-center justify-between">
+        <div id="warehouses-show-2" class="min-w-0">
             <h1 class="break-words text-xl font-black tracking-tight sm:text-2xl">{{ $warehouse->name }}</h1>
-            <div class="mt-2 flex flex-wrap items-center gap-2 text-sm text-base-content/60">
+            <div id="warehouses-show-3" class="mt-2 flex flex-wrap items-center gap-2 text-sm text-base-content/60">
                 <span class="badge badge-ghost">{{ $warehouse->code ?: __('No code') }}</span>
                 <span>{{ __('Products') }}: {{ localizeNumber($stocks->total()) }}</span>
             </div>
         </div>
-        <div class="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap">
+        <div id="warehouses-show-4" class="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap">
             <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" class="btn btn-sm btn-primary w-full sm:w-auto" href="{{ route('warehouses.edit', $warehouse) }}">{{ __('Edit') }}</x-closed-year-action-link>
             @php
                 $deleteDisabledReason = match (true) {
@@ -37,12 +37,12 @@
         </div>
     </div>
 
-    <div class="card overflow-hidden border border-base-200 bg-base-100 shadow-sm">
-        <div class="border-b border-base-200 px-5 py-4">
+    <div id="warehouses-show-5" class="card overflow-hidden border border-base-200 bg-base-100 shadow-sm">
+        <div id="warehouses-show-6" class="border-b border-base-200 px-5 py-4">
             <h2 class="font-bold">{{ __('Products in warehouse') }}</h2>
             <p class="text-sm text-base-content/50">{{ __('Select a product to open its details.') }}</p>
         </div>
-        <div class="overflow-x-auto">
+        <div id="warehouses-show-7" class="overflow-x-auto">
             <table class="table min-w-[48rem]">
                 <thead>
                     <tr>
@@ -76,7 +76,7 @@
             </table>
         </div>
         @if ($stocks->hasPages())
-            <div class="border-t border-base-200 px-5 py-4">{{ $stocks->links() }}</div>
+            <div id="warehouses-show-8" class="border-t border-base-200 px-5 py-4">{{ $stocks->links() }}</div>
         @endif
     </div>
 </x-app-layout>

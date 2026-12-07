@@ -1,7 +1,7 @@
 <x-app-layout :title="__('Ancillary Costs')">
     <x-show-message-bags />
-    <div class="card bg-base-100 shadow-xl">
-        <div class="card-body">
+    <div id="ancillarycosts-index-1" class="card bg-base-100 shadow-xl">
+        <div id="ancillarycosts-index-2" class="card-body">
             <dl class="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
                 @foreach (\App\Enums\InvoiceStatus::cases() as $status)
                     @if (! $status->isReadyToApprove() && ! $status->isRejected())
@@ -9,7 +9,7 @@
                             $statusCount = $ancillaryCosts->where('status', $status)->count();
                             $isActiveStatus = request('status') == $status->valueName();
                         @endphp
-                        <div class="bg-base-100 p-3 rounded-md border">
+                        <div id="ancillarycosts-index-3" class="bg-base-100 p-3 rounded-md border">
                             <dd class="text-sm font-semibold">
                                 @if ($statusCount == 0 || $isActiveStatus)
                                     <span class="text-gray-500">{{ $status->label() }} :
@@ -26,7 +26,7 @@
                 @endforeach
             </dl>
 
-            <div class="overflow-x-auto">
+            <div id="ancillarycosts-index-4" class="overflow-x-auto">
                 <table class="table w-full">
                     <thead>
                         <tr>
@@ -71,7 +71,7 @@
                                     {{ $ancillaryCost->status?->label() ?? '' }}
                                 </td>
                                 <td class="p-2 whitespace-nowrap">
-                                    <div class="flex items-center gap-2">
+                                    <div id="ancillarycosts-index-5" class="flex items-center gap-2">
                                         <a href="{{ route('invoices.ancillary-costs.show', [$ancillaryCost->invoice_id, $ancillaryCost]) }}" class="btn btn-sm btn-info">{{ __('Show') }}</a>
 
                                     @can('ancillary-costs.approve')
@@ -129,7 +129,7 @@
             </div>
 
             @if (request('status') !== null)
-                <div class="px-4 py-2 text-left">
+                <div id="ancillarycosts-index-6" class="px-4 py-2 text-left">
                     <a class="btn btn-primary" href="{{ route('ancillary-costs.index') }}">{{ __('Back') }}</a>
                 </div>
             @endif

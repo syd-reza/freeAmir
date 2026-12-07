@@ -1,18 +1,18 @@
 <x-app-layout :title="__('Work Sites')">
     <x-show-message-bags />
 
-    <div class="card bg-base-100 shadow-xl">
-        <div class="card-body">
+    <div id="work-sites-index-1" class="card bg-base-100 shadow-xl">
+        <div id="work-sites-index-2" class="card-body">
             <form action="{{ route('salary.work-sites.index') }}" method="GET" class="flex gap-3 w-full">
-                <div class="w-60 [&_.input]:input-sm">
+                <div id="work-sites-index-3" class="w-60 [&_.input]:input-sm">
                     <x-input type="text" name="search" value="{{ $search }}" placeholder="{{ __('Search by name or code') }}" />
                 </div>
-                <div>
+                <div id="work-sites-index-4">
                     <button type="submit" class="btn btn-sm btn-neutral">{{ __('Search') }}</button>
                 </div>
             </form>
 
-            <div class="card-actions">
+            <div id="work-sites-index-5" class="card-actions">
                 @can('salary.work-sites.create')
                     <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('salary.work-sites.create') }}" class="btn btn-primary">
                         {{ __('Create Work Site') }}
@@ -20,7 +20,7 @@
                 @endcan
             </div>
 
-            <div class="overflow-auto">
+            <div id="work-sites-index-6" class="overflow-auto">
                 <table class="table w-full mt-4">
                     <thead>
                         <tr>
@@ -45,7 +45,7 @@
                                     @endif
                                 </td>
                                 <td>
-                                    <div class="inline-flex gap-2">
+                                    <div id="work-sites-index-7" class="inline-flex gap-2">
                                         @can('salary.work-sites.edit')
                                             <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('salary.work-sites.edit', $workSite) }}" class="btn btn-sm btn-info">
                                                 {{ __('Edit') }}
@@ -79,7 +79,7 @@
                     </tbody>
                 </table>
             </div>
-            <div class="mt-4">
+            <div id="work-sites-index-8" class="mt-4">
                 {{ $workSites->withQueryString()->links() }}
             </div>
         </div>

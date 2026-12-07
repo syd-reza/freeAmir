@@ -2,22 +2,22 @@
     <x-show-message-bags />
 
     {{-- Page Header --}}
-    <div class="mx-auto max-w-6xl px-1 pb-6">
-        <div class="card overflow-hidden border border-base-200 bg-base-100 shadow-sm">
+    <div id="cheques-create-1" class="mx-auto max-w-6xl px-1 pb-6">
+        <div id="cheques-create-2" class="card overflow-hidden border border-base-200 bg-base-100 shadow-sm">
             <form method="POST" action="{{ $cheque ? route('cheques.update', $cheque) : route('cheques.store') }}">
             @csrf
             @if ($cheque)
                 @method('PUT')
             @endif
 
-            <div class="border-b border-base-200 bg-gradient-to-br from-primary/5 via-base-100 to-secondary/5 px-5 py-4 sm:px-6">
-                <div class="flex flex-wrap items-center gap-2">
+            <div id="cheques-create-3" class="border-b border-base-200 bg-gradient-to-br from-primary/5 via-base-100 to-secondary/5 px-5 py-4 sm:px-6">
+                <div id="cheques-create-4" class="flex flex-wrap items-center gap-2">
                     <h2 class="font-bold text-base-content">{{ $formTitle }}</h2>
                 </div>
                 <p class="mt-1 text-sm text-base-content/45">{{ __('Enter the cheque details.') }}</p>
             </div>
 
-            <div class="p-5 sm:p-6
+            <div id="cheques-create-5" class="p-5 sm:p-6
                 [&_fieldset]:min-w-0
                 [&_.label]:text-sm [&_.label]:font-medium [&_.label]:text-base-content/70
                 [&_.input]:h-10 [&_.input]:min-h-10 [&_.input]:max-h-10
@@ -28,13 +28,13 @@
                 [&_.select]:transition [&_.select:focus]:border-primary [&_.select:focus]:outline-none [&_.select:focus]:ring-2 [&_.select:focus]:ring-primary/10
                 [&_.textarea]:min-h-28 [&_.textarea]:rounded-lg [&_.textarea]:border-base-300 [&_.textarea]:bg-base-100 [&_.textarea]:shadow-sm
                 [&_.textarea]:transition [&_.textarea:focus]:border-primary [&_.textarea:focus]:outline-none [&_.textarea:focus]:ring-2 [&_.textarea:focus]:ring-primary/10">
-                <div class="grid grid-cols-1 sm:grid-cols-2 items-start gap-x-5 gap-y-4 xl:grid-cols-3" x-data="{
+                <div id="cheques-create-6" class="grid grid-cols-1 sm:grid-cols-2 items-start gap-x-5 gap-y-4 xl:grid-cols-3" x-data="{
                     direction: @js($selectedDirectionValue),
                     bankAccountId: @js((string) $selectedBankAccountId),
                 }">
                     <input type="hidden" name="direction" x-model="direction">
 
-                    <div class="col-span-2 md:col-span-1">
+                    <div id="cheques-create-7" class="col-span-2 md:col-span-1">
                         <fieldset class="w-full">
                             <label for="purpose" class="label">{{ __('Purpose') }}</label>
                             <select id="purpose" name="purpose" class="select w-full border-slate-400">
@@ -51,8 +51,8 @@
                         input_value="{{ old('title') ?? ($cheque?->title ?? '') }}" placeholder="{{ __('Cheque Title') }}"
                         label_text_class="text-sm text-gray-500"></x-text-input>
 
-                    <div class="col-span-2 md:col-span-1">
-                        <div class="w-full" x-data="{
+                    <div id="cheques-create-8" class="col-span-2 md:col-span-1">
+                        <div id="cheques-create-9" class="w-full" x-data="{
                             accountSideId: @js((string) $initialAccountSideId),
                             selectedAccountSide: @js($initialAccountSideValue),
                         }">
@@ -66,50 +66,50 @@
                         </div>
                     </div>
 
-                    <div class="col-span-2 md:col-span-1">
+                    <div id="cheques-create-10" class="col-span-2 md:col-span-1">
                         <x-input name="amount" id="amount" :title="__('Amount')" :value="old('amount', $cheque?->amount)"
                             inputmode="decimal" />
                     </div>
 
-                    <div class="col-span-2 md:col-span-1">
+                    <div id="cheques-create-11" class="col-span-2 md:col-span-1">
                         <x-text-input data-jdp title="{{ __('Issue date') }}" input_name="issue_date"
                             id_input="issue_date" placeholder="{{ __('Issue date') }}" readonly required
                             input_value="{{ old('issue_date') ?? convertToJalali($cheque?->write_date ?? now(), true) }}"
                             label_text_class="text-sm text-gray-500" input_class="datePicker"></x-text-input>
                     </div>
 
-                    <div class="col-span-2 md:col-span-1">
+                    <div id="cheques-create-12" class="col-span-2 md:col-span-1">
                         <x-text-input data-jdp title="{{ __('Due date') }}" input_name="due_date"
                             id_input="due_date" placeholder="{{ __('Due date') }}" readonly required
                             input_value="{{ old('due_date') ?? ($cheque ? convertToJalali($cheque->due_date, true) : '') }}"
                             label_text_class="text-sm text-gray-500" input_class="datePicker"></x-text-input>
                     </div>
 
-                    <div class="col-span-2 md:col-span-1">
+                    <div id="cheques-create-13" class="col-span-2 md:col-span-1">
                         <x-input name="sayad_number" id="sayad_number" :title="__('16-digit Sayad number')"
                             :value="old('sayad_number', $cheque?->sayad_number)" inputmode="numeric" minlength="16"
                             maxlength="16" autocomplete="off" />
                     </div>
 
-                    <div class="col-span-2 md:col-span-1">
+                    <div id="cheques-create-14" class="col-span-2 md:col-span-1">
                         <x-input name="cheque_number" id="cheque_number" :title="__('Cheque number')"
                             :value="old('cheque_number', $cheque?->cheque_number)" maxlength="50" autocomplete="off" />
                     </div>
 
-                    <div class="col-span-2 md:col-span-1">
+                    <div id="cheques-create-15" class="col-span-2 md:col-span-1">
                         <x-input name="serial" id="serial" :title="__('Cheque serial')"
                             :value="old('serial', $cheque?->serial)" maxlength="50" autocomplete="off" />
                     </div>
 
-                    <div class="col-span-2 md:col-span-1" x-data="{ chequeFee: @js((string) old('bank_service_fee', 0)) }">
+                    <div id="cheques-create-16" class="col-span-2 md:col-span-1" x-data="{ chequeFee: @js((string) old('bank_service_fee', 0)) }">
                         <x-text-input title="{{ __('Bank service fee') }}" input_name="bank_service_fee" id_input="cheque_registration_fee" input_class="locale-number" :input_value="old('bank_service_fee', 0)"
                             inputmode="decimal" x-model="chequeFee" @input="chequeFee = $store.utils.cleanupNumber($event.target.value)" label_text_class="text-sm text-gray-500"
                             x-effect="$el.value = $store.utils.convertToFarsi($store.utils.formatNumber(chequeFee))" />
                     </div>
 
-                    <div class="col-span-2 rounded-xl border border-primary/20 bg-primary/5 p-4 xl:col-span-3" x-show="direction === @js($payableDirectionValue)"
+                    <div id="cheques-create-17" class="col-span-2 rounded-xl border border-primary/20 bg-primary/5 p-4 xl:col-span-3" x-show="direction === @js($payableDirectionValue)"
                         style="{{ $selectedDirectionValue === $payableDirectionValue ? '' : 'display: none;' }}">
-                        <div class="mb-3 flex items-center gap-2">
+                        <div id="cheques-create-18" class="mb-3 flex items-center gap-2">
                             <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M5 10V8l7-4 7 4v2M5 10v8m4-8v8m6-8v8m4-8v8M3 20h18" />
@@ -117,7 +117,7 @@
                             </span>
                             <h3 class="text-sm font-bold text-base-content">{{ __('Bank account') }} / {{ __('Chequebook') }}</h3>
                         </div>
-                        <div class="grid gap-4 md:grid-cols-2">
+                        <div id="cheques-create-19" class="grid gap-4 md:grid-cols-2">
                             <fieldset class="w-full">
                                 <label for="bank_account_id" class="label">{{ __('Bank account') }}</label>
                                 <select id="bank_account_id" name="bank_account_id" x-model="bankAccountId"
@@ -148,7 +148,7 @@
                         </div>
                     </div>
 
-                    <div class="col-span-2 xl:col-span-3">
+                    <div id="cheques-create-20" class="col-span-2 xl:col-span-3">
                         <x-textarea name="description" id="description" :title="__('Description')"
                             :value="old('description', $cheque?->desc)" rows="3" maxlength="1000" />
                     </div>
@@ -156,7 +156,7 @@
 
                 </div>
 
-                <div class="flex flex-wrap items-center justify-end gap-2 border-t border-base-200 bg-base-200/25 px-5 py-4 sm:px-6">
+                <div id="cheques-create-21" class="flex flex-wrap items-center justify-end gap-2 border-t border-base-200 bg-base-200/25 px-5 py-4 sm:px-6">
                     <a class="btn btn-ghost" href="{{ $cheque ? route('cheques.show', $cheque) : route('cheques.index') }}">{{ __('Cancel') }}</a>
                     <button type="submit" class="btn btn-primary min-w-36 gap-2">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">

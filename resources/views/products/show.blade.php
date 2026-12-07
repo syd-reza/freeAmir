@@ -1,8 +1,8 @@
 <x-app-layout :title="$product->name">
-    <div class="card bg-base-100 shadow-xl">
-        <div class="card-header bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-gray-800 dark:to-gray-700 px-6 py-4 rounded-t-2xl border-b-2 border-primary/20">
+    <div id="products-show-1" class="card bg-base-100 shadow-xl">
+        <div id="products-show-2" class="card-header bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-gray-800 dark:to-gray-700 px-6 py-4 rounded-t-2xl border-b-2 border-primary/20">
             <h2 class="text-2xl font-bold text-gray-800 dark:text-white">{{ $product->name }}</h2>
-            <div class="flex flex-wrap gap-2 mt-2">
+            <div id="products-show-3" class="flex flex-wrap gap-2 mt-2">
                 @if ($product->productgroup)
                     <a href="{{ route('product-groups.show', $product->productgroup) }}"
                         class="badge badge-lg badge-primary gap-2 hover:badge-primary hover:brightness-110 transition-all">
@@ -59,13 +59,13 @@
             </div>
         </div>
 
-        <div class="card-body">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-3">
-                <div class="stats shadow bg-success/10">
-                    <div class="stat min-w-0">
-                        <div class="stat-title">{{ __('Stock') }}</div>
-                        <div class="stat-value text-success">{{ formatNumber($product->quantity ?? 0) }}</div>
-                        <div class="stat-desc mt-2 flex w-full gap-1 overflow-x-auto pb-1">
+        <div id="products-show-4" class="card-body">
+            <div id="products-show-5" class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-3">
+                <div id="products-show-6" class="stats shadow bg-success/10">
+                    <div id="products-show-7" class="stat min-w-0">
+                        <div id="products-show-8" class="stat-title">{{ __('Stock') }}</div>
+                        <div id="products-show-9" class="stat-value text-success">{{ formatNumber($product->quantity ?? 0) }}</div>
+                        <div id="products-show-10" class="stat-desc mt-2 flex w-full gap-1 overflow-x-auto pb-1">
                             @forelse ($product->warehouseStocks->sortBy('warehouse.name') as $stock)
                                 <a href="{{ route('warehouses.show', $stock->warehouse) }}" class="badge badge-outline badge-sm min-w-[calc((100%_-_1rem)/5)] shrink-0 gap-1 link whitespace-nowrap">
                                     <span>{{ $stock->warehouse->name }}</span>
@@ -81,8 +81,8 @@
                 <x-stat-card :title="__('VAT')" :value="formatNumber($product->vat ?? 0) . '%'" :description="__('Tax Rate')" type="info" icon="vat" />
             </div>
 
-            <div class="divider text-lg font-semibold">{{ __('Pricing Information') }}</div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-3">
+            <div id="products-show-11" class="divider text-lg font-semibold">{{ __('Pricing Information') }}</div>
+            <div id="products-show-12" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-3">
                 <x-stat-card :title="__('Selling Price')" :value="formatNumber($product->selling_price ?? 0)" type="info" />
                 <x-stat-card :title="__('Average Cost')" :value="formatNumber($product->average_cost ?? 0)" type="info" />
                 <x-stat-card :title="__('Last Cost Of Goods')" :value="formatNumber($product->lastCOG ?? 0)" type="info" />
@@ -90,8 +90,8 @@
                 <x-stat-card :title="__('Discount Formula')" :value="$product->discount_formula ?? __('None')" type="info" />
             </div>
             @can('reports.ledger')
-                <div class="divider text-lg font-semibold">{{ __('Account Subjects') }}</div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-3">
+                <div id="products-show-13" class="divider text-lg font-semibold">{{ __('Account Subjects') }}</div>
+                <div id="products-show-14" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-3">
                     <x-stat-card-link :title="__('Income Subject')" :value="formatNumber(\App\Services\SubjectService::sumSubject($product->incomeSubject))" :link="route('transactions.index', ['subject_id' => $product->incomeSubject->id])" :currency="config('amir.currency') ?? __('Rial')" type="success" icon="income" />
                     <x-stat-card-link :title="__('COGS Subject')" :value="formatNumber(\App\Services\SubjectService::sumSubject($product->cogsSubject))" :link="route('transactions.index', ['subject_id' => $product->cogsSubject->id])" :currency="config('amir.currency') ?? __('Rial')" type="error" icon="cogs" />
                     <x-stat-card-link :title="__('Inventory Subject')" :value="formatNumber(\App\Services\SubjectService::sumSubject($product->inventorySubject))" :link="route('transactions.index', ['subject_id' => $product->inventorySubject->id])" :currency="config('amir.currency') ?? __('Rial')" type="info" icon="inventory" />
@@ -99,9 +99,9 @@
                 </div>
             @endcan
             @if (isset($product->description) && $product->description)
-                <div class="divider text-lg font-semibold">{{ __('Description') }}</div>
-                <div class="alert bg-base-200 shadow-sm mb-6">
-                    <div>
+                <div id="products-show-15" class="divider text-lg font-semibold">{{ __('Description') }}</div>
+                <div id="products-show-16" class="alert bg-base-200 shadow-sm mb-6">
+                    <div id="products-show-17">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="stroke-info shrink-0 w-6 h-6">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                         </svg>
@@ -110,8 +110,8 @@
                 </div>
             @endif
 
-            <div class="divider text-lg font-semibold">{{ __('Transaction History') }}</div>
-            <div class="overflow-x-auto ">
+            <div id="products-show-18" class="divider text-lg font-semibold">{{ __('Transaction History') }}</div>
+            <div id="products-show-19" class="overflow-x-auto ">
                 <table class="table w-full mt-4 overflow-auto">
                     <thead>
                         <tr>
@@ -252,19 +252,19 @@
             </div>
 
             @if ($historyItems->hasPages())
-                <div class="mt-6 flex justify-center">
+                <div id="products-show-20" class="mt-6 flex justify-center">
                     {{ $historyItems->links() }}
                 </div>
             @endif
 
-            <div class="card-actions justify-between mt-8">
+            <div id="products-show-21" class="card-actions justify-between mt-8">
                 <a href="{{ route('products.index') }}" class="btn btn-ghost gap-2">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                     </svg>
                     {{ __('Back') }}
                 </a>
-                <div class="flex flex-wrap gap-2">
+                <div id="products-show-22" class="flex flex-wrap gap-2">
                     @can('products.recalculate-quantity')
                         <form method="POST" action="{{ route('products.recalculate-quantity', $product) }}"
                             data-confirm="{{ __('Products stock will Recalculate from all fiscal years. are you sure?') }}">

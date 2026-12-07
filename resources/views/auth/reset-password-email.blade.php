@@ -6,7 +6,7 @@
     <title>{{ __('Reset Password Notification') }}</title>
 </head>
 <body style="margin: 0; background-color: #f3f4f6; color: #111827; font-family: Tahoma, Arial, sans-serif;" dir="{{ app()->getLocale() === 'fa' ? 'rtl' : 'ltr' }}">
-    <div style="padding: 16px;">
+    <div id="auth-reset-password-email-1" style="padding: 16px;">
         <table role="presentation" cellspacing="0" cellpadding="0" width="100%" style="max-width: 640px; margin: 0 auto; background-color: #ffffff;">
             <tr>
                 <td style="padding: 20px; background-color: #111827; text-align: center;">

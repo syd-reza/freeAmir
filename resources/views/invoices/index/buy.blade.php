@@ -1,5 +1,5 @@
-<div class="card-actions flex flex-col items-stretch gap-3 lg:flex-row lg:items-start">
-    <div class="flex flex-wrap gap-2">
+<div id="invoices-index-buy-1" class="card-actions flex flex-col items-stretch gap-3 lg:flex-row lg:items-start">
+    <div id="invoices-index-buy-2" class="flex flex-wrap gap-2">
         @if ($service_buy)
             <a href="{{ route('invoices.create', ['invoice_type' => 'buy', 'service_buy' => '1']) }}" class="btn btn-primary">{{ __('Service Buy Invoice') }}</a>
         @else

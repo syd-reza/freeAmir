@@ -1,12 +1,12 @@
 <x-app-layout :title="$bankAccount->name">
-    <div class="bank-account-show card min-w-0 bg-base-100 shadow-xl [overflow-wrap:anywhere]">
-        <div
+    <div id="bankaccounts-show-1" class="bank-account-show card min-w-0 bg-base-100 shadow-xl [overflow-wrap:anywhere]">
+        <div id="bankaccounts-show-2"
             class="card-header bg-gradient-to-r from-emerald-50 to-teal-50 dark:from-gray-800 dark:to-gray-700 px-4 sm:px-6 py-4 rounded-t-2xl border-b-2 border-success/20">
             <h2 class="text-xl sm:text-2xl font-bold text-gray-800 dark:text-white break-words">
                 {{ $bankAccount->name }}
             </h2>
 
-            <div class="flex flex-wrap gap-2 mt-2">
+            <div id="bankaccounts-show-3" class="flex flex-wrap gap-2 mt-2">
                 @if ($bankAccount->subject)
                     <span class="badge badge-lg badge-accent gap-2 max-w-full">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
@@ -21,11 +21,11 @@
             </div>
         </div>
 
-        <div class="card-body p-4 sm:p-6">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-3">
+        <div id="bankaccounts-show-4" class="card-body p-4 sm:p-6">
+            <div id="bankaccounts-show-5" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-3">
                 <x-stat-card :title="__('Account number')" :value="localizeNumber($bankAccount->number)" type="success" />
                 <x-stat-card :title="__('Account type')" :value="$bankAccount->type?->label()" type="info" />
-                <div class="min-w-0 overflow-hidden">
+                <div id="bankaccounts-show-6" class="min-w-0 overflow-hidden">
                     <x-stat-card :title="__('IBAN')" type="info">
                         <span dir="ltr" class="block max-w-full break-all text-left">{{ $bankAccount->iban }}</span>
                     </x-stat-card>
@@ -38,11 +38,11 @@
                 @endcan
             </div>
 
-            <div class="divider text-lg font-semibold">{{ __('Bank Info') }}</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-3">
+            <div id="bankaccounts-show-7" class="divider text-lg font-semibold">{{ __('Bank Info') }}</div>
+            <div id="bankaccounts-show-8" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-3">
                 <x-stat-card :title="__('Name')" :value="$bankAccount->bank->name" type="info" />
                 <x-stat-card :title="__('Phone')" :value="localizeNumber($bankAccount->bank_phone ?? '-')" type="info" />
-                <div class="min-w-0 overflow-hidden">
+                <div id="bankaccounts-show-9" class="min-w-0 overflow-hidden">
                     <x-stat-card :title="__('Website')" type="info">
                         @if ($bankAccount->bank_web_page)
                             <a dir="ltr" class="link link-primary block max-w-full break-all text-left"
@@ -55,20 +55,20 @@
                     </x-stat-card>
                 </div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-3">
+            <div id="bankaccounts-show-10" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-3">
                 <x-stat-card :title="__('Branch')" :value="$bankAccount->bank_branch ?? '-'" type="info" />
                 <x-stat-card :title="__('Address')" :value="$bankAccount->bank_address ?? '-'" type="info" />
             </div>
-            <div class="divider text-lg font-semibold">{{ __('Description') }}</div>
-            <div class="alert bg-base-200 shadow-sm mb-6 items-start">
-                <div class="min-w-0 flex items-start gap-2">
+            <div id="bankaccounts-show-11" class="divider text-lg font-semibold">{{ __('Description') }}</div>
+            <div id="bankaccounts-show-12" class="alert bg-base-200 shadow-sm mb-6 items-start">
+                <div id="bankaccounts-show-13" class="min-w-0 flex items-start gap-2">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="stroke-info shrink-0 w-6 h-6">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
                     <span class="min-w-0 break-words">{{ $bankAccount->desc }}</span>
                 </div>
             </div>
-            <div class="card-actions flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+            <div id="bankaccounts-show-14" class="card-actions flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                 <a href="{{ route('bank-accounts.index') }}" class="btn btn-ghost gap-2 w-full sm:w-auto">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />

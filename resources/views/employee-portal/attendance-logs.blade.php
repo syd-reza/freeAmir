@@ -1,22 +1,22 @@
 <x-app-layout :title="__('My Attendance Logs')">
     <x-show-message-bags />
-    <div class="card bg-base-100 shadow-xl">
-        <div class="card-body">
+    <div id="employee-portal-attendance-logs-1" class="card bg-base-100 shadow-xl">
+        <div id="employee-portal-attendance-logs-2" class="card-body">
 
             {{-- Filter bar --}}
             <form action="{{ route('employee-portal.attendance-logs') }}" method="GET" class="flex flex-wrap items-end gap-3 mb-4">
 
-                <div class="[&_.input]:input-sm w-30">
+                <div id="employee-portal-attendance-logs-3" class="[&_.input]:input-sm w-30">
                     <x-date-picker name="date_from" id="date_from" title="{{ __('From Date') }}" :value="request('date_from')" />
                 </div>
 
-                <div class="[&_.input]:input-sm w-30">
+                <div id="employee-portal-attendance-logs-4" class="[&_.input]:input-sm w-30">
                     <x-date-picker name="date_to" id="date_to" title="{{ __('To Date') }}" :value="request('date_to')" />
                 </div>
 
-                <div class="w-30">
+                <div id="employee-portal-attendance-logs-5" class="w-30">
                     <label class="w-full">
-                        <div class="label">
+                        <div id="employee-portal-attendance-logs-6" class="label">
                             <span>{{ __('Entry Type') }}</span>
                         </div>
                         <select name="is_manual" class="select  select-sm">
@@ -34,7 +34,7 @@
                 <button type="submit" class="btn btn-sm btn-neutral">{{ __('Search') }}</button>
             </form>
 
-            <div class="overflow-x-auto">
+            <div id="employee-portal-attendance-logs-7" class="overflow-x-auto">
                 <table class="table w-full mt-2">
                     <thead>
                         <tr>

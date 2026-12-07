@@ -1,12 +1,12 @@
 <x-app-layout :title="__('My Monthly Attendances')">
     <x-show-message-bags />
 
-    <div class="card bg-base-100 shadow-xl">
-        <div class="card-body">
+    <div id="employee-portal-monthly-attendances-1" class="card bg-base-100 shadow-xl">
+        <div id="employee-portal-monthly-attendances-2" class="card-body">
 
             {{-- Filter bar --}}
             <form action="{{ route('employee-portal.monthly-attendances') }}" method="GET" class="flex flex-wrap items-end gap-3 mb-2">
-                <div class="w-36">
+                <div id="employee-portal-monthly-attendances-3" class="w-36">
                     <select name="month" class="select select-sm" onchange="this.form.submit()">
                         <option value="">{{ __('All Months') }}</option>
                         @foreach (\App\Models\MonthlyAttendance::MONTH_NAMES as $num => $name)
@@ -18,7 +18,7 @@
                 </div>
             </form>
 
-            <div class="overflow-x-auto">
+            <div id="employee-portal-monthly-attendances-4" class="overflow-x-auto">
                 <table class="table w-full mt-2">
                     <thead>
                         <tr>

@@ -1,10 +1,10 @@
 <x-app-layout :title="__('Payroll Detail')">
     <x-show-message-bags />
 
-    <div class="card bg-base-100 shadow-xl mb-6">
-        <div class="card-header bg-gradient-to-r from-green-50 to-teal-50 dark:from-gray-800 dark:to-gray-700 px-6 py-4 rounded-t-2xl border-b-2 border-primary/20">
-            <div class="flex flex-wrap items-center justify-between gap-4">
-                <div>
+    <div id="payrolls-show-1" class="card bg-base-100 shadow-xl mb-6">
+        <div id="payrolls-show-2" class="card-header bg-gradient-to-r from-green-50 to-teal-50 dark:from-gray-800 dark:to-gray-700 px-6 py-4 rounded-t-2xl border-b-2 border-primary/20">
+            <div id="payrolls-show-3" class="flex flex-wrap items-center justify-between gap-4">
+                <div id="payrolls-show-4">
                     <h2 class="card-title text-lg">
                         {{ $payroll->employee?->first_name }}
                         {{ $payroll->employee?->last_name }}
@@ -21,7 +21,7 @@
                     </p>
                 </div>
 
-                <div class="flex gap-2 flex-wrap">
+                <div id="payrolls-show-5" class="flex gap-2 flex-wrap">
                     @if ($isEmployeeView ?? false)
                         <a href="{{ route('employee-portal.payrolls') }}" class="btn btn-sm btn-ghost">
                             {{ __('Back to Payrolls') }}
@@ -52,30 +52,30 @@
             </div>
         </div>
 
-        <div class="card-body">
+        <div id="payrolls-show-6" class="card-body">
             {{-- Summary stats --}}
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-2">
-                <div class="stat bg-success/20 rounded-box p-3">
-                    <div class="stat-title text-xs">{{ __('Total Earnings') }}</div>
-                    <div x-data="{ show: false }" @click="show = !show">
+            <div id="payrolls-show-7" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-2">
+                <div id="payrolls-show-8" class="stat bg-success/20 rounded-box p-3">
+                    <div id="payrolls-show-9" class="stat-title text-xs">{{ __('Total Earnings') }}</div>
+                    <div id="payrolls-show-10" x-data="{ show: false }" @click="show = !show">
                         <span x-show="!show">****</span>
-                        <div x-show="show" class="stat-value text-base text-success">{{ formatNumber($payroll->total_earnings) }}</div>
+                        <div id="payrolls-show-11" x-show="show" class="stat-value text-base text-success">{{ formatNumber($payroll->total_earnings) }}</div>
                     </div>
                 </div>
-                <div class="stat bg-error/20 rounded-box p-3">
-                    <div class="stat-title text-xs">{{ __('Total Deductions') }}</div>
-                    <div class="stat-value text-base text-error">{{ formatNumber($payroll->total_deductions) }}</div>
+                <div id="payrolls-show-12" class="stat bg-error/20 rounded-box p-3">
+                    <div id="payrolls-show-13" class="stat-title text-xs">{{ __('Total Deductions') }}</div>
+                    <div id="payrolls-show-14" class="stat-value text-base text-error">{{ formatNumber($payroll->total_deductions) }}</div>
                 </div>
-                <div class="stat bg-primary/20 rounded-box p-3">
-                    <div class="stat-title text-xs">{{ __('Net Payment') }}</div>
-                    <div x-data="{ show: false }" @click="show = !show">
+                <div id="payrolls-show-15" class="stat bg-primary/20 rounded-box p-3">
+                    <div id="payrolls-show-16" class="stat-title text-xs">{{ __('Net Payment') }}</div>
+                    <div id="payrolls-show-17" x-data="{ show: false }" @click="show = !show">
                         <span x-show="!show">****</span>
-                        <div x-show="show" class="stat-value text-base text-primary">{{ formatNumber($payroll->net_payment) }}</div>
+                        <div id="payrolls-show-18" x-show="show" class="stat-value text-base text-primary">{{ formatNumber($payroll->net_payment) }}</div>
                     </div>
                 </div>
-                <div class="stat bg-base-200 rounded-box p-3">
-                    <div class="stat-title text-xs">{{ __('Issue Date') }}</div>
-                    <div class="stat-value text-base">{{ formatDate($payroll->issue_date) }}</div>
+                <div id="payrolls-show-19" class="stat bg-base-200 rounded-box p-3">
+                    <div id="payrolls-show-20" class="stat-title text-xs">{{ __('Issue Date') }}</div>
+                    <div id="payrolls-show-21" class="stat-value text-base">{{ formatDate($payroll->issue_date) }}</div>
                 </div>
             </div>
 
@@ -106,8 +106,8 @@
                     $canTransition = $transitionPermission && auth()->user()?->can($transitionPermission);
                 @endphp
 
-                <div class="divider">{{ __('Approval Workflow') }}</div>
-                <div class="overflow-x-auto">
+                <div id="payrolls-show-22" class="divider">{{ __('Approval Workflow') }}</div>
+                <div id="payrolls-show-23" class="overflow-x-auto">
                     <table class="table table-sm w-full">
                         <thead>
                             <tr>
@@ -141,8 +141,8 @@
                     <form action="{{ route($transitionAction['route'], $payroll) }}" method="POST">
                         @csrf
                         @method('PATCH')
-                        <div class="flex flex-col gap-3 md:flex-row md:items-end">
-                            <div class="flex-1">
+                        <div id="payrolls-show-24" class="flex flex-col gap-3 md:flex-row md:items-end">
+                            <div id="payrolls-show-25" class="flex-1">
                                 <label for="note" class="label">
                                     <span class="label-text-alt text-gray-500">{{ __('Optional') }}</span>
                                 </label>
@@ -160,9 +160,9 @@
                 <p class="text-sm text-gray-500 mt-3">{{ $payroll->description }}</p>
             @endif
 
-            <div class="divider">{{ __('Payroll Items') }}</div>
+            <div id="payrolls-show-26" class="divider">{{ __('Payroll Items') }}</div>
 
-            <div class="overflow-x-auto">
+            <div id="payrolls-show-27" class="overflow-x-auto">
                 <table class="table table-sm w-full">
                     <thead>
                         <tr>
@@ -224,7 +224,7 @@
                             <td colspan="4" class="text-end">{{ __('Net Payment') }}</td>
                             <td class="text-end text-primary" x-data="{ show: false }" @click="show = !show">
                                 <span x-show="!show">****</span>
-                                <div x-show="show" class="stat-value text-xs text-primary">{{ formatNumber($payroll->net_payment) }}</div>
+                                <div id="payrolls-show-28" x-show="show" class="stat-value text-xs text-primary">{{ formatNumber($payroll->net_payment) }}</div>
                             </td>
                         </tr>
                     </tfoot>

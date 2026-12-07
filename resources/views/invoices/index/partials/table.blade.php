@@ -1,4 +1,4 @@
-<div class="overflow-x-auto lg:overflow-x-hidden"
+<div id="invoices-index-partials-table-1" class="overflow-x-auto lg:overflow-x-hidden"
     x-data="{
         tooltipText: '',
         tooltipStyle: {},
@@ -37,7 +37,7 @@
     @focusin="showTooltip($event)" @focusout="leaveTooltip($event)"
     @keydown.escape.window="hideTooltip()" @scroll.window.capture="hideTooltip()" @resize.window="hideTooltip()">
     <template x-teleport="body">
-        <div x-ref="floatingTooltip" x-show="tooltipText" x-cloak role="tooltip"
+        <div id="invoices-index-partials-table-2" x-ref="floatingTooltip" x-show="tooltipText" x-cloak role="tooltip"
             x-text="tooltipText" :style="tooltipStyle" :dir="tooltipDirection"
             class="fixed z-[100] w-max max-w-[min(20rem,calc(100vw-1rem))] rounded-field bg-neutral px-2 py-1 text-center text-sm leading-tight text-neutral-content whitespace-pre-line break-words pointer-events-none"></div>
     </template>
@@ -82,7 +82,7 @@
                 <tr class="{{ $isVoided ? 'text-gray-500' : '' }}">
                     <td class="px-4 py-2"><x-invoice-bookmark :invoice="$invoice" /></td>
                     <td class="px-4 py-2">
-                        <div class="inline-flex items-center gap-1.5">
+                        <div id="invoices-index-partials-table-3" class="inline-flex items-center gap-1.5">
                             <a href="{{ route('invoices.show', $invoice) }}" class="link link-hover">{{ formatDocumentNumber($invoice->number) }}</a>
                             <x-extension-slot slot="invoice.index.row.badges" :context="['invoice' => $invoice]" />
                         </div>
@@ -121,7 +121,7 @@
                         </td>
                     @endif
                     <td class="px-4 py-2 whitespace-nowrap">
-                        <div class="flex flex-nowrap items-center gap-2">
+                        <div id="invoices-index-partials-table-4" class="flex flex-nowrap items-center gap-2">
                         <a href="{{ route('invoices.show', $invoice) }}" target="_blank" rel="noopener"
                             class="btn btn-sm btn-info {{ $iconActions ? 'btn-square tooltip' : '' }}"
                             @if ($iconActions) data-tip="{{ __('Show') }}" aria-label="{{ __('Show') }}" @endif>
@@ -351,7 +351,7 @@
             $backParams['service_buy'] = request('service_buy');
         }
     @endphp
-    <div class="px-4 py-2 text-left">
+    <div id="invoices-index-partials-table-5" class="px-4 py-2 text-left">
         <a class="btn btn-primary" href="{{ route('invoices.index', $backParams) }}">{{ __('Back') }}</a>
     </div>
 @endif

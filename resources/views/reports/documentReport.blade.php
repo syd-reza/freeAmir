@@ -3,7 +3,7 @@
         @include('documents.document', ['document' => $document])
 
         @if (!$loop->last)
-            <div class="break-after-page"></div>
+            <div id="reports-documentreport-1" class="break-after-page"></div>
         @endif
 
     @empty

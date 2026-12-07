@@ -1,5 +1,5 @@
 @if ($paginator->hasPages())
-    <div class="join">
+    <div id="vendor-pagination-daisyui-simple-1" class="join">
         {{-- Previous Page Link --}}
         @if ($paginator->onFirstPage())
             <button class="join-item btn btn-disabled" aria-disabled="true" aria-label="@lang('pagination.previous')">

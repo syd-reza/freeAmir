@@ -1,17 +1,17 @@
 <x-app-layout :title="__('Users')">
     <x-show-message-bags />
-    <div class="card-title flex-wrap mb-4">
+    <div id="users-workspace-index-1" class="card-title flex-wrap mb-4">
         {{ __('Users') }}
         <x-user-guide-link source="management/system/users/users.md" />
     </div>
-    <div class="card bg-base-100 shadow-xl">
-        <div class="card-body">
-            <div class="card-actions">
+    <div id="users-workspace-index-2" class="card bg-base-100 shadow-xl">
+        <div id="users-workspace-index-3" class="card-body">
+            <div id="users-workspace-index-4" class="card-actions">
                 @can('users.create')
                     <a href="{{ route('users.create') }}" class="btn btn-primary">{{ __('Add New User') }}</a>
                 @endcan
             </div>
-            <div class="overflow-auto">
+            <div id="users-workspace-index-5" class="overflow-auto">
                 <table class="table w-full mt-4">
                     <thead>
                         <tr>
@@ -26,7 +26,7 @@
                                 <td class="px-4 py-2">{{ $user->name }}</td>
                                 <td class="px-4 py-2">{{ $user->email }}</td>
                                 <td class="px-4 py-2">
-                                    <div class="inline-flex gap-2">
+                                    <div id="users-workspace-index-6" class="inline-flex gap-2">
                                         @can('access-super-admin-panel')
                                             <a href="{{ route('users.show', $user) }}" class="btn btn-sm btn-ghost text-blue-600 hover:text-blue-900">{{ __('View') }}</a>
                                         @endcan

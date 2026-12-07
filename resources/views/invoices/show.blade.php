@@ -3,11 +3,11 @@
     $invoice->invoice_type->label() .
     ' #' .
     formatDocumentNumber($invoice->number ?? $invoice->id)">
-    <div class="invoice-show card w-full bg-base-100 text-sm lg:text-base shadow-xl">
-        <div
+    <div id="invoices-show-1" class="invoice-show card w-full bg-base-100 text-sm lg:text-base shadow-xl">
+        <div id="invoices-show-2"
             class="card-header bg-gradient-to-r from-blue-50 to-indigo-50 dark:text-white dark:from-gray-800 dark:to-gray-700 px-4 py-3 sm:px-5 lg:px-6 lg:py-4 rounded-t-2xl border-b-2 border-primary/20">
-            <div>
-                <div class="flex items-center gap-1">
+            <div id="invoices-show-3">
+                <div id="invoices-show-4" class="flex items-center gap-1">
                     <h2 class="text-lg sm:text-xl lg:text-2xl break-words font-bold text-gray-800 dark:text-white">
                         {{ __('Invoice') }} {{ $invoice->invoice_type->label() }}
                         #{{ formatDocumentNumber($invoice->number ?? $invoice->id) }} - {{ $invoice->title }}
@@ -18,7 +18,7 @@
                     {{ __('Issued on :date', ['date' => $invoice->date ? formatDate($invoice->date) : __('Unknown')]) }}
                 </p>
             </div>
-            <div class="flex flex-wrap items-center gap-2 mt-2">
+            <div id="invoices-show-5" class="flex flex-wrap items-center gap-2 mt-2">
                 <x-invoice-bookmark :invoice="$invoice" />
                 <span class="badge badge-sm md:badge-md lg:badge-lg h-auto max-w-full whitespace-normal break-words py-1 badge-primary gap-2">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24"
@@ -87,7 +87,7 @@
             </div>
         </div>
 
-        <div class="card-body min-w-0 gap-3 p-4 sm:p-5 lg:p-8 space-y-5 lg:space-y-8">
+        <div id="invoices-show-6" class="card-body min-w-0 gap-3 p-4 sm:p-5 lg:p-8 space-y-5 lg:space-y-8">
             <x-show-message-bags />
 
             @php
@@ -96,73 +96,73 @@
             @endphp
 
             @if ($fiscalYearClosed)
-                <div class="alert alert-warning shadow-sm">
+                <div id="invoices-show-7" class="alert alert-warning shadow-sm">
                     <span>{{ $fiscalYearClosedMessage }} {{ __('Invoice and settlement operations are read-only.') }}</span>
                 </div>
             @endif
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4">
-                <div
+            <div id="invoices-show-8" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4">
+                <div id="invoices-show-9"
                     class="stats shadow bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200/60 dark:from-slate-800 dark:to-sky-950/40 dark:border-sky-500/20 dark:shadow-none dark:ring-1 dark:ring-white/5">
-                    <div class="stat min-w-0 px-4 py-3 lg:px-6 lg:py-4">
-                        <div class="stat-title whitespace-normal text-xs md:text-sm text-blue-500 dark:text-sky-300">{{ __('Subtotal') }}
+                    <div id="invoices-show-10" class="stat min-w-0 px-4 py-3 lg:px-6 lg:py-4">
+                        <div id="invoices-show-11" class="stat-title whitespace-normal text-xs md:text-sm text-blue-500 dark:text-sky-300">{{ __('Subtotal') }}
                             ({{ config('amir.currency') ?? __('Rial') }})</div>
-                        <div class="stat-value whitespace-normal text-blue-600 dark:text-sky-200 text-xl md:text-2xl lg:text-3xl break-all tabular-nums">
+                        <div id="invoices-show-12" class="stat-value whitespace-normal text-blue-600 dark:text-sky-200 text-xl md:text-2xl lg:text-3xl break-all tabular-nums">
                             {{ formatNumber($invoice->items->reduce(fn($carry, $item) => $carry + ($item->quantity ?? 0) * ($item->unit_price ?? 0), 0)) }}
                         </div>
-                        <div class="stat-desc whitespace-normal text-blue-400 dark:text-sky-400/80">{{ __('Before discounts and tax') }}
+                        <div id="invoices-show-13" class="stat-desc whitespace-normal text-blue-400 dark:text-sky-400/80">{{ __('Before discounts and tax') }}
                         </div>
                     </div>
                 </div>
 
-                <div
+                <div id="invoices-show-14"
                     class="stats shadow bg-gradient-to-br from-amber-50 to-amber-100 border border-amber-200/60 dark:from-slate-800 dark:to-amber-950/40 dark:border-amber-500/20 dark:shadow-none dark:ring-1 dark:ring-white/5">
-                    <div class="stat min-w-0 px-4 py-3 lg:px-6 lg:py-4">
-                        <div class="stat-title whitespace-normal text-xs md:text-sm text-amber-500 dark:text-amber-300">{{ __('Discounts') }}
+                    <div id="invoices-show-15" class="stat min-w-0 px-4 py-3 lg:px-6 lg:py-4">
+                        <div id="invoices-show-16" class="stat-title whitespace-normal text-xs md:text-sm text-amber-500 dark:text-amber-300">{{ __('Discounts') }}
                             ({{ config('amir.currency') ?? __('Rial') }})</div>
-                        <div class="stat-value whitespace-normal text-amber-600 dark:text-amber-200 text-xl md:text-2xl lg:text-3xl break-all tabular-nums">
+                        <div id="invoices-show-17" class="stat-value whitespace-normal text-amber-600 dark:text-amber-200 text-xl md:text-2xl lg:text-3xl break-all tabular-nums">
                             {{ formatNumber($invoice->items->reduce(fn($carry, $item) => $carry + ($item->discount ?? 0), 0)) }}
                         </div>
-                        <div class="stat-desc whitespace-normal text-amber-400 dark:text-amber-400/80">{{ __('Total deductions') }}</div>
+                        <div id="invoices-show-18" class="stat-desc whitespace-normal text-amber-400 dark:text-amber-400/80">{{ __('Total deductions') }}</div>
                     </div>
                 </div>
 
-                <div
+                <div id="invoices-show-19"
                     class="stats shadow bg-gradient-to-br from-emerald-50 to-emerald-100 border border-emerald-200/60 dark:from-slate-800 dark:to-emerald-950/40 dark:border-emerald-500/20 dark:shadow-none dark:ring-1 dark:ring-white/5">
-                    <div class="stat min-w-0 px-4 py-3 lg:px-6 lg:py-4">
-                        <div class="stat-title whitespace-normal text-xs md:text-sm text-emerald-500 dark:text-emerald-300">{{ __('VAT') }}
+                    <div id="invoices-show-20" class="stat min-w-0 px-4 py-3 lg:px-6 lg:py-4">
+                        <div id="invoices-show-21" class="stat-title whitespace-normal text-xs md:text-sm text-emerald-500 dark:text-emerald-300">{{ __('VAT') }}
                             ({{ config('amir.currency') ?? __('Rial') }})</div>
-                        <div class="stat-value whitespace-normal text-emerald-600 dark:text-emerald-200 text-xl md:text-2xl lg:text-3xl break-all tabular-nums">
+                        <div id="invoices-show-22" class="stat-value whitespace-normal text-emerald-600 dark:text-emerald-200 text-xl md:text-2xl lg:text-3xl break-all tabular-nums">
                             {{ formatNumber($invoice->items->reduce(fn($carry, $item) => $carry + ($item->vat ?? 0), 0)) }}
                         </div>
-                        <div class="stat-desc whitespace-normal text-emerald-400 dark:text-emerald-400/80">{{ __('Collected tax') }}
+                        <div id="invoices-show-23" class="stat-desc whitespace-normal text-emerald-400 dark:text-emerald-400/80">{{ __('Collected tax') }}
                         </div>
                     </div>
                 </div>
 
-                <div
+                <div id="invoices-show-24"
                     class="stats shadow bg-gradient-to-br from-indigo-50 to-indigo-100 border border-indigo-200/60 dark:from-slate-800 dark:to-indigo-950/40 dark:border-indigo-500/20 dark:shadow-none dark:ring-1 dark:ring-white/5">
-                    <div class="stat min-w-0 px-4 py-3 lg:px-6 lg:py-4">
-                        <div class="stat-title whitespace-normal text-xs md:text-sm text-indigo-500 dark:text-indigo-300">{{ __('Grand total') }}
+                    <div id="invoices-show-25" class="stat min-w-0 px-4 py-3 lg:px-6 lg:py-4">
+                        <div id="invoices-show-26" class="stat-title whitespace-normal text-xs md:text-sm text-indigo-500 dark:text-indigo-300">{{ __('Grand total') }}
                             ({{ config('amir.currency') ?? __('Rial') }})</div>
-                        <div class="stat-value whitespace-normal text-indigo-600 dark:text-indigo-200 text-xl md:text-2xl lg:text-3xl break-all tabular-nums">
+                        <div id="invoices-show-27" class="stat-value whitespace-normal text-indigo-600 dark:text-indigo-200 text-xl md:text-2xl lg:text-3xl break-all tabular-nums">
                             {{ formatNumber(($invoice->amount ?? 0) - ($invoice->subtraction ?? 0)) }}</div>
-                        <div class="stat-desc whitespace-normal text-indigo-400 dark:text-indigo-400/80">{{ __('Payable amount') }}</div>
+                        <div id="invoices-show-28" class="stat-desc whitespace-normal text-indigo-400 dark:text-indigo-400/80">{{ __('Payable amount') }}</div>
                     </div>
                 </div>
 
                 @if ($changeStatusValidation->hasErrors() || $changeStatusValidation->hasWarning())
-                    <div class="stats bg-base-100 gap-2 shadow col-span-full">
+                    <div id="invoices-show-29" class="stats bg-base-100 gap-2 shadow col-span-full">
                         <x-show-messages :message="$changeStatusValidation->toDetailText()" type="alert" />
                     </div>
                 @endif
 
             </div>
             @if ($invoice->description)
-                <div>
-                    <div class="divider text-sm md:text-base lg:text-lg whitespace-nowrap font-semibold">{{ __('Notes') }}</div>
-                    <div class="alert bg-base-200">
-                        <div>
+                <div id="invoices-show-30">
+                    <div id="invoices-show-31" class="divider text-sm md:text-base lg:text-lg whitespace-nowrap font-semibold">{{ __('Notes') }}</div>
+                    <div id="invoices-show-32" class="alert bg-base-200">
+                        <div id="invoices-show-33">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                 class="stroke-info shrink-0 w-6 h-6">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -174,12 +174,12 @@
                 </div>
             @endif
 
-            <div>
-                <div class="divider text-sm md:text-base lg:text-lg whitespace-nowrap font-semibold">{{ __('Customer Details') }}</div>
+            <div id="invoices-show-34">
+                <div id="invoices-show-35" class="divider text-sm md:text-base lg:text-lg whitespace-nowrap font-semibold">{{ __('Customer Details') }}</div>
                 @if ($invoice->customer)
-                    <div class="grid [&>*]:min-w-0 grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3 lg:gap-4">
-                        <div class="card bg-base-200 shadow">
-                            <div class="card-body p-4">
+                    <div id="invoices-show-36" class="grid [&>*]:min-w-0 grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3 lg:gap-4">
+                        <div id="invoices-show-37" class="card bg-base-200 shadow">
+                            <div id="invoices-show-38" class="card-body p-4">
                                 <h3
                                     class="card-title text-xs uppercase tracking-wide text-gray-500 dark:text-slate-300">
                                     {{ __('Customer') }}</h3>
@@ -187,8 +187,8 @@
                                     {{ $invoice->customer->name }}</p>
                             </div>
                         </div>
-                        <div class="card bg-base-200 shadow">
-                            <div class="card-body p-4">
+                        <div id="invoices-show-39" class="card bg-base-200 shadow">
+                            <div id="invoices-show-40" class="card-body p-4">
                                 <h3
                                     class="card-title text-xs uppercase tracking-wide text-gray-500 dark:text-slate-300">
                                     {{ __('Phone') }}</h3>
@@ -197,8 +197,8 @@
                                 </p>
                             </div>
                         </div>
-                        <div class="card bg-base-200 shadow">
-                            <div class="card-body p-4">
+                        <div id="invoices-show-41" class="card bg-base-200 shadow">
+                            <div id="invoices-show-42" class="card-body p-4">
                                 <h3
                                     class="card-title text-xs uppercase tracking-wide text-gray-500 dark:text-slate-300">
                                     {{ __('Mobile') }}</h3>
@@ -207,8 +207,8 @@
                                 </p>
                             </div>
                         </div>
-                        <div class="card bg-base-200 shadow">
-                            <div class="card-body p-4">
+                        <div id="invoices-show-43" class="card bg-base-200 shadow">
+                            <div id="invoices-show-44" class="card-body p-4">
                                 <h3
                                     class="card-title text-xs uppercase tracking-wide text-gray-500 dark:text-slate-300">
                                     {{ __('Economic code') }}</h3>
@@ -217,8 +217,8 @@
                                 </p>
                             </div>
                         </div>
-                        <div class="card bg-base-200 shadow">
-                            <div class="card-body p-4">
+                        <div id="invoices-show-45" class="card bg-base-200 shadow">
+                            <div id="invoices-show-46" class="card-body p-4">
                                 <h3
                                     class="card-title text-xs uppercase tracking-wide text-gray-500 dark:text-slate-300">
                                     {{ __('Postal code') }}</h3>
@@ -227,8 +227,8 @@
                                 </p>
                             </div>
                         </div>
-                        <div class="card bg-base-200 shadow md:col-span-2 lg:col-span-5">
-                            <div class="card-body p-4">
+                        <div id="invoices-show-47" class="card bg-base-200 shadow md:col-span-2 lg:col-span-5">
+                            <div id="invoices-show-48" class="card-body p-4">
                                 <h3
                                     class="card-title text-xs uppercase tracking-wide text-gray-500 dark:text-slate-300">
                                     {{ __('Address') }}</h3>
@@ -238,7 +238,7 @@
                         </div>
                     </div>
                 @else
-                    <div
+                    <div id="invoices-show-49"
                         class="alert bg-emerald-50 border border-emerald-200 text-emerald-700 dark:bg-emerald-500/10 dark:border-emerald-500/20 dark:text-emerald-200">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                             class="stroke-current shrink-0 w-6 h-6">
@@ -250,9 +250,9 @@
                 @endif
             </div>
 
-            <div>
-                <div class="divider text-sm md:text-base lg:text-lg whitespace-nowrap font-semibold">{{ __('Items') }}</div>
-                <div class="min-w-0 overflow-x-auto">
+            <div id="invoices-show-50">
+                <div id="invoices-show-51" class="divider text-sm md:text-base lg:text-lg whitespace-nowrap font-semibold">{{ __('Items') }}</div>
+                <div id="invoices-show-52" class="min-w-0 overflow-x-auto">
                     <table class="table table-xs md:table-sm lg:table-md w-full">
                         <thead>
                             <tr>
@@ -317,11 +317,11 @@
             @if (in_array($invoice->invoice_type, [App\Enums\InvoiceType::BUY, App\Enums\InvoiceType::SELL]) &&
                     !$invoice->voidInvoice)
                 <!-- Returned Invoice Information -->
-                <div>
+                <div id="invoices-show-53">
                     @if ($invoice->getReturnInvoice())
-                        <div class="divider text-sm md:text-base lg:text-lg whitespace-nowrap font-semibold">{{ __('Invoice') }}
+                        <div id="invoices-show-54" class="divider text-sm md:text-base lg:text-lg whitespace-nowrap font-semibold">{{ __('Invoice') }}
                             {{ __('Return from') }}{{ $invoice->invoice_type->label() }}</div>
-                        <div class="min-w-0 overflow-x-auto">
+                        <div id="invoices-show-55" class="min-w-0 overflow-x-auto">
                             <table class="table table-xs md:table-sm lg:table-md w-full">
                                 <thead>
                                     <tr>
@@ -358,7 +358,7 @@
                             </table>
                         </div>
                         @if (!in_array($invoice->invoice_type, [App\Enums\InvoiceType::RETURN_BUY, App\Enums\InvoiceType::RETURN_SELL]))
-                            <div class="mt-2 text-right {{ $invoice->status->isApprovedOrSettled() ? '' : 'tooltip' }}"
+                            <div id="invoices-show-56" class="mt-2 text-right {{ $invoice->status->isApprovedOrSettled() ? '' : 'tooltip' }}"
                                 data-tip="{{ $invoice->status->isApprovedOrSettled() ? '' : __('Only approved invoices can be returned.') }}">
                                 @if ($invoice->invoice_type === App\Enums\InvoiceType::BUY)
                                     <a href="{{ route('invoices.create', ['invoice_type' => 'return_buy', 'returned_invoice_id' => $invoice->id, 'service_buy' => $isServiceBuy ? '1' : null]) }}"
@@ -380,12 +380,12 @@
             @endif
 
             @if (in_array($invoice->invoice_type, [App\Enums\InvoiceType::RETURN_BUY, App\Enums\InvoiceType::RETURN_SELL]))
-                <div class="divider text-sm md:text-base lg:text-lg whitespace-nowrap font-semibold">{{ __('Invoice') }}
+                <div id="invoices-show-57" class="divider text-sm md:text-base lg:text-lg whitespace-nowrap font-semibold">{{ __('Invoice') }}
                     {{ $invoice->getReturnedInvoice()?->invoice_type->label() }}</div>
                 @if ($invoice->getReturnedInvoice())
-                    <div class="grid [&>*]:min-w-0 grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3 lg:gap-4">
-                        <div class="card bg-base-200">
-                            <div class="card-body p-4">
+                    <div id="invoices-show-58" class="grid [&>*]:min-w-0 grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3 lg:gap-4">
+                        <div id="invoices-show-59" class="card bg-base-200">
+                            <div id="invoices-show-60" class="card-body p-4">
                                 <h3 class="card-title text-sm font-medium text-gray-500 dark:text-slate-300">
                                     {{ __('Title') }}
                                     {{ __('Invoice') }}</h3>
@@ -400,59 +400,59 @@
                             </div>
                         </div>
 
-                        <div
+                        <div id="invoices-show-61"
                             class="stats shadow bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200/60 dark:from-slate-800 dark:to-sky-950/40 dark:border-sky-500/20 dark:shadow-none dark:ring-1 dark:ring-white/5">
-                            <div class="stat min-w-0 px-4 py-3 lg:px-6 lg:py-4">
-                                <div class="stat-title whitespace-normal text-xs md:text-sm text-blue-500 dark:text-sky-300">{{ __('Subtotal') }}
+                            <div id="invoices-show-62" class="stat min-w-0 px-4 py-3 lg:px-6 lg:py-4">
+                                <div id="invoices-show-63" class="stat-title whitespace-normal text-xs md:text-sm text-blue-500 dark:text-sky-300">{{ __('Subtotal') }}
                                     ({{ config('amir.currency') ?? __('Rial') }})</div>
-                                <div class="stat-value whitespace-normal text-blue-600 dark:text-sky-200 text-xl md:text-2xl lg:text-3xl break-all tabular-nums">
+                                <div id="invoices-show-64" class="stat-value whitespace-normal text-blue-600 dark:text-sky-200 text-xl md:text-2xl lg:text-3xl break-all tabular-nums">
                                     {{ formatNumber($invoice->getReturnedInvoice()?->items->reduce(fn($carry, $item) => $carry + ($item->quantity ?? 0) * ($item->unit_price ?? 0), 0)) }}
                                 </div>
-                                <div class="stat-desc whitespace-normal text-blue-400 dark:text-sky-400/80">
+                                <div id="invoices-show-65" class="stat-desc whitespace-normal text-blue-400 dark:text-sky-400/80">
                                     {{ __('Before discounts and tax') }}</div>
                             </div>
                         </div>
 
-                        <div
+                        <div id="invoices-show-66"
                             class="stats shadow bg-gradient-to-br from-amber-50 to-amber-100 border border-amber-200/60 dark:from-slate-800 dark:to-amber-950/40 dark:border-amber-500/20 dark:shadow-none dark:ring-1 dark:ring-white/5">
-                            <div class="stat min-w-0 px-4 py-3 lg:px-6 lg:py-4">
-                                <div class="stat-title whitespace-normal text-xs md:text-sm text-amber-500 dark:text-amber-300">{{ __('Discounts') }}
+                            <div id="invoices-show-67" class="stat min-w-0 px-4 py-3 lg:px-6 lg:py-4">
+                                <div id="invoices-show-68" class="stat-title whitespace-normal text-xs md:text-sm text-amber-500 dark:text-amber-300">{{ __('Discounts') }}
                                     ({{ config('amir.currency') ?? __('Rial') }})</div>
-                                <div class="stat-value whitespace-normal text-amber-600 dark:text-amber-200 text-xl md:text-2xl lg:text-3xl break-all tabular-nums">
+                                <div id="invoices-show-69" class="stat-value whitespace-normal text-amber-600 dark:text-amber-200 text-xl md:text-2xl lg:text-3xl break-all tabular-nums">
                                     {{ formatNumber($invoice->getReturnedInvoice()?->items->reduce(fn($carry, $item) => $carry + ($item->discount ?? 0), 0)) }}
                                 </div>
-                                <div class="stat-desc whitespace-normal text-amber-400 dark:text-amber-400/80">
+                                <div id="invoices-show-70" class="stat-desc whitespace-normal text-amber-400 dark:text-amber-400/80">
                                     {{ __('Total deductions') }}</div>
                             </div>
                         </div>
 
-                        <div
+                        <div id="invoices-show-71"
                             class="stats shadow bg-gradient-to-br from-emerald-50 to-emerald-100 border border-emerald-200/60 dark:from-slate-800 dark:to-emerald-950/40 dark:border-emerald-500/20 dark:shadow-none dark:ring-1 dark:ring-white/5">
-                            <div class="stat min-w-0 px-4 py-3 lg:px-6 lg:py-4">
-                                <div class="stat-title whitespace-normal text-xs md:text-sm text-emerald-500 dark:text-emerald-300">{{ __('VAT') }}
+                            <div id="invoices-show-72" class="stat min-w-0 px-4 py-3 lg:px-6 lg:py-4">
+                                <div id="invoices-show-73" class="stat-title whitespace-normal text-xs md:text-sm text-emerald-500 dark:text-emerald-300">{{ __('VAT') }}
                                     ({{ config('amir.currency') ?? __('Rial') }})</div>
-                                <div class="stat-value whitespace-normal text-emerald-600 dark:text-emerald-200 text-xl md:text-2xl lg:text-3xl break-all tabular-nums">
+                                <div id="invoices-show-74" class="stat-value whitespace-normal text-emerald-600 dark:text-emerald-200 text-xl md:text-2xl lg:text-3xl break-all tabular-nums">
                                     {{ formatNumber($invoice->getReturnedInvoice()?->items->reduce(fn($carry, $item) => $carry + ($item->vat ?? 0), 0)) }}
                                 </div>
-                                <div class="stat-desc whitespace-normal text-emerald-400 dark:text-emerald-400/80">
+                                <div id="invoices-show-75" class="stat-desc whitespace-normal text-emerald-400 dark:text-emerald-400/80">
                                     {{ __('Collected tax') }}</div>
                             </div>
                         </div>
 
-                        <div
+                        <div id="invoices-show-76"
                             class="stats shadow bg-gradient-to-br from-indigo-50 to-indigo-100 border border-indigo-200/60 dark:from-slate-800 dark:to-indigo-950/40 dark:border-indigo-500/20 dark:shadow-none dark:ring-1 dark:ring-white/5">
-                            <div class="stat min-w-0 px-4 py-3 lg:px-6 lg:py-4">
-                                <div class="stat-title whitespace-normal text-xs md:text-sm text-indigo-500 dark:text-indigo-300">{{ __('Grand total') }}
+                            <div id="invoices-show-77" class="stat min-w-0 px-4 py-3 lg:px-6 lg:py-4">
+                                <div id="invoices-show-78" class="stat-title whitespace-normal text-xs md:text-sm text-indigo-500 dark:text-indigo-300">{{ __('Grand total') }}
                                     ({{ config('amir.currency') ?? __('Rial') }})</div>
-                                <div class="stat-value whitespace-normal text-indigo-600 dark:text-indigo-200 text-xl md:text-2xl lg:text-3xl break-all tabular-nums">
+                                <div id="invoices-show-79" class="stat-value whitespace-normal text-indigo-600 dark:text-indigo-200 text-xl md:text-2xl lg:text-3xl break-all tabular-nums">
                                     {{ formatNumber(($invoice->getReturnedInvoice()?->amount ?? 0) - ($invoice->getReturnedInvoice()?->subtraction ?? 0)) }}
                                 </div>
-                                <div class="stat-desc whitespace-normal text-indigo-400 dark:text-indigo-400/80">
+                                <div id="invoices-show-80" class="stat-desc whitespace-normal text-indigo-400 dark:text-indigo-400/80">
                                     {{ __('Payable amount') }}</div>
                             </div>
                         </div>
                     </div>
-                    <div class="min-w-0 overflow-x-auto">
+                    <div id="invoices-show-81" class="min-w-0 overflow-x-auto">
                         <table class="table table-xs md:table-sm lg:table-md w-full">
                             <thead>
                                 <tr>
@@ -515,17 +515,17 @@
                         </table>
                     </div>
                 @else
-                    <div class="alert bg-base-200">
+                    <div id="invoices-show-82" class="alert bg-base-200">
                         <span>{{ __('This invoice has not any returned invoices.') }}</span>
                     </div>
                 @endif
             @endif
 
             @if ($invoice->invoice_type === App\Enums\InvoiceType::BUY && !$isServiceBuy)
-                <div>
-                    <div class="divider text-sm md:text-base lg:text-lg whitespace-nowrap font-semibold">{{ __('Ancillary Costs') }}</div>
+                <div id="invoices-show-83">
+                    <div id="invoices-show-84" class="divider text-sm md:text-base lg:text-lg whitespace-nowrap font-semibold">{{ __('Ancillary Costs') }}</div>
                     @if ($invoice->ancillaryCosts->isNotEmpty())
-                        <div class="mt-4 min-w-0 overflow-x-auto">
+                        <div id="invoices-show-85" class="mt-4 min-w-0 overflow-x-auto">
                             <table class="table table-xs md:table-sm lg:table-md w-full">
                                 <thead>
                                     <tr>
@@ -582,7 +582,7 @@
                                                     );
                                                 @endphp
 
-                                                <div class="flex flex-wrap gap-2 items-center">
+                                                <div id="invoices-show-86" class="flex flex-wrap gap-2 items-center">
                                                     @can('ancillary-costs.approve')
                                                         @if (($ancillaryChangeStatusValidation['allowed'] ?? false) && !$fiscalYearClosed)
                                                             <form method="POST"
@@ -676,12 +676,12 @@
                             </table>
                         </div>
                     @else
-                        <div class="alert bg-base-200">
+                        <div id="invoices-show-87" class="alert bg-base-200">
                             <span>{{ __('No ancillary costs are attached to this invoice.') }}</span>
                         </div>
                     @endif
                     @can('ancillary-costs.create')
-                        <div class="flex mt-2">
+                        <div id="invoices-show-88" class="flex mt-2">
                             @if ($canCreateAncillaryCost && !$fiscalYearClosed)
                                 <a href="{{ route('invoices.ancillary-costs.create', $invoice) }}"
                                     class="btn btn-sm lg:btn-md btn-primary">
@@ -699,25 +699,25 @@
                 </div>
             @endif
 
-            <div>
-                <div class="divider text-sm md:text-base lg:text-lg whitespace-nowrap font-semibold">{{ __('Payments') }}</div>
-                <div class="grid [&>*]:min-w-0 grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
-                    <div class="card bg-base-200 shadow">
-                        <div class="card-body p-4">
+            <div id="invoices-show-89">
+                <div id="invoices-show-90" class="divider text-sm md:text-base lg:text-lg whitespace-nowrap font-semibold">{{ __('Payments') }}</div>
+                <div id="invoices-show-91" class="grid [&>*]:min-w-0 grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+                    <div id="invoices-show-92" class="card bg-base-200 shadow">
+                        <div id="invoices-show-93" class="card-body p-4">
                             <h3 class="card-title text-xs uppercase tracking-wide text-gray-500 dark:text-slate-300">
                                 {{ __('Invoice Total') }}</h3>
                             <p class="text-sm md:text-base lg:text-lg break-words font-bold">{{ formatNumber((float) $invoice->amount) }}</p>
                         </div>
                     </div>
-                    <div class="card bg-base-200 shadow">
-                        <div class="card-body p-4">
+                    <div id="invoices-show-94" class="card bg-base-200 shadow">
+                        <div id="invoices-show-95" class="card-body p-4">
                             <h3 class="card-title text-xs uppercase tracking-wide text-gray-500 dark:text-slate-300">
                                 {{ __('Paid Amount') }}</h3>
                             <p class="text-sm md:text-base lg:text-lg break-words font-bold text-success">{{ formatNumber($paidAmount) }}</p>
                         </div>
                     </div>
-                    <div class="card bg-base-200 shadow">
-                        <div class="card-body p-4">
+                    <div id="invoices-show-96" class="card bg-base-200 shadow">
+                        <div id="invoices-show-97" class="card-body p-4">
                             <h3 class="card-title text-xs uppercase tracking-wide text-gray-500 dark:text-slate-300">
                                 {{ __('Remaining Amount') }}</h3>
                             <p class="text-sm md:text-base lg:text-lg break-words font-bold {{ $remainingAmount > 0 ? 'text-error' : 'text-success' }}">
@@ -727,7 +727,7 @@
                 </div>
 
                 @if ($invoice->payments->isNotEmpty())
-                    <div class="mt-4 overflow-x-auto">
+                    <div id="invoices-show-98" class="mt-4 overflow-x-auto">
                         <table class="table table-xs md:table-sm lg:table-md w-full">
                             <thead>
                                 <tr>
@@ -754,7 +754,7 @@
                                                 @else
                                                     {{ \Illuminate\Support\Str::limit($payment->cheque->title ? $payment->cheque->title : ($payment->cheque->cheque_number ? __('Cheque #:number', ['number' => localizeNumber($payment->cheque->cheque_number)]) : '—'), 15) }}
                                                 @endcan
-                                                <div class="text-xs opacity-60">
+                                                <div id="invoices-show-99" class="text-xs opacity-60">
                                                     {{ __('Cheque serial') }}: {{ localizeNumber($payment->cheque->serial) ?: '—' }}
                                                 </div>
                                                 <span class="badge badge-outline badge-sm ms-1">{{ $payment->cheque->status->label() }}</span>
@@ -782,7 +782,7 @@
                                         </td>
                                         <td class="px-2 py-2 md:px-3 lg:px-4 lg:py-3">{{ $payment->description ?? '—' }}</td>
                                         <td class="px-2 py-2 md:px-3 lg:px-4 lg:py-3">
-                                            <div class="flex flex-wrap gap-2 items-center">
+                                            <div id="invoices-show-100" class="flex flex-wrap gap-2 items-center">
                                                 @if ($payment->document && !$payment->cheque_id)
                                                     @can('invoices.payments.destroy-document')
                                                         <form class="m-0" method="POST"
@@ -866,14 +866,14 @@
                         </table>
                     </div>
                 @else
-                    <div class="alert bg-base-200 shadow-sm">
+                    <div id="invoices-show-101" class="alert bg-base-200 shadow-sm">
                         <span>{{ __('No payments have been recorded for this invoice.') }}</span>
                     </div>
                 @endif
 
                 @if (auth()->user()->can('invoices.payments.store') || auth()->user()->can('invoices.payments.update'))
                     @can('invoices.payments.store')
-                        <div class="flex flex-wrap gap-2 mt-4">
+                        <div id="invoices-show-102" class="flex flex-wrap gap-2 mt-4">
                         @if ($fiscalYearClosed || $fiscalYearClosed || $paymentDecision->hasErrors())
                             <span class="tooltip"
                                 data-tip="{{ $fiscalYearClosed ? $fiscalYearClosedMessage : $paymentDecision->messages->pluck('text')->implode(' ') }}">
@@ -928,7 +928,7 @@
                         ];
                     @endphp
                     <dialog id="payment_modal" class="modal" x-data="invoicePaymentForm(@js($paymentModalState), @js(route('invoices.payments.store', $invoice)), @js(route('invoices.payments.update', [$invoice, '__PAYMENT__'])))" x-on:invoice-payment-edit.window="edit($event.detail)" x-on:invoice-payment-create.window="create()" x-init="restore()">
-                        <div class="modal-box">
+                        <div id="invoices-show-103" class="modal-box">
                             <h3 class="text-sm md:text-base lg:text-lg break-words font-bold mb-4" x-text="editing ? '{{ __('Edit Payment') }}' : '{{ __('Record Payment') }}'"></h3>
                             @php
                                 $settlementGroups = $settlementSubjects
@@ -954,10 +954,10 @@
                                 <input type="hidden" name="_method" value="PUT" :disabled="!editing">
                                 <input type="hidden" name="payment_id" :value="paymentId">
                                 <input type="hidden" name="payment_mode" :value="editing ? 'edit' : 'create'">
-                                <div>
+                                <div id="invoices-show-104">
                                     <label class="label"><span
                                             class="label-text">{{ __('Settlement Account') }}</span></label>
-                                    <div x-data="settlementSelect(@js($settlementGroups), @js(route('invoices.payments.search-subjects', $invoice)), @js($paymentModalState['subjectId']), @js($paymentModalState['subjectName']))" @click.outside="open = false" class="relative">
+                                    <div id="invoices-show-105" x-data="settlementSelect(@js($settlementGroups), @js(route('invoices.payments.search-subjects', $invoice)), @js($paymentModalState['subjectId']), @js($paymentModalState['subjectName']))" @click.outside="open = false" class="relative">
                                         <input type="hidden" name="subject_id" :value="selectedId">
                                         <button type="button" @click="toggle()"
                                             class="input input-bordered w-full flex items-center justify-between text-left">
@@ -970,9 +970,9 @@
                                                     d="M19 9l-5 5-5-5" />
                                             </svg>
                                         </button>
-                                        <div x-show="open" x-cloak x-transition.opacity
+                                        <div id="invoices-show-106" x-show="open" x-cloak x-transition.opacity
                                             class="absolute left-0 right-0 z-[100] mt-1 bg-base-100 border border-base-300 rounded-box shadow-xl max-h-60 flex flex-col overflow-hidden">
-                                            <div class="p-2 border-b border-base-200">
+                                            <div id="invoices-show-107" class="p-2 border-b border-base-200">
                                                 <input x-ref="settlementSearch" x-model="search" type="text"
                                                     @input.debounce.300ms="searchRemote()"
                                                     class="input input-sm w-full" placeholder="{{ __('Search') }}"
@@ -982,10 +982,10 @@
                                                 <li x-show="loading" class="p-4 text-center text-sm">{{ __('Loading') }}</li>
                                                 <template x-for="group in filteredGroups" :key="group.label">
                                                     <li>
-                                                        <div class="px-3 pt-2 pb-1 text-xs font-semibold uppercase text-gray-500"
+                                                        <div id="invoices-show-108" class="px-3 pt-2 pb-1 text-xs font-semibold uppercase text-gray-500"
                                                             x-text="group.label"></div>
                                                         <template x-for="opt in group.options" :key="opt.id">
-                                                            <div @click="select(opt)"
+                                                            <div id="invoices-show-109" @click="select(opt)"
                                                                 class="px-4 py-2 cursor-pointer hover:bg-base-200 rounded-btn flex justify-between items-center text-sm"
                                                                 :class="{ 'bg-primary text-primary-content': selectedId === opt
                                                                         .id }">
@@ -1004,7 +1004,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div>
+                                <div id="invoices-show-110">
                                     <label class="label"><span class="label-text">{{ __('Amount') }}</span></label>
                                     <x-text-input input_name="amount" input_class="input-bordered locale-number"
                                         input_value="{{ $paymentModalState['amount'] }}" required x-model="amount"
@@ -1013,31 +1013,31 @@
                                     <span class="text-xs text-gray-500">{{ __('Remaining Amount') }}:
                                         <span x-text="$store.utils.convertToFarsi($store.utils.formatNumber(availableAmount))"></span></span>
                                 </div>
-                                <div>
+                                <div id="invoices-show-111">
                                     <label class="label" for="invoice_payment_fee"><span class="label-text">{{ __('Bank service fee') }}</span></label>
                                     <x-text-input input_name="bank_service_fee" id_input="invoice_payment_fee"
                                         input_class="input-bordered locale-number" input_value="{{ $paymentModalState['bankServiceFee'] }}"
                                         x-model="bankServiceFee" @input="bankServiceFee = $store.utils.cleanupNumber($event.target.value)"
                                         x-effect="$el.value = $store.utils.convertToFarsi($store.utils.formatNumber(bankServiceFee))" />
                                 </div>
-                                <div>
+                                <div id="invoices-show-112">
                                     <label class="label"><span class="label-text">{{ __('Date') }}</span></label>
                                     <x-text-input data-jdp input_name="date" id_input="invoice_payment_date"
                                         autocomplete="off" readonly x-model="date"
                                         input_class="input-bordered" input_value="{{ $paymentModalState['date'] }}" />
                                 </div>
-                                <div>
+                                <div id="invoices-show-113">
                                     <label class="label"><span
                                             class="label-text">{{ __('Reference Number') }}</span></label>
                                     <x-text-input input_name="reference_number" input_class="input-bordered"
                                         maxlength="20" x-model="referenceNumber" input_value="{{ $paymentModalState['referenceNumber'] }}" />
                                 </div>
-                                <div>
+                                <div id="invoices-show-114">
                                     <label class="label"><span
                                             class="label-text">{{ __('Description') }}</span></label>
                                     <textarea name="description" class="textarea textarea-bordered w-full" rows="2" x-model="description">{{ $paymentModalState['description'] }}</textarea>
                                 </div>
-                                <div class="modal-action">
+                                <div id="invoices-show-115" class="modal-action">
                                     <button type="button" class="btn btn-sm md:btn-sm lg:btn-md"
                                         onclick="payment_modal.close()">{{ __('Cancel') }}</button>
                                     <button type="submit" @disabled($fiscalYearClosed) title="{{ $fiscalYearClosed ? $fiscalYearClosedMessage : '' }}" class="btn btn-sm md:btn-sm lg:btn-md btn-primary" x-text="editing ? '{{ __('Edit') }}' : '{{ __('Save') }}'"></button>
@@ -1052,9 +1052,9 @@
                         <dialog id="cheque_payment_modal" class="modal"
                             x-data="invoiceChequeForm(@js($chequePaymentModalState), @js(route('invoices.payments.store-cheque', $invoice)), @js(route('invoices.payments.update', [$invoice, '__PAYMENT__'])))"
                             x-on:invoice-cheque-create.window="create()" x-on:invoice-cheque-edit.window="edit($event.detail)" x-init="restore()">
-                            <div class="modal-box max-w-3xl">
-                                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                                    <div>
+                            <div id="invoices-show-116" class="modal-box max-w-3xl">
+                                <div id="invoices-show-117" class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                                    <div id="invoices-show-118">
                                         <h3 class="text-sm md:text-base lg:text-lg break-words font-bold"><span x-text="editing ? @js(__('Edit cheque')) : @js(__('Pay invoice by cheque'))"></span></h3>
                                         <p class="text-sm opacity-70">{{ $chequeDirection->label() }} - {{ $invoice->customer?->name }}</p>
                                     </div>
@@ -1065,53 +1065,53 @@
                                     <input type="hidden" name="_method" value="PUT" :disabled="!editing">
                                     <input type="hidden" name="cheque_payment_mode" :value="editing ? 'edit' : 'create'">
                                     <input type="hidden" name="cheque_payment_id" :value="paymentId">
-                                    <div class="alert alert-info p-1 mb-2 text-sm">
+                                    <div id="invoices-show-119" class="alert alert-info p-1 mb-2 text-sm">
                                         {{ __('If you select a chequebook, it must belong to the selected bank account.') }}
                                     </div>
-                                    <div class="grid [&>*]:min-w-0 gap-4 md:grid-cols-2">
-                                        <div>
+                                    <div id="invoices-show-120" class="grid [&>*]:min-w-0 gap-4 md:grid-cols-2">
+                                        <div id="invoices-show-121">
                                             <label class="label"><span class="label-text">{{ __('Cheque Title') }}</span></label>
                                             <x-text-input input_name="title" input_class="input-bordered" maxlength="255" x-model="title" />
                                         </div>
-                                        <div x-data="{}">
+                                        <div id="invoices-show-122" x-data="{}">
                                             <label class="label"><span class="label-text">{{ __('Amount') }}</span></label>
                                             <x-text-input input_name="amount" input_class="input-bordered locale-number"
                                                 input_value="{{ $chequePaymentModalState['amount'] }}" required x-model="amount"
                                                 @input="amount = $store.utils.cleanupNumber($event.target.value)"
                                                 x-effect="$el.value = $store.utils.convertToFarsi($store.utils.formatNumber(amount))" />
                                         </div>
-                                        <div class="md:col-span-1">
+                                        <div id="invoices-show-123" class="md:col-span-1">
                                             <x-text-input title="{{ __('Bank service fee') }}" label_text_class="text-sm text-gray-500" input_name="bank_service_fee" id_input="cheque_payment_fee" input_class="locale-number" :input_value="$chequePaymentModalState['bankServiceFee']"
                                                 inputmode="decimal" x-model="bankServiceFee" @input="bankServiceFee = $store.utils.cleanupNumber($event.target.value)"
                                                 x-effect="$el.value = $store.utils.convertToFarsi($store.utils.formatNumber(bankServiceFee))" />
                                         </div>
-                                        <div>
+                                        <div id="invoices-show-124">
                                             <label class="label"><span class="label-text">{{ __('16-digit Sayad number') }}</span></label>
                                             <x-text-input input_name="sayad_number" input_class="input-bordered"
                                                 inputmode="numeric" minlength="16" maxlength="16" required x-model="sayadNumber"
                                                 @input="sayadNumber = $store.utils.convertToEnglish($event.target.value)"
                                                 x-effect="$el.value = $store.utils.localizeNumber(sayadNumber)" />
                                         </div>
-                                        <div>
+                                        <div id="invoices-show-125">
                                             <label class="label"><span class="label-text">{{ __('Cheque number') }}</span></label>
                                             <x-text-input input_name="cheque_number" input_class="input-bordered" maxlength="50" x-model="chequeNumber"
                                                 @input="chequeNumber = $store.utils.convertToEnglish($event.target.value)"
                                                 x-effect="$el.value = $store.utils.localizeNumber(chequeNumber)" />
                                         </div>
-                                        <div>
+                                        <div id="invoices-show-126">
                                             <label class="label"><span class="label-text">{{ __('Issue date') }}</span></label>
                                             <x-text-input data-jdp input_name="issue_date" id_input="cheque_issue_date" x-model="issueDate"
                                                 autocomplete="off" readonly
                                                 input_class="input-bordered" input_value="{{ $chequePaymentModalState['issueDate'] }}" required />
                                         </div>
-                                        <div>
+                                        <div id="invoices-show-127">
                                             <label class="label"><span class="label-text">{{ __('Due date') }}</span></label>
                                             <x-text-input data-jdp input_name="due_date" id_input="cheque_due_date" x-model="dueDate"
                                                 autocomplete="off" readonly
                                                 input_class="input-bordered" required />
                                         </div>
                                         @if($chequeDirection !== \App\Enums\ChequeType::PAYABLE)
-                                            <div x-show="!editing" x-cloak>
+                                            <div id="invoices-show-128" x-show="!editing" x-cloak>
                                                 <label class="label"><span class="label-text">{{ __('Bank') }}</span></label>
                                                 <select name="bank_id" class="select select-bordered w-full" x-model="bankId" :required="!editing" :disabled="editing">
                                                     <option value="">{{ __('Select bank') }}</option>
@@ -1120,7 +1120,7 @@
                                                     @endforeach
                                                 </select>
                                             </div>
-                                            <div x-show="editing" x-cloak>
+                                            <div id="invoices-show-129" x-show="editing" x-cloak>
                                                 <label class="label"><span class="label-text">{{ __('Bank account') }}</span></label>
                                                 <select name="bank_account_id" class="select select-bordered w-full" x-model="bankAccountId" :disabled="!editing">
                                                     <option value="">{{ __('Select bank account') }}</option>
@@ -1131,7 +1131,7 @@
                                             </div>
                                         @endif
                                         @if($chequeDirection === \App\Enums\ChequeType::PAYABLE)
-                                            <div>
+                                            <div id="invoices-show-130">
                                                 <label class="label"><span class="label-text">{{ __('Bank account') }}</span></label>
                                                 <select name="bank_account_id" class="select select-bordered w-full" x-model="bankAccountId" required>
                                                     <option value="">{{ __('Select bank account') }}</option>
@@ -1140,7 +1140,7 @@
                                                     @endforeach
                                                 </select>
                                             </div>
-                                            <div>
+                                            <div id="invoices-show-131">
                                                 <label class="label"><span class="label-text">{{ __('Chequebook') }}</span></label>
                                                 <select name="chequebook_id" class="select select-bordered w-full" x-model="chequebookId">
                                                     <option value="">{{ __('No chequebook') }}</option>
@@ -1150,18 +1150,18 @@
                                                 </select>
                                             </div>
                                         @endif
-                                        <div>
+                                        <div id="invoices-show-132">
                                             <label class="label"><span class="label-text">{{ __('Cheque serial') }}</span></label>
                                             <x-text-input input_name="serial" input_class="input-bordered" maxlength="50" x-model="serial"
                                                 @input="serial = $store.utils.convertToEnglish($event.target.value)"
                                                 x-effect="$el.value = $store.utils.localizeNumber(serial)" />
                                         </div>
                                     </div>
-                                    <div>
+                                    <div id="invoices-show-133">
                                         <label class="label"><span class="label-text">{{ __('Description') }}</span></label>
                                         <textarea name="description" class="textarea textarea-bordered w-full" rows="2" x-model="description"></textarea>
                                     </div>
-                                    <div class="modal-action">
+                                    <div id="invoices-show-134" class="modal-action">
                                         <button type="button" class="btn btn-sm md:btn-sm lg:btn-md" onclick="cheque_payment_modal.close()">{{ __('Cancel') }}</button>
                                         <button type="submit" @disabled($fiscalYearClosed) title="{{ $fiscalYearClosed ? $fiscalYearClosedMessage : '' }}" class="btn btn-sm md:btn-sm lg:btn-md btn-secondary" x-text="editing ? @js(__('Save changes')) : @js(__('Register cheque and pay'))"></button>
                                     </div>
@@ -1224,7 +1224,7 @@
                 @endif
             </div>
 
-            <div class="card-actions grid grid-cols-[repeat(2,minmax(0,1fr))] items-stretch gap-2 md:flex md:flex-nowrap md:items-center md:justify-between md:[direction:rtl] mt-4">
+            <div id="invoices-show-135" class="card-actions grid grid-cols-[repeat(2,minmax(0,1fr))] items-stretch gap-2 md:flex md:flex-nowrap md:items-center md:justify-between md:[direction:rtl] mt-4">
                 <a href="{{ route('invoices.index', ['invoice_type' => $invoice->invoice_type, 'service_buy' => $isServiceBuy]) }}"
                     class="btn btn-sm lg:btn-md btn-ghost h-auto min-h-8 min-w-0 whitespace-normal gap-1 px-2 py-2 md:shrink-0 md:gap-2">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 shrink-0 lg:h-5 lg:w-5" fill="none" viewBox="0 0 24 24"
@@ -1235,7 +1235,7 @@
                     {{ __('Back') }}
                 </a>
 
-                <div class="contents md:flex md:min-w-0 md:flex-nowrap md:gap-2 [&>.btn]:h-auto [&>.btn]:min-h-8 [&>.btn]:min-w-0 [&>.btn]:whitespace-normal [&>.btn]:px-2 [&>.btn]:py-2 [&>form]:min-w-0 [&>form>.btn]:h-auto [&>form>.btn]:min-h-8 [&>form>.btn]:w-full [&>form>.btn]:whitespace-normal [&>form>.btn]:px-2 [&>form>.btn]:py-2 [&>.tooltip]:min-w-0 [&>.tooltip>.btn]:h-auto [&>.tooltip>.btn]:min-h-8 [&>.tooltip>.btn]:w-full [&>.tooltip>.btn]:whitespace-normal [&>.tooltip>.btn]:px-2 [&>.tooltip>.btn]:py-2 md:[&>.btn]:shrink-0 md:[&>.btn]:whitespace-nowrap md:[&>form]:shrink-0 md:[&>form>.btn]:whitespace-nowrap md:[&>.tooltip]:shrink-0 md:[&>.tooltip>.btn]:whitespace-nowrap">
+                <div id="invoices-show-136" class="contents md:flex md:min-w-0 md:flex-nowrap md:gap-2 [&>.btn]:h-auto [&>.btn]:min-h-8 [&>.btn]:min-w-0 [&>.btn]:whitespace-normal [&>.btn]:px-2 [&>.btn]:py-2 [&>form]:min-w-0 [&>form>.btn]:h-auto [&>form>.btn]:min-h-8 [&>form>.btn]:w-full [&>form>.btn]:whitespace-normal [&>form>.btn]:px-2 [&>form>.btn]:py-2 [&>.tooltip]:min-w-0 [&>.tooltip>.btn]:h-auto [&>.tooltip>.btn]:min-h-8 [&>.tooltip>.btn]:w-full [&>.tooltip>.btn]:whitespace-normal [&>.tooltip>.btn]:px-2 [&>.tooltip>.btn]:py-2 md:[&>.btn]:shrink-0 md:[&>.btn]:whitespace-nowrap md:[&>form]:shrink-0 md:[&>form>.btn]:whitespace-nowrap md:[&>.tooltip]:shrink-0 md:[&>.tooltip>.btn]:whitespace-nowrap">
                     @can('invoices.transfer')
                         @if ($fiscalYears->isNotEmpty())
                             <button type="button" @disabled($fiscalYearClosed)
@@ -1468,11 +1468,11 @@
     @can('invoices.transfer')
         @if ($fiscalYears->isNotEmpty())
             <dialog id="inv-transfer-modal" class="modal">
-                <div class="modal-box">
+                <div id="invoices-show-137" class="modal-box">
                     <h3 class="font-bold text-sm md:text-base lg:text-lg">{{ __('Transfer to another Fiscal Year') }}</h3>
                     <form action="{{ route('invoices.transfer', $invoice) }}" method="POST" class="mt-4">
                         @csrf
-                        <div class="form-control w-full">
+                        <div id="invoices-show-138" class="form-control w-full">
                             <label class="label">
                                 <span class="label-text font-semibold">{{ __('Target Fiscal Year') }}</span>
                             </label>
@@ -1483,11 +1483,11 @@
                                 @endforeach
                             </select>
                         </div>
-                        <div class="form-control mt-4 [&_.fieldset]:m-0 [&_.label]:p-0 [&_.label]:text-sm [&_.checkbox]:checkbox-sm [&_.checkbox]:checkbox-primary">
+                        <div id="invoices-show-139" class="form-control mt-4 [&_.fieldset]:m-0 [&_.label]:p-0 [&_.label]:text-sm [&_.checkbox]:checkbox-sm [&_.checkbox]:checkbox-primary">
                             <x-checkbox name="transfer_dependencies" id="transfer_dependencies" value="1"
                                 :title="__('Create missing customer, products, services, and their accounting subjects in the target fiscal year')" />
                         </div>
-                        <div class="modal-action">
+                        <div id="invoices-show-140" class="modal-action">
                             <button type="button" onclick="document.getElementById('inv-transfer-modal').close()"
                                 class="btn btn-sm md:btn-sm lg:btn-md">{{ __('Cancel') }}</button>
                             <button type="submit" class="btn btn-sm md:btn-sm lg:btn-md btn-primary gap-2">{{ __('Transfer') }}</button>

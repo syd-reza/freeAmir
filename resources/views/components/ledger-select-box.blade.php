@@ -1,4 +1,4 @@
-<div class="flex gap-4" x-data="subjectCodeHandler">
+<div id="components-ledger-select-box-1" class="flex gap-4" x-data="subjectCodeHandler">
     <x-text-input x-on:keyup="onCodeInputChange($event, $refs.subjectSelect)" x-ref="codeInput" id="code_input" label_class="flex-1" placeholder="{{ __('Subject Code') }}"
         title="{{ __('Subject') }}">
     </x-text-input>

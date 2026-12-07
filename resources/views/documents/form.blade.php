@@ -1,11 +1,11 @@
 <x-card class="rounded-2xl w-full" class_body="p-4">
-    <div class="grid grid-cols-1 gap-2 md:grid-cols-2 lg:flex lg:items-end">
+    <div id="documents-form-1" class="grid grid-cols-1 gap-2 md:grid-cols-2 lg:flex lg:items-end">
         <x-text-input input_name="title" title="{{ __('document name') }}"
             input_value="{{ old('title') ?? $document->title }}" placeholder="{{ __('document name') }}"
             label_text_class="text-gray-500" label_class="w-full lg:flex-1" input_class="w-full lg:max-w-96"></x-text-input>
         <x-text-input input_value="{{ $document->id ?? '' }}" input_name="document_id" label_text_class="text-gray-500"
             label_class="w-full hidden"></x-text-input>
-        <div class="hidden flex-1 lg:block"></div>
+        <div id="documents-form-2" class="hidden flex-1 lg:block"></div>
         <x-text-input disabled="true" input_value="{{ formatDocumentNumber($previousDocumentNumber) }}" input_name=""
             title="{{ __('previous document number') }}" placeholder="{{ __('previous document number') }}"
             label_text_class="text-gray-500 text-nowrap" label_class="w-full lg:flex-1"></x-text-input>
@@ -23,36 +23,36 @@
     </div>
 </x-card>
 <x-card class="mt-4 rounded-2xl w-full" class_body="p-0 pt-0 mt-4" x-data="transactionForm">
-    <div class="overflow-x-auto overflow-y-hidden lg:overflow-visible">
-        <div class="w-max min-w-full">
-    <div class="flex w-max min-w-full gap-2 items-center px-4">
-        <div class="text-sm flex-1 max-w-8 text-center text-gray-500 pt-3">
+    <div id="documents-form-3" class="overflow-x-auto overflow-y-hidden lg:overflow-visible">
+        <div id="documents-form-4" class="w-max min-w-full">
+    <div id="documents-form-5" class="flex w-max min-w-full gap-2 items-center px-4">
+        <div id="documents-form-6" class="text-sm flex-1 max-w-8 text-center text-gray-500 pt-3">
             *
         </div>
-        <div class="text-sm flex-1 min-w-24 max-w-32 text-center text-gray-500 pt-3">
+        <div id="documents-form-7" class="text-sm flex-1 min-w-24 max-w-32 text-center text-gray-500 pt-3">
             {{ __('chapter code') }}
         </div>
-        <div class="text-sm flex-1 min-w-80 max-w-80 text-center text-gray-500 pt-3">
+        <div id="documents-form-8" class="text-sm flex-1 min-w-80 max-w-80 text-center text-gray-500 pt-3">
             {{ __('chapter title') }}
         </div>
-        <div class="text-sm flex-1 min-w-80 text-center text-gray-500 pt-3">
+        <div id="documents-form-9" class="text-sm flex-1 min-w-80 text-center text-gray-500 pt-3">
             {{ __('description') }}
         </div>
-        <div class="text-sm flex-1 min-w-24 max-w-24 text-center text-gray-500 pt-3">
+        <div id="documents-form-10" class="text-sm flex-1 min-w-24 max-w-24 text-center text-gray-500 pt-3">
             {{ __('debit') }}
         </div>
-        <div class="text-sm flex-1 min-w-24 max-w-24 text-center text-gray-500 pt-3">
+        <div id="documents-form-11" class="text-sm flex-1 min-w-24 max-w-24 text-center text-gray-500 pt-3">
             {{ __('credit') }}
         </div>
     </div>
-    <div class="min-h-96">
+    <div id="documents-form-12" class="min-h-96">
         <div id="transactions" x-data="{ activeTab: {{ $total }} }"
             @click.outside="
                 activeTab = null;
                 $store.account.clear();
             ">
             <template x-for="(transaction, index) in transactions" :key="transaction.id">
-                <div :class="{ 'active z-[110]': activeTab === index }" class="transaction relative flex w-max min-w-full gap-2 items-center px-4 pb-3"
+                <div id="documents-form-13" :class="{ 'active z-[110]': activeTab === index }" class="transaction relative flex w-max min-w-full gap-2 items-center px-4 pb-3"
                     @click.stop="
                         if (activeTab === index) {
                             activeTab = null;
@@ -88,7 +88,7 @@
                     }">
                     <x-input name="" x-bind:name="'transactions[' + index + '][transaction_id]'" x-bind:value="transaction.transaction_id" hidden />
 
-                    <div class="relative flex-1 text-center max-w-8 pt-2 pb-2 transaction-count-container">
+                    <div id="documents-form-14" class="relative flex-1 text-center max-w-8 pt-2 pb-2 transaction-count-container">
                         <span class="transaction-count block" x-text="$store.utils.localizeNumber(index + 1)"></span>
                         <button @click.stop="transactions.splice(index, 1)" type="button"
                             class="absolute left-0 top-0 removeButton">
@@ -100,7 +100,7 @@
                             </svg>
                         </button>
                     </div>
-                    <div class="flex-1 min-w-24 max-w-32">
+                    <div id="documents-form-15" class="flex-1 min-w-24 max-w-32">
                         <x-text-input x-bind:value="$store.utils.formatCode(selectedCode)"
                             @input="
                                 selectedCode = $store.subjects.normalizeForTyping($event.target.value);
@@ -120,7 +120,7 @@
                             "
                             label_class="w-full" input_class="max-w-42 border-white value codeInput" />
                     </div>
-                    <div class="flex-none min-w-80 max-w-80"
+                    <div id="documents-form-16" class="flex-none min-w-80 max-w-80"
                         @click.stop="activeTab = index; $store.account.fetch(selectedId)">
                         <x-subject-select :subjects="$subjects" data-subject-select
                             x-init="
@@ -193,13 +193,13 @@
                         <x-input name="" x-bind:name="'transactions[' + index + '][subject_id]'" x-bind:value="selectedId" hidden />
                         <x-input name="" x-bind:name="'transactions[' + index + '][subject]'" x-bind:value="selectedName" hidden />
                     </div>
-                    <div class="flex-1 w-[200px]">
+                    <div id="documents-form-17" class="flex-1 w-[200px]">
                         <x-text-input x-bind:value="transaction.desc"
                             placeholder="{{ __('this document\'s row description') }}"
                             x-bind:name="'transactions[' + index + '][desc]'" label_text_class="text-gray-500"
                             label_class="w-full" input_class="border-white "></x-text-input>
                     </div>
-                    <div class="flex-1 min-w-24 max-w-32">
+                    <div id="documents-form-18" class="flex-1 min-w-24 max-w-32">
                         <x-text-input placeholder="{{ localizeNumber('0') }}"
                             x-bind:value="$store.utils.localizeNumber($store.utils.formatNumber(transaction.debit))"
                             x-bind:name="'transactions[' + index + '][debit]'"
@@ -207,7 +207,7 @@
                             x-on:input="transaction.debit = $store.utils.cleanupNumber($event.target.value); $event.target.value = $store.utils.localizeNumber($store.utils.formatNumber(transaction.debit))">
                         </x-text-input>
                     </div>
-                    <div class="flex-1 min-w-24 max-w-32">
+                    <div id="documents-form-19" class="flex-1 min-w-24 max-w-32">
                         <x-text-input placeholder="{{ localizeNumber('0') }}"
                             x-bind:value="$store.utils.localizeNumber($store.utils.formatNumber(transaction.credit))"
                             x-bind:name="'transactions[' + index + '][credit]'"
@@ -220,7 +220,7 @@
 
             <button class="flex justify-content gap-4 align-center w-max min-w-full px-4" id="addTransaction"
                 @click="addTransaction; activeTab = transactions.length;" type="button">
-                <div class="bg-gray-200 max-h-10 min-h-10 text-sm hover:bg-gray-300 dark:bg-slate-700 dark:text-slate-100 dark:hover:bg-slate-600 border-none btn w-full rounded-md btn-active lg:max-h-10 lg:min-h-10 lg:text-base">
+                <div id="documents-form-20" class="bg-gray-200 max-h-10 min-h-10 text-sm hover:bg-gray-300 dark:bg-slate-700 dark:text-slate-100 dark:hover:bg-slate-600 border-none btn w-full rounded-md btn-active lg:max-h-10 lg:min-h-10 lg:text-base">
                     <span class="text-xl lg:text-2xl">+</span>
                     {{ __('Add Transaction') }}
                 </div>
@@ -230,7 +230,7 @@
     </div>
     </div>
     <hr style="">
-    <div class="flex justify-end px-4 gap-2" x-data="{
+    <div id="documents-form-21" class="flex justify-end px-4 gap-2" x-data="{
         get debitTotal() {
             return transactions.reduce((sum, transaction) => sum + (Number($store.utils.convertToEnglish(transaction.debit || 0))), 0);
         },
@@ -242,13 +242,13 @@
         }
     }">
         <template class="ml-auto" x-if="$store.account.selected">
-            <div class="text-gray-400 ml-auto">
+            <div id="documents-form-22" class="text-gray-400 ml-auto">
                 {{ __('Account Balance') }}:
                 <span :class="Number($store.account.selected.balance) < 0 ? 'text-red-400' : 'text-green-400'"
                         x-text="$store.account.selected.formatted_balance"></span>
             </div>
         </template>
-        <div class="flex items-center gap-2">
+        <div id="documents-form-23" class="flex items-center gap-2">
             <span class="text-gray-500">{{ __('Balance') }}:</span>
             <span class="min-w-24 text-center text-gray-500" id="diffSum" dir="ltr"
                 x-text="$store.utils.localizeNumber(balance.toLocaleString())">0</span>
@@ -258,7 +258,7 @@
             x-text="$store.utils.localizeNumber(creditTotal.toLocaleString())">0</span>
     </div>
 </x-card>
-<div class="mt-4 mb-2 flex gap-2 justify-start sm:justify-end">
+<div id="documents-form-24" class="mt-4 mb-2 flex gap-2 justify-start sm:justify-end">
     <a href="{{ route('documents.index') }}" type="submit" class="btn btn-sm lg:btn-md btn-default rounded-md dark:bg-slate-700 dark:text-slate-100 dark:border-slate-600 dark:hover:bg-slate-600"> {{ __('cancel') }}
     </a>
     @if(! $document->exists)

@@ -134,7 +134,7 @@
             $bodyHeight = $pad * 2 + count($items) * $rowHeight;
         @endphp
 
-        <div @class(['branched-menu__section']) @if ($hasChildren && $isOpen) data-open @endif
+        <div id="components-branched-menu-1" @class(['branched-menu__section']) @if ($hasChildren && $isOpen) data-open @endif
             @if ($hasChildren) @mouseenter="hover({{ $index }})" @endif
             x-bind:data-open="isOpen({{ $index }}) ? 'true' : null">
 
@@ -150,9 +150,9 @@
                     {{ $section['label'] }}
                 </button>
 
-                <div class="branched-menu__body">
-                    <div class="branched-menu__fold">
-                        <div class="branched-menu__tree" style="height: {{ $bodyHeight }}px">
+                <div id="components-branched-menu-2" class="branched-menu__body">
+                    <div id="components-branched-menu-3" class="branched-menu__fold">
+                        <div id="components-branched-menu-4" class="branched-menu__tree" style="height: {{ $bodyHeight }}px">
                             <svg class="branched-menu__lines" width="{{ $indent }}" height="{{ $bodyHeight }}" aria-hidden="true">
                                 <path class="branched-menu__base" d="M {{ $trunkX }} 0 V {{ $rowY(count($items) - 1) - $radius }}" />
                                 @foreach ($items as $row => $item)
@@ -171,7 +171,7 @@
 
                             @foreach ($items as $item)
                                 @if ($item['group'] ?? false)
-                                    <div class="branched-menu__group">{{ $item['label'] }}</div>
+                                    <div id="components-branched-menu-5" class="branched-menu__group">{{ $item['label'] }}</div>
                                 @else
                                     <a
                                         href="{{ $item['href'] }}"

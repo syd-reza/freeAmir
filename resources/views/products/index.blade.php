@@ -2,16 +2,16 @@
     <x-show-message-bags />
 
     {{-- Page Header --}}
-    <div class="flex flex-wrap items-center justify-between gap-4 px-1 pb-5">
-        <div class="min-w-48">
-            <div class="flex flex-wrap items-center">
+    <div id="products-index-1" class="flex flex-wrap items-center justify-between gap-4 px-1 pb-5">
+        <div id="products-index-2" class="min-w-48">
+            <div id="products-index-3" class="flex flex-wrap items-center">
                 <h1 class="text-xl font-bold text-base-content">{{ __('Products') }}</h1>
                 <x-user-guide-link source="warehouse/products/products.md" />
             </div>
             <p class="text-sm text-base-content/50 mt-0.5">{{ __('Manage your products and inventory') }}</p>
         </div>
 
-        <div class="flex flex-wrap items-center justify-start gap-2">
+        <div id="products-index-4" class="flex flex-wrap items-center justify-start gap-2">
             <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('products.create') }}" class="btn btn-primary btn-sm gap-1.5">
                 {{ __('Create product') }}
             </x-closed-year-action-link>
@@ -31,7 +31,7 @@
     ]" />
 
     <dialog id="product-csv-modal" class="modal">
-        <div class="modal-box max-w-3xl">
+        <div id="products-index-5" class="modal-box max-w-3xl">
             <h3 class="text-lg font-bold">{{ __('Receive Report') }}</h3>
 
             <form id="product-csv-export-form" action="{{ route('products.export') }}" method="GET">
@@ -39,21 +39,21 @@
                 <input type="hidden" name="export" value="products_csv">
                 <x-input name="cols_submitted" value="1" hidden />
 
-                <div class="mt-2 text-info">{{ __('The name column is always exported.') }}</div>
+                <div id="products-index-6" class="mt-2 text-info">{{ __('The name column is always exported.') }}</div>
 
-                <div class="mt-4">
-                    <div class="mb-2 flex items-center justify-between">
+                <div id="products-index-7" class="mt-4">
+                    <div id="products-index-8" class="mb-2 flex items-center justify-between">
                         <span class="text-sm font-semibold">{{ __('Optional columns') }}</span>
-                        <div class="text-xs [&_.fieldset]:m-0 [&_.label]:p-0 [&_.checkbox]:checkbox-sm">
+                        <div id="products-index-9" class="text-xs [&_.fieldset]:m-0 [&_.label]:p-0 [&_.checkbox]:checkbox-sm">
                             <x-checkbox name="" id="product-csv-cols-toggle" :title="__('Select All')" :checked="true"
                                 onchange="document.querySelectorAll('#product-csv-modal input[name=&quot;columns[]&quot;]').forEach(cb => cb.checked = this.checked)" />
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 gap-1 sm:grid-cols-2 lg:grid-cols-3">
+                    <div id="products-index-10" class="grid grid-cols-1 gap-1 sm:grid-cols-2 lg:grid-cols-3">
                         @foreach ($csvColumns as $key => $label)
                             @continue($key === 'name')
-                            <div class="[&_.fieldset]:m-0 [&_.label]:p-0 [&_.checkbox]:checkbox-sm">
+                            <div id="products-index-11" class="[&_.fieldset]:m-0 [&_.label]:p-0 [&_.checkbox]:checkbox-sm">
                                 <x-checkbox name="columns[]" :id="'product-csv-column-'.$key" :value="$key" :title="$label" :checked="true"
                                     onchange="document.getElementById('product-csv-cols-toggle').checked = document.querySelectorAll('#product-csv-modal input[name=&quot;columns[]&quot;]:checked').length === document.querySelectorAll('#product-csv-modal input[name=&quot;columns[]&quot;]').length" />
                             </div>
@@ -75,7 +75,7 @@
                 </label>
                 <p class="mt-2 text-sm text-base-content/70">{{ __('You can replace your email address to send this report to someone else. The email will identify you as the requester.') }}</p>
 
-                <div class="modal-action">
+                <div id="products-index-12" class="modal-action">
                     <button type="button" class="btn btn-sm md:btn-sm lg:btn-md btn-ghost" onclick="document.getElementById('product-csv-modal').close()">{{ __('Cancel') }}</button>
                     <button type="submit" name="delivery" value="download" formaction="{{ route('report') }}" formmethod="POST" formnovalidate class="btn btn-sm md:btn-sm lg:btn-md btn-primary">{{ __('Download') }}</button>
                     <button type="submit" name="delivery" value="email" formaction="{{ route('report') }}" formmethod="POST" class="btn btn-sm md:btn-sm lg:btn-md btn-secondary">{{ __('Send to email') }}</button>
@@ -89,7 +89,7 @@
 
     @can('products.report')
         <dialog id="report-pdf-modal" class="modal">
-            <div class="modal-box max-w-2xl">
+            <div id="products-index-13" class="modal-box max-w-2xl">
                 <h3 class="text-lg font-bold">{{ __('Warehouse Report') }}</h3>
 
                 <form id="warehouse-pdf-export-form" action="{{ route('products.report') }}" method="GET" target="_blank">
@@ -107,21 +107,21 @@
                     <x-input name="need_order" value="1" hidden :disabled="! request()->boolean('need_order')" />
                     <x-input name="cols_submitted" value="1" hidden />
 
-                    <div class="text-info mt-2">
+                    <div id="products-index-14" class="text-info mt-2">
                         {{ __('The column product name is always reported.') }}
                     </div>
 
-                    <div class="mt-4">
-                        <div class="mb-2 flex items-center justify-between">
+                    <div id="products-index-15" class="mt-4">
+                        <div id="products-index-16" class="mb-2 flex items-center justify-between">
                             <span class="text-sm font-semibold">{{ __('Optional columns') }}</span>
-                            <div class="text-xs [&_.fieldset]:m-0 [&_.label]:p-0 [&_.checkbox]:checkbox-sm">
+                            <div id="products-index-17" class="text-xs [&_.fieldset]:m-0 [&_.label]:p-0 [&_.checkbox]:checkbox-sm">
                                 <x-checkbox name="" id="report-cols-toggle" :title="__('Select All')" :checked="true"
                                     onchange="document.querySelectorAll('#report-pdf-modal input[name=&quot;columns[]&quot;]').forEach(cb => cb.checked = this.checked)" />
                             </div>
                         </div>
-                        <div class="grid grid-cols-1 gap-1 sm:grid-cols-2">
+                        <div id="products-index-18" class="grid grid-cols-1 gap-1 sm:grid-cols-2">
                             @foreach ($reportColumns as $key => $label)
-                                <div class="[&_.fieldset]:m-0 [&_.label]:p-0 [&_.checkbox]:checkbox-sm">
+                                <div id="products-index-19" class="[&_.fieldset]:m-0 [&_.label]:p-0 [&_.checkbox]:checkbox-sm">
                                     <x-checkbox name="columns[]" :id="'report-column-'.$key" :value="$key" :title="$label" :checked="true"
                                         onchange="document.getElementById('report-cols-toggle').checked = document.querySelectorAll('#report-pdf-modal input[name=&quot;columns[]&quot;]:checked').length === document.querySelectorAll('#report-pdf-modal input[name=&quot;columns[]&quot;]').length" />
                                 </div>
@@ -129,7 +129,7 @@
                         </div>
                     </div>
 
-                    <div class="modal-action">
+                    <div id="products-index-20" class="modal-action">
                         <button type="button" class="btn btn-sm md:btn-sm lg:btn-md btn-ghost" onclick="document.getElementById('report-pdf-modal').close()">{{ __('Cancel') }}</button>
                         <button type="button" class="btn btn-sm md:btn-sm lg:btn-md btn-primary" onclick="document.getElementById('warehouse-pdf-delivery-modal').showModal()">{{ __('Receive Report') }}</button>
                     </div>
@@ -140,14 +140,14 @@
             </form>
         </dialog>
         <dialog id="warehouse-pdf-delivery-modal" class="modal">
-            <div class="modal-box max-w-md">
+            <div id="products-index-21" class="modal-box max-w-md">
                 <h3 class="text-lg font-bold">{{ __('Receive Report') }}</h3>
                 <label class="fieldset w-full mt-4">
                     <span class="label">{{ __('Recipient email') }}</span>
                     <input type="email" name="email" value="{{ old('email', auth()->user()->email) }}" required maxlength="255" class="input input-bordered w-full" dir="ltr" autocomplete="email" form="warehouse-pdf-export-form">
                 </label>
                 <p class="mt-2 text-sm text-base-content/70">{{ __('You can replace your email address to send this report to someone else. The email will identify you as the requester.') }}</p>
-                <div class="modal-action">
+                <div id="products-index-22" class="modal-action">
                     <button type="button" class="btn btn-sm md:btn-sm lg:btn-md btn-ghost" onclick="document.getElementById('warehouse-pdf-delivery-modal').close()">{{ __('Cancel') }}</button>
                     <button type="submit" form="warehouse-pdf-export-form" name="delivery" value="download" formaction="{{ route('report') }}" formmethod="POST" formtarget="_self" formnovalidate class="btn btn-sm md:btn-sm lg:btn-md btn-primary">{{ __('Download') }}</button>
                     <button type="submit" form="warehouse-pdf-export-form" name="delivery" value="email" formaction="{{ route('report') }}" formmethod="POST" formtarget="_self" class="btn btn-sm md:btn-sm lg:btn-md btn-secondary">{{ __('Send to email') }}</button>
@@ -158,11 +158,11 @@
     @endcan
 
     {{-- Product List --}}
-    <div class="card bg-base-100 shadow-sm border border-base-200 mx-1 mb-6">
-        <div class="card-body p-0">
+    <div id="products-index-23" class="card bg-base-100 shadow-sm border border-base-200 mx-1 mb-6">
+        <div id="products-index-24" class="card-body p-0">
             {{-- Card Header: title + filters --}}
-            <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-base-200">
-                <div class="flex flex-wrap items-center gap-3">
+            <div id="products-index-25" class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-base-200">
+                <div id="products-index-26" class="flex flex-wrap items-center gap-3">
                     <h2 class="text-base font-bold text-base-content">{{ __('Product List') }}</h2>
                     <span class="badge badge-ghost">
                         {{ localizeNumber($products->total()) }} {{ __('records') }}
@@ -170,27 +170,27 @@
                 </div>
 
                 <form action="{{ route('products.index') }}" method="GET" class="flex flex-wrap items-center gap-2">
-                    <div class="relative w-50 max-w-full [&_.input]:input-sm">
+                    <div id="products-index-27" class="relative w-50 max-w-full [&_.input]:input-sm">
                         <x-input type="text" name="name" value="{{ request('name') }}" placeholder="{{ __('Product Name') }}" />
                     </div>
 
-                    <div class="relative w-20 max-w-full [&_.input]:input-sm">
+                    <div id="products-index-28" class="relative w-20 max-w-full [&_.input]:input-sm">
                         <x-input type="text" name="code" value="{{ request('code') }}" placeholder="{{ __('Product code') }}" />
                     </div>
 
-                    <div class="relative w-30 max-w-full [&_.input]:input-sm">
+                    <div id="products-index-29" class="relative w-30 max-w-full [&_.input]:input-sm">
                         <x-input type="text" name="group_name" value="{{ request('group_name') }}" placeholder="{{ __('Product Group Name') }}" />
                     </div>
 
-                    <div class="relative w-30 max-w-full [&_.input]:input-sm">
+                    <div id="products-index-30" class="relative w-30 max-w-full [&_.input]:input-sm">
                         <x-input type="number" name="min_quantity" value="{{ request('min_quantity') }}" placeholder="{{ __('Min quantity') }}" />
                     </div>
 
-                    <div class="[&_.fieldset]:m-0 [&_.label]:text-sm">
+                    <div id="products-index-31" class="[&_.fieldset]:m-0 [&_.label]:text-sm">
                         <x-checkbox name="need_order" id="need_order" :title="__('Need Order')" value="1" :checked="request()->boolean('need_order')" />
                     </div>
 
-                    <div class="[&_.fieldset]:m-0 [&_.label]:text-sm">
+                    <div id="products-index-32" class="[&_.fieldset]:m-0 [&_.label]:text-sm">
                         <x-checkbox name="needs_purchase_price" id="needs_purchase_price" :title="__('Without purchase price')" value="1" :checked="request()->boolean('needs_purchase_price')" />
                     </div>
 
@@ -198,7 +198,7 @@
                 </form>
             </div>
 
-            <div class="p-4 sm:p-5 overflow-auto">
+            <div id="products-index-33" class="p-4 sm:p-5 overflow-auto">
                 <table class="table w-full">
                     <thead>
                         <tr>
@@ -255,7 +255,7 @@
                                     <a href="{{ route('product-groups.show', $product->productGroup) }}">{{ $product->productGroup->name }}</a>
                                 </td>
                                 <td class="px-4 py-2">
-                                    <div class="inline-flex gap-2">
+                                    <div id="products-index-34" class="inline-flex gap-2">
                                         <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('products.edit', $product) }}" class="btn btn-sm btn-info">{{ __('Edit') }}</x-closed-year-action-link>
                                         @if ($product->invoiceItems()->exists())
                                                 <button class="btn btn-sm btn-info btn-disabled cursor-not-allowed" disabled title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : __('Cannot delete product that is used in invoice items') }}">{{ __('Delete') }}</button>
@@ -276,7 +276,7 @@
 
             {{-- Pagination --}}
             @if ($products->hasPages())
-                <div class="px-5 py-4 border-t border-base-200">
+                <div id="products-index-35" class="px-5 py-4 border-t border-base-200">
                     {!! $products->withQueryString()->links() !!}
                 </div>
             @endif

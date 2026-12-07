@@ -1,13 +1,13 @@
 <x-app-layout :title="__('Comments')">
     <x-show-message-bags />
-    <div class="card bg-base-100 shadow-xl">
-        <div class="card-body">
-            <div class="card-actions flex justify-between gap-4 ">
+    <div id="customers-comments-index-1" class="card bg-base-100 shadow-xl">
+        <div id="customers-comments-index-2" class="card-body">
+            <div id="customers-comments-index-3" class="card-actions flex justify-between gap-4 ">
                 <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('comments.create', $customer->id) }}"
                     class="btn btn-primary ">{{ __('Add Comment') }}</x-closed-year-action-link>
             </div>
 
-            <div class="mt-4 overflow-x-auto">
+            <div id="customers-comments-index-4" class="mt-4 overflow-x-auto">
                 <table class="table w-full min-w-full">
                     <thead>
                         <tr>
@@ -30,7 +30,7 @@
                                     </button>
                                 </td>
                                 <td class="px-4 py-2">
-                                    <div class="rating rating-sm rating-half">
+                                    <div id="customers-comments-index-5" class="rating rating-sm rating-half">
                                         @for ($i = 1; $i <= 10; $i++)
                                             @php
                                                 $starValue = $i / 2;
@@ -42,7 +42,7 @@
                                     </div>
                                 </td>
                                 <td class="px-4 py-2">
-                                    <div class="inline-flex gap-2">
+                                    <div id="customers-comments-index-6" class="inline-flex gap-2">
                                         <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('comments.edit', [$comment->customer_id, $comment]) }}" class="btn btn-sm btn-info">{{ __('Edit') }}</x-closed-year-action-link>
                                         <form action="{{ route('comments.destroy', [$comment->customer_id, $comment]) }}" method="POST" data-confirm="{{ __('Are you sure?') }}">
                                             @csrf
@@ -62,12 +62,12 @@
             @endif
 
             @if ($comments->hasPages())
-                <div class="mt-4 flex justify-center">
+                <div id="customers-comments-index-7" class="mt-4 flex justify-center">
                     {!! $comments->links() !!}
                 </div>
             @endif
 
-            <div class="card-actions justify-between mt-4 text-left">
+            <div id="customers-comments-index-8" class="card-actions justify-between mt-4 text-left">
                 <a href="{{ route('customers.show', $customer) }}" class="btn btn-ghost gap-2">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
                         stroke="currentColor">
@@ -81,11 +81,11 @@
     </div>
 
     <dialog id="comment-modal" class="modal">
-        <div class="modal-box max-w-3xl no-scrollbar max-h-[90vh] overflow-y-auto">
+        <div id="customers-comments-index-9" class="modal-box max-w-3xl no-scrollbar max-h-[90vh] overflow-y-auto">
             <h3 class="font-bold text-lg" id="comment-modal-title"></h3>
             <div class="py-2" id="comment-modal-rating"></div>
             <p class="py-4 whitespace-pre-line break-words" id="comment-modal-body"></p>
-            <div class="modal-action">
+            <div id="customers-comments-index-10" class="modal-action">
                 <button class="btn btn-sm md:btn-sm lg:btn-md" id="comment-modal-close">{{ __('Close') }}</button>
             </div>
         </div>

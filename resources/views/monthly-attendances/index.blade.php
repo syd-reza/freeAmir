@@ -1,17 +1,17 @@
 <x-app-layout :title="__('Monthly Attendances')">
     <x-show-message-bags />
 
-    <div class="card bg-base-100 shadow-xl">
-        <div class="card-body">
-            <div class="flex items-center gap-2">
+    <div id="monthly-attendances-index-1" class="card bg-base-100 shadow-xl">
+        <div id="monthly-attendances-index-2" class="card-body">
+            <div id="monthly-attendances-index-3" class="flex items-center gap-2">
                 <h1 class="text-xl font-bold text-base-content">{{ __('Monthly Attendances') }}</h1>
                 <x-user-guide-link source="hr/monthly-attendances/monthly-attendances.md" />
             </div>
 
             {{-- Filter bar --}}
             <form action="{{ route('attendance.monthly-attendances.index') }}" method="GET">
-                <div class="flex flex-wrap items-end gap-3 mb-2 w-full">
-                    <div class="sm:w-full md:w-36">
+                <div id="monthly-attendances-index-4" class="flex flex-wrap items-end gap-3 mb-2 w-full">
+                    <div id="monthly-attendances-index-5" class="sm:w-full md:w-36">
                         <span class="label">{{ __('Employee') }}</span>
                         <select name="employee_id" class="select  select-sm">
                             <option value="">{{ __('All Employees') }}</option>
@@ -23,7 +23,7 @@
                         </select>
                     </div>
 
-                    <div class="sm:w-full md:w-36">
+                    <div id="monthly-attendances-index-6" class="sm:w-full md:w-36">
                         <span class="label">{{ __('Month') }}</span>
                         <select name="month" class="select  select-sm">
                             <option value="">{{ __('All Months') }}</option>
@@ -38,7 +38,7 @@
                 </div>
             </form>
 
-            <div class="flex justify-end items-center gap-2">
+            <div id="monthly-attendances-index-7" class="flex justify-end items-center gap-2">
                 @can('attendance.monthly-attendances.bulk-create')
                     <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('attendance.monthly-attendances.bulk-create') }}" class="btn btn-secondary btn-sm">
                         {{ __('Bulk Create') }}
@@ -53,7 +53,7 @@
                 @endcan
             </div>
 
-            <div class="overflow-x-auto">
+            <div id="monthly-attendances-index-8" class="overflow-x-auto">
                 <table class="table w-full mt-2">
                     <thead>
                         <tr>
@@ -76,7 +76,7 @@
                                 <td>{{ $attendance->absent_days }}</td>
                                 <td>{{ $attendance->overtime }}</td>
                                 <td>
-                                    <div class="inline-flex gap-2">
+                                    <div id="monthly-attendances-index-9" class="inline-flex gap-2">
                                         @can('attendance.monthly-attendances.show')
                                             <a href="{{ route('attendance.monthly-attendances.show', $attendance) }}" class="btn btn-sm btn-info">
                                                 {{ __('View') }}

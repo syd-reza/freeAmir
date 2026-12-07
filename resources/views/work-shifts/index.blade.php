@@ -1,11 +1,11 @@
 <x-app-layout :title="__('Work Shifts')">
     <x-show-message-bags />
 
-    <div class="card bg-base-100 shadow-xl">
-        <div class="card-body">
-            <div class="w-full flex flex-wrap items-center justify-between gap-3">
+    <div id="work-shifts-index-1" class="card bg-base-100 shadow-xl">
+        <div id="work-shifts-index-2" class="card-body">
+            <div id="work-shifts-index-3" class="w-full flex flex-wrap items-center justify-between gap-3">
                 <form action="{{ route('attendance.work-shifts.index') }}" method="GET" class="flex items-center gap-2">
-                    <div class="[&_.input]:input-sm">
+                    <div id="work-shifts-index-4" class="[&_.input]:input-sm">
                         <x-input type="text" name="search" value="{{ $search }}" placeholder="{{ __('Filter by name') }}" />
                     </div>    
                     <button type="submit" class="btn btn-sm btn-neutral">{{ __('Search') }}</button>
@@ -20,7 +20,7 @@
                 @endcan
             </div>
 
-            <div class="overflow-auto">
+            <div id="work-shifts-index-5" class="overflow-auto">
                 <table class="table w-full mt-4">
                     <thead>
                         <tr>
@@ -53,7 +53,7 @@
                                     @endif
                                 </td>
                                 <td>
-                                    <div class="inline-flex gap-2">
+                                    <div id="work-shifts-index-6" class="inline-flex gap-2">
                                         @can('attendance.work-shifts.edit')
                                             <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('attendance.work-shifts.edit', $workShift) }}" class="btn btn-sm btn-info">
                                                 {{ __('Edit') }}
@@ -82,7 +82,7 @@
                     </tbody>
                 </table>
             </div>
-            <div class="mt-4">
+            <div id="work-shifts-index-7" class="mt-4">
                 {{ $workShifts->withQueryString()->links() }}
             </div>
         </div>

@@ -2,9 +2,9 @@
     <x-show-message-bags />
 
     {{-- Page Header --}}
-    <div class="flex flex-wrap items-center justify-between gap-4 px-1 pb-5">
-        <div class="min-w-48">
-            <div class="flex items-center gap-2">
+    <div id="chequebooks-index-1" class="flex flex-wrap items-center justify-between gap-4 px-1 pb-5">
+        <div id="chequebooks-index-2" class="min-w-48">
+            <div id="chequebooks-index-3" class="flex items-center gap-2">
                 <h1 class="text-xl font-bold text-base-content">{{ __('Chequebooks') }}</h1>
                 <x-user-guide-link source="management/finance/chequebooks/chequebooks.md" />
             </div>
@@ -17,10 +17,10 @@
     </div>
 
     {{-- Chequebook List --}}
-    <div class="card mx-1 mb-6 border border-base-200 bg-base-100 shadow-sm">
-        <div class="card-body p-0">
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-base-200 px-5 py-4">
-                <div class="flex flex-wrap items-center gap-3">
+    <div id="chequebooks-index-4" class="card mx-1 mb-6 border border-base-200 bg-base-100 shadow-sm">
+        <div id="chequebooks-index-5" class="card-body p-0">
+            <div id="chequebooks-index-6" class="flex flex-wrap items-center justify-between gap-3 border-b border-base-200 px-5 py-4">
+                <div id="chequebooks-index-7" class="flex flex-wrap items-center gap-3">
                     <h2 class="text-base font-bold text-base-content">{{ __('Chequebooks') }}</h2>
                     <span class="badge badge-ghost">
                         {{ localizeNumber($chequebooks->total()) }} {{ __('records') }}
@@ -28,7 +28,7 @@
                 </div>
 
                 <form action="{{ route('chequebooks.index') }}" method="GET" class="flex flex-wrap items-center gap-2">
-                    <div class="w-40 max-w-full [&_.input]:input-sm">
+                    <div id="chequebooks-index-8" class="w-40 max-w-full [&_.input]:input-sm">
                         <x-input type="text" name="serial_prefix" value="{{ request('serial_prefix') }}" placeholder="{{ __('Serial prefix') }}" />
                     </div>
 
@@ -55,9 +55,9 @@
                 </form>
             </div>
 
-            <div class="p-4 sm:p-5">
+            <div id="chequebooks-index-9" class="p-4 sm:p-5">
                 @if ($chequebooks->count())
-                    <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+                    <div id="chequebooks-index-10" class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
                         @foreach ($chequebooks as $chequebook)
                             @php
                                 $remainingLeaves = max(0, $chequebook->last_leaf - $chequebook->next_leaf + 1);
@@ -65,17 +65,17 @@
                                 $usedPercentage = min(100, max(0, (($leafCount - $remainingLeaves) / $leafCount) * 100));
                             @endphp
 
-                            <div class="card rounded-lg border border-base-200 bg-base-100 shadow-sm transition hover:border-primary/30 hover:shadow-md dark:bg-base-200/40">
-                                <div class="card-body gap-4 p-4">
-                                    <div class="flex items-start gap-3">
-                                        <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                            <div id="chequebooks-index-11" class="card rounded-lg border border-base-200 bg-base-100 shadow-sm transition hover:border-primary/30 hover:shadow-md dark:bg-base-200/40">
+                                <div id="chequebooks-index-12" class="card-body gap-4 p-4">
+                                    <div id="chequebooks-index-13" class="flex items-start gap-3">
+                                        <div id="chequebooks-index-14" class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
                                                     d="M3.75 7.5h16.5m-16.5 0A2.25 2.25 0 0 1 6 5.25h12a2.25 2.25 0 0 1 2.25 2.25m-16.5 0v9A2.25 2.25 0 0 0 6 18.75h12a2.25 2.25 0 0 0 2.25-2.25v-9M7.5 12h4.5" />
                                             </svg>
                                         </div>
 
-                                        <div class="min-w-0 flex-1">
+                                        <div id="chequebooks-index-15" class="min-w-0 flex-1">
                                             <h3 class="truncate font-bold text-base-content">
                                                 @can('chequebooks.show')
                                                     <a href="{{ route('chequebooks.show', $chequebook) }}" class="hover:text-primary">
@@ -97,18 +97,18 @@
                                         </span>
                                     </div>
 
-                                    <div class="grid grid-cols-3 divide-x divide-x-reverse divide-base-200 rounded-lg bg-base-200/50 py-3 text-center">
-                                        <div class="px-2">
+                                    <div id="chequebooks-index-16" class="grid grid-cols-3 divide-x divide-x-reverse divide-base-200 rounded-lg bg-base-200/50 py-3 text-center">
+                                        <div id="chequebooks-index-17" class="px-2">
                                             <p class="text-xs text-base-content/50">{{ __('Serial range') }}</p>
                                             <p class="mt-1 text-sm font-semibold" dir="ltr">
                                                 {{ localizeNumber($chequebook->first_leaf) }}–{{ localizeNumber($chequebook->last_leaf) }}
                                             </p>
                                         </div>
-                                        <div class="px-2">
+                                        <div id="chequebooks-index-18" class="px-2">
                                             <p class="text-xs text-base-content/50">{{ __('Next leaf') }}</p>
                                             <p class="mt-1 text-sm font-semibold">{{ localizeNumber($chequebook->next_leaf) }}</p>
                                         </div>
-                                        <div class="px-2">
+                                        <div id="chequebooks-index-19" class="px-2">
                                             <p class="text-xs text-base-content/50">{{ __('Cheques') }}</p>
                                             <p class="mt-1 text-sm font-semibold">{{ localizeNumber($chequebook->cheques_count) }}</p>
                                         </div>
@@ -116,7 +116,7 @@
 
                                     <progress class="progress progress-primary h-1.5 w-full" value="{{ $usedPercentage }}" max="100"></progress>
 
-                                    <div class="card-actions items-center justify-between border-t border-base-200 pt-3">
+                                    <div id="chequebooks-index-20" class="card-actions items-center justify-between border-t border-base-200 pt-3">
                                         @can('cheques.create')
                                             @if ($remainingLeaves > 0)
                                                 <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('cheques.create', [
@@ -141,7 +141,7 @@
                                             @endif
                                         @endcan
 
-                                        <div class="ms-auto flex items-center gap-1">
+                                        <div id="chequebooks-index-21" class="ms-auto flex items-center gap-1">
                                             @can('chequebooks.show')
                                                 <a href="{{ route('chequebooks.show', $chequebook) }}" class="btn btn-xs btn-ghost gap-1">
                                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -168,7 +168,7 @@
                         @endforeach
                     </div>
                 @else
-                    <div class="flex flex-col items-center justify-center py-16 text-base-content/35">
+                    <div id="chequebooks-index-22" class="flex flex-col items-center justify-center py-16 text-base-content/35">
                         <svg xmlns="http://www.w3.org/2000/svg" class="mb-4 h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M3.75 7.5h16.5m-16.5 0A2.25 2.25 0 0 1 6 5.25h12a2.25 2.25 0 0 1 2.25 2.25m-16.5 0v9A2.25 2.25 0 0 0 6 18.75h12a2.25 2.25 0 0 0 2.25-2.25v-9M7.5 12h4.5" />
@@ -179,7 +179,7 @@
             </div>
 
             @if ($chequebooks->hasPages())
-                <div class="border-t border-base-200 px-5 py-4">
+                <div id="chequebooks-index-23" class="border-t border-base-200 px-5 py-4">
                     {!! $chequebooks->withQueryString()->links() !!}
                 </div>
             @endif

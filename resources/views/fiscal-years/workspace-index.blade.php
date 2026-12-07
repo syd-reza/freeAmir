@@ -1,19 +1,19 @@
 <x-app-layout :title="__('Fiscal years')">
     <x-show-message-bags />
-    <div class="card bg-base-100 shadow-xl">
-        <div class="card-body">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-1">
+    <div id="fiscal-years-workspace-index-1" class="card bg-base-100 shadow-xl">
+        <div id="fiscal-years-workspace-index-2" class="card-body">
+            <div id="fiscal-years-workspace-index-3" class="flex flex-wrap items-center justify-between gap-3">
+                <div id="fiscal-years-workspace-index-4" class="flex items-center gap-1">
                     <h1 class="card-title">{{ __('Fiscal years') }}</h1>
                     <x-user-guide-link source="management/system/companies/fiscal-year.md" />
                 </div>
-                <div class="card-actions">
+                <div id="fiscal-years-workspace-index-5" class="card-actions">
                     @can('fiscal-years.create')
                         <a href="{{ route('fiscal-years.create') }}" class="btn btn-primary">{{ __('Create Fiscal Year') }}</a>
                     @endcan
                 </div>
             </div>
-            <div class="overflow-auto">
+            <div id="fiscal-years-workspace-index-6" class="overflow-auto">
                 <table class="table w-full mt-4">
                     <thead>
                         <tr>
@@ -38,7 +38,7 @@
                                 <td class="px-4 py-2">{{ formatDate($year->closed_at) }}</td>
                                 <td class="px-4 py-2">{{ $year->closedBy?->name }}</td>
                                 <td class="px-4 py-2">
-                                    <div class="inline-flex gap-2">
+                                    <div id="fiscal-years-workspace-index-7" class="inline-flex gap-2">
                                         @can('fiscal-years.show')
                                             <a href="{{ route('fiscal-years.show', $year) }}" class="btn btn-sm">{{ __('View') }}</a>
                                         @endcan

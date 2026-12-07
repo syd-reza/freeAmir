@@ -1,16 +1,16 @@
 <x-card class="mt-4 rounded-2xl w-full" class_body="p-0 pt-0 mt-4" x-data="addWebsite">
-    <div class="flex overflow-x-auto overflow-y-hidden gap-2 items-center px-4">
-        <div class="text-sm flex-1 min-w-24 max-w-32 text-center text-gray-500 pt-3">
+    <div id="products-websites-form-1" class="flex overflow-x-auto overflow-y-hidden gap-2 items-center px-4">
+        <div id="products-websites-form-2" class="text-sm flex-1 min-w-24 max-w-32 text-center text-gray-500 pt-3">
             {{ __('Website') }}
         </div>
     </div>
 
-    <div class="overflow-y-auto">
+    <div id="products-websites-form-3" class="overflow-y-auto">
         <div id="websites" x-data="{ activeTab: {{ count($websites) }} }">
             <template x-for="(website, index) in websites" :key="website.id">
-                <div :class="{ 'active': activeTab === index }" class="flex gap-2 items-center px-4 pb-3" @click="activeTab = index">
+                <div id="products-websites-form-4" :class="{ 'active': activeTab === index }" class="flex gap-2 items-center px-4 pb-3" @click="activeTab = index">
 
-                    <div class="relative flex-1 text-center max-w-8 pt-2 pb-2 website-count-container">
+                    <div id="products-websites-form-5" class="relative flex-1 text-center max-w-8 pt-2 pb-2 website-count-container">
                         <span class="website-count block" x-text="$store.utils.localizeNumber(index + 1)"></span>
                         <button @click.stop="websites.splice(index, 1)" type="button" class="absolute left-0 top-0 removeButton">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
@@ -21,7 +21,7 @@
                         </button>
                     </div>
 
-                    <div class="flex-1 w-[200px]">
+                    <div id="products-websites-form-6" class="flex-1 w-[200px]">
                         <x-text-input x-bind:value="website.link" placeholder="{{ __('Website') }}"
                             x-bind:name="'websites[' + index + '][link]'" label_text_class="text-gray-500" label_class="w-full"
                             input_class="border-white "></x-text-input>
@@ -32,7 +32,7 @@
 
             <button class="flex justify-content gap-4 align-center w-full px-4 mb-2" id="addWebsite" @click="addWebsite(); activeTab = websites.length;"
                 type="button">
-                <div class="max-h-10 min-h-10 border-none btn w-full rounded-md">
+                <div id="products-websites-form-7" class="max-h-10 min-h-10 border-none btn w-full rounded-md">
                     <span class="text-2xl">+</span>
                     {{ __('Add Website') }}
                 </div>

@@ -5,8 +5,8 @@
 <x-app-layout :title="__('Backup')">
     <x-show-message-bags />
 
-    <div class="card bg-base-100 shadow-xl">
-        <div class="card-body">
+    <div id="backups-create-1" class="card bg-base-100 shadow-xl">
+        <div id="backups-create-2" class="card-body">
             <span class="card-title">{{ __('Backup') }}
                 <x-user-guide-link source="management/system/backups/backups.md" />
             </span>
@@ -45,7 +45,7 @@
                 x-on:submit="handleSubmit($event)">
                 @csrf
                 <fieldset id="previousYears" class="grid grid-cols-1 sm:grid-cols-2 gap-6 p-5 my-3">
-                    <div class="form-control">
+                    <div id="backups-create-3" class="form-control">
                         <label for="source_id" class="label">
                             <span class="label-text">{{ __('Backup from') }}</span>
                         </label>
@@ -58,11 +58,11 @@
                         </select>
                     </div>
 
-                    <div class="form-control">
+                    <div id="backups-create-4" class="form-control">
                         <label class="label">
                             <span class="label-text">{{ __('Select Tables to backup') }}</span>
                         </label>
-                        <div class="overflow-x-auto">
+                        <div id="backups-create-5" class="overflow-x-auto">
                             <table class="table w-full">
                                 <thead>
                                     <tr>
@@ -86,7 +86,7 @@
                                             </td>
 
                                             <td class="px-4 py-3">
-                                                <div class="flex flex-col gap-1">
+                                                <div id="backups-create-6" class="flex flex-col gap-1">
                                                     <label for="table_{{ $key }}" class="text-label cursor-pointer whitespace-nowrap">{{ $value }}</label>
 
                                                     @if ($isDocumentFiles)
@@ -106,7 +106,7 @@
                         </div>
                     </div>
                 </fieldset>
-                <div class="card-actions">
+                <div id="backups-create-7" class="card-actions">
                     <button type="submit" class="btn btn-pr">{{ __('Create') }}</button>
                 </div>
             </form>

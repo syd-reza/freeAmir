@@ -1,4 +1,4 @@
-<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+<div id="invoices-index-partials-stat-cards-1" class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
     @php
         $statusFilter = request('status');
         $baseQuery = request()->except('page');

@@ -26,12 +26,12 @@
     <x-toasts />
     <x-confirm-dialog />
 
-    <div class="drawer md:drawer-open">
+    <div id="components-super-admin-layout-1" class="drawer md:drawer-open">
         <input id="management-drawer" type="checkbox" class="drawer-toggle">
-        <div class="drawer-content min-h-screen">
+        <div id="components-super-admin-layout-2" class="drawer-content min-h-screen">
             <header
                 class="sticky top-0 z-30 border-b border-base-200 bg-base-100/90 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/90">
-                <div class="flex h-14 items-center gap-1.5 px-2 sm:h-16 sm:gap-2 sm:px-4 lg:h-20 lg:px-6 xl:px-8">
+                <div id="components-super-admin-layout-3" class="flex h-14 items-center gap-1.5 px-2 sm:h-16 sm:gap-2 sm:px-4 lg:h-20 lg:px-6 xl:px-8">
                     <label for="management-drawer"
                         class="drawer-button grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-slate-200 text-slate-600 sm:h-9 sm:w-9 sm:rounded-xl md:hidden dark:border-slate-700"
                         aria-controls="management-sidebar" aria-label="{{ __('Menu') }}"><svg class="h-4 w-4 sm:h-5 sm:w-5"
@@ -39,7 +39,7 @@
                             <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
                         </svg>
                     </label>
-                    <div class="min-w-0 flex-1 md:w-48 md:flex-none">
+                    <div id="components-super-admin-layout-4" class="min-w-0 flex-1 md:w-48 md:flex-none">
                         <p class="text-[8px] text-slate-400 sm:text-[9px] lg:text-[10px]">{{ __('Management') }} /
                             {{ $title }}</p>
                         <h1 class="mt-0.5 truncate text-xs font-bold text-slate-800 sm:text-sm lg:text-base dark:text-white">
@@ -60,7 +60,7 @@
                                 class="h-11 w-full rounded-full border border-base-300 bg-base-100 ps-10 pe-4 text-xs outline-none transition placeholder:text-base-content/50 focus:border-primary focus:ring-4 focus:ring-primary/10 dark:border-slate-700 dark:bg-slate-800">
                         </label>
                     </form>
-                    <div class="ms-auto flex shrink-0 items-center gap-1 sm:gap-1.5 lg:gap-2">
+                    <div id="components-super-admin-layout-5" class="ms-auto flex shrink-0 items-center gap-1 sm:gap-1.5 lg:gap-2">
                         <label
                             class="swap swap-rotate grid h-8 w-8 cursor-pointer place-items-center rounded-lg border border-slate-200 text-slate-500 sm:h-9 sm:w-9 sm:rounded-xl lg:h-10 lg:w-10 dark:border-slate-700"
                             aria-label="{{ __('Dark mode') }}">
@@ -105,13 +105,13 @@
                     {{ localizeNumber(config('app.version')) }}</span><span>{{ __('Super-Admin Panel') }}</span>
             </footer>
         </div>
-        <div class="drawer-side z-50">
+        <div id="components-super-admin-layout-6" class="drawer-side z-50">
             <label for="management-drawer" aria-label="{{ __('Close') }}" class="drawer-overlay"></label>
             <x-management-sidebar drawerId="management-drawer" />
         </div>
     </div>
 
-    <div data-spa-scripts>
+    <div id="components-super-admin-layout-7" data-spa-scripts>
         @stack('scripts')
         @stack('footer')
     </div>

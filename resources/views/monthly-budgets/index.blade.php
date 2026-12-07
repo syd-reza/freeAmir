@@ -35,10 +35,10 @@
             : '—';
     @endphp
 
-    <div dir="{{ app()->isLocale('fa') ? 'rtl' : 'ltr' }}" class="mx-auto w-full max-w-7xl space-y-6 px-3 py-4 text-sm leading-relaxed text-base-content sm:px-4">
+    <div id="monthly-budgets-index-1" dir="{{ app()->isLocale('fa') ? 'rtl' : 'ltr' }}" class="mx-auto w-full max-w-7xl space-y-6 px-3 py-4 text-sm leading-relaxed text-base-content sm:px-4">
         <header class="flex items-center justify-between gap-4 max-lg:flex-col max-lg:items-start">
-            <div class="min-w-0">
-                <div class="mb-1 flex flex-wrap items-center gap-2 text-xs text-base-content/60 [&_a]:link [&_a]:link-primary">
+            <div id="monthly-budgets-index-2" class="min-w-0">
+                <div id="monthly-budgets-index-3" class="mb-1 flex flex-wrap items-center gap-2 text-xs text-base-content/60 [&_a]:link [&_a]:link-primary">
                     @can('reports.cost-income')<a
                     href="{{ route('reports.cost-income') }}">{{ __('Annual income and expense report') }}</a>@else<span>{{ __('Reports') }}</span>@endcan
                     <span aria-hidden="true">/</span><span>{{ __('Actual Income') }} · {{ __('Actual Expense') }}</span>
@@ -51,7 +51,7 @@
                     {{ $periodStatus }}
                 </p>
             </div>
-            <div class="flex items-center gap-2 whitespace-nowrap">
+            <div id="monthly-budgets-index-4" class="flex items-center gap-2 whitespace-nowrap">
                 <form method="GET" action="{{ route('budgets.index') }}" class="flex items-center gap-2 flex-nowrap">
                     @if ($selectedMonth < 12)
                         <a class="btn btn-ghost btn-sm join-item text-base-content/60 hover:text-primary" href="{{ route('budgets.index', ['month' => $selectedMonth + 1]) }}"
@@ -84,7 +84,7 @@
         </header>
 
         @if (!$hasDocuments)
-            <div class="alert alert-warning mb-3 rounded-box text-sm" role="status">
+            <div id="monthly-budgets-index-5" class="alert alert-warning mb-3 rounded-box text-sm" role="status">
                 {{ __('No accounting document exists for calculating actual income and expense.') }}
             </div>
         @endif
@@ -95,9 +95,9 @@
         </section>
 
         <section id="monthly-analysis" class="scroll-mt-4" aria-labelledby="monthly-analysis-title">
-            <div class="flex items-end justify-between gap-4 mb-3 [&_h2]:text-base [&_h2]:lg:text-lg [&_h2]:leading-normal
+            <div id="monthly-budgets-index-6" class="flex items-end justify-between gap-4 mb-3 [&_h2]:text-base [&_h2]:lg:text-lg [&_h2]:leading-normal
                 [&_h2]:font-bold [&_p]:mt-1 [&_p]:text-base-content/60 [&_p]:text-xs">
-                <div>
+                <div id="monthly-budgets-index-7">
                     <h2 id="monthly-analysis-title">{{ __('Monthly financial picture') }}</h2>
                     <p>{{ __('Income compared with expenses and the leading expense accounts.') }}</p>
                 </div>
@@ -112,11 +112,11 @@
                 $netWidth = $profitability['accountingNet'] === null ? 0 : min(100, abs($profitability['accountingNet']) / $flowScale * 100);
                 $marginValue = $profitability['accountingMargin'];
             @endphp
-            <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <div id="monthly-budgets-index-8" class="grid grid-cols-1 gap-4 lg:grid-cols-2">
                 <article class="card min-w-0 overflow-hidden border border-base-300 bg-base-100/90 shadow-sm">
-                    <div class="flex items-center justify-between gap-2 px-5 py-4 border-b border-b-base-300
+                    <div id="monthly-budgets-index-9" class="flex items-center justify-between gap-2 px-5 py-4 border-b border-b-base-300
                         [&_h3]:text-sm [&_h3]:font-bold [&_p]:mt-0.5 [&_p]:text-base-content/60 [&_p]:text-xs">
-                        <div>
+                        <div id="monthly-budgets-index-10">
                             <h3>{{ __('Income to net profit') }}</h3>
                             <p>{{ __('All amounts in :currency · rounded for display', ['currency' => $currency]) }}</p>
                         </div>
@@ -125,15 +125,15 @@
                                 class="px-2 py-1 rounded-full text-xs font-bold {{ $profitability['accountingNet'] >= 0 ? 'text-success bg-success/10' : 'text-error bg-error/10' }}">{{ $profitability['accountingNet'] >= 0 ? __('Profit') : __('Loss') }}</span>
                         @endif
                     </div>
-                    <div class="pt-5 px-5 pb-4">
-                        <div class="flex items-center justify-between gap-2 mb-4.5 text-base-content/60 text-xs
+                    <div id="monthly-budgets-index-11" class="pt-5 px-5 pb-4">
+                        <div id="monthly-budgets-index-12" class="flex items-center justify-between gap-2 mb-4.5 text-base-content/60 text-xs
                             [&_strong]:text-base-content [&_strong]:text-lg [&_strong]:tabular-nums [&_small]:text-base-content/60
                             [&_small]:text-xs [&_small]:font-normal">
                             <span>{{ __('From every 100 units of income', ['currency' => $currency]) }}</span><strong>{{ is_null($marginValue) ? '—' : localizeNumber(number_format($marginValue, 1)) . '%' }}
                                 <small>{{ __('net margin') }}</small></strong>
                         </div>
                         @foreach ([['income', __('Actual Income'), $actualIncome, $incomeWidth], ['expense', __('Actual Expense'), $actualExpense, $expenseWidth], ['net', __('Accounting Net Profit or Loss'), $profitability['accountingNet'], $netWidth]] as [$key, $label, $value, $width])
-                            <div class="grid grid-cols-3 items-center gap-2 my-4 text-xs [&_strong]:text-left [&_strong]:wrap-anywhere [&_strong]:tabular-nums">
+                            <div id="monthly-budgets-index-13" class="grid grid-cols-3 items-center gap-2 my-4 text-xs [&_strong]:text-left [&_strong]:wrap-anywhere [&_strong]:tabular-nums">
                                 <span>{{ $label }}</span>
                                 <progress @class([
                                     'progress h-3 w-full',
@@ -145,7 +145,7 @@
                             </div>
                         @endforeach
                         @if (!$profitability['comparisonUnavailable'])
-                            <div class="flex items-center flex-wrap gap-2 mt-5 pt-3 border-t border-t-base-300
+                            <div id="monthly-budgets-index-14" class="flex items-center flex-wrap gap-2 mt-5 pt-3 border-t border-t-base-300
                                 border-dashed text-base-content/60 text-xs [&>span]:inline-flex [&>span]:items-center
                                 [&>span]:gap-1">
                                 <span>{{ __('Changes compared with :month', ['month' => $previousMonthLabel]) }}:</span>
@@ -176,27 +176,27 @@
                     </div>
                 </article>
                 <article class="card min-w-0 overflow-hidden border border-base-300 bg-base-100/90 shadow-sm">
-                    <div class="flex items-center justify-between gap-2 px-5 py-4 border-b border-b-base-300
+                    <div id="monthly-budgets-index-15" class="flex items-center justify-between gap-2 px-5 py-4 border-b border-b-base-300
                         [&_h3]:text-sm [&_h3]:font-bold [&_p]:mt-0.5 [&_p]:text-base-content/60 [&_p]:text-xs">
-                        <div>
+                        <div id="monthly-budgets-index-16">
                             <h3>{{ __('Expenses at a glance') }}</h3>
                             <p>{{ __('Share of actual expenses') }}</p>
                         </div>
                         <a class="text-primary! text-xs font-semibold" href="#monthly-drivers">{{ __('Details') }} <span
                                 aria-hidden="true">←</span></a>
                     </div>
-                    <div class="flex flex-col items-center gap-5 p-4 sm:flex-row">
-                        <div class="grid shrink-0 place-items-center w-32 h-32
+                    <div id="monthly-budgets-index-17" class="flex flex-col items-center gap-5 p-4 sm:flex-row">
+                        <div id="monthly-budgets-index-18" class="grid shrink-0 place-items-center w-32 h-32
                             rounded-full relative after:content-[''] after:absolute after:inset-4
                             after:rounded-full after:bg-base-100" role="img" aria-label="{{ __('Expense composition') }}"
                             style="background-image: {{ $expenseDonutGradient }}">
-                            <div class="z-[1] text-center [&_strong]:block [&_strong]:text-xl [&_span]:text-base-content/60 [&_span]:text-xs">
+                            <div id="monthly-budgets-index-19" class="z-[1] text-center [&_strong]:block [&_strong]:text-xl [&_span]:text-base-content/60 [&_span]:text-xs">
                                 <strong>{{ $expenseDonutCenter }}</strong><span>{{ $expenseDonutAmountParts['unit'] }}</span>
                             </div>
                         </div>
-                        <div class="min-w-0 w-full flex-1">
+                        <div id="monthly-budgets-index-20" class="min-w-0 w-full flex-1">
                             @foreach ($expenseDonutItems as $index => $item)
-                                <div class="flex items-center gap-2 my-2 text-xs [&_i]:shrink-0 [&_i]:w-2 [&_i]:h-2
+                                <div id="monthly-budgets-index-21" class="flex items-center gap-2 my-2 text-xs [&_i]:shrink-0 [&_i]:w-2 [&_i]:h-2
                                     [&_i]:rounded-sm [&_a]:min-w-0 [&_a]:overflow-hidden [&_a]:text-base-content/60 [&_a]:text-ellipsis
                                     [&_a]:whitespace-nowrap [&_span]:min-w-0 [&_span]:overflow-hidden [&_span]:text-base-content/60
                                     [&_span]:text-ellipsis [&_span]:whitespace-nowrap [&_a:hover]:text-primary [&_a:hover]:underline
@@ -207,7 +207,7 @@
                                     <strong>{{ is_null($item['share']) ? '—' : localizeNumber(number_format($item['share'], 1)) . '%' }}</strong>
                                 </div>
                             @endforeach
-                            <div class="flex items-center gap-2 my-2 text-xs [&_i]:shrink-0 [&_i]:w-2 [&_i]:h-2
+                            <div id="monthly-budgets-index-22" class="flex items-center gap-2 my-2 text-xs [&_i]:shrink-0 [&_i]:w-2 [&_i]:h-2
                                 [&_i]:rounded-sm [&_a]:min-w-0 [&_a]:overflow-hidden [&_a]:text-base-content/60 [&_a]:text-ellipsis
                                 [&_a]:whitespace-nowrap [&_span]:min-w-0 [&_span]:overflow-hidden [&_span]:text-base-content/60
                                 [&_span]:text-ellipsis [&_span]:whitespace-nowrap [&_a:hover]:text-primary [&_a:hover]:underline
@@ -228,15 +228,15 @@
         </section>
 
         <section id="monthly-drivers" class="scroll-mt-4" aria-labelledby="monthly-drivers-title">
-            <div class="flex items-end justify-between gap-4 mb-3 [&_h2]:text-base [&_h2]:lg:text-lg [&_h2]:leading-normal
+            <div id="monthly-budgets-index-23" class="flex items-end justify-between gap-4 mb-3 [&_h2]:text-base [&_h2]:lg:text-lg [&_h2]:leading-normal
                 [&_h2]:font-bold [&_p]:mt-1 [&_p]:text-base-content/60 [&_p]:text-xs">
-                <div>
+                <div id="monthly-budgets-index-24">
                     <h2 id="monthly-drivers-title">{{ __('Income and expense drivers') }}</h2>
                     <p>{{ __('Top five second-level accounts (Moein), ranked by actual balance including all descendants.') }}
                     </p>
                 </div>
             </div>
-            <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div id="monthly-budgets-index-25" class="grid grid-cols-1 gap-4 md:grid-cols-2">
                 @foreach (['income' => __('Income'), 'expense' => __('Expense')] as $type => $title)
                     @include('monthly-budgets.partials.drivers')
                 @endforeach
@@ -253,7 +253,7 @@
             [&_summary]:after:content-['+'] [&_summary]:after:float-end [&_summary]:after:text-base
             [&[open]_summary]:after:content-['−']">
             <summary>{{ __('Calculation basis and report guide') }}</summary>
-            <div class="grid grid-cols-2 gap-x-5 gap-y-3 px-4 pb-4 text-base-content/60 text-xs
+            <div id="monthly-budgets-index-26" class="grid grid-cols-2 gap-x-5 gap-y-3 px-4 pb-4 text-base-content/60 text-xs
                 leading-relaxed max-md:grid-cols-1 [&_strong]:text-base-content">
                 <p><strong>{{ __('Accounting result') }}:</strong>
                     {{ __('Income and expenses use approved accounting documents. Net result is income minus expenses; cost of goods sold is not deducted again.') }}

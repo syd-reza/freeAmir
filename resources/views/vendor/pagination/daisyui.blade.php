@@ -1,6 +1,6 @@
 @if ($paginator->hasPages())
-    <div class="flex justify-center">
-        <div class="join">
+    <div id="vendor-pagination-daisyui-1" class="flex justify-center">
+        <div id="vendor-pagination-daisyui-2" class="join">
             @if ($paginator->onFirstPage())
                 <button class="join-item btn btn-disabled" aria-disabled="true" aria-label="@lang('pagination.previous')">
                     <span aria-hidden="true">&laquo;</span>

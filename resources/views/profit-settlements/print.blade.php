@@ -1,18 +1,18 @@
 <x-app-layout :title="__('Profit share invoice')">
-    <div class="mx-auto max-w-3xl bg-base-100 p-6 print:p-0">
-        <div class="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-base-300 pb-4">
-            <div>
+    <div id="profit-settlements-print-1" class="mx-auto max-w-3xl bg-base-100 p-6 print:p-0">
+        <div id="profit-settlements-print-2" class="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-base-300 pb-4">
+            <div id="profit-settlements-print-3">
                 <h1 class="text-xl font-bold">{{ config('active-company-name', config('app.name')) }}</h1>
                 <p class="text-sm text-base-content/60">{{ __('Weekly profit share invoice') }}</p>
             </div>
-            <div class="text-sm">
-                <div>{{ __('Number') }}: <span dir="ltr">{{ $settlement->documentNumber() }}</span></div>
-                <div>{{ __('Date') }}: {{ formatDate($settlement->week_end) }}</div>
-                <div>{{ __('Week') }}: {{ formatDate($settlement->week_start) }} - {{ formatDate($settlement->week_end) }}</div>
+            <div id="profit-settlements-print-4" class="text-sm">
+                <div id="profit-settlements-print-5">{{ __('Number') }}: <span dir="ltr">{{ $settlement->documentNumber() }}</span></div>
+                <div id="profit-settlements-print-6">{{ __('Date') }}: {{ formatDate($settlement->week_end) }}</div>
+                <div id="profit-settlements-print-7">{{ __('Week') }}: {{ formatDate($settlement->week_start) }} - {{ formatDate($settlement->week_end) }}</div>
             </div>
         </div>
 
-        <div class="mb-4 rounded-lg bg-base-200/60 p-3 text-sm">
+        <div id="profit-settlements-print-8" class="mb-4 rounded-lg bg-base-200/60 p-3 text-sm">
             <span class="font-semibold">{{ __('Invoice for') }}:</span>
             {{ $party === 'team' ? __('Team') : __('Investor') }}
         </div>
@@ -77,7 +77,7 @@
             {{ __('This invoice records the weekly partnership profit share. It is a settlement statement and is not posted again to the accounting ledger.') }}
         </p>
 
-        <div class="mt-6 flex gap-2 print:hidden">
+        <div id="profit-settlements-print-9" class="mt-6 flex gap-2 print:hidden">
             <button type="button" class="btn btn-primary btn-sm" onclick="window.print()">{{ __('Print') }}</button>
             <button type="button" class="btn btn-ghost btn-sm" onclick="window.close()">{{ __('Close') }}</button>
         </div>

@@ -10,31 +10,31 @@
 
 <body class="printable" dir="{{ app()->getLocale() == 'fa' ? 'rtl' : 'ltr' }}">
     <main class="mx-auto">
-        <div>
-            <div class="draft-invoice">
-                <div class="invoice-meta">
-                    <div>{{ __('Invoice Number') }}: {{ localizeNumber(intval($invoice->number ?? 0)) ?? '' }}</div>
-                    <div>{{ __('Date') }}: {{ formatDate($invoice->created_at) }}</div>
+        <div id="invoices-draft-1">
+            <div id="invoices-draft-2" class="draft-invoice">
+                <div id="invoices-draft-3" class="invoice-meta">
+                    <div id="invoices-draft-4">{{ __('Invoice Number') }}: {{ localizeNumber(intval($invoice->number ?? 0)) ?? '' }}</div>
+                    <div id="invoices-draft-5">{{ __('Date') }}: {{ formatDate($invoice->created_at) }}</div>
                 </div>
 
-                <div class="invoice-title">
+                <div id="invoices-draft-6" class="invoice-title">
                     {{ $invoice->invoice_type->isBeginningInventory() ? __('Beginning Inventory') : __('Pre Invoice') . ' ' . $invoice->invoice_type->label() }}
                 </div>
 
                 <table class="customer-details">
                     <tr>
                         <td class="customer-column">
-                            <div>
+                            <div id="invoices-draft-7">
                                 <span>{{ __('Name') }} {{ __('Customer') }}:</span>
                                 <span>{{ $invoice->customer?->name ?? __('Beginning Inventory') }}</span>
                             </div>
-                            <div>
+                            <div id="invoices-draft-8">
                                 <span>{{ __('Address') }}:</span>
                                 <span class="address">{{ $invoice->customer?->address }}</span>
                             </div>
                         </td>
                         <td class="customer-column">
-                            <div>
+                            <div id="invoices-draft-9">
                                 @if ($invoice->customer?->mobile)
                                     <span>{{ __('Mobile') }}:</span>
                                     <span>{{ localizeNumber($invoice->customer?->mobile) }}</span>
@@ -46,7 +46,7 @@
                                     <span>-</span>
                                 @endif
                             </div>
-                            <div>
+                            <div id="invoices-draft-10">
                                 <span>{{ __('Postal Code') }}:</span>
                                 <span>{{ localizeNumber($invoice->customer?->postal_code) }}</span>
                             </div>

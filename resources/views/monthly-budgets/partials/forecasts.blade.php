@@ -10,13 +10,13 @@
 
 <section id="monthly-forecasts" class="scroll-mt-4" aria-labelledby="monthly-forecasts-title"
     x-data="{ search: '', type: 'all', matches(name, lineType) { const query = $store.utils.convertToEnglish(this.search).trim().toLocaleLowerCase(); return (this.type === 'all' || this.type === lineType) && $store.utils.convertToEnglish(name).toLocaleLowerCase().includes(query); } }">
-    <div class="mb-3 flex flex-col justify-between gap-3 md:flex-row [&_h2]:text-base [&_h2]:lg:text-lg [&_h2]:leading-normal [&_h2]:font-bold
+    <div id="monthly-budgets-partials-forecasts-1" class="mb-3 flex flex-col justify-between gap-3 md:flex-row [&_h2]:text-base [&_h2]:lg:text-lg [&_h2]:leading-normal [&_h2]:font-bold
         [&_p]:mt-1 [&_p]:text-base-content/60 [&_p]:text-xs items-center max-md:items-start">
-        <div>
+        <div id="monthly-budgets-partials-forecasts-2">
             <h2 id="monthly-forecasts-title"><span class="sr-only">{{ __('Forecasts') }}</span>{{ __('Forecasts and performance') }}</h2>
             <p>{{ __('Compare the plan with actual results and manage forecasts for :month.', ['month' => $selectedMonthLabel]) }}</p>
         </div>
-        <div class="flex items-center gap-2 max-md:w-full max-md:flex-wrap max-md:justify-end">
+        <div id="monthly-budgets-partials-forecasts-3" class="flex items-center gap-2 max-md:w-full max-md:flex-wrap max-md:justify-end">
             @can('budgets.rollover')
                 <form method="POST" action="{{ route('budgets.rollover') }}" data-confirm="{{ __('Copy the previous month forecast into :month. Existing values for this month will be replaced.', ['month' => $selectedMonthLabel]) }}">
                     @csrf
@@ -27,7 +27,7 @@
             @if (auth()->user()->can('budgets.store') && auth()->user()->can('budgets.search-subjects'))
                 <details class="relative [&>summary]:list-none [&>summary::-webkit-details-marker]:hidden" @if ($errors->has('subject_id') || $errors->has('forecast_amount')) open @endif>
                     <summary class="btn btn-primary btn-sm gap-2"><span aria-hidden="true">＋</span>{{ __('New Forecast') }}</summary>
-                    <div class="absolute end-0 top-full z-20 mt-2 w-xl max-w-[90vw] rounded-box border border-base-300 bg-base-100 shadow-lg">
+                    <div id="monthly-budgets-partials-forecasts-4" class="absolute end-0 top-full z-20 mt-2 w-xl max-w-[90vw] rounded-box border border-base-300 bg-base-100 shadow-lg">
                         @include('monthly-budgets.partials.forecast-form')
                     </div>
                 </details>
@@ -35,8 +35,8 @@
         </div>
     </div>
 
-    <div class="card min-w-0 overflow-hidden border border-base-300 bg-base-100/90 shadow-sm">
-        <div class="grid grid-cols-3 gap-3 p-4 max-md:grid-cols-2 max-sm:grid-cols-1">
+    <div id="monthly-budgets-partials-forecasts-5" class="card min-w-0 overflow-hidden border border-base-300 bg-base-100/90 shadow-sm">
+        <div id="monthly-budgets-partials-forecasts-6" class="grid grid-cols-3 gap-3 p-4 max-md:grid-cols-2 max-sm:grid-cols-1">
             @foreach ([['income', __('Income'), $forecastIncome, $actualIncome, $incomeAchievement], ['expense', __('Expense'), $forecastExpense, $actualExpense, $expenseUtilization]] as [$type, $label, $forecast, $actual, $progress])
                 <article class="px-3.5 py-3 border border-base-300 rounded-box [&>span]:text-base-content/60
                     [&>span]:text-xs [&_strong]:block [&_strong]:[direction:ltr] [&_strong]:text-right [&_strong]:mt-1
@@ -53,7 +53,7 @@
                 max-sm:col-auto [&>div:first-child]:flex [&>div:first-child]:justify-between
                 [&>div:first-child]:text-base-content/60 [&>div:first-child]:text-xs
                 [&>div:first-child_strong]:text-base-content">
-                <div><strong>{{ __('Actual vs Forecast') }}</strong><span>{{ $currency }}</span></div>
+                <div id="monthly-budgets-partials-forecasts-7"><strong>{{ __('Actual vs Forecast') }}</strong><span>{{ $currency }}</span></div>
                 <x-charts.monthly-budget-comparison chart-id="monthlyBudgetVarianceChart" heightClass="h-32" :datasets="$comparisonDatasets" />
             </article>
         </div>
@@ -61,7 +61,7 @@
         @if ($manualForecastsCount === 0)
             <p class="px-4 pb-3 text-base-content/60 text-xs">{{ __('No manual forecast is set. Completed months use actuals as the system forecast; other months inherit the previous forecast.') }}</p>
         @endif
-        <div class="flex items-center gap-3 px-4 py-3 border-b border-b-base-300 max-md:flex-col max-md:items-stretch">
+        <div id="monthly-budgets-partials-forecasts-8" class="flex items-center gap-3 px-4 py-3 border-b border-b-base-300 max-md:flex-col max-md:items-stretch">
             <label class="input flex w-full min-w-0 max-w-80 flex-1 items-center gap-2 max-md:max-w-none">
                 <span class="sr-only">{{ __('Search forecasts') }}</span>
                 <svg class="shrink-0 text-base-content/60" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4" stroke-linecap="round"/></svg>
@@ -88,10 +88,10 @@
             [&>p]:text-xs">
             <summary>{{ __('Understanding forecasts and variance') }}</summary>
             <dl>
-                <div><dt>{{ __('Manual Forecast') }}</dt><dd>{{ __('Entered by the user.') }}</dd></div>
-                <div><dt>{{ __('System forecast') }}</dt><dd>{{ __("Calculated automatically from the actual value or the previous month's applied forecast.") }}</dd></div>
-                <div><dt>{{ __('Actual') }}</dt><dd>{{ __('Actual values include transactions on the selected subject and all its descendants in documents dated within this month.') }}</dd></div>
-                <div><dt>{{ __('Variance') }}</dt><dd>{{ __('Positive variance is favorable; negative variance is unfavorable.') }}</dd></div>
+                <div id="monthly-budgets-partials-forecasts-9"><dt>{{ __('Manual Forecast') }}</dt><dd>{{ __('Entered by the user.') }}</dd></div>
+                <div id="monthly-budgets-partials-forecasts-10"><dt>{{ __('System forecast') }}</dt><dd>{{ __("Calculated automatically from the actual value or the previous month's applied forecast.") }}</dd></div>
+                <div id="monthly-budgets-partials-forecasts-11"><dt>{{ __('Actual') }}</dt><dd>{{ __('Actual values include transactions on the selected subject and all its descendants in documents dated within this month.') }}</dd></div>
+                <div id="monthly-budgets-partials-forecasts-12"><dt>{{ __('Variance') }}</dt><dd>{{ __('Positive variance is favorable; negative variance is unfavorable.') }}</dd></div>
             </dl>
             @if ($hasOverlappingForecasts)
                 <p>{{ __('Forecasts for lower-level subjects shown below a manually forecast root are details only and are already included in the root total.') }}</p>

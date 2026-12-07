@@ -1,5 +1,5 @@
 @if (! ($hasPersonalData ?? false))
-    <div class="alert alert-warning">
+    <div id="reports-company-overview-personal-portal-1" class="alert alert-warning">
         <span>{{ __('Your user is not linked to an employee record.') }}</span>
     </div>
 @else
@@ -66,11 +66,11 @@
             @if ($card['href'])
                 <a href="{{ $card['href'] }}" class="{{ $cardClasses }}">
             @else
-                <div class="{{ $cardClasses }}">
+                <div id="reports-company-overview-personal-portal-2" class="{{ $cardClasses }}">
             @endif
-                <div class="card-body gap-3 p-4">
-                    <div class="flex items-start justify-between gap-2">
-                        <div class="rounded-lg p-2 {{ $tone['icon'] }}">
+                <div id="reports-company-overview-personal-portal-3" class="card-body gap-3 p-4">
+                    <div id="reports-company-overview-personal-portal-4" class="flex items-start justify-between gap-2">
+                        <div id="reports-company-overview-personal-portal-5" class="rounded-lg p-2 {{ $tone['icon'] }}">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="{{ $card['icon'] }}" />
                             </svg>
@@ -78,10 +78,10 @@
                         <span class="text-xs text-base-content/60 text-right">{{ $card['title'] }}</span>
                     </div>
 
-                    <div>
-                        <div class="text-lg font-bold leading-7 text-base-content">{{ $card['value'] }}</div>
+                    <div id="reports-company-overview-personal-portal-6">
+                        <div id="reports-company-overview-personal-portal-7" class="text-lg font-bold leading-7 text-base-content">{{ $card['value'] }}</div>
                         @if (! empty($card['badges']))
-                            <div class="mt-1 flex flex-wrap gap-1">
+                            <div id="reports-company-overview-personal-portal-8" class="mt-1 flex flex-wrap gap-1">
                                 @foreach ($card['badges'] as $badge)
                                     <span class="badge badge-sm {{ $badge['class'] }}">
                                         {{ $badge['label'] }}: {{ localizeNumber($badge['count']) }}
@@ -89,7 +89,7 @@
                                 @endforeach
                             </div>
                         @elseif (! empty($card['meta']))
-                            <div class="text-xs text-base-content/60">{{ $card['meta'] }}</div>
+                            <div id="reports-company-overview-personal-portal-9" class="text-xs text-base-content/60">{{ $card['meta'] }}</div>
                         @endif
                     </div>
                 </div>
@@ -102,9 +102,9 @@
     </section>
 
     <article class="card border border-base-300 bg-base-100/90 shadow-sm">
-        <div class="card-body p-4">
-            <div class="flex items-start justify-between gap-2">
-                <div>
+        <div id="reports-company-overview-personal-portal-10" class="card-body p-4">
+            <div id="reports-company-overview-personal-portal-11" class="flex items-start justify-between gap-2">
+                <div id="reports-company-overview-personal-portal-12">
                     <h2 class="card-title text-base">{{ __('Recent Attendance') }}</h2>
                     <p class="text-xs text-base-content/55">{{ __('Your last 5 attendance records') }}</p>
                 </div>
@@ -113,7 +113,7 @@
                 </a>
             </div>
 
-            <div class="mt-3 overflow-x-auto">
+            <div id="reports-company-overview-personal-portal-13" class="mt-3 overflow-x-auto">
                 <table class="table table-zebra table-sm">
                     <thead>
                         <tr>

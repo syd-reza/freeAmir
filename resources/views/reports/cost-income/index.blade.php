@@ -3,7 +3,7 @@
 
     <main class="cost-income-dashboard mt-6 space-y-6">
         <section class="flex flex-col gap-1">
-            <div class="flex items-center gap-2">
+            <div id="reports-cost-income-index-1" class="flex items-center gap-2">
                 <h1 class="text-[.95rem] font-bold text-base-content sm:text-[1rem] lg:text-2xl">{{ __('Cost and Income Dashboard') }}</h1>
                 <x-user-guide-link source="reports/cost-income/cost-income.md" />
             </div>
@@ -15,9 +15,9 @@
         @include('reports.cost-income._metrics')
 
         <article class="card border border-base-300 bg-base-100/90 shadow-sm">
-            <div class="card-body p-4">
-                <div class="flex items-start justify-between gap-2">
-                    <div>
+            <div id="reports-cost-income-index-2" class="card-body p-4">
+                <div id="reports-cost-income-index-3" class="flex items-start justify-between gap-2">
+                    <div id="reports-cost-income-index-4">
                         <h2 class="card-title text-[.875rem] lg:text-base">{{ __('Monthly Income vs Cost') }}</h2>
                         <p class="text-xs text-base-content/55">{{ __('Select a month on the chart to open its monthly income and expense workbench.') }}</p>
                     </div>
@@ -32,8 +32,8 @@
                     @endif
                 </div>
 
-                <div class="mt-3 overflow-x-auto">
-                    <div class="min-w-[42rem] sm:min-w-0">
+                <div id="reports-cost-income-index-5" class="mt-3 overflow-x-auto">
+                    <div id="reports-cost-income-index-6" class="min-w-[42rem] sm:min-w-0">
                         <x-charts.bar-chart chart-id="costIncomeMonthlyChart" heightClass="h-72" :datasets="[
                             ['label' => __('Actual Income'), 'data' => $monthlyIncome, 'backgroundColor' => '#22c55ecc', 'borderColor' => '#22c55e', 'order' => 2],
                             ['label' => __('Actual Expense'), 'data' => $monthlyCost, 'backgroundColor' => '#ef4444cc', 'borderColor' => '#ef4444', 'order' => 2],
@@ -44,7 +44,7 @@
                 </div>
 
                 @if ($monthsWithoutDocuments !== [])
-                    <div class="mt-3 flex flex-wrap items-center gap-2">
+                    <div id="reports-cost-income-index-7" class="mt-3 flex flex-wrap items-center gap-2">
                         <span class="badge badge-error badge-outline badge-sm">
                             {{ $monthsWithoutDocumentsLabel }}: {{ __('No accounting document exists for calculating actual income and expense.') }}
                         </span>
@@ -55,9 +55,9 @@
 
         @if (auth()->user()->can('budgets.store') && auth()->user()->can('budgets.search-subjects'))
             <dialog id="cost-income-forecast-modal" class="modal">
-                <div class="modal-box relative max-h-[90vh] w-11/12 max-w-3xl overflow-y-auto p-0">
-                    <div class="flex items-center justify-between border-b border-base-300 px-5 py-4">
-                        <div>
+                <div id="reports-cost-income-index-8" class="modal-box relative max-h-[90vh] w-11/12 max-w-3xl overflow-y-auto p-0">
+                    <div id="reports-cost-income-index-9" class="flex items-center justify-between border-b border-base-300 px-5 py-4">
+                        <div id="reports-cost-income-index-10">
                             <h3 class="text-[.95rem] font-bold lg:text-lg">{{ __('New Forecast') }}</h3>
                             <p class="mt-1 text-xs text-base-content/50">{{ __('Apply one forecast amount to all selected months.') }}</p>
                         </div>
@@ -74,7 +74,7 @@
                         <fieldset>
                             <legend class="mb-2 text-[.8125rem] font-semibold text-base-content lg:text-sm">{{ __('Months') }}</legend>
                             <p class="mb-3 text-xs text-base-content/50">{{ __('The current month and following months are selected by default.') }}</p>
-                            <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
+                            <div id="reports-cost-income-index-11" class="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
                                 @foreach ($forecastMonths as $monthNumber => $monthName)
                                     <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-base-300 bg-base-100 px-3 py-2 transition-colors hover:border-primary/50 hover:bg-primary/5">
                                         <input type="checkbox" name="months[]" value="{{ $monthNumber }}" class="checkbox checkbox-primary checkbox-sm"
@@ -85,7 +85,7 @@
                             </div>
                         </fieldset>
 
-                        <div class="grid grid-cols-1 items-end gap-3 md:grid-cols-12 md:gap-2">
+                        <div id="reports-cost-income-index-12" class="grid grid-cols-1 items-end gap-3 md:grid-cols-12 md:gap-2">
                             <fieldset class="min-w-0 md:col-span-8" x-data="{
                                 selectedName: '',
                                 selectedCode: '',
@@ -102,9 +102,9 @@
                                 <label for="bulk_forecast_amount_display" class="label block text-xs font-medium">
                                     <span>{{ __('Forecast Amount') }} ({{ $currency }})</span>
                                 </label>
-                                <div class="flex flex-col">
+                                <div id="reports-cost-income-index-13" class="flex flex-col">
                                     <p class="order-last mb-1 text-xs font-normal leading-5 text-base-content/50 sm:order-first">{{ __('Enter income as a positive amount and expense as a negative amount.') }}</p>
-                                    <div x-data="{ forecastAmount: @js(old('forecast_amount', '')) }">
+                                    <div id="reports-cost-income-index-14" x-data="{ forecastAmount: @js(old('forecast_amount', '')) }">
                                     <x-input name="forecast_amount" x-bind:value="forecastAmount" hidden />
                                     <x-text-input id="bulk_forecast_amount_display" required placeholder="{{ localizeNumber('0') }}"
                                         input_class="grow bg-transparent tabular-nums outline-none" x-bind:value="forecastAmount"
@@ -115,7 +115,7 @@
                             </fieldset>
                         </div>
 
-                        <div class="modal-action m-0 border-t border-base-300 pt-4">
+                        <div id="reports-cost-income-index-15" class="modal-action m-0 border-t border-base-300 pt-4">
                             <button type="button" class="btn btn-ghost" onclick="document.getElementById('cost-income-forecast-modal').close()">
                                 {{ __('Cancel') }}
                             </button>

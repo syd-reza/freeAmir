@@ -1,8 +1,8 @@
 <x-platform-layout :title="__('Roles')" :management-only="true">
     <x-show-message-bags />
 
-    <div class="mb-6 px-2 flex flex-col justify-between gap-4 sm:flex-row sm:items-end mt-2">
-        <div>
+    <div id="management-roles-index-1" class="mb-6 px-2 flex flex-col justify-between gap-4 sm:flex-row sm:items-end mt-2">
+        <div id="management-roles-index-2">
             <p class="text-xs font-bold uppercase tracking-[0.16em] text-sky-600 dark:text-sky-400">
                 {{ __('Access control') }}</p>
             <h1 class="mt-1 text-2xl font-bold tracking-tight">{{ __('Roles and access policies') }}</h1>
@@ -17,7 +17,7 @@
 
     <section
         class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <div
+        <div id="management-roles-index-3"
             class="flex flex-col justify-between gap-2 border-b border-slate-200/80 p-3 dark:border-slate-800 sm:flex-row sm:items-center">
             <form action="{{ route('roles.index') }}" method="GET"
                 class="flex flex-wrap  w-full min-w-0 flex-nowrap items-center gap-1.5 overflow-x-auto pb-1 sm:flex-1">
@@ -42,7 +42,7 @@
                 class="whitespace-nowrap text-xs font-medium text-slate-500 dark:text-slate-400">{{ trans_choice(':count role|:count roles', $roles->total(), ['count' => localizeNumber(number_format($roles->total()))]) }}</span>
         </div>
 
-        <div class="overflow-x-auto">
+        <div id="management-roles-index-4" class="overflow-x-auto">
             <table class="table table-lg">
                 <thead class="bg-slate-50/80 dark:bg-slate-950/30">
                     <tr>
@@ -58,10 +58,10 @@
                         <tr
                             class="border-slate-100 transition-colors hover:bg-slate-50/70 dark:border-slate-800 dark:hover:bg-slate-800/30">
                             <td>
-                                <div class="flex min-w-60 items-center gap-3">
+                                <div id="management-roles-index-5" class="flex min-w-60 items-center gap-3">
                                     <span
                                         class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-100 font-bold text-sky-700 dark:bg-sky-950 dark:text-sky-300">{{ mb_strtoupper(mb_substr($role->name, 0, 1)) }}</span>
-                                    <div>
+                                    <div id="management-roles-index-6">
                                         <p class="font-semibold" dir="ltr">{{ $role->name }}</p>
                                         <p class="mt-0.5 text-xs text-slate-500">{{ __('Access policy') }}</p>
                                     </div>
@@ -77,7 +77,7 @@
                                     class="rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-xs dark:bg-slate-800">{{ $role->guard_name }}</span>
                             </td>
                             <td>
-                                <div class="flex justify-end gap-1">
+                                <div id="management-roles-index-7" class="flex justify-end gap-1">
                                     @can('roles.edit')
                                         <a class="btn btn-ghost btn-sm"
                                             href="{{ route('roles.edit', $role) }}">{{ __('Edit') }}</a>
@@ -105,7 +105,7 @@
             </table>
         </div>
         @if ($roles->hasPages())
-            <div class="border-t border-slate-200 p-4 dark:border-slate-800">{{ $roles->links() }}</div>
+            <div id="management-roles-index-8" class="border-t border-slate-200 p-4 dark:border-slate-800">{{ $roles->links() }}</div>
         @endif
     </section>
 </x-platform-layout>

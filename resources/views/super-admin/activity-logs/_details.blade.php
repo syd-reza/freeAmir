@@ -1,8 +1,8 @@
-<div class="space-y-3 text-right" dir="rtl">
+<div id="super-admin-activity-logs-details-1" class="space-y-3 text-right" dir="rtl">
     @if ($activity['requestContext'])
         <dl class="mb-3 grid gap-2 text-xs sm:grid-cols-2 sm:gap-3 xl:grid-cols-5" dir="ltr">
             @foreach ($activity['requestContext'] as $context)
-                <div class="rounded-xl bg-slate-50 p-3 text-left dark:bg-slate-950/40">
+                <div id="super-admin-activity-logs-details-2" class="rounded-xl bg-slate-50 p-3 text-left dark:bg-slate-950/40">
                     <dt class="text-right font-semibold text-slate-500" dir="rtl">{{ $context['label'] }}</dt>
                     <dd class="mt-1 break-all font-mono text-left" dir="ltr">{{ $context['value'] }}</dd>
                 </div>
@@ -16,7 +16,7 @@
     @if (false && $activity['requestContext'])
         <dl class="grid gap-2 text-xs sm:grid-cols-2 sm:gap-3 xl:grid-cols-5">
             @foreach ($activity['requestContext'] as $context)
-                <div class="rounded-xl bg-slate-50 p-3 text-right dark:bg-slate-950/40">
+                <div id="super-admin-activity-logs-details-3" class="rounded-xl bg-slate-50 p-3 text-right dark:bg-slate-950/40">
                     <dt class="font-semibold text-slate-500">{{ $context['label'] }}</dt>
                     <dd class="mt-1 break-all font-mono text-right" dir="ltr">{{ $context['value'] }}</dd>
                 </div>
@@ -52,7 +52,7 @@
                         dir="ltr">{{ $model }}</span>
                 @endif
             </header>
-            <div class="overflow-x-auto">
+            <div id="super-admin-activity-logs-details-4" class="overflow-x-auto">
                 <table class="table table-fixed table-sm w-full text-right">
                     <colgroup>
                         <col class="w-1/3">

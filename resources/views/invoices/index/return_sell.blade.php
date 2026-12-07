@@ -1,6 +1,6 @@
 
-<div class="card-actions flex flex-col items-stretch gap-3 lg:flex-row lg:items-start">
-    <div class="flex flex-wrap gap-2">
+<div id="invoices-index-return-sell-1" class="card-actions flex flex-col items-stretch gap-3 lg:flex-row lg:items-start">
+    <div id="invoices-index-return-sell-2" class="flex flex-wrap gap-2">
         <a href="{{ route('invoices.create', ['invoice_type' => 'return_sell']) }}" class="btn btn-primary">{{ __('Create return sell invoice') }}</a>
         @can('invoices.sort-numbers')
             <form method="POST" action="{{ route('invoices.sort-numbers') }}"

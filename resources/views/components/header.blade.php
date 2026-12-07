@@ -10,8 +10,8 @@
     mode switch, company switcher and user menu sit on the end side.
 --}}
 <header class="sticky top-0 z-30 w-full border-b border-base-200 bg-base-100/90 backdrop-blur-md">
-    <div class="navbar mx-auto flex min-h-14 w-full max-w-[1430px] items-center justify-between gap-2 px-3">
-        <div class="flex min-w-0 shrink-0 items-center gap-1">
+    <div id="components-header-1" class="navbar mx-auto flex min-h-14 w-full max-w-[1430px] items-center justify-between gap-2 px-3">
+        <div id="components-header-2" class="flex min-w-0 shrink-0 items-center gap-1">
             <label for="workspace-drawer" class="drawer-button btn btn-ghost btn-square btn-sm xl:hidden"
                 aria-label="{{ __('Menu') }}" aria-controls="workspace-mobile-menu">
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">

@@ -1,8 +1,8 @@
 <x-app-layout :title="$isBeginningInventory ? __('Create Beginning Inventory') : ($isServiceBuy ? __('Create') . ' ' . __('Service Buy Invoice') : __('Create Invoice'))">
-    <div>
+    <div id="invoices-create-1">
         <form action="{{ route('invoices.store') }}" method="POST">
             @csrf
-            <div class="card-body">
+            <div id="invoices-create-2" class="card-body">
                 <h2 class="card-title">
                     @if ($isBeginningInventory)
                         {{ __('Add Beginning Inventory') }}

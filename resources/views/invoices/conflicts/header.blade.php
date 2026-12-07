@@ -2,7 +2,7 @@
     {{ __('Invoice') . ' ' . ($invoice->invoice_type?->label() ?? '-') . ' #' . formatDocumentNumber($invoice->number) }}
 </h3>
 
-<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 mt-2">
+<div id="invoices-conflicts-header-1" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 mt-2">
     <x-stat-card :title="__('Date')" :value="isset($invoice->date) ? formatDate($invoice->date) : '-'" />
 
     <x-stat-card :title="__('Customer')">

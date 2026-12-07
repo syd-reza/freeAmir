@@ -1,14 +1,14 @@
 <x-app-layout :title="__('Import Attendance Logs')">
-    <div class="card bg-base-100 shadow-xl max-w-2xl mx-auto">
+    <div id="attendance-logs-import-1" class="card bg-base-100 shadow-xl max-w-2xl mx-auto">
         <form action="{{ route('attendance.attendance-logs.import.preview') }}" method="POST" enctype="multipart/form-data">
             @csrf
-            <div class="card-body">
+            <div id="attendance-logs-import-2" class="card-body">
                 <h2 class="card-title">{{ __('Import Attendance Logs') }}</h2>
                 <x-show-message-bags />
 
-                <div>
+                <div id="attendance-logs-import-3">
                     <label class="fieldset w-full">
-                        <div class="label">
+                        <div id="attendance-logs-import-4" class="label">
                             <span>{{ __('Import Format') }} <span class="text-error">*</span></span>
                         </div>
                         <select name="import_type" class="select  @error('import_type') select-error @enderror" required>
@@ -22,18 +22,18 @@
                     </label>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
-                    <div>
+                <div id="attendance-logs-import-5" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
+                    <div id="attendance-logs-import-6">
                         <x-date-picker name="date_from" id="date_from" title="{{ __('From Date') }}" :value="old('date_from')" placeholder="{{ __('e.g. 1403/01/01') }}" />
                     </div>
-                    <div>
+                    <div id="attendance-logs-import-7">
                         <x-date-picker name="date_to" id="date_to" title="{{ __('To Date') }}" :value="old('date_to')" placeholder="{{ __('e.g. 1403/12/29') }}" />
                     </div>
                 </div>
 
-                <div class="mt-3">
+                <div id="attendance-logs-import-8" class="mt-3">
                     <label class="fieldset w-full">
-                        <div class="label">
+                        <div id="attendance-logs-import-9" class="label">
                             <span>{{ __('Duplicate Mode') }} <span class="text-error">*</span></span>
                         </div>
                         <select name="duplicate_mode" class="select  @error('duplicate_mode') select-error @enderror" required>
@@ -47,11 +47,11 @@
                     </label>
                 </div>
 
-                <div class="mt-3">
+                <div id="attendance-logs-import-10" class="mt-3">
                     <x-file-input name="file" title="{{ __('File') }}" required />
                 </div>
 
-                <div class="card-actions justify-end mt-4">
+                <div id="attendance-logs-import-11" class="card-actions justify-end mt-4">
                     <a href="{{ route('attendance.attendance-logs.index') }}" class="btn btn-ghost">
                         {{ __('Cancel') }}
                     </a>

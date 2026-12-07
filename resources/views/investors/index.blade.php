@@ -1,35 +1,35 @@
 <x-app-layout :title="__('Investors')">
     <x-show-message-bags />
 
-    <div class="flex flex-wrap items-center justify-between gap-4 px-1 pb-5">
-        <div>
+    <div id="investors-index-1" class="flex flex-wrap items-center justify-between gap-4 px-1 pb-5">
+        <div id="investors-index-2">
             <h1 class="text-xl font-bold text-base-content">{{ __('Investors') }}</h1>
             <p class="mt-0.5 text-sm text-base-content/50">{{ __('Manage investors, their capital and profit share.') }}</p>
         </div>
         <a href="{{ route('investors.create') }}" class="btn btn-primary btn-sm">{{ __('Create investor') }}</a>
     </div>
 
-    <div class="mx-1 mb-4 grid grid-cols-1 gap-4 md:grid-cols-3">
-        <div class="card border border-base-200 bg-base-100 shadow-sm">
-            <div class="card-body py-4">
+    <div id="investors-index-3" class="mx-1 mb-4 grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div id="investors-index-4" class="card border border-base-200 bg-base-100 shadow-sm">
+            <div id="investors-index-5" class="card-body py-4">
                 <span class="text-sm text-base-content/60">{{ __('Total invested capital') }}</span>
                 <span class="text-2xl font-bold">{{ formatNumber($totalCapital) }}</span>
             </div>
         </div>
-        <div class="card border border-base-200 bg-base-100 shadow-sm">
-            <div class="card-body py-4">
+        <div id="investors-index-6" class="card border border-base-200 bg-base-100 shadow-sm">
+            <div id="investors-index-7" class="card-body py-4">
                 <span class="text-sm text-base-content/60">{{ __('Active investors') }}</span>
                 <span class="text-2xl font-bold">{{ localizeNumber($investors->where('is_active', true)->count()) }}</span>
             </div>
         </div>
-        <div class="card border border-base-200 bg-base-100 shadow-sm">
-            <div class="card-body py-4">
+        <div id="investors-index-8" class="card border border-base-200 bg-base-100 shadow-sm">
+            <div id="investors-index-9" class="card-body py-4">
                 <a href="{{ route('profit-settlements.index') }}" class="link link-primary text-sm">{{ __('Weekly profit settlements') }}</a>
             </div>
         </div>
     </div>
 
-    <div class="mx-1 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+    <div id="investors-index-10" class="mx-1 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         @forelse ($investors as $investor)
             @php($initial = mb_substr(trim((string) $investor->name), 0, 1, 'UTF-8'))
 
@@ -46,9 +46,9 @@
                     class="absolute inset-0 z-20 rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                     aria-label="{{ __('View') }} {{ $investor->name }}"></a>
 
-                <div class="relative z-10 flex h-full flex-col gap-3.5 p-4">
-                    <div class="flex items-start justify-between gap-3">
-                        <div class="flex items-center gap-2">
+                <div id="investors-index-11" class="relative z-10 flex h-full flex-col gap-3.5 p-4">
+                    <div id="investors-index-12" class="flex items-start justify-between gap-3">
+                        <div id="investors-index-13" class="flex items-center gap-2">
                             <span aria-hidden="true"
                                 class="flex h-7 w-9 flex-col justify-center gap-[3px] rounded-md border border-warning/40 bg-gradient-to-br from-warning/30 via-warning/10 to-base-100 px-1.5">
                                 <span class="block h-px bg-warning/60"></span>
@@ -66,12 +66,12 @@
                         </span>
                     </div>
 
-                    <div class="flex items-center gap-3">
+                    <div id="investors-index-14" class="flex items-center gap-3">
                         <span aria-hidden="true"
                             class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-base-300 bg-base-100/80 text-xl font-bold text-primary shadow-inner">
                             {{ $initial }}
                         </span>
-                        <div class="min-w-0 flex-1">
+                        <div id="investors-index-15" class="min-w-0 flex-1">
                             <h2 class="truncate text-lg font-bold leading-7 text-base-content">{{ $investor->name }}</h2>
                             <p class="mt-0.5 flex items-center gap-1.5 text-xs text-base-content/50">
                                 <span>{{ __('National ID') }}</span>
@@ -86,26 +86,26 @@
                     </div>
 
                     <dl class="grid grid-cols-2 gap-x-3 gap-y-2 rounded-2xl border border-base-300/70 bg-base-100/70 p-3">
-                        <div class="min-w-0">
+                        <div id="investors-index-16" class="min-w-0">
                             <dt class="text-[10px] font-medium text-base-content/50">{{ __('Phone') }}</dt>
                             <dd class="truncate text-sm font-semibold tabular-nums text-base-content" dir="ltr">{{ $investor->phone ?: '—' }}</dd>
                         </div>
-                        <div class="min-w-0">
+                        <div id="investors-index-17" class="min-w-0">
                             <dt class="text-[10px] font-medium text-base-content/50">{{ __('Profit share percent') }}</dt>
                             <dd class="text-sm font-semibold tabular-nums text-base-content">{{ localizeNumber($investor->share_percent) }}%</dd>
                         </div>
-                        <div class="min-w-0">
+                        <div id="investors-index-18" class="min-w-0">
                             <dt class="text-[10px] font-medium text-base-content/50">{{ __('Capital') }}</dt>
                             <dd class="truncate text-sm font-semibold tabular-nums text-base-content">{{ formatNumber($investor->capital_amount) }}</dd>
                         </div>
-                        <div class="min-w-0">
+                        <div id="investors-index-19" class="min-w-0">
                             <dt class="text-[10px] font-medium text-base-content/50">{{ __('Investments') }}</dt>
                             <dd class="text-sm font-semibold tabular-nums text-base-content">{{ localizeNumber($investor->capital_transactions_count) }}</dd>
                         </div>
                     </dl>
 
                     {{-- آخرین سرمایه‌گذاری ثبت‌شده برای این سرمایه‌گذار --}}
-                    <div class="flex items-center justify-between gap-2 rounded-2xl border border-dashed border-base-300/80 bg-base-200/40 px-3 py-2">
+                    <div id="investors-index-20" class="flex items-center justify-between gap-2 rounded-2xl border border-dashed border-base-300/80 bg-base-200/40 px-3 py-2">
                         <span class="flex items-center gap-1.5 text-[10px] font-medium text-base-content/50">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
                                 stroke="currentColor" aria-hidden="true" class="h-3.5 w-3.5">
@@ -119,7 +119,7 @@
                         </span>
                     </div>
 
-                    <div class="mt-auto flex items-center justify-between gap-2 border-t border-dashed border-base-300 pt-3">
+                    <div id="investors-index-21" class="mt-auto flex items-center justify-between gap-2 border-t border-dashed border-base-300 pt-3">
                         <span class="flex min-w-0 items-center gap-1.5 text-xs font-semibold text-primary/80 transition-colors group-hover:text-primary">
                             {{ __('View') }}
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
@@ -128,7 +128,7 @@
                             </svg>
                         </span>
 
-                        <div class="relative z-30 flex shrink-0 items-center gap-1">
+                        <div id="investors-index-22" class="relative z-30 flex shrink-0 items-center gap-1">
                             <span class="tooltip tooltip-bottom" data-tip="{{ __('Edit') }}">
                                 <a href="{{ route('investors.edit', $investor) }}"
                                     class="btn btn-ghost btn-circle btn-xs text-warning"
@@ -160,7 +160,7 @@
                 </div>
             </article>
         @empty
-            <div class="col-span-full rounded-3xl border border-dashed border-base-300 bg-base-100/60 px-4 py-12 text-center">
+            <div id="investors-index-23" class="col-span-full rounded-3xl border border-dashed border-base-300 bg-base-100/60 px-4 py-12 text-center">
                 <p class="text-sm text-base-content/50">{{ __('No investors have been registered yet.') }}</p>
             </div>
         @endforelse

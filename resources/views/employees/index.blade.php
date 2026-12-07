@@ -2,16 +2,16 @@
     <x-show-message-bags />
 
     {{-- Page Header --}}
-    <div class="flex flex-wrap items-center justify-between gap-4 px-1 pb-5">
-        <div class="min-w-48">
-            <div class="flex items-center gap-2">
+    <div id="employees-index-1" class="flex flex-wrap items-center justify-between gap-4 px-1 pb-5">
+        <div id="employees-index-2" class="min-w-48">
+            <div id="employees-index-3" class="flex items-center gap-2">
                 <h1 class="text-xl font-bold text-base-content">{{ __('Employees') }}</h1>
                 <x-user-guide-link source="hr/employees/employees.md" />
             </div>
             <p class="text-sm text-base-content/50 mt-0.5">{{ __('Manage your organization\'s team members') }}</p>
         </div>
 
-        <div class="flex flex-wrap items-center justify-start gap-2">
+        <div id="employees-index-4" class="flex flex-wrap items-center justify-start gap-2">
             <form action="{{ route('hr.employees.index') }}" method="GET" class="flex flex-wrap items-center gap-2">
                 @if (request()->filled('search'))
                     <x-input name="search" value="{{ request('search') }}" hidden />
@@ -50,7 +50,7 @@
     </div>
 
     {{-- Stats Row --}}
-    <div class="mb-6 px-1">
+    <div id="employees-index-5" class="mb-6 px-1">
         <x-stat-strip :items="[
             [
                 'title' => __('Total Employees'),
@@ -98,17 +98,17 @@
     </div>
 
     {{-- Employee List --}}
-    <div class="card bg-base-100 shadow-sm border border-base-200 mx-1 mb-6">
-        <div class="card-body p-0">
-            <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-base-200">
-                <div class="flex items-center gap-3">
+    <div id="employees-index-6" class="card bg-base-100 shadow-sm border border-base-200 mx-1 mb-6">
+        <div id="employees-index-7" class="card-body p-0">
+            <div id="employees-index-8" class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-base-200">
+                <div id="employees-index-9" class="flex items-center gap-3">
                     <h2 class="text-base font-bold text-base-content">{{ __('Employee List') }}</h2>
                     <span class="badge badge-ghost">
                         {{ localizeNumber($employees->total()) }} {{ __('records') }}
                     </span>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-2" dir="ltr">
+                <div id="employees-index-10" class="flex flex-wrap items-center gap-2" dir="ltr">
                     <form action="{{ route('hr.employees.index') }}" method="GET" class="join">
                         @if (request()->filled('work_site_id'))
                             <x-input name="work_site_id" value="{{ request('work_site_id') }}" hidden />
@@ -119,7 +119,7 @@
                         @if (request()->filled('is_active'))
                             <x-input name="is_active" value="{{ request('is_active') }}" hidden />
                         @endif
-                        <div class="relative join-item w-64 max-w-full [&_.input]:input-sm" dir="rtl">
+                        <div id="employees-index-11" class="relative join-item w-64 max-w-full [&_.input]:input-sm" dir="rtl">
                             <x-input type="text" name="search" value="{{ request('search') }}" placeholder="{{ __('Search by name, code or national code') }}" />
                             <button type="submit" aria-label="{{ __('Search') }}" class="absolute inset-y-0 left-2 flex cursor-pointer items-center text-base-content/40 hover:text-base-content">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -131,9 +131,9 @@
                 </div>
             </div>
 
-            <div class="p-4 sm:p-5">
+            <div id="employees-index-12" class="p-4 sm:p-5">
                 @if ($employees->count())
-                    <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+                    <div id="employees-index-13" class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
                         @foreach ($employees as $employee)
                             @php
                                 $avatarTones = [
@@ -150,26 +150,26 @@
                                 $hasInactiveSalaryDecree = !$hasNoSalaryDecree && (int) $employee->active_salary_decrees_count === 0;
                                 $needsAttention = $hasExpiredContract || $hasNoSalaryDecree || $hasInactiveSalaryDecree;
                             @endphp
-                            <div
+                            <div id="employees-index-14"
                                 class="card rounded-lg border {{ $needsAttention ? 'border-error bg-error/5' : 'border-base-200 bg-base-100 dark:bg-base-200/40' }} shadow-sm transition hover:border-primary/30 hover:shadow-md">
-                                <div class="card-body gap-4 p-4">
-                                    <div class="flex items-center gap-3">
-                                        <div class="avatar placeholder shrink-0">
-                                            <div class="{{ $avatarTone }} flex h-14 w-14 items-center justify-center rounded-2xl text-center">
+                                <div id="employees-index-15" class="card-body gap-4 p-4">
+                                    <div id="employees-index-16" class="flex items-center gap-3">
+                                        <div id="employees-index-17" class="avatar placeholder shrink-0">
+                                            <div id="employees-index-18" class="{{ $avatarTone }} flex h-14 w-14 items-center justify-center rounded-2xl text-center">
                                                 <span class="text-lg font-bold leading-none">
                                                     {{ mb_substr($employee->first_name, 0, 1) }}{{ mb_substr($employee->last_name, 0, 1) }}
                                                 </span>
                                             </div>
                                         </div>
 
-                                        <div class="min-w-0 space-y-1">
+                                        <div id="employees-index-19" class="min-w-0 space-y-1">
                                             <h3 class="truncate text-base font-bold text-base-content">{{ $employee->first_name }} {{ $employee->last_name }}</h3>
                                             <p class="truncate text-sm text-base-content/60">{{ $employee->orgChart?->title ?? __('No position') }}</p>
                                         </div>
                                     </div>
 
-                                    <div class="space-y-2 text-sm text-base-content/65">
-                                        <div class="flex items-center gap-2">
+                                    <div id="employees-index-20" class="space-y-2 text-sm text-base-content/65">
+                                        <div id="employees-index-21" class="flex items-center gap-2">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-base-content/35" fill="none" viewBox="0 0 24 24"
                                                 stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -177,7 +177,7 @@
                                             </svg>
                                             <span>{{ $employee->workSite?->name ?? __('No work site') }}</span>
                                         </div>
-                                        <div class="flex items-center gap-2">
+                                        <div id="employees-index-22" class="flex items-center gap-2">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-base-content/35" fill="none" viewBox="0 0 24 24"
                                                 stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -185,7 +185,7 @@
                                             </svg>
                                             <span>{{ $employee->organizationUnit?->name ?? __('No unit') }}</span>
                                         </div>
-                                        <div class="flex items-center gap-2">
+                                        <div id="employees-index-23" class="flex items-center gap-2">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-base-content/35" fill="none" viewBox="0 0 24 24"
                                                 stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -193,7 +193,7 @@
                                             </svg>
                                             <span>{{ $employee->code }}</span>
                                         </div>
-                                        <div class="flex items-center gap-2">
+                                        <div id="employees-index-24" class="flex items-center gap-2">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-base-content/35" fill="none" viewBox="0 0 24 24"
                                                 stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -203,7 +203,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="flex flex-wrap items-center gap-2">
+                                    <div id="employees-index-25" class="flex flex-wrap items-center gap-2">
                                         <span class="badge {{ $employee->is_active ? 'badge-success' : 'badge-error' }} badge-sm">
                                             {{ $employee->is_active ? __('Active') : __('Inactive') }}
                                         </span>
@@ -230,7 +230,7 @@
                                         @endif
                                     </div>
 
-                                    <div class="card-actions items-center justify-between border-t border-base-200 pt-3">
+                                    <div id="employees-index-26" class="card-actions items-center justify-between border-t border-base-200 pt-3">
                                         @can('hr.employees.show')
                                             <a href="{{ route('hr.employees.show', $employee) }}" class="btn btn-xs btn-ghost gap-1">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -241,7 +241,7 @@
                                                 {{ __('View') }}
                                             </a>
                                         @endcan
-                                        <div class="flex items-center gap-1 text-base-content/45">
+                                        <div id="employees-index-27" class="flex items-center gap-1 text-base-content/45">
                                             @if ($employee->phone)
                                                 <a href="tel:{{ $employee->phone }}" class="btn btn-xs btn-ghost btn-square" title="{{ __('Phone') }}">
                                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -281,7 +281,7 @@
                         @endforeach
                     </div>
                 @else
-                    <div class="flex flex-col items-center justify-center py-16 text-base-content/35">
+                    <div id="employees-index-28" class="flex flex-col items-center justify-center py-16 text-base-content/35">
                         <svg xmlns="http://www.w3.org/2000/svg" class="mb-4 h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M17 20h5v-2a3 3 0 0 0-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 0 1 5.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 0 1 9.288 0M15 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
@@ -294,7 +294,7 @@
 
             {{-- Pagination --}}
             @if ($employees->hasPages())
-                <div class="px-5 py-4 border-t border-base-200">
+                <div id="employees-index-29" class="px-5 py-4 border-t border-base-200">
                     {!! $employees->links() !!}
                 </div>
             @endif

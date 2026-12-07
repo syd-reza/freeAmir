@@ -22,19 +22,19 @@
 @foreach ($breakdownSections as $section)
     @php $sectionTotal = max($section['items']->sum('amount'), 1); @endphp
     <article class="card min-w-0 overflow-hidden border border-base-300 bg-base-100/90 shadow-sm">
-        <div class="card-body p-4">
-            <div class="flex items-start justify-between gap-2">
-                <div>
+        <div id="reports-cost-income-breakdown-1" class="card-body p-4">
+            <div id="reports-cost-income-breakdown-2" class="flex items-start justify-between gap-2">
+                <div id="reports-cost-income-breakdown-3">
                     <h2 class="card-title text-[.875rem] lg:text-base">{{ $section['title'] }}</h2>
                     <p class="text-xs text-base-content/55">{{ $section['subtitle'] }}</p>
                 </div>
             </div>
 
             @if ($section['items']->isNotEmpty())
-                <div class="mt-4 grid min-w-0 grid-cols-1 items-center gap-5 sm:grid-cols-[13rem_minmax(0,1fr)]">
-                    <div class="relative mx-auto h-52 w-52">
+                <div id="reports-cost-income-breakdown-4" class="mt-4 grid min-w-0 grid-cols-1 items-center gap-5 sm:grid-cols-[13rem_minmax(0,1fr)]">
+                    <div id="reports-cost-income-breakdown-5" class="relative mx-auto h-52 w-52">
                         <canvas id="{{ $section['id'] }}" class="h-full w-full"></canvas>
-                        <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
+                        <div id="reports-cost-income-breakdown-6" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
                             <span class="text-[.95rem] font-bold tabular-nums lg:text-lg">{{ formatNumber($section['items']->sum('amount')) }}</span>
                             <span class="text-xs text-base-content/55">{{ $section['centerLabel'] }}</span>
                         </div>
@@ -64,7 +64,7 @@
                     </ul>
                 </div>
             @else
-                <div class="mt-3 rounded-lg border border-dashed border-base-300 bg-base-200/50 p-5 text-center text-sm text-base-content/60">
+                <div id="reports-cost-income-breakdown-7" class="mt-3 rounded-lg border border-dashed border-base-300 bg-base-200/50 p-5 text-center text-sm text-base-content/60">
                     {{ __('No data available.') }}
                 </div>
             @endif

@@ -1,12 +1,12 @@
 <x-app-layout :title="$organizationUnit->name">
     <x-show-message-bags />
 
-    <div class="card bg-base-100 shadow-xl">
-        <div class="card-body">
-            <div class="flex flex-wrap items-start justify-between gap-4">
-                <div>
+    <div id="organization-units-show-1" class="card bg-base-100 shadow-xl">
+        <div id="organization-units-show-2" class="card-body">
+            <div id="organization-units-show-3" class="flex flex-wrap items-start justify-between gap-4">
+                <div id="organization-units-show-4">
                     <h2 class="card-title">{{ $organizationUnit->name }}</h2>
-                    <div class="flex flex-wrap gap-2 mt-2">
+                    <div id="organization-units-show-5" class="flex flex-wrap gap-2 mt-2">
                         @if ($organizationUnit->code)
                             <span class="badge badge-accent">{{ $organizationUnit->code }}</span>
                         @endif
@@ -23,7 +23,7 @@
                     </div>
                 </div>
 
-                <div class="flex gap-2">
+                <div id="organization-units-show-6" class="flex gap-2">
                     @can('hr.organization-units.edit')
                         <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('hr.organization-units.edit', $organizationUnit) }}" class="btn btn-sm btn-info">
                             {{ __('Edit') }}
@@ -39,9 +39,9 @@
                 <p class="text-sm text-base-content/70 mt-3">{{ $organizationUnit->description }}</p>
             @endif
 
-            <div class="divider">{{ __('Employees') }}</div>
+            <div id="organization-units-show-7" class="divider">{{ __('Employees') }}</div>
 
-            <div class="overflow-x-auto">
+            <div id="organization-units-show-8" class="overflow-x-auto">
                 <table class="table table-sm w-full">
                     <thead>
                         <tr>
@@ -85,8 +85,8 @@
             </div>
 
             @if ($organizationUnit->children->isNotEmpty())
-                <div class="divider">{{ __('Child Units') }}</div>
-                <div class="flex flex-wrap gap-2">
+                <div id="organization-units-show-9" class="divider">{{ __('Child Units') }}</div>
+                <div id="organization-units-show-10" class="flex flex-wrap gap-2">
                     @foreach ($organizationUnit->children as $child)
                         <a href="{{ route('hr.organization-units.show', $child) }}" class="badge badge-outline">
                             {{ $child->name }}

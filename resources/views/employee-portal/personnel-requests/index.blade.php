@@ -1,10 +1,10 @@
 <x-app-layout :title="__('My Requests')">
-    <div class="card bg-base-100 shadow-xl">
-        <div class="card-body p-4 sm:p-6">
+    <div id="employee-portal-personnel-requests-index-1" class="card bg-base-100 shadow-xl">
+        <div id="employee-portal-personnel-requests-index-2" class="card-body p-4 sm:p-6">
             <x-show-message-bags />
 
             {{-- Tabs --}}
-            <div role="tablist" class="flex justify-around tabs tabs-lifted tabs-lg">
+            <div id="employee-portal-personnel-requests-index-3" role="tablist" class="flex justify-around tabs tabs-lifted tabs-lg">
 
                 <a role="tab" href="{{ route('employee-portal.personnel-requests.index', array_merge(request()->except('tab', 'page'), ['tab' => 'leaves'])) }}"
                     class="tab min-h-10 whitespace-nowrap md:flex-1 {{ $tab === 'leaves' ? 'tab-active' : '' }}">
@@ -41,7 +41,7 @@
             </div>
 
             {{-- New request button --}}
-            <div class="flex justify-end mb-2">
+            <div id="employee-portal-personnel-requests-index-4" class="flex justify-end mb-2">
                 <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('employee-portal.personnel-requests.create', ['tab' => $tab]) }}" class="btn btn-primary btn-circle">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
@@ -49,7 +49,7 @@
                 </x-closed-year-action-link>
             </div>
 
-            <div class="overflow-x-auto">
+            <div id="employee-portal-personnel-requests-index-5" class="overflow-x-auto">
                 <table class="table min-w-[54rem] w-full">
                     <thead>
                         <tr>
@@ -93,7 +93,7 @@
                                     {{ $req->reason ?? '—' }}
                                 </td>
                                 <td class="whitespace-nowrap">
-                                    <div class="flex flex-nowrap items-center gap-2">
+                                    <div id="employee-portal-personnel-requests-index-6" class="flex flex-nowrap items-center gap-2">
                                         @if ($req->status?->isPending())
                                             <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('employee-portal.personnel-requests.edit', ['tab' => $tab, 'personnel_request' => $req->id]) }}" class="btn btn-sm btn-info">
                                                 {{ __('Edit') }}

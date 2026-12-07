@@ -11,7 +11,7 @@
     'search' => true,
 ])
 
-<div {{ $attributes->merge(['class' => 'selfSelectBoxContainer relative flex-1 w-full']) }} x-data="{
+<div id="components-subject-select-box-1" {{ $attributes->merge(['class' => 'selfSelectBoxContainer relative flex-1 w-full']) }} x-data="{
     isSelectBoxOpen: false,
 
     updateSelection(name, code, id) {
@@ -30,10 +30,10 @@
     <x-input name="{{ $id_field }}" x-bind:value="selectedId" hidden />
     <x-input name="{{ $code_field }}" x-bind:value="selectedCode" hidden />
 
-    <div class="selfSelectBox absolute z-[3] top-[40px] w-full h-[300px] bg-white overflow-auto px-4 pb-4 rounded-[16px] shadow-[0px_43px_27px_0px_#00000012]"
+    <div id="components-subject-select-box-2" class="selfSelectBox absolute z-[3] top-[40px] w-full h-[300px] bg-white overflow-auto px-4 pb-4 rounded-[16px] shadow-[0px_43px_27px_0px_#00000012]"
         x-show="isSelectBoxOpen" x-transition x-data="searchComponent({{ $allSelectable ? 'true' : 'false' }})" class="subject-select-box">
-        <div class="sticky top-0 left-0 right-0 w-full bg-white py-2">
-            <div class="relative">
+        <div id="components-subject-select-box-3" class="sticky top-0 left-0 right-0 w-full bg-white py-2">
+            <div id="components-subject-select-box-4" class="relative">
                 @if ($search)
                     <x-input x-model="query" title="" @input.debounce.500ms="search(query, index)" name="" value="" label_text_class="text-gray-500"
                         label_class="w-full" input_class="pe-8 text-sm searchInput" placeholder="{{ __('Search... (heading code or name)') }}">
@@ -50,8 +50,8 @@
             </div>
         </div>
 
-        <div class="overflow-auto h-[calc(100%-56px)] pe-1">
-            <div class="flex justify-between mt-2 font-bold text-xs">
+        <div id="components-subject-select-box-5" class="overflow-auto h-[calc(100%-56px)] pe-1">
+            <div id="components-subject-select-box-6" class="flex justify-between mt-2 font-bold text-xs">
                 <span>
                     {{ __('Title name') }}
                 </span>
@@ -61,9 +61,9 @@
                 </span>
             </div>
 
-            <div class="mt-4 text-xs searchResultDiv" x-ref="results">
+            <div id="components-subject-select-box-7" class="mt-4 text-xs searchResultDiv" x-ref="results">
             </div>
-            <div class="mt-4 text-xs resultDiv" x-ref="baseResults">
+            <div id="components-subject-select-box-8" class="mt-4 text-xs resultDiv" x-ref="baseResults">
                 @foreach ($subjects as $subject)
                     @include('components.subject-select-box-item', [
                         'subject' => $subject,

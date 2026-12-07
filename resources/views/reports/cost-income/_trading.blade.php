@@ -34,34 +34,34 @@
 @endphp
 
 <section class="space-y-3">
-    <div>
+    <div id="reports-cost-income-trading-1">
         <h2 class="text-[.95rem] font-bold text-base-content lg:text-lg">{{ __('Sales and Purchases') }}</h2>
         <p class="text-xs text-base-content/55">{{ __('Trade activity sourced from invoices') }}</p>
     </div>
 
-    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    <div id="reports-cost-income-trading-2" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         @foreach ($tradingCards as $card)
             <x-metric-card :card="$card" />
         @endforeach
 
         <article class="card border border-base-300 bg-base-100/90 shadow-sm">
-            <div class="card-body p-4">
-                <div class="mb-3">
+            <div id="reports-cost-income-trading-3" class="card-body p-4">
+                <div id="reports-cost-income-trading-4" class="mb-3">
                     <h3 class="card-title text-[.875rem] lg:text-base">{{ __('Sales vs Purchases') }}</h3>
                     <p class="text-xs text-base-content/55">{{ __('Invoice totals for the current fiscal year') }}</p>
                 </div>
 
-                <div class="space-y-4">
-                    <div>
-                        <div class="mb-1 flex items-center justify-between gap-3 text-[.8125rem] lg:text-sm">
+                <div id="reports-cost-income-trading-5" class="space-y-4">
+                    <div id="reports-cost-income-trading-6">
+                        <div id="reports-cost-income-trading-7" class="mb-1 flex items-center justify-between gap-3 text-[.8125rem] lg:text-sm">
                             <span class="font-medium">{{ __('Net Sales') }}</span>
                             <span class="tabular-nums">{{ formatNumber($netSales) }}</span>
                         </div>
                         <progress class="progress progress-success h-2" value="{{ $netSales }}" max="{{ $tradingMax }}"></progress>
                     </div>
 
-                    <div>
-                        <div class="mb-1 flex items-center justify-between gap-3 text-[.8125rem] lg:text-sm">
+                    <div id="reports-cost-income-trading-8">
+                        <div id="reports-cost-income-trading-9" class="mb-1 flex items-center justify-between gap-3 text-[.8125rem] lg:text-sm">
                             <span class="font-medium">{{ __('Net Purchases') }}</span>
                             <span class="tabular-nums">{{ formatNumber($netPurchases) }}</span>
                         </div>

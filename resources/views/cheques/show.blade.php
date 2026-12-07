@@ -1,17 +1,17 @@
 <x-app-layout :title="$cheque->title ? $cheque->title : ($cheque->cheque_number ? __('Cheque #:number', ['number' => localizeNumber($cheque->cheque_number)]) : __('Cheque'))">
     <x-show-message-bags />
 
-    <div class="space-y-5 px-1 pb-6">
+    <div id="cheques-show-1" class="space-y-5 px-1 pb-6">
         {{-- Cheque Header --}}
-        <div class="card overflow-hidden border border-primary/15 bg-base-100 shadow-sm">
-            <div
+        <div id="cheques-show-2" class="card overflow-hidden border border-primary/15 bg-base-100 shadow-sm">
+            <div id="cheques-show-3"
                 class="relative overflow-hidden bg-gradient-to-br from-primary/10 via-base-100 to-secondary/10 p-5 sm:p-7">
-                <div class="pointer-events-none absolute -end-20 -top-24 h-64 w-64 rounded-full bg-primary/10 blur-3xl">
+                <div id="cheques-show-4" class="pointer-events-none absolute -end-20 -top-24 h-64 w-64 rounded-full bg-primary/10 blur-3xl">
                 </div>
 
-                <div class="relative flex flex-wrap items-start justify-between gap-6">
-                    <div class="flex min-w-0 items-center gap-4">
-                        <div
+                <div id="cheques-show-5" class="relative flex flex-wrap items-start justify-between gap-6">
+                    <div id="cheques-show-6" class="flex min-w-0 items-center gap-4">
+                        <div id="cheques-show-7"
                             class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-content shadow-lg shadow-primary/20">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24"
                                 stroke="currentColor">
@@ -19,8 +19,8 @@
                                     d="M3.75 7.5h16.5m-16.5 0A2.25 2.25 0 0 1 6 5.25h12a2.25 2.25 0 0 1 2.25 2.25m-16.5 0v9A2.25 2.25 0 0 0 6 18.75h12a2.25 2.25 0 0 0 2.25-2.25v-9M7.5 12h4.5" />
                             </svg>
                         </div>
-                        <div class="min-w-0">
-                            <div class="flex flex-wrap items-center gap-2">
+                        <div id="cheques-show-8" class="min-w-0">
+                            <div id="cheques-show-9" class="flex flex-wrap items-center gap-2">
                                 <h1 class="text-xl font-bold text-base-content sm:text-2xl">
                                     {{ $cheque->title }}
                                 </h1>
@@ -28,7 +28,7 @@
                                     {{ $cheque->status->label() }}
                                 </span>
                             </div>
-                            <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-base-content/55">
+                            <div id="cheques-show-10" class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-base-content/55">
                                 <span>{{ $cheque->direction->label() }}</span>
                                 <span class="h-1 w-1 rounded-full bg-base-content/25"></span>
                                 <span>{{ $cheque->purpose->label() }}</span>
@@ -43,8 +43,8 @@
                         </div>
                     </div>
 
-                    <div class="flex max-w-full flex-wrap items-center justify-end gap-2">
-                        <div
+                    <div id="cheques-show-11" class="flex max-w-full flex-wrap items-center justify-end gap-2">
+                        <div id="cheques-show-12"
                             class="me-1 flex h-8 items-center gap-2 rounded-lg border border-base-content/10 bg-base-100/70 px-3 shadow-sm backdrop-blur">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 shrink-0 text-base-content/40"
                                 fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -98,10 +98,10 @@
         </div>
 
         {{-- Cheque Information --}}
-        <div class="card border border-base-200 bg-base-100 shadow-sm">
-            <div class="card-body p-5 sm:p-6">
-                <div class="mb-1 flex items-center gap-2">
-                    <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-info/10 text-info">
+        <div id="cheques-show-13" class="card border border-base-200 bg-base-100 shadow-sm">
+            <div id="cheques-show-14" class="card-body p-5 sm:p-6">
+                <div id="cheques-show-15" class="mb-1 flex items-center gap-2">
+                    <div id="cheques-show-16" class="flex h-8 w-8 items-center justify-center rounded-lg bg-info/10 text-info">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -111,7 +111,7 @@
                     <h2 class="font-bold text-base-content">{{ __('Cheque information') }}</h2>
                 </div>
 
-                <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <div id="cheques-show-17" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                     @foreach ([
         ['label' => __('Cheque serial'), 'value' => localizeNumber($cheque->serial ?? $cheque->chequebook?->serial_prefix), 'url' => null],
         ['label' => __('Sayad number'), 'value' => localizeNumber($cheque->sayad_number), 'url' => null],
@@ -122,7 +122,7 @@
         ['label' => __('Chequebook'), 'value' => $cheque->chequebook?->bankAccount?->name, 'url' => $cheque->chequebook ? route('chequebooks.show', $cheque->chequebook) : null],
         ['label' => __('Endorsed to'), 'value' => $endorsedSubject?->formattedName() ?? $cheque->endorsedTo?->name, 'url' => $endorsedSubject ? route('subjects.show', $endorsedSubject) : ($cheque->endorsedTo ? route('customers.show', $cheque->endorsedTo) : null)],
     ] as $item)
-                        <div class="min-w-0 rounded-xl border border-base-200 bg-base-200/25 p-4">
+                        <div id="cheques-show-18" class="min-w-0 rounded-xl border border-base-200 bg-base-200/25 p-4">
                             <p class="text-xs font-medium text-base-content/45">{{ $item['label'] }}</p>
                             <p class="mt-1 truncate font-semibold text-base-content">
                                 @if ($item['url'])
@@ -136,13 +136,13 @@
                     @endforeach
                 </div>
 
-                <div class="mt-4 flex gap-3 rounded-xl bg-base-200/50 p-4 text-sm">
+                <div id="cheques-show-19" class="mt-4 flex gap-3 rounded-xl bg-base-200/50 p-4 text-sm">
                     <svg xmlns="http://www.w3.org/2000/svg" class="mt-0.5 h-5 w-5 shrink-0 text-info" fill="none"
                         viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                     </svg>
-                    <div class="min-w-0">
+                    <div id="cheques-show-20" class="min-w-0">
                         <p class="font-semibold">{{ __('Description') }}</p>
                         <p class="mt-1 whitespace-pre-line text-base-content/60">{{ $cheque->desc ?: '—' }}</p>
                     </div>
@@ -152,10 +152,10 @@
 
         @can('cheques.transition')
             {{-- Lifecycle Actions --}}
-            <div class="card border border-base-200 bg-base-100 shadow-sm">
-                <div class="card-body p-5 sm:p-6">
-                    <div class="mb-1 flex items-center gap-2">
-                        <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+            <div id="cheques-show-21" class="card border border-base-200 bg-base-100 shadow-sm">
+                <div id="cheques-show-22" class="card-body p-5 sm:p-6">
+                    <div id="cheques-show-23" class="mb-1 flex items-center gap-2">
+                        <div id="cheques-show-24" class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none"
                                 viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -165,7 +165,7 @@
                         <h2 class="font-bold text-base-content">{{ __('Actions') }}</h2>
                     </div>
 
-                    <div class="grid gap-4 lg:grid-cols-2">
+                    <div id="cheques-show-25" class="grid gap-4 lg:grid-cols-2">
                         @foreach ([...$cheque->availableActions(), 'fee'] as $action)
                             <form method="POST" action="{{ route('cheques.transition', [$cheque, $action]) }}"
                                 class="rounded-xl border border-base-200 bg-base-200/25 p-4 transition hover:border-primary/25 hover:shadow-sm
@@ -182,7 +182,7 @@
                                         @endforeach
                                     </select>
                                 @elseif($action === 'endorse')
-                                    <div x-data="{
+                                    <div id="cheques-show-26" x-data="{
                                         selectedId: @js($selectedSubject?->id),
                                         selectedName: @js($selectedSubject?->name ?? ''),
                                         selectedCode: @js($selectedSubject?->code ?? ''),
@@ -197,17 +197,17 @@
                                         <x-input name="subject_id" x-bind:value="selectedId" hidden />
                                     </div>
                                 @endif
-                                <div class="mt-3 grid gap-2 sm:grid-cols-2" x-data="{ chequeFee: @js((string) old('bank_service_fee', 0)) }">
+                                <div id="cheques-show-27" class="mt-3 grid gap-2 sm:grid-cols-2" x-data="{ chequeFee: @js((string) old('bank_service_fee', 0)) }">
                                     <x-date-picker name="date" :id="'date_' . $action" :value="toEnglish(formatDate(now()))"
                                         title="{{ __('date') }}" :placeholder="__('Action date')" />
                                     <x-text-input title="{{ __('Bank service fee') }}" input_name="bank_service_fee" :id_input="'cheque_' . $action . '_fee'" input_class="locale-number" :input_value="old('bank_service_fee', 0)"
                                         inputmode="decimal" x-model="chequeFee" @input="chequeFee = $store.utils.cleanupNumber($event.target.value)" label_text_class="text-sm text-gray-500"
                                         x-effect="$el.value = $store.utils.convertToFarsi($store.utils.formatNumber(chequeFee))" />
                                 </div>
-                                <div class="mt-3">
+                                <div id="cheques-show-28" class="mt-3">
                                     <x-text-input input_name="description" :input_value="old('description')" placeholder="{{ __('Note') }}" />
                                 </div>
-                                <div class="mt-3 flex justify-end">
+                                <div id="cheques-show-29" class="mt-3 flex justify-end">
                                     <button class="btn btn-primary btn-sm"
                                         data-confirm="{{ __('Continue with this action?') }}" @disabled($fiscalYearClosed) title="{{ $fiscalYearClosed ? __('This fiscal year is already closed.') : '' }}">
                                         {{ $actionLabels[$action] }}
@@ -221,10 +221,10 @@
         @endcan
 
         {{-- History --}}
-        <div class="card border border-base-200 bg-base-100 shadow-sm">
-            <div class="card-body p-5 sm:p-6">
-                <div class="mb-3 flex items-center gap-2">
-                    <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-secondary/10 text-secondary">
+        <div id="cheques-show-30" class="card border border-base-200 bg-base-100 shadow-sm">
+            <div id="cheques-show-31" class="card-body p-5 sm:p-6">
+                <div id="cheques-show-32" class="mb-3 flex items-center gap-2">
+                    <div id="cheques-show-33" class="flex h-8 w-8 items-center justify-center rounded-lg bg-secondary/10 text-secondary">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -234,13 +234,13 @@
                     <h2 class="font-bold text-base-content">{{ __('Cheque history') }}</h2>
                 </div>
 
-                <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                <div id="cheques-show-34" class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                     @foreach ($cheque->histories->reverse() as $history)
-                        <div class="group relative overflow-hidden rounded-xl border border-base-200 bg-gradient-to-br from-base-100 to-base-200/50 p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md">
+                        <div id="cheques-show-35" class="group relative overflow-hidden rounded-xl border border-base-200 bg-gradient-to-br from-base-100 to-base-200/50 p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md">
                             <span class="absolute inset-y-0 start-0 w-1 bg-primary/60"></span>
 
-                            <div class="flex items-start justify-between gap-3">
-                                <div class="flex min-w-0 items-center gap-2 text-sm">
+                            <div id="cheques-show-36" class="flex items-start justify-between gap-3">
+                                <div id="cheques-show-37" class="flex min-w-0 items-center gap-2 text-sm">
                                     <span class="truncate text-base-content/50">{{ $history->from_status?->label() ?? '—' }}</span>
                                     <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-base-200 text-base-content/35 transition group-hover:bg-primary/10 group-hover:text-primary">
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 rtl:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -262,7 +262,7 @@
                                 @endif
                             </div>
 
-                            <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-base-content/45">
+                            <div id="cheques-show-38" class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-base-content/45">
                                 <span class="flex items-center gap-1.5">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6l4 2m5-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
@@ -280,7 +280,7 @@
                             </div>
 
                             @if ((float) $history->bank_service_fee > 0 || ($history->from_status === null && (float) $history->payment?->bank_service_fee > 0))
-                                <div class="mt-3 text-sm">
+                                <div id="cheques-show-39" class="mt-3 text-sm">
                                     <p>{{ __('Bank service fee') }}: {{ formatNumber(((float) $history->bank_service_fee ?: (float) $history->payment?->bank_service_fee)) }}</p>
                                 </div>
                             @endif

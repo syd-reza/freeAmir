@@ -1,6 +1,6 @@
 <x-app-layout :title="__('Commercial Ledger Preview')">
-    <div class="flex flex-wrap items-center justify-between gap-3 py-6">
-        <div>
+    <div id="commercial-ledgers-show-1" class="flex flex-wrap items-center justify-between gap-3 py-6">
+        <div id="commercial-ledgers-show-2">
             <h1 class="text-xl font-bold text-base-content">{{ __('Commercial Ledger Preview') }}</h1>
             <p class="text-sm text-base-content/50 mt-0.5">
                 {{ formatDate($commercialLedger->from_date) }} {{ __('to') }} {{ formatDate($commercialLedger->to_date) }}
@@ -14,14 +14,14 @@
                 {{ trans_choice(':count warning row|:count warning rows', $warningRowsCount, ['count' => localizeNumber($warningRowsCount)]) }}
             </span>
         </div>
-        <div class="flex gap-2">
+        <div id="commercial-ledgers-show-3" class="flex gap-2">
             <a href="{{ route('commercial-ledgers.index') }}" class="btn btn-sm lg:btn-md">{{ __('Back') }}</a>
             <a href="{{ route('commercial-ledgers.download', $commercialLedger) }}" class="btn btn-sm lg:btn-md btn-primary">{{ __('Download') }}</a>
         </div>
     </div>
 
     <x-card class_body="p-0">
-        <div class="overflow-x-auto">
+        <div id="commercial-ledgers-show-4" class="overflow-x-auto">
             <table class="table table-zebra table-sm">
                 <thead>
                     <tr>

@@ -1,13 +1,13 @@
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-    <div>
+<div id="organization-units-form-1" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div id="organization-units-form-2">
         <x-input name="name" id="name" title="{{ __('Name') }}" :value="old('name', $organizationUnit->name ?? '')" required />
     </div>
 
-    <div>
+    <div id="organization-units-form-3">
         <x-input name="code" id="code" title="{{ __('Code') }}" :value="old('code', $organizationUnit->code ?? '')" />
     </div>
 
-    <div>
+    <div id="organization-units-form-4">
         @php
             $selectedParentId = old('parent_id', $organizationUnit->parent_id ?? '');
         @endphp
@@ -27,14 +27,14 @@
         @enderror
     </div>
 
-    <div class="flex items-end">
+    <div id="organization-units-form-5" class="flex items-end">
         <label class="cursor-pointer justify-start gap-3">
             <x-checkbox name="is_active" id="is_active" :title="__('Active')" value="1" 
                     :checked="old('is_active', $organizationUnit->is_active ?? true)" />
         </label>
     </div>
 
-    <div class="md:col-span-2">
+    <div id="organization-units-form-6" class="md:col-span-2">
         <label for="description" class="block text-sm font-medium label mb-1">
             {{ __('Description') }}
         </label>

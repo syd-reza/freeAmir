@@ -1,19 +1,19 @@
 <x-app-layout :title="__('Companies')">
     <x-show-message-bags />
-    <div class="card bg-base-100 shadow-xl">
-        <div class="card-body">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-1">
+    <div id="companies-workspace-index-1" class="card bg-base-100 shadow-xl">
+        <div id="companies-workspace-index-2" class="card-body">
+            <div id="companies-workspace-index-3" class="flex flex-wrap items-center justify-between gap-3">
+                <div id="companies-workspace-index-4" class="flex items-center gap-1">
                     <h1 class="card-title">{{ __('Companies') }}</h1>
                     <x-user-guide-link source="management/system/companies/getting-started-fiscal-year.md" />
                 </div>
-                <div class="card-actions">
+                <div id="companies-workspace-index-5" class="card-actions">
                     @can('companies.create')
                         <a href="{{ route('companies.create') }}" class="btn btn-primary">{{ __('Create Company') }}</a>
                     @endcan
                 </div>
             </div>
-            <div class="overflow-auto">
+            <div id="companies-workspace-index-6" class="overflow-auto">
                 <table class="table w-full mt-4">
                     <thead>
                         <tr>
@@ -38,7 +38,7 @@
                                 <td class="px-4 py-2">{{ formatDate($fiscalYear->closed_at) }}</td>
                                 <td class="px-4 py-2">{{ $fiscalYear->closedBy ? $fiscalYear->closedBy->name : '' }}</td>
                                 <td class="px-4 py-2">
-                                    <div class="inline-flex gap-2">
+                                    <div id="companies-workspace-index-7" class="inline-flex gap-2">
                                         @can('companies.edit')
                                             <a href="{{ route('companies.edit', $fiscalYear->company_id) }}" class="btn btn-sm btn-info">{{ __('Edit') }}</a>
                                         @endcan

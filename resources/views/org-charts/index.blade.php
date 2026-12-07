@@ -1,24 +1,24 @@
 <x-app-layout :title="__('Organization Chart')">
     <x-show-message-bags />
 
-    <div class="card bg-base-100 shadow-xl">
-        <div class="card-body">
+    <div id="org-charts-index-1" class="card bg-base-100 shadow-xl">
+        <div id="org-charts-index-2" class="card-body">
             <form action="{{ route('hr.org-charts.index') }}" method="GET" class="flex gap-3 w-full">
-                <div class="w-60 [&_.input]:input-sm">
+                <div id="org-charts-index-3" class="w-60 [&_.input]:input-sm">
                     <x-input type="text" name="search" value="{{ request('search') }}" placeholder="{{ __('Search by title') }}" />
                 </div>
-                <div>
+                <div id="org-charts-index-4">
                     <button type="submit" class="btn btn-sm btn-neutral">{{ __('Search') }}</button>
                 </div>
             </form>
 
-            <div class="card-actions">
+            <div id="org-charts-index-5" class="card-actions">
                 @can('hr.org-charts.create')
                     <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('hr.org-charts.create') }}" class="btn btn-primary">{{ __('Create Node') }}</x-closed-year-action-link>
                 @endcan
             </div>
 
-            <div class="overflow-auto">
+            <div id="org-charts-index-6" class="overflow-auto">
                 <table class="table w-full mt-4">
                     <thead>
                         <tr>
@@ -41,7 +41,7 @@
                                 <td>{{ $orgChart->parent?->title ?? '-' }}</td>
                                 <td>{{ $orgChart->description ?? '-' }}</td>
                                 <td>
-                                    <div class="inline-flex gap-2">
+                                    <div id="org-charts-index-7" class="inline-flex gap-2">
                                         @can('hr.org-charts.edit')
                                             <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('hr.org-charts.edit', $orgChart) }}" class="btn btn-sm btn-info">
                                                 {{ __('Edit') }}

@@ -70,8 +70,8 @@
 
     <main class="warehouse-dashboard mt-8 space-y-4">
         <section class="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
-            <div>
-                <div class="flex flex-wrap items-center gap-3">
+            <div id="warehouse-dashboard-1">
+                <div id="warehouse-dashboard-2" class="flex flex-wrap items-center gap-3">
                     <h1 class="text-2xl font-bold text-base-content min-[1440px]:text-2xl">{{ __('Warehouse Dashboard') }}</h1>
                     <x-user-guide-link source="warehouse/dashboard/dashboard.md" />
                 </div>
@@ -127,30 +127,30 @@
 
         <section class="grid grid-cols-1 gap-4 md:grid-cols-3">
             <article class="card border border-base-300 bg-base-100/90 shadow-sm">
-                <div class="card-body">
+                <div id="warehouse-dashboard-3" class="card-body">
                     <h2 class="card-title text-base min-[1440px]:text-lg">{{ __('Inventory Value by Category') }}</h2>
                     <p class="text-xs text-base-content/55 min-[1440px]:text-sm">{{ __('Inventory account balance at the selected period end') }}</p>
-                    <div class="mt-3 h-64">
+                    <div id="warehouse-dashboard-4" class="mt-3 h-64">
                         <canvas id="inventoryValueChart" class="h-full w-full"></canvas>
                     </div>
                 </div>
             </article>
 
             <article class="card border border-base-300 bg-base-100/90 shadow-sm">
-                <div class="card-body">
+                <div id="warehouse-dashboard-5" class="card-body">
                     <h2 class="card-title text-base min-[1440px]:text-lg">{{ __('Turnover Ratio by Category') }}</h2>
                     <p class="text-xs text-base-content/55 min-[1440px]:text-sm">{{ __('Period COGS divided by period-end inventory value') }}</p>
-                    <div class="mt-3 h-64">
+                    <div id="warehouse-dashboard-6" class="mt-3 h-64">
                         <canvas id="turnoverChart" class="h-full w-full"></canvas>
                     </div>
                 </div>
             </article>
 
             <article class="card border border-base-300 bg-base-100/90 shadow-sm">
-                <div class="card-body">
+                <div id="warehouse-dashboard-7" class="card-body">
                     <h2 class="card-title text-base min-[1440px]:text-lg">{{ __('Items per Category') }}</h2>
                     <p class="text-xs text-base-content/55 min-[1440px]:text-sm">{{ __('Products with positive stock at the selected period end') }}</p>
-                    <div class="mt-3 h-64">
+                    <div id="warehouse-dashboard-8" class="mt-3 h-64">
                         <canvas id="itemsPerCategoryChart" class="h-full w-full"></canvas>
                     </div>
                 </div>
@@ -159,24 +159,24 @@
 
         <section class="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(16rem,0.8fr)]">
             <article class="card border border-base-300 bg-base-100/90 shadow-sm">
-                <div class="card-body">
-                    <div class="flex flex-wrap items-start justify-between gap-3">
-                        <div>
+                <div id="warehouse-dashboard-9" class="card-body">
+                    <div id="warehouse-dashboard-10" class="flex flex-wrap items-start justify-between gap-3">
+                        <div id="warehouse-dashboard-11">
                             <h2 class="card-title text-base min-[1440px]:text-lg">{{ __('Inbound / Outbound Trend') }}</h2>
                             <p class="text-xs text-base-content/55 min-[1440px]:text-sm">{{ __('Monthly approved warehouse movement') }}</p>
                         </div>
                     </div>
-                    <div class="mt-3 h-72">
+                    <div id="warehouse-dashboard-12" class="mt-3 h-72">
                         <canvas id="movementTrendChart" class="h-full w-full"></canvas>
                     </div>
                 </div>
             </article>
 
             <article class="card border border-base-300 bg-base-100/90 shadow-sm">
-                <div class="card-body">
+                <div id="warehouse-dashboard-13" class="card-body">
                     <h2 class="card-title text-base min-[1440px]:text-lg">{{ __('Alerts & Reminders') }}</h2>
                     <p class="text-xs text-base-content/55 min-[1440px]:text-sm">{{ __('Items that need attention') }}</p>
-                    <div class="mt-3 space-y-3">
+                    <div id="warehouse-dashboard-14" class="mt-3 space-y-3">
                         @foreach ($alerts as $alert)
                             @php
                                 $alertClass = match ($alert['tone']) {
@@ -187,15 +187,15 @@
                                     default => 'bg-base-200 text-base-content/70',
                                 };
                             @endphp
-                            <div class="flex items-center gap-3 rounded-lg bg-base-200/70 p-3">
+                            <div id="warehouse-dashboard-15" class="flex items-center gap-3 rounded-lg bg-base-200/70 p-3">
                                 <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg {{ $alertClass }}">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" />
                                     </svg>
                                 </span>
-                                <div class="min-w-0 flex-1">
-                                    <div class="truncate text-sm font-semibold min-[1440px]:text-base">{{ $alert['title'] }}</div>
-                                    <div class="truncate text-xs text-base-content/55 min-[1440px]:text-sm">{{ $alert['description'] }}</div>
+                                <div id="warehouse-dashboard-16" class="min-w-0 flex-1">
+                                    <div id="warehouse-dashboard-17" class="truncate text-sm font-semibold min-[1440px]:text-base">{{ $alert['title'] }}</div>
+                                    <div id="warehouse-dashboard-18" class="truncate text-xs text-base-content/55 min-[1440px]:text-sm">{{ $alert['description'] }}</div>
                                 </div>
                             </div>
                         @endforeach
@@ -205,14 +205,14 @@
         </section>
 
         <section class="card border border-base-300 bg-base-100/90 shadow-sm">
-            <div class="card-body">
-                <div class="flex flex-wrap items-start justify-between gap-3">
-                    <div>
+            <div id="warehouse-dashboard-19" class="card-body">
+                <div id="warehouse-dashboard-20" class="flex flex-wrap items-start justify-between gap-3">
+                    <div id="warehouse-dashboard-21">
                         <h2 class="card-title text-base">{{ __('Inbound / Outbound by Main Categories') }}</h2>
                         <p class="text-xs text-base-content/55">{{ __('Top categories tracked across the selected period') }}</p>
                     </div>
                 </div>
-                <div class="mt-3 h-80">
+                <div id="warehouse-dashboard-22" class="mt-3 h-80">
                     <canvas id="categoryTrendChart" class="h-full w-full"></canvas>
                 </div>
             </div>
@@ -220,9 +220,9 @@
 
         <section class="grid grid-cols-1 gap-4 xl:grid-cols-2">
             <article class="card border border-base-300 bg-base-100/90 shadow-sm">
-                <div class="card-body p-0">
-                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-base-300 p-4">
-                        <div>
+                <div id="warehouse-dashboard-23" class="card-body p-0">
+                    <div id="warehouse-dashboard-24" class="flex flex-wrap items-center justify-between gap-3 border-b border-base-300 p-4">
+                        <div id="warehouse-dashboard-25">
                             <h2 class="card-title text-base">{{ __('Below Reorder Point') }}</h2>
                             <p class="text-xs text-base-content/55">{{ __('Period-end stock, lowest first') }}</p>
                         </div>
@@ -230,7 +230,7 @@
                             <a href="{{ route('products.index', $categoryLinkParams) }}" class="btn btn-xs btn-outline">{{ __('Open in Products') }}</a>
                         @endcan
                     </div>
-                    <div class="overflow-x-auto">
+                    <div id="warehouse-dashboard-26" class="overflow-x-auto">
                         <table class="table text-sm">
                             <thead>
                                 <tr>
@@ -274,9 +274,9 @@
             </article>
 
             <article class="card border border-base-300 bg-base-100/90 shadow-sm">
-                <div class="card-body p-0">
-                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-base-300 p-4">
-                        <div>
+                <div id="warehouse-dashboard-27" class="card-body p-0">
+                    <div id="warehouse-dashboard-28" class="flex flex-wrap items-center justify-between gap-3 border-b border-base-300 p-4">
+                        <div id="warehouse-dashboard-29">
                             <h2 class="card-title text-base">{{ __('Stagnant Items') }}</h2>
                             <p class="text-xs text-base-content/55">{{ __('No movement for :days days as of period end', ['days' => formatNumber($stagnant_days)]) }}</p>
                         </div>
@@ -284,7 +284,7 @@
                             <a href="{{ route('products.index', $categoryLinkParams) }}" class="btn btn-xs btn-outline">{{ __('Open in Products') }}</a>
                         @endcan
                     </div>
-                    <div class="overflow-x-auto">
+                    <div id="warehouse-dashboard-30" class="overflow-x-auto">
                         <table class="table text-sm">
                             <thead>
                                 <tr>
@@ -323,14 +323,14 @@
         </section>
 
         <section class="card border border-base-300 bg-base-100/90 shadow-sm">
-            <div class="card-body p-0">
-                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-base-300 p-4">
-                    <div>
+            <div id="warehouse-dashboard-31" class="card-body p-0">
+                <div id="warehouse-dashboard-32" class="flex flex-wrap items-center justify-between gap-3 border-b border-base-300 p-4">
+                    <div id="warehouse-dashboard-33">
                         <h2 class="card-title text-base">{{ __('Top 10 Best Sellers') }}</h2>
                         <p class="text-xs text-base-content/55">{{ __('Approved sells minus returns, within the selected period') }}</p>
                     </div>
                 </div>
-                <div class="overflow-x-auto">
+                <div id="warehouse-dashboard-34" class="overflow-x-auto">
                     <table class="table table-zebra">
                         <thead>
                             <tr>
@@ -375,14 +375,14 @@
 
         @if ($statusFilter)
             <section class="card border border-base-300 bg-base-100/90 shadow-sm">
-                <div class="card-body p-0">
-                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-base-300 p-4">
-                        <div>
+                <div id="warehouse-dashboard-35" class="card-body p-0">
+                    <div id="warehouse-dashboard-36" class="flex flex-wrap items-center justify-between gap-3 border-b border-base-300 p-4">
+                        <div id="warehouse-dashboard-37">
                             <h2 class="card-title text-base">{{ __('Filtered: :label', ['label' => $statusOptions[$statusFilter] ?? $statusFilter]) }}</h2>
                             <p class="text-xs text-base-content/55">{{ __('Items matching the inventory status at the selected period end') }}</p>
                         </div>
                     </div>
-                    <div class="overflow-x-auto">
+                    <div id="warehouse-dashboard-38" class="overflow-x-auto">
                         <table class="table table-sm">
                             <thead>
                                 <tr>

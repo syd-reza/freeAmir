@@ -18,16 +18,16 @@
 
 <x-app-layout :title="__('Cheque Report')">
     {{-- Page Header --}}
-    <div class="flex flex-wrap items-center justify-between gap-4 px-1 pb-5">
-        <div class="flex min-w-0 items-center gap-3">
-            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+    <div id="cheques-report-1" class="flex flex-wrap items-center justify-between gap-4 px-1 pb-5">
+        <div id="cheques-report-2" class="flex min-w-0 items-center gap-3">
+            <div id="cheques-report-3" class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
                         d="M3 3v18h18M7 16l4-4 3 3 5-7M17 8h2v2" />
                 </svg>
             </div>
-            <div>
-                <div class="flex items-center gap-2">
+            <div id="cheques-report-4">
+                <div id="cheques-report-5" class="flex items-center gap-2">
                     <h1 class="text-xl font-bold text-base-content">{{ __('Cheque Report') }}</h1>
                     <x-user-guide-link source="accounting/cheque-management/cheques.md" />
                 </div>
@@ -43,31 +43,31 @@
         </a>
     </div>
 
-    <div class="space-y-5 px-1 pb-6">
+    <div id="cheques-report-6" class="space-y-5 px-1 pb-6">
         {{-- Headline figures --}}
-        <div class="grid gap-4 md:grid-cols-3">
-            <div class="card overflow-hidden border border-sky-200 bg-gradient-to-br from-sky-50 to-blue-100/70 shadow-sm dark:border-sky-400/20 dark:from-base-100 dark:to-sky-400/5">
-                <div class="card-body flex-row items-center gap-4 p-5">
-                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary dark:bg-primary/20">
+        <div id="cheques-report-7" class="grid gap-4 md:grid-cols-3">
+            <div id="cheques-report-8" class="card overflow-hidden border border-sky-200 bg-gradient-to-br from-sky-50 to-blue-100/70 shadow-sm dark:border-sky-400/20 dark:from-base-100 dark:to-sky-400/5">
+                <div id="cheques-report-9" class="card-body flex-row items-center gap-4 p-5">
+                    <div id="cheques-report-10" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary dark:bg-primary/20">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.75 7.5h16.5m-16.5 0v9A2.25 2.25 0 0 0 6 18.75h12a2.25 2.25 0 0 0 2.25-2.25v-9M7.5 12h4.5" />
                         </svg>
                     </div>
-                    <div>
+                    <div id="cheques-report-11">
                         <p class="text-xs font-medium text-base-content/45">{{ __('Total cheques') }}</p>
                         <p class="mt-1 text-2xl font-bold text-primary">{{ localizeNumber($totalChequeCount) }}</p>
                     </div>
                 </div>
             </div>
 
-            <div class="card overflow-hidden border border-emerald-200 bg-gradient-to-br from-emerald-50 to-teal-100/70 shadow-sm dark:border-emerald-400/20 dark:from-base-100 dark:to-emerald-400/5">
-                <div class="card-body flex-row items-center gap-4 p-5">
-                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-success/10 text-success dark:bg-success/20">
+            <div id="cheques-report-12" class="card overflow-hidden border border-emerald-200 bg-gradient-to-br from-emerald-50 to-teal-100/70 shadow-sm dark:border-emerald-400/20 dark:from-base-100 dark:to-emerald-400/5">
+                <div id="cheques-report-13" class="card-body flex-row items-center gap-4 p-5">
+                    <div id="cheques-report-14" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-success/10 text-success dark:bg-success/20">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V7m0 9v1m9-5a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                         </svg>
                     </div>
-                    <div class="min-w-0">
+                    <div id="cheques-report-15" class="min-w-0">
                         <p class="text-xs font-medium text-base-content/45">{{ __('Total cheque amount') }}</p>
                         <p class="mt-1 truncate text-2xl font-bold text-success">{{ formatNumber($totalChequeAmount) }}</p>
                         <p class="text-xs text-base-content/40">{{ config('amir.currency') ?? __('Rial') }}</p>
@@ -75,14 +75,14 @@
                 </div>
             </div>
 
-            <div class="card overflow-hidden border border-rose-300 bg-gradient-to-br from-rose-50 to-red-100/80 shadow-sm dark:border-rose-400/25 dark:from-base-100 dark:to-rose-400/5">
-                <div class="card-body flex-row items-center gap-4 p-5">
-                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-error/10 text-error dark:bg-error/25">
+            <div id="cheques-report-16" class="card overflow-hidden border border-rose-300 bg-gradient-to-br from-rose-50 to-red-100/80 shadow-sm dark:border-rose-400/25 dark:from-base-100 dark:to-rose-400/5">
+                <div id="cheques-report-17" class="card-body flex-row items-center gap-4 p-5">
+                    <div id="cheques-report-18" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-error/10 text-error dark:bg-error/25">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3.75m9-1.5a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 16.5h.008v.008H12V16.5Z" />
                         </svg>
                     </div>
-                    <div class="min-w-0">
+                    <div id="cheques-report-19" class="min-w-0">
                         <p class="text-xs font-medium text-base-content/45">{{ __('Total amount of overdue outstanding cheques') }}</p>
                         <p class="mt-1 truncate text-2xl font-bold text-error">{{ formatNumber($overdue) }}</p>
                         <p class="text-xs text-base-content/40">{{ config('amir.currency') ?? __('Rial') }}</p>
@@ -92,10 +92,10 @@
         </div>
 
         {{-- Status overview --}}
-        <div class="card border border-base-200 bg-base-100 shadow-sm dark:border-base-content/15 dark:bg-base-200/40">
-            <div class="card-body p-5 sm:p-6">
-                <div class="mb-4 flex items-center gap-2">
-                    <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+        <div id="cheques-report-20" class="card border border-base-200 bg-base-100 shadow-sm dark:border-base-content/15 dark:bg-base-200/40">
+            <div id="cheques-report-21" class="card-body p-5 sm:p-6">
+                <div id="cheques-report-22" class="mb-4 flex items-center gap-2">
+                    <div id="cheques-report-23" class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h10M4 18h7" />
                         </svg>
@@ -103,15 +103,15 @@
                     <h2 class="font-bold text-base-content">{{ __('Status overview') }}</h2>
                 </div>
 
-                <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+                <div id="cheques-report-24" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
                     @foreach (\App\Enums\ChequeType::statuses() as $status)
                         @php
                             $row = $byStatus->get($status->value);
                             $style = $statusStyles[$status->valueName()];
                         @endphp
-                        <div class="relative overflow-hidden rounded-xl border p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:shadow-black/20 {{ $style['card'] }}">
+                        <div id="cheques-report-25" class="relative overflow-hidden rounded-xl border p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:shadow-black/20 {{ $style['card'] }}">
                             <span class="absolute inset-y-0 start-0 w-1 {{ $style['accent'] }}"></span>
-                            <div class="flex items-center justify-between gap-2">
+                            <div id="cheques-report-26" class="flex items-center justify-between gap-2">
                                 <span class="badge badge-sm {{ $style['badge'] }}">{{ $status->label() }}</span>
                                 <span class="text-xl font-bold text-base-content">{{ localizeNumber($row?->count ?? 0) }}</span>
                             </div>
@@ -124,23 +124,23 @@
         </div>
 
         {{-- Upcoming cheques --}}
-        <div class="card border border-base-200 bg-base-100 shadow-sm dark:border-base-content/15 dark:bg-base-200/40">
-            <div class="card-body p-0">
-                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-base-200 px-5 py-4">
-                    <div class="flex flex-wrap items-center gap-3">
+        <div id="cheques-report-27" class="card border border-base-200 bg-base-100 shadow-sm dark:border-base-content/15 dark:bg-base-200/40">
+            <div id="cheques-report-28" class="card-body p-0">
+                <div id="cheques-report-29" class="flex flex-wrap items-center justify-between gap-3 border-b border-base-200 px-5 py-4">
+                    <div id="cheques-report-30" class="flex flex-wrap items-center gap-3">
                         <h2 class="font-bold text-base-content">{{ __('Due in the next 30 days') }}</h2>
                         <span class="badge badge-ghost">
                             {{ trans_choice(':count cheque|:count cheques', $upcoming->count(), ['count' => localizeNumber($upcoming->count())]) }}
                         </span>
                     </div>
-                    <div class="text-end">
+                    <div id="cheques-report-31" class="text-end">
                         <p class="text-xs text-base-content/40">{{ __('Total cheque amount') }}</p>
                         <p class="font-bold text-warning">{{ formatNumber($upcomingAmount) }}</p>
                     </div>
                 </div>
 
                 @if ($upcoming->count())
-                    <div class="overflow-x-auto">
+                    <div id="cheques-report-32" class="overflow-x-auto">
                         <table class="table">
                             <thead>
                                 <tr class="text-base-content/60">
@@ -187,7 +187,7 @@
                         </table>
                     </div>
                 @else
-                    <div class="flex flex-col items-center justify-center px-5 py-16 text-base-content/35">
+                    <div id="cheques-report-33" class="flex flex-col items-center justify-center px-5 py-16 text-base-content/35">
                         <svg xmlns="http://www.w3.org/2000/svg" class="mb-4 h-14 w-14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m5-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                         </svg>

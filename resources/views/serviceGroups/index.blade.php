@@ -2,16 +2,16 @@
     <x-show-message-bags />
 
     {{-- Page Header --}}
-    <div class="flex flex-wrap items-center justify-between gap-4 px-1 pb-5">
-        <div class="min-w-48">
-            <div class="flex flex-wrap items-center">
+    <div id="servicegroups-index-1" class="flex flex-wrap items-center justify-between gap-4 px-1 pb-5">
+        <div id="servicegroups-index-2" class="min-w-48">
+            <div id="servicegroups-index-3" class="flex flex-wrap items-center">
                 <h1 class="text-xl font-bold text-base-content">{{ __('Service Groups') }}</h1>
                 <x-user-guide-link source="warehouse/products/products.md" />
             </div>
             <p class="text-sm text-base-content/50 mt-0.5">{{ __('Manage your service groups and their accounts') }}</p>
         </div>
 
-        <div class="flex flex-wrap items-center justify-start gap-2">
+        <div id="servicegroups-index-4" class="flex flex-wrap items-center justify-start gap-2">
             <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('service-groups.create') }}" class="btn btn-primary btn-sm">{{ __('Create service group') }}</x-closed-year-action-link>
         </div>
     </div>
@@ -22,11 +22,11 @@
     ]" />
 
     {{-- Service Group List --}}
-    <div class="card bg-base-100 shadow-sm border border-base-200 mx-1 mb-6">
-        <div class="card-body p-0">
+    <div id="servicegroups-index-5" class="card bg-base-100 shadow-sm border border-base-200 mx-1 mb-6">
+        <div id="servicegroups-index-6" class="card-body p-0">
             {{-- Card Header --}}
-            <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-base-200">
-                <div class="flex flex-wrap items-center gap-3">
+            <div id="servicegroups-index-7" class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-base-200">
+                <div id="servicegroups-index-8" class="flex flex-wrap items-center gap-3">
                     <h2 class="text-base font-bold text-base-content">{{ __('Service Groups') }}</h2>
                     <span class="badge badge-ghost">
                         {{ localizeNumber($serviceGroups->total()) }} {{ __('records') }}
@@ -34,7 +34,7 @@
                 </div>
             </div>
 
-            <div class="overflow-x-auto">
+            <div id="servicegroups-index-9" class="overflow-x-auto">
                 <table class="table">
                     <thead>
                         <tr>
@@ -82,7 +82,7 @@
 
             {{-- Pagination --}}
             @if ($serviceGroups->hasPages())
-                <div class="px-5 py-4 border-t border-base-200">
+                <div id="servicegroups-index-10" class="px-5 py-4 border-t border-base-200">
                     {!! $serviceGroups->links() !!}
                 </div>
             @endif

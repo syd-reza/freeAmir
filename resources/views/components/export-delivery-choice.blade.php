@@ -14,11 +14,11 @@
 <button type="button" {{ $attributes->merge(['class' => $class]) }} onclick="document.getElementById('{{ $id }}').showModal()">{{ $label ?? __('Receive Report') }}</button>
 
 <dialog id="{{ $id }}" class="modal">
-    <div class="modal-box max-w-md">
+    <div id="components-export-delivery-choice-1" class="modal-box max-w-md">
         <h3 class="text-lg font-bold">{{ $title ?? __('Receive Report') }}</h3>
 
         @if ($form)
-            <div class="mt-4">
+            <div id="components-export-delivery-choice-2" class="mt-4">
         @else
             <form action="{{ route('report') }}" method="POST" class="mt-4">
                 @csrf
@@ -54,7 +54,7 @@
                     @endif
                 @endforeach
             @endunless
-            <div class="modal-action">
+            <div id="components-export-delivery-choice-3" class="modal-action">
                 <button type="button" class="btn btn-sm md:btn-sm lg:btn-md btn-ghost" onclick="document.getElementById('{{ $id }}').close()">{{ __('Cancel') }}</button>
                 @if ($printUrl)
                     <button type="button" class="btn btn-sm md:btn-sm lg:btn-md btn-accent" onclick="window.open(@js($printUrl), '_blank', 'noopener')">{{ __('Print') }}</button>
@@ -86,7 +86,7 @@
             </form>
         @endif
     </div>
-    <div class="modal-backdrop">
+    <div id="components-export-delivery-choice-4" class="modal-backdrop">
         <button type="button" aria-label="{{ __('Close') }}" onclick="document.getElementById('{{ $id }}').close()"></button>
     </div>
 </dialog>

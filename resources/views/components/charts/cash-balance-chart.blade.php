@@ -19,7 +19,7 @@
 
     $convertedDatas = array_map(fn($value) => $value * -1, $datas);
 @endphp
-<div class="relative w-full h-56 sm:h-64 lg:h-72">
+<div id="components-charts-cash-balance-chart-1" class="relative w-full h-56 sm:h-64 lg:h-72">
     <canvas id="cashBalanceChart" class="max-w-full"></canvas>
 </div>
 

@@ -1,10 +1,10 @@
 <x-app-layout :title="__('Import Preview')">
-    <div class="card bg-base-100 shadow-xl">
-        <div class="card-body">
+    <div id="attendance-logs-import-preview-1" class="card bg-base-100 shadow-xl">
+        <div id="attendance-logs-import-preview-2" class="card-body">
             <h2 class="card-title mb-2">{{ __('Import Preview') }}</h2>
 
             {{-- Summary banner --}}
-            <div class="alert alert-info mb-4">
+            <div id="attendance-logs-import-preview-3" class="alert alert-info mb-4">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" class="stroke-current shrink-0 w-6 h-6">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                 </svg>
@@ -23,7 +23,7 @@
 
             {{-- Unknown device IDs warning --}}
             @if (!empty($preview['unknown_devices']))
-                <div class="alert alert-warning mb-4">
+                <div id="attendance-logs-import-preview-4" class="alert alert-warning mb-4">
                     <svg xmlns="http://www.w3.org/2000/svg" class="stroke-current shrink-0 h-6 w-6" fill="none" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
@@ -36,7 +36,7 @@
 
             {{-- Preview table --}}
             @if (count($preview['rows']) > 0)
-                <div class="overflow-x-auto">
+                <div id="attendance-logs-import-preview-5" class="overflow-x-auto">
                     <table class="table table-zebra w-full text-sm">
                         <thead>
                             <tr>
@@ -80,13 +80,13 @@
                     </p>
                 @endif
             @else
-                <div class="alert alert-warning">
+                <div id="attendance-logs-import-preview-6" class="alert alert-warning">
                     <span>{{ __('No records found for the selected date range.') }}</span>
                 </div>
             @endif
 
             {{-- Confirm / Go-back actions --}}
-            <div class="flex flex-wrap gap-3 justify-end mt-6">
+            <div id="attendance-logs-import-preview-7" class="flex flex-wrap gap-3 justify-end mt-6">
                 <a href="{{ route('attendance.attendance-logs.import') }}" class="btn btn-ghost">
                     {{ __('Back') }}
                 </a>

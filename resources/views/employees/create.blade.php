@@ -1,14 +1,14 @@
 <x-app-layout :title="__('Create Employee')">
-    <div class="card bg-base-100 shadow-xl">
+    <div id="employees-create-1" class="card bg-base-100 shadow-xl">
         <form action="{{ route('hr.employees.store') }}" method="POST">
             @csrf
-            <div class="card-body">
+            <div id="employees-create-2" class="card-body">
                 <h2 class="card-title">{{ __('Add Employee') }}</h2>
                 <x-show-message-bags />
 
                 @include('employees.form')
 
-                <div class="card-actions justify-end mt-4">
+                <div id="employees-create-3" class="card-actions justify-end mt-4">
                     <a href="{{ route('hr.employees.index') }}" class="btn btn-ghost">{{ __('Cancel') }}</a>
                     <button type="submit" class="btn btn-primary">{{ __('Create') }}</button>
                 </div>

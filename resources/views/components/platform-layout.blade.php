@@ -5,7 +5,7 @@
 
 @if (($managementOnly || session('interface_mode') === 'management') && auth()->user()->can('access-super-admin-panel'))
     <x-super-admin-layout :title="$title">
-        <div class="super-admin-content">
+        <div id="components-platform-layout-1" class="super-admin-content">
             {{ $slot }}
         </div>
     </x-super-admin-layout>

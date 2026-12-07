@@ -8,7 +8,7 @@
     </form>
 @endcan
 
-<div class="card-actions flex flex-col items-stretch gap-3 lg:flex-row lg:items-start">
+<div id="invoices-index-void-1" class="card-actions flex flex-col items-stretch gap-3 lg:flex-row lg:items-start">
     @include('invoices.index.partials.search-form', [
         'invoiceType' => 'void',
         'isSellWorkflow' => false,

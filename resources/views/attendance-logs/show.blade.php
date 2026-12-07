@@ -1,10 +1,10 @@
 <x-app-layout :title="__('Attendance Log') . ' — ' . ($employee ? $employee->first_name . ' ' . $employee->last_name : '') . ' — ' . formatDate($attendanceLog->log_date)">
-    <div class="card bg-base-100 shadow-xl">
+    <div id="attendance-logs-show-1" class="card bg-base-100 shadow-xl">
 
         {{-- ══ Header ══════════════════════════════════════════════════════════ --}}
-        <div
+        <div id="attendance-logs-show-2"
             class="card-header bg-gradient-to-r from-blue-50 to-indigo-50 dark:text-white dark:from-gray-800 dark:to-gray-700 px-6 py-4 rounded-t-2xl border-b-2 border-primary/20">
-            <div>
+            <div id="attendance-logs-show-3">
                 <h2 class="text-2xl font-bold text-gray-800 dark:text-white">
                     {{ __('Attendance Log') }}
                     @if ($employee)
@@ -17,7 +17,7 @@
             </div>
 
             {{-- Badges --}}
-            <div class="flex flex-wrap gap-2 mt-3">
+            <div id="attendance-logs-show-4" class="flex flex-wrap gap-2 mt-3">
                 @if ($attendanceLog->is_manual)
                     <span class="badge badge-lg badge-warning gap-2">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -90,35 +90,35 @@
             </div>
         </div>
 
-        <div class="card-body space-y-8">
+        <div id="attendance-logs-show-5" class="card-body space-y-8">
             <x-show-message-bags />
 
             {{-- ══ Section 1: Employee & Shift Info ═══════════════════════════════ --}}
-            <div>
-                <div class="divider text-lg font-semibold">{{ __('Employee & Shift Information') }}</div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div id="attendance-logs-show-6">
+                <div id="attendance-logs-show-7" class="divider text-lg font-semibold">{{ __('Employee & Shift Information') }}</div>
+                <div id="attendance-logs-show-8" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
 
                     {{-- Employee --}}
-                    <div class="stats shadow bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200/60">
-                        <div class="stat">
-                            <div class="stat-title text-blue-500">{{ __('Employee') }}</div>
-                            <div class="stat-value text-blue-600 text-xl">
+                    <div id="attendance-logs-show-9" class="stats shadow bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200/60">
+                        <div id="attendance-logs-show-10" class="stat">
+                            <div id="attendance-logs-show-11" class="stat-title text-blue-500">{{ __('Employee') }}</div>
+                            <div id="attendance-logs-show-12" class="stat-value text-blue-600 text-xl">
                                 {{ $employee ? $employee->first_name . ' ' . $employee->last_name : '—' }}
                             </div>
                             @if ($employee?->code)
-                                <div class="stat-desc text-blue-400">{{ __('Code') }}: {{ $employee->code }}</div>
+                                <div id="attendance-logs-show-13" class="stat-desc text-blue-400">{{ __('Code') }}: {{ $employee->code }}</div>
                             @endif
                         </div>
                     </div>
 
                     {{-- Shift Name --}}
-                    <div class="stats shadow bg-gradient-to-br from-indigo-50 to-indigo-100 border border-indigo-200/60">
-                        <div class="stat">
-                            <div class="stat-title text-indigo-500">{{ __('Work Shift') }}</div>
-                            <div class="stat-value text-indigo-600 text-xl">
+                    <div id="attendance-logs-show-14" class="stats shadow bg-gradient-to-br from-indigo-50 to-indigo-100 border border-indigo-200/60">
+                        <div id="attendance-logs-show-15" class="stat">
+                            <div id="attendance-logs-show-16" class="stat-title text-indigo-500">{{ __('Work Shift') }}</div>
+                            <div id="attendance-logs-show-17" class="stat-value text-indigo-600 text-xl">
                                 {{ $workShift?->name ?? __('No Shift Assigned') }}
                             </div>
-                            <div class="stat-desc text-indigo-400">
+                            <div id="attendance-logs-show-18" class="stat-desc text-indigo-400">
                                 @if ($workShift)
                                     {{ __('Shift duration: :min min', ['min' => $shiftMinutes]) }}
                                 @else
@@ -129,11 +129,11 @@
                     </div>
 
                     {{-- Log Date --}}
-                    <div class="stats shadow bg-gradient-to-br from-purple-50 to-purple-100 border border-purple-200/60">
-                        <div class="stat">
-                            <div class="stat-title text-purple-500">{{ __('Log Date') }}</div>
-                            <div class="stat-value text-purple-600 text-xl">{{ formatDate($attendanceLog->log_date, 'Y/m/d l') }}</div>
-                            <div class="stat-desc text-purple-400">
+                    <div id="attendance-logs-show-19" class="stats shadow bg-gradient-to-br from-purple-50 to-purple-100 border border-purple-200/60">
+                        <div id="attendance-logs-show-20" class="stat">
+                            <div id="attendance-logs-show-21" class="stat-title text-purple-500">{{ __('Log Date') }}</div>
+                            <div id="attendance-logs-show-22" class="stat-value text-purple-600 text-xl">{{ formatDate($attendanceLog->log_date, 'Y/m/d l') }}</div>
+                            <div id="attendance-logs-show-23" class="stat-desc text-purple-400">
                                 @if ($isFriday)
                                     {{ __('Friday — Off Day') }}
                                 @elseif ($isThursdayHoliday)
@@ -155,7 +155,7 @@
 
                 {{-- Shift Details --}}
                 @if ($workShift)
-                    <div class="mt-4 overflow-x-auto">
+                    <div id="attendance-logs-show-24" class="mt-4 overflow-x-auto">
                         <table class="table w-full">
                             <thead>
                                 <tr>
@@ -205,13 +205,13 @@
             </div>
 
             {{-- ══ Section 2: Clock-in / Clock-out ═══════════════════════════════ --}}
-            <div>
-                <div class="divider text-lg font-semibold">{{ __('Clock In / Out') }}</div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div class="stats shadow bg-gradient-to-br from-emerald-50 to-emerald-100 border border-emerald-200/60">
-                        <div class="stat">
-                            <div class="stat-title text-emerald-500">{{ __('Entry Time') }}</div>
-                            <div class="stat-value text-emerald-600 text-2xl font-mono">
+            <div id="attendance-logs-show-25">
+                <div id="attendance-logs-show-26" class="divider text-lg font-semibold">{{ __('Clock In / Out') }}</div>
+                <div id="attendance-logs-show-27" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div id="attendance-logs-show-28" class="stats shadow bg-gradient-to-br from-emerald-50 to-emerald-100 border border-emerald-200/60">
+                        <div id="attendance-logs-show-29" class="stat">
+                            <div id="attendance-logs-show-30" class="stat-title text-emerald-500">{{ __('Entry Time') }}</div>
+                            <div id="attendance-logs-show-31" class="stat-value text-emerald-600 text-2xl font-mono">
                                 {{ $attendanceLog->entry_time ? localizeNumber(substr($attendanceLog->entry_time, 0, 5)) : '—' }}
                             </div>
                             @if ($workShift && $attendanceLog->entry_time && $diffEntry !== null)
@@ -220,7 +220,7 @@
                                     $netDelay = $computed['delay'];
                                     $leaveCover = max(0, (int) $attendanceLog->paid_leave + (int) $attendanceLog->mission);
                                 @endphp
-                                <div class="stat-desc {{ $netDelay > 0 ? 'text-error' : 'text-emerald-400' }}">
+                                <div id="attendance-logs-show-32" class="stat-desc {{ $netDelay > 0 ? 'text-error' : 'text-emerald-400' }}">
                                     @if ($grossDelay <= 0)
                                         {{ __(':min min early', ['min' => abs($grossDelay)]) }}
                                     @elseif ($netDelay === 0 && $grossDelay > 0)
@@ -236,14 +236,14 @@
                         </div>
                     </div>
 
-                    <div class="stats shadow bg-gradient-to-br from-orange-50 to-orange-100 border border-orange-200/60">
-                        <div class="stat">
-                            <div class="stat-title text-orange-500">{{ __('Exit Time') }}</div>
-                            <div class="stat-value text-orange-600 text-2xl font-mono">
+                    <div id="attendance-logs-show-33" class="stats shadow bg-gradient-to-br from-orange-50 to-orange-100 border border-orange-200/60">
+                        <div id="attendance-logs-show-34" class="stat">
+                            <div id="attendance-logs-show-35" class="stat-title text-orange-500">{{ __('Exit Time') }}</div>
+                            <div id="attendance-logs-show-36" class="stat-value text-orange-600 text-2xl font-mono">
                                 {{ $attendanceLog->exit_time ? localizeNumber(substr($attendanceLog->exit_time, 0, 5)) : '—' }}
                             </div>
                             @if ($workShift && $attendanceLog->exit_time && $diffExit !== null)
-                                <div class="stat-desc {{ ($computed['early_leave'] ?? 0) > 0 ? 'text-error' : 'text-orange-400' }}">
+                                <div id="attendance-logs-show-37" class="stat-desc {{ ($computed['early_leave'] ?? 0) > 0 ? 'text-error' : 'text-orange-400' }}">
                                     @if ($diffExit >= 0)
                                         {{ __(':min min overtime after shift end', ['min' => $diffExit]) }}
                                     @else
@@ -257,12 +257,12 @@
             </div>
 
             {{-- ══ Section 3: Stored vs Computed Comparison ══════════════════════ --}}
-            <div>
-                <div class="divider text-lg font-semibold">{{ __('Calculation Check') }}</div>
+            <div id="attendance-logs-show-38">
+                <div id="attendance-logs-show-39" class="divider text-lg font-semibold">{{ __('Calculation Check') }}</div>
                 <p class="text-sm text-gray-500 mb-4">
                     {{ __('Stored values are what is currently saved in the database. Computed values are what the system would calculate right now. If they differ, use the Recalculate button to update.') }}
                 </p>
-                <div class="overflow-x-auto">
+                <div id="attendance-logs-show-40" class="overflow-x-auto">
                     <table class="table w-full">
                         <thead>
                             <tr>
@@ -374,41 +374,41 @@
             </div>
 
             {{-- ══ Section 4: Leave / Mission Details ════════════════════════════ --}}
-            <div>
-                <div class="divider text-lg font-semibold">{{ __('Leave & Mission Details') }}</div>
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <div class="stats bg-base-100 shadow border border-base-300">
-                        <div class="stat">
-                            <div class="stat-title">{{ __('Paid Leave') }}</div>
-                            <div class="stat-value text-xl">{{ (int) $attendanceLog->paid_leave }}</div>
-                            <div class="stat-desc">{{ __('minutes') }}</div>
+            <div id="attendance-logs-show-41">
+                <div id="attendance-logs-show-42" class="divider text-lg font-semibold">{{ __('Leave & Mission Details') }}</div>
+                <div id="attendance-logs-show-43" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div id="attendance-logs-show-44" class="stats bg-base-100 shadow border border-base-300">
+                        <div id="attendance-logs-show-45" class="stat">
+                            <div id="attendance-logs-show-46" class="stat-title">{{ __('Paid Leave') }}</div>
+                            <div id="attendance-logs-show-47" class="stat-value text-xl">{{ (int) $attendanceLog->paid_leave }}</div>
+                            <div id="attendance-logs-show-48" class="stat-desc">{{ __('minutes') }}</div>
                         </div>
                     </div>
-                    <div class="stats bg-base-100 shadow border border-base-300">
-                        <div class="stat">
-                            <div class="stat-title">{{ __('Unpaid Leave') }}</div>
-                            <div class="stat-value text-xl">{{ (int) $attendanceLog->unpaid_leave }}</div>
-                            <div class="stat-desc">{{ __('minutes') }}</div>
+                    <div id="attendance-logs-show-49" class="stats bg-base-100 shadow border border-base-300">
+                        <div id="attendance-logs-show-50" class="stat">
+                            <div id="attendance-logs-show-51" class="stat-title">{{ __('Unpaid Leave') }}</div>
+                            <div id="attendance-logs-show-52" class="stat-value text-xl">{{ (int) $attendanceLog->unpaid_leave }}</div>
+                            <div id="attendance-logs-show-53" class="stat-desc">{{ __('minutes') }}</div>
                         </div>
                     </div>
-                    <div class="stats bg-base-100 shadow border border-base-300">
-                        <div class="stat">
-                            <div class="stat-title">{{ __('Mission') }}</div>
-                            <div class="stat-value text-xl">{{ (int) $attendanceLog->mission }}</div>
-                            <div class="stat-desc">{{ __('minutes') }}</div>
+                    <div id="attendance-logs-show-54" class="stats bg-base-100 shadow border border-base-300">
+                        <div id="attendance-logs-show-55" class="stat">
+                            <div id="attendance-logs-show-56" class="stat-title">{{ __('Mission') }}</div>
+                            <div id="attendance-logs-show-57" class="stat-value text-xl">{{ (int) $attendanceLog->mission }}</div>
+                            <div id="attendance-logs-show-58" class="stat-desc">{{ __('minutes') }}</div>
                         </div>
                     </div>
-                    <div class="stats bg-base-100 shadow border border-base-300">
-                        <div class="stat">
-                            <div class="stat-title">{{ __('Remote Work') }}</div>
-                            <div class="stat-value text-xl">{{ (int) $attendanceLog->remote_work }}</div>
-                            <div class="stat-desc">{{ __('minutes') }}</div>
+                    <div id="attendance-logs-show-59" class="stats bg-base-100 shadow border border-base-300">
+                        <div id="attendance-logs-show-60" class="stat">
+                            <div id="attendance-logs-show-61" class="stat-title">{{ __('Remote Work') }}</div>
+                            <div id="attendance-logs-show-62" class="stat-value text-xl">{{ (int) $attendanceLog->remote_work }}</div>
+                            <div id="attendance-logs-show-63" class="stat-desc">{{ __('minutes') }}</div>
                         </div>
                     </div>
-                    <div class="stats bg-base-100 shadow border border-base-300 col-span-2 md:col-span-4">
-                        <div class="stat">
-                            <div class="stat-title">{{ __('Description') }}</div>
-                            <div class="stat-value text-base font-normal break-words">
+                    <div id="attendance-logs-show-64" class="stats bg-base-100 shadow border border-base-300 col-span-2 md:col-span-4">
+                        <div id="attendance-logs-show-65" class="stat">
+                            <div id="attendance-logs-show-66" class="stat-title">{{ __('Description') }}</div>
+                            <div id="attendance-logs-show-67" class="stat-value text-base font-normal break-words">
                                 {{ $attendanceLog->description ?? '—' }}
                             </div>
                         </div>
@@ -417,20 +417,20 @@
             </div>
 
             {{-- ══ Section 5: Personnel Requests ════════════════════════════════ --}}
-            <div>
-                <div class="divider text-lg font-semibold">{{ __('Personnel Requests') }}</div>
+            <div id="attendance-logs-show-68">
+                <div id="attendance-logs-show-69" class="divider text-lg font-semibold">{{ __('Personnel Requests') }}</div>
                 <p class="text-sm text-gray-500 mb-4">
                     {{ __('Approved requests for this date are applied to the calculation: leave and mission minutes reduce delay and early-leave penalties.') }}
                 </p>
                 @if ($personnelRequests->isEmpty())
-                    <div class="alert alert-ghost border border-base-300">
+                    <div id="attendance-logs-show-70" class="alert alert-ghost border border-base-300">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M12 2a10 10 0 100 20A10 10 0 0012 2z" />
                         </svg>
                         <span class="text-gray-500">{{ __('No personnel requests found.') }}</span>
                     </div>
                 @else
-                    <div class="overflow-x-auto">
+                    <div id="attendance-logs-show-71" class="overflow-x-auto">
                         <table class="table w-full">
                             <thead>
                                 <tr>
@@ -479,7 +479,7 @@
             </div>
 
             {{-- ══ Actions ═══════════════════════════════════════════════════════ --}}
-            <div class="card-actions justify-between mt-4">
+            <div id="attendance-logs-show-72" class="card-actions justify-between mt-4">
                 <a href="{{ url()->previous() }}" class="btn btn-ghost gap-2">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -487,7 +487,7 @@
                     {{ __('Back') }}
                 </a>
 
-                <div class="flex flex-wrap gap-2">
+                <div id="attendance-logs-show-73" class="flex flex-wrap gap-2">
                     @can('attendance.attendance-logs.edit')
                         <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('attendance.attendance-logs.edit', $attendanceLog) }}" class="btn btn-primary gap-2">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">

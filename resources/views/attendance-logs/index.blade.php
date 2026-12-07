@@ -1,9 +1,9 @@
 <x-app-layout :title="__('Attendance Logs')">
     <x-show-message-bags />
 
-    <div class="card bg-base-100 shadow-xl">
-        <div class="card-body">
-            <div class="flex items-center gap-2">
+    <div id="attendance-logs-index-1" class="card bg-base-100 shadow-xl">
+        <div id="attendance-logs-index-2" class="card-body">
+            <div id="attendance-logs-index-3" class="flex items-center gap-2">
                 <h1 class="text-xl font-bold text-base-content">{{ __('Attendance Logs') }}</h1>
                 <x-user-guide-link source="hr/attendance-logs/attendance-logs.md" />
             </div>
@@ -11,7 +11,7 @@
             {{-- Filter bar --}}
             <form action="{{ route('attendance.attendance-logs.index') }}" method="GET" class="flex flex-wrap items-end gap-3 mb-2">
 
-                <div class="flex flex-col w-60">
+                <div id="attendance-logs-index-4" class="flex flex-col w-60">
                     <label class="label">{{ __('Employee') }}</label>
                     <select name="employee_id" class="select select-sm">
                         <option value="">{{ __('All Employees') }}</option>
@@ -23,17 +23,17 @@
                     </select>
                 </div>
 
-                <div class="[&_.input]:input-sm w-30">
+                <div id="attendance-logs-index-5" class="[&_.input]:input-sm w-30">
                     <x-date-picker name="date_from" id="date_from" title="{{ __('From Date') }}" :value="request('date_from')" />
                 </div>
 
-                <div class="[&_.input]:input-sm w-30">
+                <div id="attendance-logs-index-6" class="[&_.input]:input-sm w-30">
                     <x-date-picker name="date_to" id="date_to" title="{{ __('To Date') }}" :value="request('date_to')" />
                 </div>
 
-                <div class="w-30">
+                <div id="attendance-logs-index-7" class="w-30">
                     <label class="w-full">
-                        <div class="label">
+                        <div id="attendance-logs-index-8" class="label">
                             <span>{{ __('Entry Type') }}</span>
                         </div>
                         <select name="is_manual" class="select select-sm">
@@ -53,7 +53,7 @@
             </form>
 
             {{-- Table header row --}}
-            <div class="flex items-center justify-end gap-2">
+            <div id="attendance-logs-index-9" class="flex items-center justify-end gap-2">
                 @can('attendance.attendance-logs.bulk-create')
                     <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('attendance.attendance-logs.bulk-create') }}" class="btn btn-sm btn-outline btn-accent">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -77,7 +77,7 @@
                 @endcan
             </div>
 
-            <div class="overflow-x-auto">
+            <div id="attendance-logs-index-10" class="overflow-x-auto">
                 <table class="table w-full mt-2">
                     <thead>
                         <tr>
@@ -115,7 +115,7 @@
                                     @endif
                                 </td>
                                 <td>
-                                    <div class="flex items-center space-x-2">
+                                    <div id="attendance-logs-index-11" class="flex items-center space-x-2">
                                         <a href="{{ route('attendance.attendance-logs.show', $log) }}" class="btn btn-sm btn-ghost">
                                             {{ __('Show') }}
                                         </a>

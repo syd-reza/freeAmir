@@ -17,7 +17,7 @@
 
     <main class="mx-auto mt-4 w-full max-w-[1600px] space-y-4 px-2 sm:mt-6 sm:px-4 lg:px-6">
         <section class="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
-            <div class="min-w-0">
+            <div id="payrolls-dashboard-1" class="min-w-0">
                 <h1 class="text-xl font-bold text-base-content sm:text-2xl">{{ __('Payroll Dashboard') }}</h1>
                 <p class="mt-1 text-sm text-base-content/60">
                     {{ __('Overview of payments, deductions, and personnel attendance - report period: :period', ['period' => $periodLabel]) }}
@@ -68,29 +68,29 @@
 
         <section class="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(20rem,0.8fr)_minmax(0,1.6fr)]">
             <article class="card min-w-0 border border-base-300 bg-base-100/90 shadow-sm">
-                <div class="card-body p-4 sm:p-6">
-                    <div class="flex items-start justify-between gap-3">
-                        <div>
+                <div id="payrolls-dashboard-2" class="card-body p-4 sm:p-6">
+                    <div id="payrolls-dashboard-3" class="flex items-start justify-between gap-3">
+                        <div id="payrolls-dashboard-4">
                             <h2 class="card-title text-base">{{ __('Cost Breakdown by Unit') }}</h2>
                             <p class="text-xs text-base-content/55">{{ __('Each unit share of total payment and employer insurance') }}</p>
                         </div>
                     </div>
 
-                    <div class="mt-3 space-y-4">
+                    <div id="payrolls-dashboard-5" class="mt-3 space-y-4">
                         @forelse ($departmentCosts as $department)
                             @php $barClass = $departmentBarClasses[$loop->index % count($departmentBarClasses)]; @endphp
-                            <div>
-                                <div class="mb-1 flex items-center justify-between gap-3 text-sm">
+                            <div id="payrolls-dashboard-6">
+                                <div id="payrolls-dashboard-7" class="mb-1 flex items-center justify-between gap-3 text-sm">
                                     <span class="min-w-0 truncate font-medium">{{ $department['name'] }}</span>
                                     <span class="text-xs text-base-content/60">{{ __(':count person(s)', ['count' => formatNumber($department['employees'])]) }}</span>
                                 </div>
-                                <div class="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3">
+                                <div id="payrolls-dashboard-8" class="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3">
                                     <progress class="progress {{ $barClass }} h-2" value="{{ $department['percent'] }}" max="100"></progress>
                                     <span class="w-24 shrink-0 text-xs text-base-content/70">{{ formatNumber($department['cost']) }}</span>
                                 </div>
                             </div>
                         @empty
-                            <div class="rounded-lg border border-dashed border-base-300 bg-base-200/50 p-5 text-center text-sm text-base-content/60">
+                            <div id="payrolls-dashboard-9" class="rounded-lg border border-dashed border-base-300 bg-base-200/50 p-5 text-center text-sm text-base-content/60">
                                 {{ __('No costs have been recorded for this period.') }}
                             </div>
                         @endforelse
@@ -99,20 +99,20 @@
             </article>
 
             <article class="card min-w-0 border border-base-300 bg-base-100/90 shadow-sm">
-                <div class="card-body p-4 sm:p-6">
-                    <div class="flex flex-col items-start gap-3 sm:flex-row sm:justify-between">
-                        <div class="min-w-0">
+                <div id="payrolls-dashboard-10" class="card-body p-4 sm:p-6">
+                    <div id="payrolls-dashboard-11" class="flex flex-col items-start gap-3 sm:flex-row sm:justify-between">
+                        <div id="payrolls-dashboard-12" class="min-w-0">
                             <h2 class="card-title text-base">{{ __('Current Year Payroll and Deductions Trend') }}</h2>
                             <p class="text-xs text-base-content/55">{{ __('Monthly total (:currency)', ['currency' => __('Rial')]) }}</p>
                         </div>
-                        <div class="join max-w-full overflow-x-auto">
+                        <div id="payrolls-dashboard-13" class="join max-w-full overflow-x-auto">
                             <button type="button" class="btn join-item btn-xs btn-active">{{ __('12 months') }}</button>
                             <button type="button" class="btn join-item btn-xs" disabled>{{ __('Quarterly') }}</button>
                             <button type="button" class="btn join-item btn-xs" disabled>{{ __('Year to date') }}</button>
                         </div>
                     </div>
-                    <div class="mt-3 w-full overflow-x-auto pb-2">
-                        <div class="h-60 min-w-[720px] sm:h-72">
+                    <div id="payrolls-dashboard-14" class="mt-3 w-full overflow-x-auto pb-2">
+                        <div id="payrolls-dashboard-15" class="h-60 min-w-[720px] sm:h-72">
                             <canvas id="payrollTrendChart" class="h-full w-full"></canvas>
                         </div>
                     </div>
@@ -122,15 +122,15 @@
 
         <section class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
             <article class="card border border-base-300 bg-base-100/90 shadow-sm">
-                <div class="card-body p-4 sm:p-6">
-                    <div class="flex items-start justify-between gap-3">
-                        <div>
+                <div id="payrolls-dashboard-16" class="card-body p-4 sm:p-6">
+                    <div id="payrolls-dashboard-17" class="flex items-start justify-between gap-3">
+                        <div id="payrolls-dashboard-18">
                             <h2 class="card-title text-base">{{ __('Alerts and Reminders') }}</h2>
                             <p class="text-xs text-base-content/55">{{ __('Items that need attention') }}</p>
                         </div>
                     </div>
 
-                    <div class="mt-3 space-y-3">
+                    <div id="payrolls-dashboard-19" class="mt-3 space-y-3">
                         @foreach ($alerts as $alert)
                             @php
                                 $alertClass = match ($alert['tone']) {
@@ -140,7 +140,7 @@
                                     default => 'bg-base-200 text-base-content/70',
                                 };
                             @endphp
-                            <div class="flex items-center gap-3 rounded-lg bg-base-200/70 p-3">
+                            <div id="payrolls-dashboard-20" class="flex items-center gap-3 rounded-lg bg-base-200/70 p-3">
                                 <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg {{ $alertClass }}">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
                                         stroke-width="1.8">
@@ -148,9 +148,9 @@
                                             d="M12 9v4m0 4h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" />
                                     </svg>
                                 </span>
-                                <div class="min-w-0 flex-1">
-                                    <div class="break-words text-sm font-semibold">{{ $alert['title'] }}</div>
-                                    <div class="break-words text-xs text-base-content/55">{{ $alert['description'] }}</div>
+                                <div id="payrolls-dashboard-21" class="min-w-0 flex-1">
+                                    <div id="payrolls-dashboard-22" class="break-words text-sm font-semibold">{{ $alert['title'] }}</div>
+                                    <div id="payrolls-dashboard-23" class="break-words text-xs text-base-content/55">{{ $alert['description'] }}</div>
                                 </div>
                                 @if ($alert['tone'] === 'placeholder')
                                     <span class="badge badge-ghost badge-sm">{{ __('Sample') }}</span>
@@ -162,23 +162,23 @@
             </article>
 
             <article class="card border border-base-300 bg-base-100/90 shadow-sm">
-                <div class="card-body p-4 sm:p-6">
-                    <div class="flex flex-wrap items-start justify-between gap-3">
-                        <div class="min-w-0">
+                <div id="payrolls-dashboard-24" class="card-body p-4 sm:p-6">
+                    <div id="payrolls-dashboard-25" class="flex flex-wrap items-start justify-between gap-3">
+                        <div id="payrolls-dashboard-26" class="min-w-0">
                             <h2 class="card-title text-base">{{ __('Payroll Approval Workflow') }}</h2>
                             <p class="text-xs text-base-content/55">{{ __('Status of circulating payroll records') }}</p>
                         </div>
                         <span class="badge badge-warning badge-sm">{{ __(':count active item(s)', ['count' => formatNumber($statusSummaries->sum('count'))]) }}</span>
                     </div>
 
-                    <div class="mt-3 space-y-3">
+                    <div id="payrolls-dashboard-27" class="mt-3 space-y-3">
                         @foreach ($statusSummaries as $status)
                             <a href="{{ route('salary.payrolls.index', array_merge($payrollIndexParams, ['status' => $status['value']])) }}"
                                 class="block rounded-lg bg-base-200/70 p-3 transition hover:bg-base-200">
-                                <div class="flex items-center justify-between gap-3">
-                                    <div>
-                                        <div class="text-sm font-semibold">{{ $status['label'] }}</div>
-                                        <div class="text-xs text-base-content/55">{{ formatNumber($status['amount']) }} {{ __('Rial') }}</div>
+                                <div id="payrolls-dashboard-28" class="flex items-center justify-between gap-3">
+                                    <div id="payrolls-dashboard-29">
+                                        <div id="payrolls-dashboard-30" class="text-sm font-semibold">{{ $status['label'] }}</div>
+                                        <div id="payrolls-dashboard-31" class="text-xs text-base-content/55">{{ formatNumber($status['amount']) }} {{ __('Rial') }}</div>
                                     </div>
                                     <span class="badge {{ $status['badge'] }}">{{ formatNumber($status['count']) }}</span>
                                 </div>
@@ -189,37 +189,37 @@
             </article>
 
             <article class="card border border-base-300 bg-base-100/90 shadow-sm md:col-span-2 xl:col-span-1">
-                <div class="card-body p-4 sm:p-6">
-                    <div class="flex flex-wrap items-start justify-between gap-3">
-                        <div>
+                <div id="payrolls-dashboard-32" class="card-body p-4 sm:p-6">
+                    <div id="payrolls-dashboard-33" class="flex flex-wrap items-start justify-between gap-3">
+                        <div id="payrolls-dashboard-34">
                             <h2 class="card-title text-base">{{ __('Monthly Attendance') }}</h2>
                             <p class="text-xs text-base-content/55">{{ __('Total recorded days') }}</p>
                         </div>
                         <span class="badge badge-ghost">{{ __('All Personnel') }}</span>
                     </div>
 
-                    <div class="mt-3 grid grid-cols-1 items-center gap-4 sm:grid-cols-[12rem_minmax(0,1fr)]">
-                        <div class="relative h-48">
+                    <div id="payrolls-dashboard-35" class="mt-3 grid grid-cols-1 items-center gap-4 sm:grid-cols-[12rem_minmax(0,1fr)]">
+                        <div id="payrolls-dashboard-36" class="relative h-48">
                             <canvas id="attendanceDonutChart" class="h-full w-full"></canvas>
-                            <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
+                            <div id="payrolls-dashboard-37" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
                                 <span class="text-2xl font-bold">{{ formatNumber($attendanceSummary['present_days'] + $attendanceSummary['absent_days']) }}</span>
                                 <span class="text-xs text-base-content/55">{{ __('day(s)') }}</span>
                             </div>
                         </div>
-                        <div class="space-y-2 text-sm">
-                            <div class="flex items-center justify-between gap-3">
+                        <div id="payrolls-dashboard-38" class="space-y-2 text-sm">
+                            <div id="payrolls-dashboard-39" class="flex items-center justify-between gap-3">
                                 <span class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>{{ __('Full Attendance') }}</span>
                                 <span>{{ formatNumber($attendanceSummary['present_days']) }}</span>
                             </div>
-                            <div class="flex items-center justify-between gap-3">
+                            <div id="payrolls-dashboard-40" class="flex items-center justify-between gap-3">
                                 <span class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span>{{ __('Delay / Early Leave') }}</span>
                                 <span>{{ formatMinutesAsTime($attendanceSummary['delay_minutes']) }}</span>
                             </div>
-                            <div class="flex items-center justify-between gap-3">
+                            <div id="payrolls-dashboard-41" class="flex items-center justify-between gap-3">
                                 <span class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-sky-400"></span>{{ __('Leave') }}</span>
                                 <span>{{ formatMinutesAsTime($attendanceSummary['leave_minutes']) }}</span>
                             </div>
-                            <div class="flex items-center justify-between gap-3">
+                            <div id="payrolls-dashboard-42" class="flex items-center justify-between gap-3">
                                 <span class="flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-rose-400"></span>{{ __('Absent') }}</span>
                                 <span>{{ formatNumber($attendanceSummary['absent_days']) }}</span>
                             </div>
@@ -232,18 +232,18 @@
         <section id="personnel-payroll-list" x-data="payrollDashboardSection('personnel-payroll-list')"
             :class="{ 'opacity-60 pointer-events-none': loading }" :aria-busy="loading"
             class="card border border-base-300 bg-base-100/90 shadow-sm">
-            <div class="card-body p-0">
-                <div class="flex flex-col gap-3 border-b border-base-300 p-4 lg:flex-row lg:items-center lg:justify-between">
-                    <div>
+            <div id="payrolls-dashboard-43" class="card-body p-0">
+                <div id="payrolls-dashboard-44" class="flex flex-col gap-3 border-b border-base-300 p-4 lg:flex-row lg:items-center lg:justify-between">
+                    <div id="payrolls-dashboard-45">
                         <h2 class="card-title text-base">{{ __('Personnel Payroll List') }} - {{ $periodLabel }}</h2>
                         <p class="text-xs text-base-content/55">
                             {{ __('Showing :count of :total item(s)', ['count' => formatNumber($payrolls->count()), 'total' => formatNumber($payrolls->total())]) }}
                         </p>
                     </div>
 
-                    <div class="flex min-w-0 flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
-                        <div class="w-full overflow-x-auto pb-1 sm:w-auto">
-                            <div class="join min-w-max">
+                    <div id="payrolls-dashboard-46" class="flex min-w-0 flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+                        <div id="payrolls-dashboard-47" class="w-full overflow-x-auto pb-1 sm:w-auto">
+                            <div id="payrolls-dashboard-48" class="join min-w-max">
                                 <a href="{{ route('salary.payrolls.dashboard', $statusParams) }}"
                                     class="btn join-item btn-xs {{ $statusFilter ? 'btn-ghost' : 'btn-primary' }}">
                                     {{ __('All') }}
@@ -283,7 +283,7 @@
                     </div>
                 </div>
 
-                <div class="overflow-x-auto">
+                <div id="payrolls-dashboard-49" class="overflow-x-auto">
                     <table class="table table-zebra">
                         <thead>
                             <tr>
@@ -303,17 +303,17 @@
                             @forelse ($payrolls as $payroll)
                                 <tr>
                                     <td>
-                                        <div class="flex items-center gap-3">
-                                            <div class="avatar placeholder">
-                                                <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-content">
+                                        <div id="payrolls-dashboard-50" class="flex items-center gap-3">
+                                            <div id="payrolls-dashboard-51" class="avatar placeholder">
+                                                <div id="payrolls-dashboard-52" class="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-content">
                                                     <span>{{ mb_substr($payroll->employee?->first_name ?? '?', 0, 1) }}</span>
                                                 </div>
                                             </div>
-                                            <div>
-                                                <div class="font-semibold">
+                                            <div id="payrolls-dashboard-53">
+                                                <div id="payrolls-dashboard-54" class="font-semibold">
                                                     {{ $payroll->employee?->first_name }} {{ $payroll->employee?->last_name }}
                                                 </div>
-                                                <div class="text-xs text-base-content/50">{{ $payroll->employee?->code }}</div>
+                                                <div id="payrolls-dashboard-55" class="text-xs text-base-content/50">{{ $payroll->employee?->code }}</div>
                                             </div>
                                         </div>
                                     </td>
@@ -358,7 +358,7 @@
                     </table>
                 </div>
 
-                <div class="border-t border-base-300 p-4">
+                <div id="payrolls-dashboard-56" class="border-t border-base-300 p-4">
                     {{ $payrolls->links() }}
                 </div>
             </div>
@@ -367,9 +367,9 @@
         <section id="daily-attendance-log" x-data="payrollDashboardSection('daily-attendance-log')"
             :class="{ 'opacity-60 pointer-events-none': loading }" :aria-busy="loading"
             class="card border border-base-300 bg-base-100/90 shadow-sm">
-            <div class="card-body p-4 sm:p-6">
-                <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-                    <div>
+            <div id="payrolls-dashboard-57" class="card-body p-4 sm:p-6">
+                <div id="payrolls-dashboard-58" class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+                    <div id="payrolls-dashboard-59">
                         <h2 class="card-title text-base">{{ __('Daily Attendance Log') }} - {{ $periodLabel }}</h2>
                         <p class="text-xs text-base-content/55">
                             {{ __('Click any available day to open its attendance log details.') }}
@@ -406,32 +406,32 @@
                 </div>
 
                 @if ($attendanceHeatmap['placeholder'])
-                    <div class="alert alert-info mt-3 py-2 text-sm">
+                    <div id="payrolls-dashboard-60" class="alert alert-info mt-3 py-2 text-sm">
                         <span>{{ __('This matrix is shown with sample data until the complete daily log source is connected to the dashboard.') }}</span>
                     </div>
                 @endif
 
-                <div class="mt-4 overflow-x-auto pb-2">
-                    <div class="min-w-[860px] space-y-2">
-                        <div class="grid items-center gap-1"
+                <div id="payrolls-dashboard-61" class="mt-4 overflow-x-auto pb-2">
+                    <div id="payrolls-dashboard-62" class="min-w-[860px] space-y-2">
+                        <div id="payrolls-dashboard-63" class="grid items-center gap-1"
                             style="grid-template-columns: 8rem repeat({{ $attendanceHeatmap['days']->count() }}, minmax(1.6rem, 1fr));">
-                            <div></div>
+                            <div id="payrolls-dashboard-64"></div>
                             @foreach ($attendanceHeatmap['days'] as $day)
-                                <div class="text-center text-[11px] text-base-content/50">{{ formatNumber($day) }}</div>
+                                <div id="payrolls-dashboard-65" class="text-center text-[11px] text-base-content/50">{{ formatNumber($day) }}</div>
                             @endforeach
                         </div>
 
                         @foreach ($attendanceHeatmap['employees'] as $employee)
-                            <div class="grid items-center gap-1"
+                            <div id="payrolls-dashboard-66" class="grid items-center gap-1"
                                 style="grid-template-columns: 8rem repeat({{ $attendanceHeatmap['days']->count() }}, minmax(1.6rem, 1fr));">
-                                <div class="truncate pl-2 text-xs font-medium">{{ $employee['name'] }}</div>
+                                <div id="payrolls-dashboard-67" class="truncate pl-2 text-xs font-medium">{{ $employee['name'] }}</div>
                                 @foreach ($employee['cells'] as $cell)
                                     @php $cellClass = $heatmapClasses[$cell['status']] ?? $heatmapClasses['future']; @endphp
                                     @if ($cell['log_id'])
                                         <a href="{{ route('attendance.attendance-logs.show', $cell['log_id']) }}" class="h-7 rounded-md border {{ $cellClass }}"
                                             title="{{ __('View Attendance Log') }}"></a>
                                     @else
-                                        <div class="h-7 rounded-md border {{ $cellClass }}"></div>
+                                        <div id="payrolls-dashboard-68" class="h-7 rounded-md border {{ $cellClass }}"></div>
                                     @endif
                                 @endforeach
                             </div>
@@ -440,12 +440,12 @@
                 </div>
 
                 @if (method_exists($attendanceHeatmap['employees'], 'links'))
-                    <div class="mt-4 border-t border-base-300 pt-4">
+                    <div id="payrolls-dashboard-69" class="mt-4 border-t border-base-300 pt-4">
                         {{ $attendanceHeatmap['employees']->links() }}
                     </div>
                 @endif
 
-                <div class="mt-4 grid grid-cols-2 gap-3 text-xs text-base-content/60 sm:flex sm:flex-wrap sm:justify-end sm:gap-4">
+                <div id="payrolls-dashboard-70" class="mt-4 grid grid-cols-2 gap-3 text-xs text-base-content/60 sm:flex sm:flex-wrap sm:justify-end sm:gap-4">
                     <span class="flex items-center gap-2"><span class="h-3 w-3 rounded bg-emerald-400"></span>{{ __('Full Attendance') }}</span>
                     <span class="flex items-center gap-2"><span class="h-3 w-3 rounded bg-amber-400"></span>{{ __('Delay / Early Leave') }}</span>
                     <span class="flex items-center gap-2"><span class="h-3 w-3 rounded bg-sky-400"></span>{{ __('Leave') }}</span>

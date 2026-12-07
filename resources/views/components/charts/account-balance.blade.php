@@ -1,6 +1,6 @@
 @props(['labels', 'datas'])
 
-<div class="h-56 sm:h-64 lg:h-72">
+<div id="components-charts-account-balance-1" class="h-56 sm:h-64 lg:h-72">
     <canvas id="accountBalanceChart" class="w-full max-w-full rounded-lg bg-white dark:bg-slate-900"></canvas>
 </div>
 

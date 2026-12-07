@@ -13,7 +13,7 @@
     $resolvedActiveTab = $activeTab ?? array_key_first($tabs);
 @endphp
 
-<div
+<div id="components-charts-line-chart-1"
     {{ $attributes->class(['relative w-full min-w-0 overflow-hidden', $heightClass]) }}
     dir="ltr"
     @if (count($tabs))

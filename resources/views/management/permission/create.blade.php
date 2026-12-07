@@ -1,8 +1,8 @@
 <x-platform-layout :title="$permission ? __('Edit Permission') : __('Add Permission')" :management-only="true">
     <x-show-message-bags />
 
-    <div class="mb-6 px-2 flex items-end justify-between gap-4 mt-2">
-        <div>
+    <div id="management-permission-create-1" class="mb-6 px-2 flex items-end justify-between gap-4 mt-2">
+        <div id="management-permission-create-2">
             <p class="text-xs font-bold uppercase tracking-[0.16em] text-amber-600 dark:text-amber-400">
                 {{ __('Access control') }}</p>
             <h1 class="mt-1 text-2xl font-bold tracking-tight">
@@ -25,7 +25,7 @@
             <h2 class="font-bold">{{ __('Permission information') }}</h2>
             <p class="mt-1 text-xs text-slate-500">
                 {{ __('Use the resource.action naming convention, for example users.edit.') }}</p>
-            <div class="mt-4 max-w-2xl"><x-input name="name" id="name"
+            <div id="management-permission-create-3" class="mt-4 max-w-2xl"><x-input name="name" id="name"
                     placeholder="{{ __('Permission wildcard') }}" title="{{ __('Permission name') }}" :value="old('name', $permission->name ?? '')"
                     required /></div>
         </section>
@@ -37,9 +37,9 @@
                 <p class="mt-1 text-xs text-slate-500">
                     {{ __('Select at least one role that should receive this permission.') }}</p>
             </header>
-            <div class="grid gap-3 p-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div id="management-permission-create-4" class="grid gap-3 p-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 @foreach ($roles as $role)
-                    <div
+                    <div id="management-permission-create-5"
                         class="rounded-xl border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-950/30">
                         <x-checkbox title="{{ $role->name }}" name="roles[]" id="roles-{{ $role->id }}"
                             value="{{ $role->id }}" :checked="$syncedRoles->contains($role->id)" /></div>
@@ -47,7 +47,7 @@
             </div>
         </section>
 
-        <div class="flex justify-end gap-2"><a href="{{ route('permissions.index') }}"
+        <div id="management-permission-create-6" class="flex justify-end gap-2"><a href="{{ route('permissions.index') }}"
                 class="btn btn-ghost">{{ __('Cancel') }}</a><button type="submit"
                 class="btn btn-primary min-w-32">{{ $permission ? __('Save changes') : __('Create permission') }}</button>
         </div>

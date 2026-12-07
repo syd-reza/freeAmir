@@ -172,9 +172,9 @@
         </svg>
     @endif
 
-    <div class="card-body relative z-10 gap-2 p-4">
-        <div class="flex flex-row-reverse items-start justify-between gap-2">
-            <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ring-1 {{ $toneClasses['icon'] }}">
+    <div id="components-metric-card-1" class="card-body relative z-10 gap-2 p-4">
+        <div id="components-metric-card-2" class="flex flex-row-reverse items-start justify-between gap-2">
+            <div id="components-metric-card-3" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ring-1 {{ $toneClasses['icon'] }}">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-[1.15rem] w-[1.15rem]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
                     <path stroke-linecap="round" stroke-linejoin="round" d="{{ $iconPath }}" />
                 </svg>
@@ -182,17 +182,17 @@
             <span class="min-w-0 text-right text-xs font-medium leading-5 text-base-content/60 dark:text-slate-300/70">{{ $title }}</span>
         </div>
 
-        <div class="min-w-0">
-            <div class="truncate text-xl font-bold leading-8 text-base-content tabular-nums dark:text-slate-50">
+        <div id="components-metric-card-4" class="min-w-0">
+            <div id="components-metric-card-5" class="truncate text-xl font-bold leading-8 text-base-content tabular-nums dark:text-slate-50">
                 {{ $displayValue }}
             </div>
             @if (filled($suffix))
-                <div class="text-xs text-base-content/60 dark:text-slate-400">{{ $suffix }}</div>
+                <div id="components-metric-card-6" class="text-xs text-base-content/60 dark:text-slate-400">{{ $suffix }}</div>
             @endif
         </div>
 
         @if ($progress !== null)
-            <div class="flex items-center gap-2">
+            <div id="components-metric-card-7" class="flex items-center gap-2">
                 @if (filled($progressLabel))
                     <span class="shrink-0 text-[10px] leading-none text-base-content/50 dark:text-slate-400">{{ $progressLabel }}</span>
                 @endif
@@ -201,7 +201,7 @@
             </div>
         @endif
 
-        <div class="mt-auto flex items-center justify-between gap-2 text-xs">
+        <div id="components-metric-card-8" class="mt-auto flex items-center justify-between gap-2 text-xs">
             @if ($change !== null)
                 <span class="shrink-0 font-semibold {{ $change == 0 || ($change > 0) === (bool) $increaseIsGood ? 'text-success' : 'text-error' }}">
                     {{ $change >= 0 ? '↑' : '↓' }}

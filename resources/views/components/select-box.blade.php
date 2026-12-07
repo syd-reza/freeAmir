@@ -1,4 +1,4 @@
-<div {{ $attributes->except(['url', 'options', 'placeholder', 'selectableGroups', 'disabled', 'hint', 'hint2', 'class'])->merge(['class' => 'relative w-full ' . $class]) }}
+<div id="components-select-box-1" {{ $attributes->except(['url', 'options', 'placeholder', 'selectableGroups', 'disabled', 'hint', 'hint2', 'class'])->merge(['class' => 'relative w-full ' . $class]) }}
     x-data="searchSelect({
         url: '{{ $url }}',
         options: @js($finalLocalOptions),
@@ -21,11 +21,11 @@
     </button>
 
     {{-- Dropdown Menu --}}
-    <div x-show="open" x-transition.opacity.duration.200ms
+    <div id="components-select-box-2" x-show="open" x-transition.opacity.duration.200ms
         class="absolute z-[100] w-full mt-1 bg-base-100 border border-base-300 rounded-box shadow-xl max-h-60 flex flex-col overflow-hidden">
 
         {{-- Search Input --}}
-        <div class="p-2 bg-base-100 border-b border-base-200 sticky top-0 z-10">
+        <div id="components-select-box-3" class="p-2 bg-base-100 border-b border-base-200 sticky top-0 z-10">
             <input x-ref="searchInput" x-model="search" @input.debounce.300ms="handleSearch()"
                 @keydown="onKeydown($event)" type="text" class="input input-sm w-full"
                 placeholder="{{ __('Search') }}">
@@ -47,7 +47,7 @@
 
             {{-- Results --}}
             <template x-for="(groupBlock, blockIndex) in filteredOptions" :key="groupBlock.id || blockIndex">
-                <div class="contents">
+                <div id="components-select-box-4" class="contents">
                     <!-- Header Group -->
                     <template x-if="groupBlock.headerGroup && hasOptionsInBlock(groupBlock)">
                         <li class="mt-2 first:mt-0 bg-base-200/50">
@@ -58,7 +58,7 @@
 
                     <!-- Iterating over Object -->
                     <template x-for="(groupItems, groupId) in groupBlock.options" :key="groupId">
-                        <div class="contents">
+                        <div id="components-select-box-5" class="contents">
                             <!-- Group Name -->
                             <li class="px-4 py-1 text-[10px] font-semibold text-gray-400 mt-1">
                                 <span
@@ -82,7 +82,7 @@
                 </div>
             </template>
         </ul>
-        <div class='label'>
+        <div id="components-select-box-6" class='label'>
             <span class="text-xs mr-3">{!! $hint !!}</span>
             <span class="text-xs ml-3">{!! $hint2 !!}</span>
         </div>

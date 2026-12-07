@@ -1,23 +1,23 @@
 <x-app-layout :title="__('Beginning Inventory') . ' #' . formatDocumentNumber($invoice->number)">
-    <div class="card bg-base-100 shadow-xl">
-        <div class="card-body gap-6">
+    <div id="invoices-show-beginning-inventory-1" class="card bg-base-100 shadow-xl">
+        <div id="invoices-show-beginning-inventory-2" class="card-body gap-6">
             <x-show-message-bags />
 
             @php $fiscalYearClosed = $invoice->fiscalYear?->isClosed() ?? false; @endphp
             @if ($fiscalYearClosed)
-                <div class="alert alert-warning shadow-sm">
+                <div id="invoices-show-beginning-inventory-3" class="alert alert-warning shadow-sm">
                     <span>{{ __('This fiscal year is already closed.') }} {{ __('Invoice and settlement operations are read-only.') }}</span>
                 </div>
             @endif
 
-            <div class="flex flex-wrap items-start justify-between gap-4">
-                <div>
+            <div id="invoices-show-beginning-inventory-4" class="flex flex-wrap items-start justify-between gap-4">
+                <div id="invoices-show-beginning-inventory-5">
                     <h1 class="text-2xl font-bold">{{ $invoice->title }}</h1>
                     <p class="text-sm text-base-content/70">
                         {{ __('Beginning Inventory') }} #{{ formatDocumentNumber($invoice->number) }}
                     </p>
                 </div>
-                <div class="flex flex-wrap gap-2">
+                <div id="invoices-show-beginning-inventory-6" class="flex flex-wrap gap-2">
                     <x-invoice-bookmark :invoice="$invoice" />
                     <span class="badge badge-lg badge-primary">{{ $invoice->status->label() }}</span>
                     @if ($invoice->warehouse)
@@ -27,21 +27,21 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div id="invoices-show-beginning-inventory-7" class="grid grid-cols-1 gap-4 md:grid-cols-3">
                 <x-stat-card :title="__('Date')" :value="$invoice->date ? formatDate($invoice->date) : ''" />
                 <x-stat-card :title="__('Total Quantity')" :value="formatNumber($invoice->items->sum('quantity'))" />
                 <x-stat-card :title="__('Total Value')" :value="formatNumber($invoice->amount)" />
             </div>
 
             @if ($invoice->description)
-                <div class="alert bg-base-200"><span>{{ $invoice->description }}</span></div>
+                <div id="invoices-show-beginning-inventory-8" class="alert bg-base-200"><span>{{ $invoice->description }}</span></div>
             @endif
 
             @if ($changeStatusValidation->hasErrors() || $changeStatusValidation->hasWarning())
                 <x-show-messages :message="$changeStatusValidation->toDetailText()" type="alert" />
             @endif
 
-            <div class="overflow-x-auto">
+            <div id="invoices-show-beginning-inventory-9" class="overflow-x-auto">
                 <table class="table">
                     <thead>
                         <tr>
@@ -76,7 +76,7 @@
                 </table>
             </div>
 
-            <div class="card-actions justify-end">
+            <div id="invoices-show-beginning-inventory-10" class="card-actions justify-end">
                 <x-export-delivery-choice :id="'invoice-pdf-delivery-'.$invoice->id" export="invoice_pdf"
                     :filters="['invoice_id' => $invoice->id]" :print-url="route('invoices.print', [$invoice, 'autoprint' => 1])"
                     :label="__('Print')" :title="__('Receive PDF')" />

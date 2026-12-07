@@ -1,9 +1,9 @@
 <x-platform-layout :title="__('Edit Company')">
     <x-show-message-bags />
 
-    <div class="card bg-base-100 shadow-xl">
-        <div class="card-body">
-            <div class="flex items-center gap-1">
+    <div id="companies-edit-1" class="card bg-base-100 shadow-xl">
+        <div id="companies-edit-2" class="card-body">
+            <div id="companies-edit-3" class="flex items-center gap-1">
                 <h1 class="card-title">{{ __('Edit Company') }}</h1>
                 <x-user-guide-link source="management/system/companies/getting-started-fiscal-year.md" />
             </div>
@@ -13,14 +13,14 @@
 
                 <fieldset id="companyForm" class="grid grid-cols-1 sm:grid-cols-2 gap-6 border p-5 my-3">
                     <legend>{{ __('company') }}</legend>
-                    <div class="col-span-2 md:col-span-1">
+                    <div id="companies-edit-4" class="col-span-2 md:col-span-1">
                         <x-input name="name" id="name" title="{{ __('Company name') }}" :value="old('name', $company->name ?? '')" required />
                     </div>
-                    <div class="col-span-2 md:col-span-1">
+                    <div id="companies-edit-5" class="col-span-2 md:col-span-1">
                         <x-input name="currency" id="currency" title="{{ __('Currency') }}" :value="old('currency', $company->currency ?? '')" />
                     </div>
-                    <div class="flex flex-wrap gap-2">
-                        <div class="col-span-2 md:col-span-1">
+                    <div id="companies-edit-6" class="flex flex-wrap gap-2">
+                        <div id="companies-edit-7" class="col-span-2 md:col-span-1">
                             <x-file-input name="logo" title="{{ __('Company logo') }}" accept="image/*" />
                         </div>
                     </div>
@@ -68,20 +68,20 @@
                                 <x-user-guide-link source="invoices/sells/moadian-histories/how-to-use-moadian.md" />
                             </span>
                         </legend>
-                        <div>
+                        <div id="companies-edit-8">
                             <x-input name="moadian_username" id="moadian_username" title="{{ __('Moadian Username') }}" :value="old('moadian_username', $company->moadian_username ?? '')" />
                         </div>
-                        <div>
+                        <div id="companies-edit-9">
                             <x-input name="tax_id" id="tax_id" title="{{ __('Tax ID') }}" :value="old('tax_id', $company->tax_id ?? '')" />
                         </div>
-                        <div>
+                        <div id="companies-edit-10">
                             <x-file-input name="certificate" title="{{ __('SSL Certificate') }}" accept=".crt,.cer" />
                             <p class="text-sm text-base-content/60 mt-1">{{ __('Allowed certificate files: .crt or .cer with a valid X.509 certificate.') }}</p>
                             @if ($company->certificate_path)
                                 <p class="text-sm text-base-content/60 mt-1">{{ __('Current file') }}: {{ basename($company->certificate_path) }}</p>
                             @endif
                         </div>
-                        <div>
+                        <div id="companies-edit-11">
                             <x-file-input name="private_key" title="{{ __('Private Key') }}" accept=".pem,.key" />
                             <p class="text-sm text-base-content/60 mt-1">{{ __('Allowed private key files: .pem or .key with PEM-formatted content.') }}</p>
                             @if ($company->private_key_path)
@@ -89,7 +89,7 @@
                             @endif
                         </div>
                         @can('companies.test-moadian-connection')
-                            <div class="sm:col-span-2">
+                            <div id="companies-edit-12" class="sm:col-span-2">
                                 @if ($testFiscalYear)
                                     <button type="button" @click="testConnection()" :disabled="testing" class="btn btn-outline">
                                         <span x-show="testing" class="loading loading-spinner loading-sm"></span>
@@ -102,25 +102,25 @@
                             </div>
                         @endcan
                     </fieldset>
-                    <div class="col-span-2">
-                        <div class="col-span-2">
+                    <div id="companies-edit-13" class="col-span-2">
+                        <div id="companies-edit-14" class="col-span-2">
                             <x-textarea name="address" id="address" title="{{ __('Address') }}" :value="old('address', $company->address ?? '')" />
                         </div>
                     </div>
-                    <div class="col-span-2 md:col-span-1">
+                    <div id="companies-edit-15" class="col-span-2 md:col-span-1">
                         <x-input name="economical_code" id="economical_code" title="{{ __('Economical Code') }}" :value="old('economical_code', $company->economical_code ?? '')" />
                     </div>
-                    <div class="col-span-2 md:col-span-1">
+                    <div id="companies-edit-16" class="col-span-2 md:col-span-1">
                         <x-input name="national_code" id="national_code" title="{{ __('National Code') }}" :value="old('national_code', $company->national_code ?? '')" />
                     </div>
-                    <div class="col-span-2 md:col-span-1">
+                    <div id="companies-edit-17" class="col-span-2 md:col-span-1">
                         <x-input name="postal_code" id="postal_code" title="{{ __('Postal Code') }}" :value="old('postal_code', $company->postal_code ?? '')" />
                     </div>
-                    <div class="col-span-2 md:col-span-1">
+                    <div id="companies-edit-18" class="col-span-2 md:col-span-1">
                         <x-input name="phone_number" id="phone_number" title="{{ __('Phone number') }}" :value="old('phone_number', $company->phone_number ?? '')" />
                     </div>
                 </fieldset>
-                <div class="card-actions">
+                <div id="companies-edit-19" class="card-actions">
                     <button type="submit" class="btn btn-primary">{{ __('Edit') }}</button>
                 </div>
             </form>

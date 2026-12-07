@@ -5,24 +5,24 @@
 @endphp
 
 <section id="monthly-products" class="scroll-mt-4" aria-labelledby="monthly-products-title" x-data="{ search: '', lossesOnly: false, matches(name, profit) { return name.toLocaleLowerCase().includes(this.search.trim().toLocaleLowerCase()) && (!this.lossesOnly || profit < 0); } }">
-    <div
+    <div id="monthly-budgets-partials-products-1"
         class="flex items-end justify-between gap-4 mb-3 [&_h2]:text-base [&_h2]:lg:text-lg [&_h2]:leading-normal
         [&_h2]:font-bold [&_p]:mt-1 [&_p]:text-base-content/60 [&_p]:text-xs">
-        <div>
+        <div id="monthly-budgets-partials-products-2">
             <h2 id="monthly-products-title">{{ __('Product Profitability') }}</h2>
             <p>{{ __('Products ranked by gross profit · excluding VAT') }}</p>
         </div>
         <span
             class="ms-auto text-base-content/60 text-xs whitespace-nowrap">{{ trans_choice(':count products', $displayProducts->count(), ['count' => localizeNumber($displayProducts->count())]) }}</span>
     </div>
-    <div class="card min-w-0 overflow-hidden border border-base-300 bg-base-100/90 shadow-sm">
+    <div id="monthly-budgets-partials-products-3" class="card min-w-0 overflow-hidden border border-base-300 bg-base-100/90 shadow-sm">
         @if ($displayProducts->contains('missingCost', true))
-            <div class="alert alert-warning mb-3 rounded-box text-sm" role="status">
+            <div id="monthly-budgets-partials-products-4" class="alert alert-warning mb-3 rounded-box text-sm" role="status">
                 {{ __('Some products have unavailable cost data. Their gross profit and margin may be overstated.') }}
             </div>
         @endif
         @if ($displayProducts->isNotEmpty())
-            <div
+            <div id="monthly-budgets-partials-products-5"
                 class="flex items-center gap-3 px-4 py-3 border-b border-b-base-300 max-md:flex-col max-md:items-stretch">
                 <label class="input flex w-full min-w-0 max-w-80 flex-1 items-center gap-2 max-md:max-w-none">
                     <span class="sr-only">{{ __('Search products') }}</span>
@@ -40,7 +40,7 @@
                 <span class="ms-auto text-base-content/60 text-xs whitespace-nowrap">{{ $currency }}</span>
             </div>
         @endif
-        <div class="max-h-128 overflow-auto">
+        <div id="monthly-budgets-partials-products-6" class="max-h-128 overflow-auto">
             <table
                 class="table table-sm w-full whitespace-nowrap tabular-nums [&_thead]:bg-base-200/50 [&_a]:text-primary [&_a:hover]:underline">
                 <thead>
@@ -75,7 +75,7 @@
                                     href="{{ route('products.show', $product['id']) }}">{{ $product['name'] }}</a>@else<strong
                                         class="[direction:ltr] text-right font-bold">{{ $product['name'] }}</strong>
                                 @endcan
-                                <div class="text-base-content/60 [direction:ltr] text-right text-xs">
+                                <div id="monthly-budgets-partials-products-7" class="text-base-content/60 [direction:ltr] text-right text-xs">
                                     {{ $product['group'] ?? __('Ungrouped product') }}</div>
                                 @if ($product['missingCost'])
                                     <span
@@ -84,7 +84,7 @@
                             </td>
                             <td class="[direction:ltr] [unicode-bidi:isolate] text-left">
                                 <strong>{{ formatNumber($product['sales']) }}</strong>
-                                <div class="text-xs text-base-content/60 [&[data-direction='up']]:text-success [&[data-direction='down']]:text-error"
+                                <div id="monthly-budgets-partials-products-8" class="text-xs text-base-content/60 [&[data-direction='up']]:text-success [&[data-direction='down']]:text-error"
                                     data-direction="{{ $changeDirection($product['salesChange']) }}">
                                     @if (is_null($product['salesChange']))
                                         —
@@ -99,7 +99,7 @@
                             <td class="[direction:ltr] [unicode-bidi:isolate] text-left">
                                 <strong
                                     class="{{ $product['grossProfit'] < 0 ? 'text-error!' : '' }}">{{ formatNumber($product['grossProfit']) }}</strong>
-                                <div class="text-xs text-base-content/60 [&[data-direction='up']]:text-success [&[data-direction='down']]:text-error"
+                                <div id="monthly-budgets-partials-products-9" class="text-xs text-base-content/60 [&[data-direction='up']]:text-success [&[data-direction='down']]:text-error"
                                     data-direction="{{ $changeDirection($product['grossProfitChange']) }}">
                                     @if (is_null($product['grossProfitChange']))
                                         —

@@ -1,9 +1,9 @@
 <x-app-layout :title="__('API Tokens')">
     <x-show-message-bags />
 
-    <div class="card bg-base-100 shadow-xl">
-        <div class="card-body">
-            <div class="flex items-center justify-between gap-4">
+    <div id="api-tokens-index-1" class="card bg-base-100 shadow-xl">
+        <div id="api-tokens-index-2" class="card-body">
+            <div id="api-tokens-index-3" class="flex items-center justify-between gap-4">
                 <span class="card-title">{{ __('API Tokens') }}</span>
 
                 <a href="{{ route('api-tokens.create') }}">
@@ -12,9 +12,9 @@
             </div>
 
             @if (session('plainTextToken'))
-                <div class="alert alert-warning">
-                    <div>
-                        <div>{{ __('Copy this token now. It will not be shown again.') }}</div>
+                <div id="api-tokens-index-4" class="alert alert-warning">
+                    <div id="api-tokens-index-5">
+                        <div id="api-tokens-index-6">{{ __('Copy this token now. It will not be shown again.') }}</div>
                         <code class="break-all">{{ session('plainTextToken') }}</code>
                     </div>
                 </div>

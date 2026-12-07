@@ -4,14 +4,14 @@
         $current = 1;
     @endphp
     @if ($pagecount === 0)
-        <div class="bg-white px-2 print:pl-8">
-            <div class="flex justify-between items-start p-4 border border-black rounded-lg mb-4">
-                <div class="flex-grow text-center">
+        <div id="reports-ledgerreport-1" class="bg-white px-2 print:pl-8">
+            <div id="reports-ledgerreport-2" class="flex justify-between items-start p-4 border border-black rounded-lg mb-4">
+                <div id="reports-ledgerreport-3" class="flex-grow text-center">
                     <h1 class="text-xl font-bold">{{ config('active-company-name') }}</h1>
                     <p class="text-lg">{{ __('Ledger Report') }}</p>
                     <p class="text-right">{{ __('Account') }}: {{ $subject->formattedName() }}</p>
                 </div>
-                <div class="w-1/4 text-sm ">
+                <div id="reports-ledgerreport-4" class="w-1/4 text-sm ">
                     <p>{{ __('Report Date') }}: {{ formatDate(now()) }}</p>
                     <p>{{ __('Page :current of :total', ['current' => formatNumber($current), 'total' => formatNumber($pagecount)]) }}</p>
                 </div>
@@ -33,16 +33,16 @@
             $balance = 0;
         @endphp
         @foreach ($transactionsChunk as $transactions)
-            <div class="bg-white px-2 pt-3 print:pl-8"
+            <div id="reports-ledgerreport-5" class="bg-white px-2 pt-3 print:pl-8"
                 @if (!$loop->first) style="break-before: page; page-break-before: always;" @endif>
-                <div class="flex justify-between items-start p-4 border border-black rounded-lg mb-4"
+                <div id="reports-ledgerreport-6" class="flex justify-between items-start p-4 border border-black rounded-lg mb-4"
                     style="break-after: avoid-page; page-break-after: avoid;">
-                    <div class="flex-grow text-center">
+                    <div id="reports-ledgerreport-7" class="flex-grow text-center">
                         <h1 class="text-xl font-bold">{{ config('active-company-name') }}</h1>
                         <p class="text-lg">{{ __('Ledger Report') }}</p>
                         <p class="text-right">{{ __('Account') }}: {{ $subject->formattedName() }}</p>
                     </div>
-                    <div class="w-1/4 text-sm ">
+                    <div id="reports-ledgerreport-8" class="w-1/4 text-sm ">
                         <p>{{ __('Report Date') }}: {{ formatDate(now()) }}</p>
                         <p>{{ __('Page :current of :total', ['current' => formatNumber($current), 'total' => formatNumber($pagecount)]) }}</p>
                     </div>

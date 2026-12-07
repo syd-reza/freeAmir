@@ -1,25 +1,25 @@
 <x-app-layout :title="__('Payroll Elements')">
     <x-show-message-bags />
 
-    <div class="card bg-base-100 shadow-xl">
-        <div class="card-body">
+    <div id="payroll-elements-index-1" class="card bg-base-100 shadow-xl">
+        <div id="payroll-elements-index-2" class="card-body">
             <form action="{{ route('salary.payroll-elements.index') }}" method="GET" class="flex flex-wrap items-center gap-2">
-                <div class="w-60 [&_.input]:input-sm">
+                <div id="payroll-elements-index-3" class="w-60 [&_.input]:input-sm">
                     <x-input type="text" name="title" value="{{ request('title') }}" placeholder="{{ __('Filter by title') }}" />
                 </div>
-                <div>
+                <div id="payroll-elements-index-4">
                     <select name="category" class="select select-sm w-30">
                         <option value="">{{ __('All Categories') }}</option>
                         <option value="earning" @selected(request('category') === 'earning')>{{ __('Earning') }}</option>
                         <option value="deduction" @selected(request('category') === 'deduction')>{{ __('Deduction') }}</option>
                     </select>
                 </div>
-                <div>
+                <div id="payroll-elements-index-5">
                     <button type="submit" class="btn btn-sm btn-neutral">{{ __('Search') }}</button>
                 </div>
             </form>
 
-            <div class="card-actions">
+            <div id="payroll-elements-index-6" class="card-actions">
                 @can('salary.payroll-elements.create')
                     <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('salary.payroll-elements.create') }}" class="btn btn-sm btn-primary">
                         {{ __('Create Payroll Element') }}
@@ -27,7 +27,7 @@
                 @endcan
             </div>
 
-            <div class="overflow-auto">
+            <div id="payroll-elements-index-7" class="overflow-auto">
                 <table class="table w-full mt-4">
                     <thead>
                         <tr>
@@ -68,7 +68,7 @@
                                     @endif
                                 </td>
                                 <td>
-                                    <div class="inline-flex gap-2">
+                                    <div id="payroll-elements-index-8" class="inline-flex gap-2">
                                         @can('salary.payroll-elements.edit')
                                             <x-closed-year-action-link :fiscal-year-closed="$fiscalYearClosed" href="{{ route('salary.payroll-elements.edit', $element) }}" class="btn btn-sm btn-info">
                                                 {{ __('Edit') }}
@@ -99,7 +99,7 @@
                     </tbody>
                 </table>
 
-                <div class="mt-4">
+                <div id="payroll-elements-index-9" class="mt-4">
                     {{ $payrollElements->withQueryString()->links() }}
                 </div>
             </div>

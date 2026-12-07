@@ -1,55 +1,55 @@
 <x-app-layout :title="__('Team payment report')">
     <x-show-message-bags />
 
-    <div class="flex flex-wrap items-center justify-between gap-4 px-1 pb-5">
-        <div>
+    <div id="team-payments-index-1" class="flex flex-wrap items-center justify-between gap-4 px-1 pb-5">
+        <div id="team-payments-index-2">
             <h1 class="text-xl font-bold text-base-content">{{ __('Team payment report') }}</h1>
             <p class="mt-0.5 text-sm text-base-content/50">
                 {{ __('The team share of weekly profit and payroll payments made to each member.') }}
             </p>
         </div>
-        <div class="flex flex-wrap gap-2">
+        <div id="team-payments-index-3" class="flex flex-wrap gap-2">
             <a href="{{ route('hr.employees.index') }}" class="btn btn-ghost btn-sm">{{ __('Team members') }}</a>
             <a href="{{ route('profit-settlements.index') }}" class="btn btn-primary btn-sm">{{ __('Weekly profit settlements') }}</a>
         </div>
     </div>
 
-    <div class="mx-1 mb-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-        <div class="card border border-base-200 bg-base-100 shadow-sm">
-            <div class="card-body py-4">
+    <div id="team-payments-index-4" class="mx-1 mb-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <div id="team-payments-index-5" class="card border border-base-200 bg-base-100 shadow-sm">
+            <div id="team-payments-index-6" class="card-body py-4">
                 <span class="text-sm text-base-content/60">{{ __('Total team share') }}</span>
                 <span class="text-2xl font-bold">{{ formatNumber($teamPayable) }}</span>
                 <span class="text-xs text-base-content/50">{{ localizeNumber($settlements->count()) }} {{ __('weekly settlements') }}</span>
             </div>
         </div>
-        <div class="card border border-base-200 bg-base-100 shadow-sm">
-            <div class="card-body py-4">
+        <div id="team-payments-index-7" class="card border border-base-200 bg-base-100 shadow-sm">
+            <div id="team-payments-index-8" class="card-body py-4">
                 <span class="text-sm text-base-content/60">{{ __('Paid team share') }}</span>
                 <span class="text-2xl font-bold text-success">{{ formatNumber($paidTeamPayable) }}</span>
             </div>
         </div>
-        <div class="card border border-base-200 bg-base-100 shadow-sm">
-            <div class="card-body py-4">
+        <div id="team-payments-index-9" class="card border border-base-200 bg-base-100 shadow-sm">
+            <div id="team-payments-index-10" class="card-body py-4">
                 <span class="text-sm text-base-content/60">{{ __('Remaining team share') }}</span>
                 <span class="text-2xl font-bold text-warning">{{ formatNumber($pendingTeamPayable) }}</span>
             </div>
         </div>
-        <div class="card border border-base-200 bg-base-100 shadow-sm">
-            <div class="card-body py-4">
+        <div id="team-payments-index-11" class="card border border-base-200 bg-base-100 shadow-sm">
+            <div id="team-payments-index-12" class="card-body py-4">
                 <span class="text-sm text-base-content/60">{{ __('Payroll paid') }}</span>
                 <span class="text-2xl font-bold">{{ formatNumber($payrollPaidTotal) }}</span>
             </div>
         </div>
     </div>
 
-    <div class="mx-1 mb-4 rounded-lg border border-info/30 bg-info/10 p-4 text-sm leading-6">
+    <div id="team-payments-index-13" class="mx-1 mb-4 rounded-lg border border-info/30 bg-info/10 p-4 text-sm leading-6">
         {{ __('The team share is divided equally between :count active team members. Each member currently has :amount of the recorded team profit share.', ['count' => localizeNumber($memberCount), 'amount' => formatNumber($profitSharePerMember)]) }}
     </div>
 
-    <div class="card mx-1 mb-4 border border-base-200 bg-base-100 shadow-sm">
-        <div class="card-body p-0">
+    <div id="team-payments-index-14" class="card mx-1 mb-4 border border-base-200 bg-base-100 shadow-sm">
+        <div id="team-payments-index-15" class="card-body p-0">
             <h2 class="px-4 pt-4 text-base font-bold">{{ __('Share of each team member') }}</h2>
-            <div class="overflow-auto">
+            <div id="team-payments-index-16" class="overflow-auto">
                 <table class="table w-full">
                     <thead>
                         <tr>
@@ -81,10 +81,10 @@
         </div>
     </div>
 
-    <div class="card mx-1 border border-base-200 bg-base-100 shadow-sm">
-        <div class="card-body p-0">
+    <div id="team-payments-index-17" class="card mx-1 border border-base-200 bg-base-100 shadow-sm">
+        <div id="team-payments-index-18" class="card-body p-0">
             <h2 class="px-4 pt-4 text-base font-bold">{{ __('Weekly settlements and team payouts') }}</h2>
-            <div class="overflow-auto">
+            <div id="team-payments-index-19" class="overflow-auto">
                 <table class="table w-full">
                     <thead>
                         <tr>
@@ -131,10 +131,10 @@
     </div>
 
     @if ($payrolls->isNotEmpty())
-        <div class="card mx-1 mt-4 border border-base-200 bg-base-100 shadow-sm">
-            <div class="card-body p-0">
+        <div id="team-payments-index-20" class="card mx-1 mt-4 border border-base-200 bg-base-100 shadow-sm">
+            <div id="team-payments-index-21" class="card-body p-0">
                 <h2 class="px-4 pt-4 text-base font-bold">{{ __('Payroll payments') }}</h2>
-                <div class="overflow-auto">
+                <div id="team-payments-index-22" class="overflow-auto">
                     <table class="table w-full">
                         <thead>
                             <tr>

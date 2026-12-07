@@ -10,7 +10,7 @@
     ];
 @endphp
 
-<div class="mt-5 flex-1 overflow-hidden rounded-xl border border-base-300/70 bg-base-200/30" data-home-recent-list="{{ $area }}">
+<div id="home-latest-quick-access-data-1" class="mt-5 flex-1 overflow-hidden rounded-xl border border-base-300/70 bg-base-200/30" data-home-recent-list="{{ $area }}">
     <table class="w-full table-fixed text-xs">
         <colgroup>
             <col class="w-[54%] sm:w-[42%]">

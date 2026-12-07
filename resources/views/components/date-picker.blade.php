@@ -16,7 +16,7 @@
 ])
 <fieldset {{ $attributes->whereDoesntStartWith('x-')->merge(['class' => 'w-full ']) }}>
     @if ($title != '')
-        <div class="flex items-center justify-between gap-2">
+        <div id="components-date-picker-1" class="flex items-center justify-between gap-2">
             <label for="{{ $name }}" class="label">{{ $title }}{{ $required ? '*' : '' }}</label>
             @if ($title2)
                 <span class="label text-xs">{!! $title2 !!}</span>
@@ -32,7 +32,7 @@
         <span class="label text-xs text-rose-700">{{ $errors->first($name) }}</span>
     @else
         @if ($hint || $hint2)
-            <div class="label">
+            <div id="components-date-picker-2" class="label">
                 @if ($hint)
                     <span class="text-xs">{{ $hint }}</span>
                 @endif

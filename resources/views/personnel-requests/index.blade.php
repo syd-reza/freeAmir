@@ -1,13 +1,13 @@
 <x-app-layout :title="__('Personnel Requests')">
-    <div class="card bg-base-100 shadow-xl">
-        <div class="card-body p-4 sm:p-6">
-            <div class="flex items-center gap-2">
+    <div id="personnel-requests-index-1" class="card bg-base-100 shadow-xl">
+        <div id="personnel-requests-index-2" class="card-body p-4 sm:p-6">
+            <div id="personnel-requests-index-3" class="flex items-center gap-2">
                 <h1 class="text-xl font-bold text-base-content">{{ __('Personnel Requests') }}</h1>
                 <x-user-guide-link source="hr/personnel-requests/personnel-requests.md" />
             </div>
 
             {{-- Tabs --}}
-            <div role="tablist" class="flex justify-around tabs tabs-lifted tabs-lg mb-4">
+            <div id="personnel-requests-index-4" role="tablist" class="flex justify-around tabs tabs-lifted tabs-lg mb-4">
 
                 <a role="tab" href="{{ route('hr.personnel-requests.index', array_merge(request()->except('tab', 'page'), ['tab' => 'leaves'])) }}"
                     class="tab min-h-10 whitespace-nowrap md:flex-1 {{ $tab === 'leaves' ? 'tab-active' : '' }}">
@@ -44,7 +44,7 @@
             </div>
 
             {{-- Filters --}}
-            <div class="flex flex-col items-stretch justify-between gap-3 md:flex-row md:items-end">
+            <div id="personnel-requests-index-5" class="flex flex-col items-stretch justify-between gap-3 md:flex-row md:items-end">
                 <form action="{{ route('hr.personnel-requests.index') }}" method="GET" class="grid w-full grid-cols-2 gap-2 md:w-auto md:grid-cols-[minmax(12rem,15rem)_minmax(8rem,10rem)_auto]">
                     <x-input name="tab" value="{{ $tab }}" hidden />
 
@@ -83,7 +83,7 @@
             </div>
 
             {{-- Table --}}
-            <div class="overflow-x-auto mt-4">
+            <div id="personnel-requests-index-6" class="overflow-x-auto mt-4">
                 <table class="table min-w-[64rem] w-full">
                     <thead>
                         <tr>
@@ -129,7 +129,7 @@
                                     {{ $personnelRequest->approvedBy ? __('by :name', ['name' => $personnelRequest->approvedBy->name]) : '' }}
                                 </td>
                                 <td class="whitespace-nowrap">
-                                    <div class="flex flex-nowrap items-center gap-2">
+                                    <div id="personnel-requests-index-7" class="flex flex-nowrap items-center gap-2">
                                     @can('hr.personnel-requests.approve')
                                         @if ($personnelRequest->status?->isPending() || $personnelRequest->status?->isRejected())
                                             <form action="{{ route('hr.personnel-requests.approve', $personnelRequest) }}" method="POST" class="inline-block mb-0">

@@ -1,13 +1,13 @@
 <x-app-layout :title="__('Transfer Product')">
-    <div class="card bg-base-100 shadow" x-data="{ selectedValue: '', productId: '{{ old('product_id', $selectedProduct?->id) }}' }">
-        <form method="POST" action="{{ route('warehouses.transfer.store') }}">@csrf<div class="card-body gap-5 p-4 sm:p-6">
-                <div class="flex flex-wrap items-center">
+    <div id="warehouses-transfer-1" class="card bg-base-100 shadow" x-data="{ selectedValue: '', productId: '{{ old('product_id', $selectedProduct?->id) }}' }">
+        <form method="POST" action="{{ route('warehouses.transfer.store') }}">@csrf<div id="warehouses-transfer-2" class="card-body gap-5 p-4 sm:p-6">
+                <div id="warehouses-transfer-3" class="flex flex-wrap items-center">
                     <h1 class="card-title text-xl">{{ __('Transfer Product') }}</h1>
                     <x-user-guide-link source="warehouse/warehouses/warehouses.md" />
                 </div>
                 <x-show-message-bags />
-                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div>
+                <div id="warehouses-transfer-4" class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div id="warehouses-transfer-5">
                         <label class="label">{{ __('Product') }}</label>
                         @php
                             $productValue = $selectedProduct ? 'product-' . $selectedProduct->id : '';
@@ -19,10 +19,10 @@
                             x-on:selected="productId = $event.detail.id" placeholder="{{ __('Select Product') }}" :disabled="$productLocked" />
                         <input type="hidden" name="product_id" x-bind:value="productId">
                     </div>
-                    <div>
+                    <div id="warehouses-transfer-6">
                         <x-input name="quantity" title="{{ __('Quantity') }}" />
                     </div>
-                    <div>
+                    <div id="warehouses-transfer-7">
                         <label class="label">{{ __('From warehouse') }}</label>
                         <select class="select select-bordered w-full" name="from_warehouse_id" @disabled($selectedWarehouse)>
                             <option value="">{{ __('Source Warehouse') }}</option>
@@ -34,7 +34,7 @@
                             <input type="hidden" name="from_warehouse_id" value="{{ $selectedWarehouse->id }}">
                         @endif
                     </div>
-                    <div>
+                    <div id="warehouses-transfer-8">
                         <label class="label">{{ __('To warehouse') }}</label>
                         <select class="select select-bordered w-full" name="to_warehouse_id">
                             <option value="">{{ __('Target Warehouse') }}</option>
@@ -43,11 +43,11 @@
                             @endforeach
                         </select>
                     </div>
-                    <div class="sm:col-span-2">
+                    <div id="warehouses-transfer-9" class="sm:col-span-2">
                         <x-textarea name="description" title="{{ __('Description') }}" />
                     </div>
                 </div>
-                <div class="card-actions grid grid-cols-2 gap-2 sm:flex sm:justify-end">
+                <div id="warehouses-transfer-10" class="card-actions grid grid-cols-2 gap-2 sm:flex sm:justify-end">
                     <a href="{{ route('warehouses.index') }}" class="btn btn-ghost w-full sm:w-auto">{{ __('Cancel') }}</a>
                     <button type="submit" name="submit_action" value="create_new" class="btn btn-default w-full rounded-md sm:w-auto">
                         {{ __('save and create new transfer') }}

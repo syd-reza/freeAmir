@@ -2,16 +2,16 @@
     <x-show-message-bags />
 
     {{-- Page Header --}}
-    <div class="flex flex-col items-start justify-between gap-4 px-1 pb-5 md:flex-row md:items-center">
-        <div class="min-w-48">
-            <div class="flex items-center gap-2">
+    <div id="documents-index-1" class="flex flex-col items-start justify-between gap-4 px-1 pb-5 md:flex-row md:items-center">
+        <div id="documents-index-2" class="min-w-48">
+            <div id="documents-index-3" class="flex items-center gap-2">
                 <h1 class="text-xl font-bold text-base-content">{{ __('Documents') }}</h1>
                 <x-user-guide-link source="accounting/document-list/accounting-documents.md" />
             </div>
             <p class="text-sm text-base-content/50 mt-0.5">{{ __('Manage your accounting documents') }}</p>
         </div>
 
-        <div class="flex w-full flex-wrap items-center justify-start gap-2 md:w-auto">
+        <div id="documents-index-4" class="flex w-full flex-wrap items-center justify-start gap-2 md:w-auto">
             @if ($fiscalYearClosed)
                 <button type="button" class="btn btn-primary btn-sm btn-disabled" disabled title="{{ __('This fiscal year is already closed.') }}">{{ __('Create Document') }}</button>
             @else
@@ -41,11 +41,11 @@
 
     @php $status = request('status') ?? 'all'; @endphp
 
-    <div class="card bg-base-100 shadow-xl">
-        <div class="card-body p-0">
+    <div id="documents-index-5" class="card bg-base-100 shadow-xl">
+        <div id="documents-index-6" class="card-body p-0">
             {{-- Card Header: title + filters --}}
-            <div class="flex flex-col items-stretch justify-between gap-3 border-b border-base-200 px-4 py-4 md:px-5 lg:flex-row lg:items-center">
-                <div class="flex flex-wrap items-center gap-3">
+            <div id="documents-index-7" class="flex flex-col items-stretch justify-between gap-3 border-b border-base-200 px-4 py-4 md:px-5 lg:flex-row lg:items-center">
+                <div id="documents-index-8" class="flex flex-wrap items-center gap-3">
                     <h2 class="text-base font-bold text-base-content">
                         @switch($status)
                             @case('approved')
@@ -72,15 +72,15 @@
                 </div>
 
                 <form action="{{ route('documents.index') }}" method="GET" class="grid grid-cols-2 items-center gap-2 md:grid-cols-4 lg:flex lg:flex-wrap">
-                    <div class="relative min-w-0 [&_.input]:input-sm lg:w-32">
+                    <div id="documents-index-9" class="relative min-w-0 [&_.input]:input-sm lg:w-32">
                         <x-input type="text" name="number" value="{{ request('number') }}" placeholder="{{ __('Doc Number') }}" />
                     </div>
 
-                    <div class="min-w-0 [&_.input]:input-sm lg:w-36">
+                    <div id="documents-index-10" class="min-w-0 [&_.input]:input-sm lg:w-36">
                         <x-date-picker name="date" placeholder="{{ __('date') }}" value="{{ request('date') }}" class="datePicker" />
                     </div>
 
-                    <div class="relative col-span-2 min-w-0 [&_.input]:input-sm md:col-span-1 lg:w-72">
+                    <div id="documents-index-11" class="relative col-span-2 min-w-0 [&_.input]:input-sm md:col-span-1 lg:w-72">
                         <x-input type="text" name="text" value="{{ request('text') }}" placeholder="{{ __('Search by document title or transaction description') }}" />
                     </div>
 
@@ -90,7 +90,7 @@
                         <option value="unapproved" @selected($status === 'unapproved')>{{ __('Not approved') }}</option>
                     </select>
 
-                    <div>
+                    <div id="documents-index-12">
                         <button type="submit" class="btn btn-sm btn-neutral">{{ __('Search') }}</button>
                     </div>
                 </form>
@@ -98,7 +98,7 @@
 
             {{-- Table --}}
             @if ($documents->count())
-            <div class="overflow-x-auto lg:overflow-x-hidden">
+            <div id="documents-index-13" class="overflow-x-auto lg:overflow-x-hidden">
             <table class="table min-w-[72rem] w-full">
                 <thead>
                     <tr>
@@ -155,7 +155,7 @@
                             <td class="p-2">{{ formatDate($document->approved_at) }}</td>
                             <td class="p-2">{{ $document->approver?->name }}</td>
                             <td class="p-2">
-                                <div class="flex flex-nowrap gap-2">
+                                <div id="documents-index-14" class="flex flex-nowrap gap-2">
                                     <a href="{{ route('documents.show', $document->id) }}" class="btn btn-sm btn-info btn-square" title="{{ __('View') }}">
                                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -268,7 +268,7 @@
             </table>
             </div>
             @else
-                <div class="flex flex-col items-center justify-center py-16 text-base-content/35">
+                <div id="documents-index-15" class="flex flex-col items-center justify-center py-16 text-base-content/35">
                     <svg xmlns="http://www.w3.org/2000/svg" class="mb-4 h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
                     </svg>
@@ -279,7 +279,7 @@
 
             {{-- Pagination --}}
             @if ($documents->hasPages())
-                <div class="overflow-x-auto border-t border-base-200 px-5 py-4">
+                <div id="documents-index-16" class="overflow-x-auto border-t border-base-200 px-5 py-4">
                     {{ $documents->withQueryString()->links() }}
                 </div>
             @endif

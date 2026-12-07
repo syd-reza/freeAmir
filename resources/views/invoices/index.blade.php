@@ -1,7 +1,7 @@
 <x-app-layout :title="__('Invoices')">
     <x-show-message-bags />
-    <div class="card bg-base-100 shadow-xl">
-        <div class="card-body">
+    <div id="invoices-index-1" class="card bg-base-100 shadow-xl">
+        <div id="invoices-index-2" class="card-body">
             @switch(request('invoice_type'))
                 @case('sell')
                     @include('invoices.index.sell')

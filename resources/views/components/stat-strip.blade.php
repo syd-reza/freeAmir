@@ -31,7 +31,7 @@
     ];
 @endphp
 
-<div {{ $attributes->class([
+<div id="components-stat-strip-1" {{ $attributes->class([
     'stats stats-horizontal w-full overflow-x-auto  border  bg-white shadow-md shadow-slate-200/70',
     'dark:border-[#1c232b] dark:bg-[#1c232b] dark:shadow-none',
 ]) }}
@@ -48,26 +48,26 @@
         @if ($href)
             <a href="{{ $href }}" class="{{ $cellClasses }}">
             @else
-                <div class="{{ $cellClasses }}">
+                <div id="components-stat-strip-2" class="{{ $cellClasses }}">
         @endif
         @if ($icon)
-            <div class="stat-figure justify-self-start {{ $toneClass }}">
+            <div id="components-stat-strip-3" class="stat-figure justify-self-start {{ $toneClass }}">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 stroke-current" fill="none" viewBox="0 0 24 24" aria-hidden="true">
                     {!! $icon !!}
                 </svg>
             </div>
         @endif
 
-        <div class="stat-title text-xs font-medium text-slate-500 dark:text-[#7f8da0]">
+        <div id="components-stat-strip-4" class="stat-title text-xs font-medium text-slate-500 dark:text-[#7f8da0]">
             {{ $item['title'] ?? '' }}
         </div>
 
-        <div class="stat-value mt-1 text-2xl font-bold leading-none {{ $toneClass }}">
+        <div id="components-stat-strip-5" class="stat-value mt-1 text-2xl font-bold leading-none {{ $toneClass }}">
             {{ $item['value'] ?? '' }}
         </div>
 
         @isset($item['description'])
-            <div class="stat-desc mt-2 text-xs text-slate-500 dark:text-[#8795a8]">
+            <div id="components-stat-strip-6" class="stat-desc mt-2 text-xs text-slate-500 dark:text-[#8795a8]">
                 {{ $item['description'] }}
             </div>
         @endisset

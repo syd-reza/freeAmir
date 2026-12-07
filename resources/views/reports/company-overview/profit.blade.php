@@ -11,9 +11,9 @@
 @endphp
 
 <article class="company-overview-chart card min-w-0 border border-base-300 bg-base-100/90 shadow-sm">
-    <div class="card-body p-3 lg:p-4">
-        <div class="flex items-start justify-between gap-2">
-            <div>
+    <div id="reports-company-overview-profit-1" class="card-body p-3 lg:p-4">
+        <div id="reports-company-overview-profit-2" class="flex items-start justify-between gap-2">
+            <div id="reports-company-overview-profit-3">
                 <h2 class="card-title text-sm leading-5 lg:text-base lg:leading-normal">{{ __('Profit and loss') }}</h2>
                 <p class="text-xs text-base-content/55">
                     <span class="font-semibold {{ $profit >= 0 ? 'text-success' : 'text-error' }}">
@@ -23,7 +23,7 @@
             </div>
         </div>
 
-        <div class="mt-3">
+        <div id="reports-company-overview-profit-4" class="mt-3">
             <x-charts.bar-chart chart-id="profitChart" heightClass="h-64" :datasets="[
                 ['data' => $alignedIncomesData, 'backgroundColor' => '#22c55ecc', 'borderColor' => '#22c55e'],
                 ['data' => $alignedCostsData, 'backgroundColor' => '#ef4444cc', 'borderColor' => '#ef4444'],

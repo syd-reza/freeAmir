@@ -6,15 +6,15 @@
     <x-show-message-bags />
 
     {{-- Page Header --}}
-    <div class="mx-auto max-w-5xl px-1 pb-6">
-        <div class="card overflow-hidden border border-base-200 bg-base-100 shadow-sm">
+    <div id="chequebooks-form-1" class="mx-auto max-w-5xl px-1 pb-6">
+        <div id="chequebooks-form-2" class="card overflow-hidden border border-base-200 bg-base-100 shadow-sm">
             <form method="POST" action="{{ $chequebook ? route('chequebooks.update', $chequebook) : route('chequebooks.store') }}">
                 @csrf
                 @if ($chequebook)
                     @method('PUT')
                 @endif
 
-                <div class="border-b border-base-200 bg-gradient-to-br from-primary/5 via-base-100 to-secondary/5 px-5 py-4 sm:px-6">
+                <div id="chequebooks-form-3" class="border-b border-base-200 bg-gradient-to-br from-primary/5 via-base-100 to-secondary/5 px-5 py-4 sm:px-6">
                     <h2 class="flex gap-2 font-bold text-base-content">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
@@ -25,9 +25,9 @@
                     <p class="mt-1 text-sm text-base-content/45">{{ __('Selecting a chequebook automatically assigns its next leaf as the cheque number.') }}</p>
                 </div>
 
-                <div class="space-y-6 p-5 sm:p-6 [&_fieldset]:min-w-0 [&_.input]:h-11 [&_.input]:min-h-11 [&_.input]:max-h-11 [&_.select]:h-11 [&_.select]:min-h-11 [&_.select]:max-h-11 [&_.textarea]:min-h-28">
+                <div id="chequebooks-form-4" class="space-y-6 p-5 sm:p-6 [&_fieldset]:min-w-0 [&_.input]:h-11 [&_.input]:min-h-11 [&_.input]:max-h-11 [&_.select]:h-11 [&_.select]:min-h-11 [&_.select]:max-h-11 [&_.textarea]:min-h-28">
                     {{-- Account and serial --}}
-                    <div class="grid items-start gap-x-5 gap-y-4 md:grid-cols-2">
+                    <div id="chequebooks-form-5" class="grid items-start gap-x-5 gap-y-4 md:grid-cols-2">
                         <fieldset class="form-control w-full min-w-0">
                             <label for="bank_account_id" class="label">{{ __('Bank account') }}*</label>
                             <select id="bank_account_id" name="bank_account_id"
@@ -49,9 +49,9 @@
                     </div>
 
                     {{-- Leaf range --}}
-                    <div class="rounded-xl border border-base-200 bg-base-200/25 p-4 sm:p-5">
-                        <div class="mb-3 flex items-center gap-2">
-                            <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                    <div id="chequebooks-form-6" class="rounded-xl border border-base-200 bg-base-200/25 p-4 sm:p-5">
+                        <div id="chequebooks-form-7" class="mb-3 flex items-center gap-2">
+                            <div id="chequebooks-form-8" class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
                                 </svg>
@@ -59,7 +59,7 @@
                             <h3 class="text-sm font-bold text-base-content">{{ __('Serial range') }}</h3>
                         </div>
 
-                        <div class="grid items-start gap-x-5 gap-y-4 sm:grid-cols-3">
+                        <div id="chequebooks-form-9" class="grid items-start gap-x-5 gap-y-4 sm:grid-cols-3">
                             <x-input name="first_leaf" id="first_leaf" :title="__('First leaf')"
                                 :value="old('first_leaf', $chequebook?->first_leaf)" inputmode="numeric" autocomplete="off" :required="true" />
                             <x-input name="last_leaf" id="last_leaf" :title="__('Last leaf')"
@@ -73,7 +73,7 @@
                         :value="old('description', $chequebook?->desc)" rows="4" maxlength="1000" />
                 </div>
 
-                <div class="flex flex-wrap items-center justify-end gap-2 border-t border-base-200 bg-base-200/25 px-5 py-4 sm:px-6">
+                <div id="chequebooks-form-10" class="flex flex-wrap items-center justify-end gap-2 border-t border-base-200 bg-base-200/25 px-5 py-4 sm:px-6">
                     <a href="{{ $chequebook ? route('chequebooks.show', $chequebook) : route('chequebooks.index') }}"
                         class="btn btn-ghost">{{ __('Cancel') }}</a>
                     <button type="submit" class="btn btn-primary min-w-28 gap-2">

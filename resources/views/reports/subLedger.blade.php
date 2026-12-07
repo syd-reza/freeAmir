@@ -1,5 +1,5 @@
 <x-app-layout :title="__('Subsidiary Ledger Report')">
-    <div class="flex items-center gap-2 font-bold text-gray-500 py-6 text-2xl">
+    <div id="reports-subledger-1" class="flex items-center gap-2 font-bold text-gray-500 py-6 text-2xl">
         <span>
             {{ __('Subsidiary Ledger Report') }}
         </span>
@@ -9,7 +9,7 @@
 
     <form id="sub-ledger-report-form" action="{{ route('reports.result') }}" method="get" x-data="{ subjectCode: '' }">
         <x-card>
-            <div class="flex flex-wrap gap-4" x-data="{
+            <div id="reports-subledger-2" class="flex flex-wrap gap-4" x-data="{
                 selectedName: '',
                 selectedCode: '',
                 selectedId: '',
@@ -99,7 +99,7 @@
                     this.applySubject(this.findByCode(this.selectedCode));
                 }
             }">
-                <div class="w-full md:w-1/3 lg:w-1/5">
+                <div id="reports-subledger-3" class="w-full md:w-1/3 lg:w-1/5">
                     <x-input name="code_input" id="code_input" placeholder="{{ __('Subject Code') }}" title="{{ __('Subject Code') }}"
                         x-bind:value="$store.utils.formatCode(selectedCode)"
                         @input="
@@ -133,7 +133,7 @@
 
             @include('reports.form', ['type' => 'subLedger'])
         </x-card>
-        <div class="mt-2 flex gap-2 justify-end">
+        <div id="reports-subledger-4" class="mt-2 flex gap-2 justify-end">
             <x-export-delivery-choice id="sub-ledger-report-delivery" form="sub-ledger-report-form" export="accounting_report_csv" class="btn btn-default rounded-md" :formats="['xlsx', 'csv']" />
             <button type="submit" name="action" value="print" formnovalidate class="btn btn-default rounded-md"> {{ __('Print') }}</button>
             <button type="submit" name="action" value="preview" formnovalidate class="btn text-white btn-primary rounded-md"> {{ __('Preview') }}</button>
