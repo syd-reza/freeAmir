@@ -23,7 +23,9 @@
                     aria-live="polite">
                     <svg id="store-sync-status-icon" class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"
                         stroke-width="2.2" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                        <path id="store-sync-status-check" stroke-linecap="round" stroke-linejoin="round"
+                            d="m4.5 12.75 6 6 9-13.5" />
+                        <path id="store-sync-status-spinner" class="hidden" stroke-linecap="round" d="M12 3a9 9 0 1 0 9 9" />
                     </svg>
                 </div>
                 <div id="store-sync-index-3" class="min-w-0">
@@ -559,6 +561,8 @@
                 const status = document.getElementById('store-sync-status');
                 const icon = document.getElementById('store-sync-status-icon');
                 const text = document.getElementById('store-sync-status-text');
+                const checkIcon = document.getElementById('store-sync-status-check');
+                const spinnerIcon = document.getElementById('store-sync-status-spinner');
                 const spinning = 'animate-[spin_1s_linear_infinite_reverse]';
                 const tones = {
                     success: ['bg-success', 'text-success-content'],
@@ -575,8 +579,14 @@
                     tones[tone].forEach((name) => status.classList.add(name));
                 };
 
+                const setBusy = (busy) => {
+                    icon.classList.toggle(spinning, busy);
+                    checkIcon?.classList.toggle('hidden', busy);
+                    spinnerIcon?.classList.toggle('hidden', !busy);
+                };
+
                 const check = () => {
-                    icon.classList.add(spinning);
+                    setBusy(true);
                     text.textContent = @js(__('Checking store status…'));
 
                     fetch(status.dataset.statusUrl, {
@@ -601,7 +611,7 @@
                             text.textContent = @js(__('Could not check the store status.'));
                             paint('error');
                         })
-                        .finally(() => icon.classList.remove(spinning));
+                        .finally(() => setBusy(false));
                 };
 
                 status.addEventListener('click', check);
