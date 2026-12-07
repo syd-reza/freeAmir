@@ -244,6 +244,126 @@ class WooCommerceStoreService
     }
 
     /**
+     * Read the store catalogue once and keep the products that need a write,
+     * so the apply step can write them without querying the store again.
+     *
+     * @return array{created: int, updated: int, unchanged: int, skipped: int, pages: int, total: int, staged: int, errors: array<int, string>, finished_at: string}
+     */
+    public function stage(int $maxPages = 50): array
+    {
+        $summary = ['created' => 0, 'updated' => 0, 'unchanged' => 0, 'skipped' => 0, 'pages' => 0, 'total' => 0, 'staged' => 0, 'errors' => []];
+        $createMissing = (bool) config('woocommerce.create_missing_products', true);
+        $perPage = max(1, min(100, (int) config('woocommerce.per_page', 100)));
+        $staged = [];
+
+        for ($page = 1; $page <= $maxPages; $page++) {
+            $items = $this->fetchPage($page);
+
+            if ($items === []) {
+                break;
+            }
+
+            $summary['pages']++;
+            $summary['total'] += count($items);
+
+            foreach ($items as $item) {
+                try {
+                    $action = $this->compareProduct($item, $createMissing);
+                    $summary[$action]++;
+
+                    if ($action === 'created' || $action === 'updated') {
+                        $staged[] = $this->stagedItem($item);
+                    }
+                } catch (\Throwable $exception) {
+                    $summary['skipped']++;
+                    $summary['errors'][] = ($item['name'] ?? '#'.$page).': '.$exception->getMessage();
+                }
+            }
+
+            if (count($items) < $perPage) {
+                break;
+            }
+        }
+
+        $summary['staged'] = count($staged);
+        $summary['finished_at'] = now()->toDateTimeString();
+        Cache::put($this->stagedCacheKey(), $staged, now()->addHour());
+
+        return $summary;
+    }
+
+    /**
+     * Write the products kept by the last status check, without reading the
+     * store again. The staged payload expires, so a fresh check is required.
+     *
+     * @return array{created: int, updated: int, skipped: int, total: int, errors: array<int, string>, finished_at?: string}
+     */
+    public function applyStaged(): array
+    {
+        $staged = Cache::get($this->stagedCacheKey());
+
+        if (! is_array($staged)) {
+            throw new RuntimeException(__('Check the store status before applying the sync.'));
+        }
+
+        $summary = ['created' => 0, 'updated' => 0, 'skipped' => 0, 'total' => 0, 'errors' => []];
+
+        if ($staged === []) {
+            Cache::forget($this->stagedCacheKey());
+
+            return $summary;
+        }
+
+        $createMissing = (bool) config('woocommerce.create_missing_products', true);
+        $group = $createMissing ? $this->defaultGroup() : null;
+
+        foreach ($staged as $item) {
+            $summary['total']++;
+
+            try {
+                $summary[$this->syncProduct($item, $createMissing, $group)]++;
+            } catch (\Throwable $exception) {
+                $summary['skipped']++;
+                $summary['errors'][] = ($item['name'] ?? '#'.$summary['total']).': '.$exception->getMessage();
+            }
+        }
+
+        $summary['finished_at'] = now()->toDateTimeString();
+        Cache::put('store-sync:last', $summary, now()->addYear());
+        Cache::forget($this->stagedCacheKey());
+
+        return $summary;
+    }
+
+    /**
+     * Keep only the fields the writer needs, so the staged payload stays small.
+     *
+     * @param  array<string, mixed>  $data
+     * @return array<string, mixed>
+     */
+    private function stagedItem(array $data): array
+    {
+        return [
+            'id' => $data['id'] ?? null,
+            'sku' => $data['sku'] ?? null,
+            'name' => $data['name'] ?? null,
+            'permalink' => $data['permalink'] ?? null,
+            'short_description' => $data['short_description'] ?? null,
+            'prices' => $data['prices'] ?? [],
+            'stock_quantity' => $data['stock_quantity'] ?? null,
+            'is_in_stock' => $data['is_in_stock'] ?? null,
+        ];
+    }
+
+    /**
+     * Staged changes belong to the fiscal year that was checked.
+     */
+    private function stagedCacheKey(): string
+    {
+        return 'store-sync:staged:'.getActiveFiscalYear();
+    }
+
+    /**
      * @param  array<string, mixed>  $data
      * @return 'created'|'updated'|'unchanged'|'skipped'
      */

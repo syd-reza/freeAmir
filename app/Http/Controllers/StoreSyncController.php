@@ -39,8 +39,8 @@ class StoreSyncController extends Controller
     }
 
     /**
-     * Compare the store catalogue with the local products, without applying
-     * anything, so the sync page can report whether a sync has changes to apply.
+     * Compare the store catalogue with the local products without writing
+     * anything, and keep the pending changes for the apply step.
      */
     public function status(WooCommerceStoreService $service): JsonResponse
     {
@@ -48,7 +48,7 @@ class StoreSyncController extends Controller
         $finishedAt = isset($lastSync['finished_at']) ? Carbon::parse($lastSync['finished_at']) : null;
 
         try {
-            $products = $service->compare(maxPages: 50);
+            $products = $service->stage(maxPages: 50);
         } catch (\Throwable $exception) {
             report($exception);
 
@@ -110,17 +110,22 @@ class StoreSyncController extends Controller
         ]);
     }
 
+    /**
+     * Apply the changes prepared by the last status check, without reading
+     * the store again.
+     */
     public function store(WooCommerceStoreService $service): RedirectResponse
     {
         try {
-            $summary = $service->sync(
-                createMissing: (bool) config('woocommerce.create_missing_products', true),
-                maxPages: 50,
-            );
+            $summary = $service->applyStaged();
         } catch (\Throwable $exception) {
             report($exception);
 
             return back()->with('error', __('Store sync failed: :message', ['message' => $exception->getMessage()]));
+        }
+
+        if ($summary['total'] === 0) {
+            return back()->with('info', __('There are no staged store changes to apply.'));
         }
 
         return back()->with('success', __('Store sync finished: :created created, :updated updated, :skipped skipped.', [
