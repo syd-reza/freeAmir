@@ -1,9 +1,3 @@
-@foreach($messages as $message)
-    <div id="components-show-message-bags-1" role="alert" class="my-3 alert alert-{{ $message['type'] }}">
-        <span>
-            @foreach($message['message'] as $msg) 
-            {{ $msg }}<br/>
-            @endforeach
-        </span>
-    </div>
-@endforeach
+@if ($toastPayload !== [])
+    <script type="application/json" data-flash-messages>{!! json_encode($toastPayload, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) !!}</script>
+@endif
