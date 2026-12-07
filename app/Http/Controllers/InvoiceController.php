@@ -259,6 +259,34 @@ class InvoiceController extends Controller
         $total = count($transactions);
 
         $invoice_type = in_array($request->invoice_type, ['buy', 'sell', 'return_buy', 'return_sell', 'beginning_inventory']) ? $request->invoice_type : 'sell';
+
+        $invoice = new Invoice;
+
+        if ($invoice_type === 'buy' && $request->filled('from_sell_invoice') && ! old('transactions')) {
+            $sellInvoice = Invoice::with(['items.itemable.productGroup', 'customer'])
+                ->find($request->integer('from_sell_invoice'));
+
+            if ($sellInvoice && $sellInvoice->invoice_type === InvoiceType::SELL) {
+                $transactions = InvoiceService::prepareBuyTransactionsFromSellInvoice($sellInvoice);
+                $total = count($transactions);
+
+                $invoice->customer_id = $sellInvoice->customer_id;
+                $invoice->warehouse_id = $sellInvoice->warehouse_id;
+                $invoice->date = $sellInvoice->date->copy()->subDay();
+                $invoice->title = __('Buy invoice for sell invoice :number', ['number' => $sellInvoice->number]);
+
+                $sellProducts = $sellInvoice->items
+                    ->where('itemable_type', Product::class)
+                    ->pluck('itemable')
+                    ->filter();
+
+                $products = $products->merge($sellProducts)->unique('id')->values();
+
+                if ($sellInvoice->customer) {
+                    $customers = $customers->merge([$sellInvoice->customer])->unique('id')->values();
+                }
+            }
+        }
         $isReturnInvoice = in_array($invoice_type, ['return_buy', 'return_sell'], true);
         $purchaseLots = $invoice_type === 'sell'
             ? app(SalesProfitService::class)->availableLots(now())
@@ -295,7 +323,7 @@ class InvoiceController extends Controller
                 ->get();
         }
 
-        return view('invoices.create', compact('returnInvoices', 'products', 'services', 'customers', 'warehouses', 'transactions', 'total', 'previousInvoiceNumber', 'previousDocumentNumber', 'invoice_type', 'isServiceBuy', 'isReturnServiceBuy', 'isReturnInvoice', 'isBeginningInventory', 'prefilledReturnedInvoiceId', 'lockReturnedInvoiceSelection', 'investors', 'capitalTransactions', 'purchaseLots'));
+        return view('invoices.create', compact('invoice', 'returnInvoices', 'products', 'services', 'customers', 'warehouses', 'transactions', 'total', 'previousInvoiceNumber', 'previousDocumentNumber', 'invoice_type', 'isServiceBuy', 'isReturnServiceBuy', 'isReturnInvoice', 'isBeginningInventory', 'prefilledReturnedInvoiceId', 'lockReturnedInvoiceSelection', 'investors', 'capitalTransactions', 'purchaseLots'));
     }
 
     /**
@@ -924,8 +952,9 @@ class InvoiceController extends Controller
         ];
 
         $allowedToResolve = $conflicts['products']->every(fn ($product) => $product->oversell === 1);
+        $stockShortageProducts = InvoiceService::stockShortageProducts($invoice);
 
-        return view('invoices.conflicts.group', compact('invoice', 'conflicts', 'allowedToResolve'));
+        return view('invoices.conflicts.group', compact('invoice', 'conflicts', 'allowedToResolve', 'stockShortageProducts'));
     }
 
     public function showMoreConflictsByType(Invoice $invoice, string $type)

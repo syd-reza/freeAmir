@@ -1243,6 +1243,24 @@ class InvoiceService
         return $query->get(['id', 'invoice_type', 'number'])->toArray();
     }
 
+    /**
+     * Products whose warehouse stock is not enough for this invoice, i.e. the
+     * conflicts a purchase invoice would resolve.
+     */
+    public static function stockShortageProducts(Invoice $invoice): Collection
+    {
+        if (! in_array($invoice->invoice_type, [InvoiceType::SELL, InvoiceType::RETURN_BUY], true)) {
+            return collect();
+        }
+
+        $invoice->loadMissing('items');
+
+        return self::validateProductsQuantityForStatusChange($invoice, self::getProductIdsFromInvoice($invoice))
+            ->pluck('product')
+            ->filter()
+            ->values();
+    }
+
     private static function checkProductsQuantityForStatusChange(Invoice $invoice, array $productIds, InvoiceStatusDecision $decision): void
     {
         $conflictGroups = self::validateProductsQuantityForStatusChange($invoice, $productIds);
@@ -1471,6 +1489,41 @@ class InvoiceService
         }
 
         return self::getEmptyTransaction();
+    }
+
+    /**
+     * Prepare buy invoice lines from a sell invoice, so the missing purchase of the
+     * same products can be recorded before the sell invoice is approved.
+     */
+    public static function prepareBuyTransactionsFromSellInvoice(Invoice $sellInvoice): Collection
+    {
+        $sellInvoice->loadMissing('items.itemable.productGroup');
+
+        $transactions = $sellInvoice->items
+            ->filter(fn ($item) => $item->itemable_type === Product::class && $item->itemable)
+            ->values()
+            ->map(function ($item, $index) {
+                $product = $item->itemable;
+                $quantity = (float) $item->quantity;
+                $unit = (float) ($item->unit_cost ?: $product->average_cost);
+
+                return [
+                    'id' => $index + 1,
+                    'transaction_id' => null,
+                    'desc' => $item->description,
+                    'quantity' => $quantity,
+                    'unit' => $unit,
+                    'off' => 0,
+                    'vat' => $product->vat ?? $product->productGroup?->vat ?? 0,
+                    'total' => $quantity * $unit,
+                    'inventory_subject_id' => $product->inventory_subject_id,
+                    'subject' => $product->name,
+                    'product_id' => $product->id,
+                    'service_id' => null,
+                ];
+            });
+
+        return $transactions->isEmpty() ? self::getEmptyTransaction() : $transactions;
     }
 
     /**
