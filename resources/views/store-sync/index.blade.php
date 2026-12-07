@@ -415,7 +415,8 @@
             </div>
 
             <div id="store-sync-index-75" class="mt-3 grid grid-cols-2 gap-3 xl:grid-cols-4">
-                <div id="store-sync-index-76" class="flex items-center justify-between gap-2 rounded-2xl bg-primary/5 px-4 py-3">
+                <a href="{{ route('website-orders.index') }}" id="store-sync-index-76"
+                    class="flex items-center justify-between gap-2 rounded-2xl bg-primary/5 px-4 py-3 transition hover:bg-primary/10">
                     <div id="store-sync-index-77">
                         <div id="store-sync-index-78" class="text-[11px] text-base-content/55">{{ __('Total orders') }}</div>
                         <div id="store-sync-index-79" class="mt-1 text-xl font-bold">{{ localizeNumber($syncedOrders) }}</div>
@@ -426,8 +427,9 @@
                             <path stroke-linecap="round" d="M9 12h6M9 16h4" />
                         </svg>
                     </span>
-                </div>
-                <div id="store-sync-index-80" class="flex items-center justify-between gap-2 rounded-2xl bg-success/10 px-4 py-3">
+                </a>
+                <a href="{{ route('website-orders.index', ['paid' => 1]) }}" id="store-sync-index-80"
+                    class="flex items-center justify-between gap-2 rounded-2xl bg-success/10 px-4 py-3 transition hover:bg-success/15">
                     <div id="store-sync-index-81">
                         <div id="store-sync-index-82" class="text-[11px] text-base-content/55">{{ __('Paid orders') }}</div>
                         <div id="store-sync-index-83" class="mt-1 text-xl font-bold">{{ localizeNumber($paidOrders) }}</div>
@@ -437,8 +439,9 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
                         </svg>
                     </span>
-                </div>
-                <div id="store-sync-index-84" class="flex items-center justify-between gap-2 rounded-2xl bg-warning/10 px-4 py-3">
+                </a>
+                <a href="{{ route('website-orders.index', ['invoice' => 'invoiced']) }}" id="store-sync-index-84"
+                    class="flex items-center justify-between gap-2 rounded-2xl bg-warning/10 px-4 py-3 transition hover:bg-warning/15">
                     <div id="store-sync-index-85">
                         <div id="store-sync-index-86" class="text-[11px] text-base-content/55">{{ __('Invoiced orders') }}</div>
                         <div id="store-sync-index-87" class="mt-1 text-xl font-bold">{{ localizeNumber($invoicedOrders) }}</div>
@@ -449,7 +452,7 @@
                             <path stroke-linecap="round" d="M12 7v5l3 2" />
                         </svg>
                     </span>
-                </div>
+                </a>
                 <a href="{{ route('website-orders.index', ['invoice' => 'pending']) }}"
                     class="flex items-center justify-between gap-2 rounded-2xl bg-info/10 px-4 py-3 transition hover:bg-info/15">
                     <div id="store-sync-index-88">

@@ -17,7 +17,10 @@ class WebsiteOrderController extends Controller
         $statuses = WebsiteOrder::statusOptions();
         $selectedStatus = $request->string('status')->toString();
         $search = trim($request->string('search')->toString());
-        $pendingInvoicesOnly = $request->string('invoice')->toString() === 'pending';
+        $invoiceFilter = $request->string('invoice')->toString();
+        $pendingInvoicesOnly = $invoiceFilter === 'pending';
+        $invoicedOrdersOnly = $invoiceFilter === 'invoiced';
+        $paidOnly = $request->boolean('paid');
         $query = WebsiteOrder::query();
 
         if (array_key_exists($selectedStatus, $statuses)) {
@@ -37,6 +40,14 @@ class WebsiteOrderController extends Controller
             $query->invoiceable()->whereNull('invoice_id');
         }
 
+        if ($invoicedOrdersOnly) {
+            $query->whereNotNull('invoice_id');
+        }
+
+        if ($paidOnly) {
+            $query->paid();
+        }
+
         // Orders whose sell invoice lines are not tied to a purchase invoice
         // (purchase lot) leave the cost of goods undetermined.
         $invoicedOrders = WebsiteOrder::query()->whereNotNull('invoice_id')->count();
@@ -53,6 +64,8 @@ class WebsiteOrderController extends Controller
             'selectedStatus' => $selectedStatus,
             'search' => $search,
             'pendingInvoicesOnly' => $pendingInvoicesOnly,
+            'invoicedOrdersOnly' => $invoicedOrdersOnly,
+            'paidOnly' => $paidOnly,
             'pendingInvoiceCount' => WebsiteOrder::query()->invoiceable()->whereNull('invoice_id')->count(),
             'totalOrders' => WebsiteOrder::query()->count(),
             'paidSales' => (float) WebsiteOrder::query()->paid()->sum('total'),

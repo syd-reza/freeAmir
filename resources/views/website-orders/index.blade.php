@@ -72,6 +72,11 @@
             <form method="GET" class="flex flex-wrap items-end gap-3">
                 @if ($pendingInvoicesOnly)
                     <input type="hidden" name="invoice" value="pending">
+                @elseif ($invoicedOrdersOnly)
+                    <input type="hidden" name="invoice" value="invoiced">
+                @endif
+                @if ($paidOnly)
+                    <input type="hidden" name="paid" value="1">
                 @endif
                 <label class="form-control">
                     <span class="label-text text-xs">{{ __('Status') }}</span>
@@ -87,7 +92,7 @@
                     <input type="search" name="search" value="{{ $search }}" class="input input-bordered input-sm" placeholder="{{ __('Order number, name or phone') }}">
                 </label>
                 <button type="submit" class="btn btn-sm btn-primary">{{ __('Filter') }}</button>
-                @if ($search !== '' || $selectedStatus !== '' || $pendingInvoicesOnly)
+                @if ($search !== '' || $selectedStatus !== '' || $pendingInvoicesOnly || $invoicedOrdersOnly || $paidOnly)
                     <a href="{{ route('website-orders.index') }}" class="btn btn-sm btn-ghost">{{ __('Clear') }}</a>
                 @endif
             </form>
