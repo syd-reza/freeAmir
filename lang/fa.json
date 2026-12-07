@@ -3842,6 +3842,7 @@
     "No site orders have been synchronized yet.": "هنوز سفارشی از سایت همگام‌سازی نشده است.",
     "Orders read directly from your WooCommerce store.": "سفارش‌هایی که مستقیماً از فروشگاه ووکامرس خوانده می‌شوند.",
     "Sync orders and customers": "همگام‌سازی سفارش‌ها و مشتریان",
+    "Sync store data and sales invoices": "همگام‌سازی داده‌های فروشگاه و فاکتورهای فروش",
     "All site orders": "کل سفارش‌های سایت",
     ":count sell invoices are not approved yet and are not counted in the figures above": ":count فاکتور فروش هنوز تأیید نشده‌اند و در اعداد بالا حساب نشده‌اند",
     "Their total amount is :amount Rial": "جمع مبلغ آن‌ها :amount ریال است",
