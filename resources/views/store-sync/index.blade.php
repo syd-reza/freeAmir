@@ -18,7 +18,8 @@
         <div id="store-sync-index-1" class="flex flex-wrap items-center justify-between gap-4">
             <div id="store-sync-index-2" class="flex min-w-0 items-center gap-3">
                 <div id="store-sync-status" data-status-url="{{ route('store-sync.status') }}"
-                    class="grid size-12 shrink-0 place-items-center rounded-full bg-success text-success-content shadow-sm transition-colors"
+                    class="grid size-12 shrink-0 cursor-pointer place-items-center rounded-full bg-success text-success-content shadow-sm transition-colors"
+                    role="button" tabindex="0" title="{{ __('Check status') }}"
                     aria-live="polite">
                     <svg id="store-sync-status-icon" class="size-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"
                         stroke-width="2.2" aria-hidden="true">
@@ -47,13 +48,6 @@
                         {{ __('Sync all') }}
                     </button>
                 </form>
-                <button type="button" id="store-sync-check" class="btn rounded-full border-base-300 bg-base-100">
-                    <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M16.023 9.348h4.992V4.356m-4.992 4.992 3.181-3.183a8.25 8.25 0 0 0-13.803 3.7M3.01 14.652H8.001v4.992m-4.99-4.992 3.18 3.183a8.25 8.25 0 0 0 13.804-3.7" />
-                    </svg>
-                    {{ __('Check status') }}
-                </button>
             </div>
         </div>
     </section>
@@ -565,7 +559,6 @@
                 const status = document.getElementById('store-sync-status');
                 const icon = document.getElementById('store-sync-status-icon');
                 const text = document.getElementById('store-sync-status-text');
-                const button = document.getElementById('store-sync-check');
                 const spinning = 'animate-[spin_1s_linear_infinite_reverse]';
                 const tones = {
                     success: ['bg-success', 'text-success-content'],
@@ -611,7 +604,15 @@
                         .finally(() => icon.classList.remove(spinning));
                 };
 
-                button?.addEventListener('click', check);
+                status.addEventListener('click', check);
+                status.addEventListener('keydown', (event) => {
+                    if (event.key !== 'Enter' && event.key !== ' ') {
+                        return;
+                    }
+
+                    event.preventDefault();
+                    check();
+                });
                 check();
             })();
         </script>
