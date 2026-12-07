@@ -303,6 +303,19 @@
     pointer-events: auto;
 }
 
+/* A light surface in light mode so the card matches the page instead of the dark default. */
+[data-theme='light'] .freeamir-toast-stack > .swipe-toast {
+    --st-bg: #ffffff;
+    --st-ink: #1f2937;
+}
+
+[data-theme='light'] .freeamir-toast-stack > .swipe-toast .swipe-toast__card {
+    border: 1px solid color-mix(in srgb, #0f172a 10%, transparent);
+    box-shadow:
+        0 1px 2px rgb(15 23 42 / 0.06),
+        0 10px 24px rgb(15 23 42 / 0.12);
+}
+
 /* Slightly lifted surface in dark mode so the card separates from the canvas. */
 [data-theme='dark'] .freeamir-toast-stack > .swipe-toast {
     --st-bg: #1d293d;
