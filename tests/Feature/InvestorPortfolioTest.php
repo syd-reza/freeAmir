@@ -168,6 +168,22 @@ class InvestorPortfolioTest extends TestCase
         $this->assertEqualsWithDelta(500.0, $investment['totals']['capital_remaining'], 0.01);
     }
 
+    public function test_the_capital_page_links_to_the_buy_invoice_list(): void
+    {
+        $user = User::factory()->create();
+        $user->fiscalYears()->attach($this->fiscalYearId);
+        $user->givePermissionTo(Permission::findOrCreate('investors.*'));
+        $user->givePermissionTo(Permission::findOrCreate('invoices.index'));
+
+        $deposit = $this->deposit($this->firstInvestor, 1000, '2026-04-01');
+
+        $this->actingAs($user)
+            ->get(route('investors.capital', [$this->firstInvestor, $deposit]))
+            ->assertOk()
+            ->assertSee(route('invoices.index', ['invoice_type' => 'buy']), false)
+            ->assertSee(__('Record purchase for this investment'));
+    }
+
     public function test_another_investor_cannot_open_the_investment_page(): void
     {
         $user = User::factory()->create();

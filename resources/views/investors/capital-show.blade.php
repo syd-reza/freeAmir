@@ -90,8 +90,8 @@
                     <h2 class="text-base font-bold">{{ __('Purchase lots financed by this capital') }}</h2>
                     <p class="text-xs text-base-content/50">{{ __('Every purchase invoice line is a lot; profit is its sale amount minus the amount paid on that purchase invoice.') }}</p>
                 </div>
-                @can('invoices.create')
-                    <a href="{{ route('invoices.create', ['invoice_type' => 'buy', 'investor_id' => $investor->id, 'investor_capital_transaction_id' => $capital->id]) }}"
+                @can('invoices.index')
+                    <a href="{{ route('invoices.index', ['invoice_type' => 'buy']) }}"
                         class="btn btn-primary btn-sm shrink-0">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
                             stroke="currentColor" aria-hidden="true" class="h-4 w-4">
