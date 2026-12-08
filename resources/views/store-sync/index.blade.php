@@ -4,6 +4,7 @@
     @php
         $linkedPercent = $totalProducts > 0 ? (int) round(min($syncedProducts, $totalProducts) / $totalProducts * 100) : 0;
         $lastSyncAt = $lastSync['finished_at'] ?? null;
+        $adminUrl = rtrim($baseUrl, '/').'/wp-admin';
         $pill = 'inline-flex items-center gap-1 rounded-full border border-base-300 bg-base-100 px-3 py-1 text-xs font-medium text-base-content/70 transition hover:border-primary/40 hover:text-primary';
         $chip = 'grid size-9 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary';
         $tile = 'rounded-2xl bg-base-200/50 px-3 py-4 text-center';
@@ -69,7 +70,7 @@
                 </header>
 
                 <div id="store-sync-index-7" class="space-y-2">
-                    @foreach ([['value' => $baseUrl, 'href' => $baseUrl], ['value' => $apiUrl, 'href' => $apiUrl]] as $address)
+                    @foreach ([['value' => $baseUrl, 'href' => $baseUrl], ['value' => $apiUrl, 'href' => $apiUrl], ['value' => $adminUrl, 'href' => $adminUrl]] as $address)
                         <div id="store-sync-index-8" class="flex items-center gap-2 rounded-xl bg-base-200/60 px-3 py-2" x-data>
                             <button type="button" class="text-base-content/45 transition hover:text-primary"
                                 data-copy="{{ $address['value'] }}"
