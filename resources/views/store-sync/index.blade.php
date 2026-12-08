@@ -589,12 +589,13 @@
 
                 let controller = null;
                 let busy = false;
-                let settledText = text.textContent;
-                let settledTone = 'success';
+                let settledText = window.__storeSyncState?.message ?? @js(__('Check status'));
+                let settledTone = window.__storeSyncState?.tone ?? 'success';
 
                 const settle = (message, tone) => {
                     settledText = message;
                     settledTone = tone;
+                    window.__storeSyncState = { message, tone };
                     text.textContent = message;
                     paint(tone);
                 };
@@ -663,7 +664,28 @@
                     event.preventDefault();
                     toggle();
                 });
-                check();
+
+                // The SPA router re-runs page scripts whenever it swaps a page in,
+                // including pagination and back/forward of this same page, so a
+                // check only starts on its own when the page is opened (a real
+                // load, a fresh visit or a refresh). A re-render keeps the last
+                // known result and waits for a click.
+                const pageWasOpen = window.__storeSyncPageOpen === true;
+                window.__storeSyncPageOpen = true;
+
+                if (!window.__storeSyncPageWatch) {
+                    window.__storeSyncPageWatch = true;
+                    document.addEventListener('spa:navigated', () => {
+                        window.__storeSyncPageOpen = !!document.getElementById('store-sync-status');
+                    });
+                }
+
+                if (!pageWasOpen || document.readyState === 'loading') {
+                    check();
+                } else {
+                    text.textContent = settledText;
+                    paint(settledTone);
+                }
             })();
         </script>
     @endpush
