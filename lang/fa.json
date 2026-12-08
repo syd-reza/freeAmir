@@ -4032,5 +4032,19 @@
     "No purchase invoice lots have been financed by this capital yet.": "هنوز لات فاکتور خریدی با این سرمایه تأمین نشده است.",
     "Realised profit of sold purchase lots": "سود محقق‌شده لات‌های خرید فروش‌رفته",
     "Select the investor who owns this capital deposit.": "سرمایه‌گذاری که این واریز سرمایه متعلق به اوست را انتخاب کنید.",
-    "The selected purchase lot does not belong to this product.": "لات خرید انتخاب‌شده به این محصول تعلق ندارد."
+    "The selected purchase lot does not belong to this product.": "لات خرید انتخاب‌شده به این محصول تعلق ندارد.",
+    "Profit deposits": "واریزهای سود",
+    "Deposit reference": "شناسه واریز",
+    "Deposit date (Jalali)": "تاریخ واریز (شمسی)",
+    "Deposit time": "ساعت واریز",
+    "Source account name": "نام حساب مبدا",
+    "Source account": "حساب مبدا",
+    "Source card, SHEBA or account number": "شماره کارت، شبا یا حساب مبدا",
+    "Destination account name": "نام حساب مقصد",
+    "Destination account": "حساب مقصد",
+    "Destination card, SHEBA or account number": "شماره کارت، شبا یا حساب مقصد",
+    "Record deposit": "ثبت واریز",
+    "Deposit recorded.": "واریز ثبت شد.",
+    "No deposits have been recorded yet.": "هنوز واریزی ثبت نشده است.",
+    "Paid total": "جمع واریزها"
 }

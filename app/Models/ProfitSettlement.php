@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Scopes\FiscalYearScope;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class ProfitSettlement extends Model
 {
@@ -46,6 +47,11 @@ class ProfitSettlement extends Model
         static::creating(function (ProfitSettlement $settlement) {
             $settlement->fiscal_year_id ??= getActiveFiscalYear();
         });
+    }
+
+    public function payments(): HasMany
+    {
+        return $this->hasMany(ProfitSettlementPayment::class)->orderBy('paid_at')->orderBy('id');
     }
 
     public function documentNumber(): string

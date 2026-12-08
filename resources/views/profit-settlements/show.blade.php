@@ -120,6 +120,105 @@
         </div>
     </div>
 
+    <div id="profit-settlements-show-18" class="card mx-1 mt-4 border border-base-200 bg-base-100 shadow-sm">
+        <div id="profit-settlements-show-19" class="card-body p-0">
+            <div id="profit-settlements-show-20" class="flex flex-wrap items-center justify-between gap-2 px-4 pt-4">
+                <h2 class="text-base font-bold">{{ __('Profit deposits') }}</h2>
+                <p class="text-xs text-base-content/60">
+                    {{ __('Paid total') }}: <span class="font-semibold">{{ formatNumber($paidTotal) }}</span>
+                    · {{ __('Remaining') }}: <span class="font-semibold">{{ formatNumber($remainingTotal) }}</span>
+                </p>
+            </div>
+
+            <form action="{{ route('profit-settlements.deposit', $settlement) }}" method="POST"
+                class="grid grid-cols-1 items-end gap-3 px-4 pt-3 md:grid-cols-2 xl:grid-cols-4">
+                @csrf
+                <label class="form-control w-full">
+                    <span class="label">{{ __('Party') }}</span>
+                    <select name="party" class="select select-bordered w-full">
+                        <option value="team" @selected(old('party', 'team') === 'team')>{{ __('Team') }}</option>
+                        <option value="investor" @selected(old('party') === 'investor')>{{ __('Investor') }}</option>
+                    </select>
+                    @error('party')
+                        <span class="label text-xs text-rose-700">{{ $message }}</span>
+                    @enderror
+                </label>
+
+                <label class="form-control w-full">
+                    <span class="label">{{ __('Investor') }}</span>
+                    <select name="investor_id" class="select select-bordered w-full">
+                        <option value="">-</option>
+                        @foreach ($investors as $investor)
+                            <option value="{{ $investor->id }}" @selected((string) old('investor_id') === (string) $investor->id)>{{ $investor->name }}</option>
+                        @endforeach
+                    </select>
+                    @error('investor_id')
+                        <span class="label text-xs text-rose-700">{{ $message }}</span>
+                    @enderror
+                </label>
+
+                <x-input name="amount" title="{{ __('Amount') }}" :value="old('amount')" placeholder="0" />
+                <x-input name="reference" title="{{ __('Deposit reference') }}" :value="old('reference')" />
+
+                <x-input name="paid_date" title="{{ __('Deposit date (Jalali)') }}" :value="old('paid_date', convertToJalali(now()))" placeholder="1405/08/25" />
+                <x-input name="paid_time" type="time" title="{{ __('Deposit time') }}" :value="old('paid_time', now()->format('H:i'))" />
+
+                <x-input name="source_account_name" title="{{ __('Source account name') }}" :value="old('source_account_name')" />
+                <x-input name="source_account_number" title="{{ __('Source card, SHEBA or account number') }}" :value="old('source_account_number')" />
+                <x-input name="destination_account_name" title="{{ __('Destination account name') }}" :value="old('destination_account_name')" />
+                <x-input name="destination_account_number" title="{{ __('Destination card, SHEBA or account number') }}" :value="old('destination_account_number')" />
+
+                <div id="profit-settlements-show-21" class="md:col-span-2 xl:col-span-4">
+                    <button type="submit" class="btn btn-primary btn-sm">{{ __('Record deposit') }}</button>
+                </div>
+            </form>
+
+            <div id="profit-settlements-show-22" class="overflow-auto pt-3">
+                <table class="table w-full">
+                    <thead>
+                        <tr>
+                            <th class="px-4 py-3">{{ __('Date') }}</th>
+                            <th class="px-4 py-3">{{ __('Time') }}</th>
+                            <th class="px-4 py-3">{{ __('Party') }}</th>
+                            <th class="px-4 py-3">{{ __('Amount') }}</th>
+                            <th class="px-4 py-3">{{ __('Deposit reference') }}</th>
+                            <th class="px-4 py-3">{{ __('Source account') }}</th>
+                            <th class="px-4 py-3">{{ __('Destination account') }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse ($payments as $payment)
+                            <tr>
+                                <td class="px-4 py-3">{{ formatDate($payment->paid_at) }}</td>
+                                <td class="px-4 py-3" dir="ltr">{{ $payment->paid_at?->format('H:i') }}</td>
+                                <td class="px-4 py-3">
+                                    {{ $payment->partyLabel() }}
+                                    @if ($payment->investor)
+                                        <span class="block text-xs text-base-content/50">{{ $payment->investor->name }}</span>
+                                    @endif
+                                </td>
+                                <td class="px-4 py-3 font-semibold">{{ formatNumber($payment->amount) }}</td>
+                                <td class="px-4 py-3" dir="ltr">{{ $payment->reference }}</td>
+                                <td class="px-4 py-3">
+                                    {{ $payment->source_account_name }}
+                                    <span class="block text-xs text-base-content/50" dir="ltr">{{ $payment->source_account_number }}</span>
+                                </td>
+                                <td class="px-4 py-3">
+                                    {{ $payment->destination_account_name }}
+                                    <span class="block text-xs text-base-content/50" dir="ltr">{{ $payment->destination_account_number }}</span>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="7" class="px-4 py-6 text-center text-base-content/50">{{ __('No deposits have been recorded yet.') }}</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
     @if ($settlement->notes)
         <div id="profit-settlements-show-17" class="mx-1 mt-4 rounded-lg bg-base-200/60 p-4 text-sm">{{ $settlement->notes }}</div>
     @endif

@@ -141,6 +141,7 @@ Route::group(['middleware' => ['auth', 'check-permission', 'ensure-feature-enabl
 
     Route::post('profit-settlements/{profitSettlement}/confirm', [Controllers\ProfitSettlementController::class, 'confirm'])->name('profit-settlements.confirm');
     Route::post('profit-settlements/{profitSettlement}/mark-paid', [Controllers\ProfitSettlementController::class, 'markPaid'])->name('profit-settlements.mark-paid');
+    Route::post('profit-settlements/{profitSettlement}/deposits', [Controllers\ProfitSettlementController::class, 'storePayment'])->name('profit-settlements.deposit');
     Route::get('profit-settlements/{profitSettlement}/print/{party}', [Controllers\ProfitSettlementController::class, 'print'])->name('profit-settlements.print');
     Route::resource('profit-settlements', Controllers\ProfitSettlementController::class)
         ->only(['index', 'store', 'show'])
