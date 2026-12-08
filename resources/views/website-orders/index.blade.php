@@ -13,20 +13,23 @@
     </div>
 
     <div id="website-orders-index-3" class="mx-1 mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <div id="website-orders-index-4" class="card border border-base-200 bg-base-100 shadow-sm">
+        <a href="{{ route('website-orders.index', ['paid' => 1]) }}" id="website-orders-index-4"
+            class="card border border-base-200 bg-base-100 shadow-sm transition hover:border-primary/40 hover:shadow-md">
             <div id="website-orders-index-5" class="card-body py-4">
                 <span class="text-sm text-base-content/60">{{ __('Site sales (Toman)') }}</span>
                 <span class="text-2xl font-bold">{{ formatNumber($paidSales) }}</span>
                 <span class="text-xs text-base-content/50">{{ localizeNumber($paidOrders) }} {{ __('paid orders') }}</span>
             </div>
-        </div>
-        <div id="website-orders-index-6" class="card border border-base-200 bg-base-100 shadow-sm">
+        </a>
+        <a href="{{ route('website-orders.index') }}" id="website-orders-index-6"
+            class="card border border-base-200 bg-base-100 shadow-sm transition hover:border-primary/40 hover:shadow-md">
             <div id="website-orders-index-7" class="card-body py-4">
                 <span class="text-sm text-base-content/60">{{ __('All site orders') }}</span>
                 <span class="text-2xl font-bold">{{ localizeNumber($totalOrders) }}</span>
             </div>
-        </div>
-        <div id="website-orders-index-8" class="card border border-base-200 bg-base-100 shadow-sm">
+        </a>
+        <a href="{{ route('website-orders.index', ['invoice' => 'invoiced']) }}" id="website-orders-index-8"
+            class="card border border-base-200 bg-base-100 shadow-sm transition hover:border-primary/40 hover:shadow-md">
             <div id="website-orders-index-9" class="card-body py-4">
                 <span class="text-sm text-base-content/60">{{ __('Invoiced orders') }}</span>
                 <span class="text-2xl font-bold">{{ localizeNumber($invoicedOrders) }}</span>
@@ -37,14 +40,15 @@
                     ]) }}
                 </span>
             </div>
-        </div>
-        <div id="website-orders-index-10" class="card border border-base-200 bg-base-100 shadow-sm">
+        </a>
+        <a href="{{ route('website-customers.index') }}" id="website-orders-index-10"
+            class="card border border-base-200 bg-base-100 shadow-sm transition hover:border-primary/40 hover:shadow-md">
             <div id="website-orders-index-11" class="card-body py-4">
                 <span class="text-sm text-base-content/60">{{ __('Site customers') }}</span>
                 <span class="text-2xl font-bold">{{ localizeNumber($customersCount) }}</span>
-                <a href="{{ route('website-customers.index') }}" class="link link-primary text-xs">{{ __('View customers') }}</a>
+                <span class="text-xs font-medium text-primary">{{ __('View customers') }}</span>
             </div>
-        </div>
+        </a>
     </div>
 
     <div id="website-orders-index-12" class="card mx-1 border border-base-200 bg-base-100 shadow-sm">
