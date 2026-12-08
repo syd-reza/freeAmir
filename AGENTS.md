@@ -155,3 +155,14 @@ services for data migration and fiscal-year operations.
 - GitLab host: `vc.jooyeshgar.net`
 - GitLab repository: `JPE/FreeAmir`
 - Default branch: `main`
+
+## Commit policy
+
+- Commit the work at the end of every task, without waiting to be asked: one commit per task,
+  staging only the files that task created or changed.
+- Write the message in English: a short imperative subject line, then a body explaining why the
+  change was made, and the repository's Codebuff attribution footer.
+- Do not commit when the task created or changed no files (questions, investigations, reviews).
+- Never push; committing only. Pushing stays an explicit user request.
+- Skip the commit if the change could not be verified (failing build/tests it introduced); report the
+  failure instead.
