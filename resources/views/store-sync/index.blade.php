@@ -587,12 +587,27 @@
                     spinnerIcon?.classList.toggle('hidden', !busy);
                 };
 
+                let controller = null;
+                let busy = false;
+                let settledText = text.textContent;
+                let settledTone = 'success';
+
+                const settle = (message, tone) => {
+                    settledText = message;
+                    settledTone = tone;
+                    text.textContent = message;
+                    paint(tone);
+                };
+
                 const check = () => {
+                    const current = controller = new AbortController();
+                    busy = true;
                     setBusy(true);
                     text.textContent = @js(__('Checking store status…'));
 
                     fetch(status.dataset.statusUrl, {
                             cache: 'no-store',
+                            signal: current.signal,
                             headers: {
                                 'Accept': 'application/json',
                                 'X-Requested-With': 'XMLHttpRequest',
@@ -605,25 +620,48 @@
 
                             return response.json();
                         })
-                        .then((data) => {
-                            text.textContent = data.message;
-                            paint(data.needs_sync ? 'warning' : 'success');
+                        .then((data) => settle(data.message, data.needs_sync ? 'warning' : 'success'))
+                        .catch((error) => {
+                            if (error?.name === 'AbortError') {
+                                text.textContent = settledText;
+                                paint(settledTone);
+
+                                return;
+                            }
+
+                            settle(@js(__('Could not check the store status.')), 'error');
                         })
-                        .catch(() => {
-                            text.textContent = @js(__('Could not check the store status.'));
-                            paint('error');
-                        })
-                        .finally(() => setBusy(false));
+                        .finally(() => {
+                            if (controller !== current) {
+                                return;
+                            }
+
+                            controller = null;
+                            busy = false;
+                            setBusy(false);
+                        });
                 };
 
-                status.addEventListener('click', check);
+                // A second click while the check is running cancels it; once it
+                // has finished, a click starts a new check.
+                const toggle = () => {
+                    if (busy) {
+                        controller?.abort();
+
+                        return;
+                    }
+
+                    check();
+                };
+
+                status.addEventListener('click', toggle);
                 status.addEventListener('keydown', (event) => {
                     if (event.key !== 'Enter' && event.key !== ' ') {
                         return;
                     }
 
                     event.preventDefault();
-                    check();
+                    toggle();
                 });
                 check();
             })();
