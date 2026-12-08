@@ -65,21 +65,37 @@
 
     <div id="investors-capital-show-20" class="card mx-1 mt-4 border border-base-200 bg-base-100 shadow-sm">
         <div id="investors-capital-show-21" class="card-body">
-            <h2 class="card-title text-base">{{ __('Filter period') }}</h2>
+            <div id="investors-capital-show-30" class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="card-title text-base">{{ __('Filter period') }}</h2>
+                @if ($filterActive)
+                    <span class="badge badge-sm badge-info">{{ __('Filter active') }}</span>
+                @endif
+            </div>
             <p class="text-xs text-base-content/50">
                 {{ __('The earliest purchase of a product is settled first (FIFO).') }}
                 {{ __('Remaining inventory is calculated up to the end of the selected period.') }}
             </p>
             <form action="{{ route('investors.capital', [$investor, $capital]) }}" method="GET" class="mt-2 flex flex-wrap items-end gap-3">
-                <div id="investors-capital-show-22" class="w-44">
-                    <x-input name="start_date" title="{{ __('Start date') }}" :value="$periodStart" placeholder="1405/01/01" />
+                <div id="investors-capital-show-22" class="w-44 [&_.input]:input-sm">
+                    <x-text-input data-jdp title="{{ __('Start date') }}" input_name="start_date"
+                        placeholder="{{ __('Start date') }}" readonly label_class="text-sm"
+                        input_value="{{ old('start_date', $periodStart) }}"
+                        label_text_class="text-gray-500 text-nowrap" input_class="datePicker"></x-text-input>
                 </div>
-                <div id="investors-capital-show-23" class="w-44">
-                    <x-input name="end_date" title="{{ __('End date') }}" :value="$periodEnd" placeholder="1405/12/29" />
+                <div id="investors-capital-show-23" class="w-44 [&_.input]:input-sm">
+                    <x-text-input data-jdp title="{{ __('End date') }}" input_name="end_date"
+                        placeholder="{{ __('End date') }}" readonly label_class="text-sm"
+                        input_value="{{ old('end_date', $periodEnd) }}"
+                        label_text_class="text-gray-500 text-nowrap" input_class="datePicker"></x-text-input>
                 </div>
                 <button type="submit" class="btn btn-primary btn-sm">{{ __('Apply filter') }}</button>
-                <a href="{{ route('investors.capital', [$investor, $capital]) }}" class="btn btn-ghost btn-sm">{{ __('Clear filter') }}</a>
+                @if ($filterActive)
+                    <a href="{{ route('investors.capital', [$investor, $capital]) }}" class="btn btn-ghost btn-sm">{{ __('Clear filter') }}</a>
+                @endif
             </form>
+            <p id="investors-capital-show-31" class="mt-2 text-xs text-base-content/60">
+                {{ __('The figures below are calculated for the period :start to :end.', ['start' => $periodStart, 'end' => $periodEnd]) }}
+            </p>
         </div>
     </div>
 
@@ -204,4 +220,12 @@
             </div>
         </div>
     </div>
+
+    @pushOnce('scripts')
+        <script type="module">
+            jalaliDatepicker.startWatch({
+                'persianDigits': true
+            });
+        </script>
+    @endPushOnce
 </x-app-layout>

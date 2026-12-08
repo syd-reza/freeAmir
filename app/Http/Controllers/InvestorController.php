@@ -99,6 +99,7 @@ class InvestorController extends Controller
             'investment' => $this->portfolio->investmentSummary($investor, $transaction, $start, $end),
             'periodStart' => convertToJalali($start, true),
             'periodEnd' => convertToJalali($end, true),
+            'filterActive' => $request->filled('start_date') || $request->filled('end_date'),
         ]);
     }
 

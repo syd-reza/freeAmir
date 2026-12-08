@@ -168,6 +168,37 @@ class InvestorPortfolioTest extends TestCase
         $this->assertEqualsWithDelta(500.0, $investment['totals']['capital_remaining'], 0.01);
     }
 
+    public function test_the_period_filter_shows_the_applied_period_and_can_be_cleared(): void
+    {
+        $user = User::factory()->create();
+        $user->fiscalYears()->attach($this->fiscalYearId);
+        $user->givePermissionTo(Permission::findOrCreate('investors.*'));
+
+        $deposit = $this->deposit($this->firstInvestor, 1000, '2026-04-01');
+
+        $unfiltered = $this->actingAs($user)->get(route('investors.capital', [$this->firstInvestor, $deposit]));
+
+        $unfiltered->assertOk();
+        $unfiltered->assertSee('data-jdp', false);
+        $unfiltered->assertDontSee(__('Filter active'));
+        $unfiltered->assertDontSee(__('Clear filter'));
+
+        $filtered = $this->actingAs($user)->get(route('investors.capital', [
+            'investor' => $this->firstInvestor,
+            'transaction' => $deposit,
+            'start_date' => '2026/04/01',
+            'end_date' => '2026/04/15',
+        ]));
+
+        $filtered->assertOk();
+        $filtered->assertSee(__('Filter active'));
+        $filtered->assertSee(__('Clear filter'));
+        $filtered->assertSee(__('The figures below are calculated for the period :start to :end.', [
+            'start' => convertToJalali(Carbon::parse('2026-04-01'), true),
+            'end' => convertToJalali(Carbon::parse('2026-04-15'), true),
+        ]));
+    }
+
     public function test_the_capital_page_links_to_the_buy_invoice_list(): void
     {
         $user = User::factory()->create();

@@ -4058,5 +4058,7 @@
     "Unapprove all invoices in the current filter?": "تایید همه فاکتورهای فیلتر فعلی لغو شود؟",
     "No invoice matched this action.": "هیچ فاکتوری با این عملیات همخوانی نداشت.",
     "Invoices updated: :count.": "فاکتورهای به‌روزرسانی‌شده: :count",
-    "Invoices skipped because they need a manual check: :count.": "فاکتورهای نادیده‌گرفته‌شده (نیاز به بررسی دستی): :count"
+    "Invoices skipped because they need a manual check: :count.": "فاکتورهای نادیده‌گرفته‌شده (نیاز به بررسی دستی): :count",
+    "Filter active": "فیلتر فعال",
+    "The figures below are calculated for the period :start to :end.": "اعداد زیر برای بازه :start تا :end محاسبه شده‌اند."
 }
