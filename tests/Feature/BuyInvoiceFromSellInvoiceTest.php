@@ -2,15 +2,18 @@
 
 namespace Tests\Feature;
 
+use App\Http\Requests\StoreInvoiceRequest;
 use App\Models\Customer;
 use App\Models\CustomerGroup;
 use App\Models\FiscalYear;
 use App\Models\ProductGroup;
 use App\Models\User;
+use App\Models\Warehouse;
 use App\Services\InvoiceService;
 use Cookie;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Validation\ValidationException;
 use Spatie\Permission\Models\Permission;
 use Tests\Helpers\InvoiceTestHelper;
 use Tests\Helpers\SeederHelper;
@@ -89,6 +92,50 @@ class BuyInvoiceFromSellInvoiceTest extends TestCase
 
         $this->assertCount(1, $transactions->where('product_id', $product->id));
         $this->assertSame(3.0, $transactions->firstWhere('product_id', $product->id)['quantity']);
+    }
+
+    public function test_prefilled_buy_transactions_fall_back_to_the_purchase_price(): void
+    {
+        $product = $this->createProduct(['average_cost' => 0, 'purchase_price' => 450]);
+        $sell = $this->sell([$this->productItem($product, 2, 180)], false, 8010, '2026-07-10')['invoice'];
+
+        $transaction = InvoiceService::prepareBuyTransactionsFromSellInvoice($sell->fresh())
+            ->firstWhere('product_id', $product->id);
+
+        $this->assertSame(450.0, (float) $transaction['unit']);
+    }
+
+    public function test_buy_invoice_lines_must_carry_a_price(): void
+    {
+        $product = $this->createProduct();
+        $warehouse = Warehouse::withoutGlobalScopes()->firstOrFail();
+
+        $request = StoreInvoiceRequest::create('/invoices', 'POST', [
+            'title' => 'Buy invoice',
+            'date' => convertToJalali(now(), true),
+            'invoice_type' => 'buy',
+            'customer_id' => $this->customer->id,
+            'document_number' => 9001,
+            'invoice_number' => 9001,
+            'warehouse_id' => $warehouse->id,
+            'transactions' => [[
+                'item_id' => 'product-'.$product->id,
+                'quantity' => 1,
+                'unit' => 0,
+                'total' => 0,
+                'discount' => 0,
+                'vat' => 0,
+            ]],
+        ]);
+        $request->setContainer(app());
+        $request->setRedirector(app('redirect'));
+
+        try {
+            $request->validateResolved();
+            $this->fail('A buy invoice line without a price was accepted.');
+        } catch (ValidationException $exception) {
+            $this->assertArrayHasKey('transactions.0.unit', $exception->errors());
+        }
     }
 
     public function test_conflicts_page_links_to_a_prefilled_buy_invoice(): void

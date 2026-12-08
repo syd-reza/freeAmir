@@ -1511,7 +1511,20 @@ class InvoiceService
             ->map(function ($item, $index) {
                 $product = $item->itemable;
                 $quantity = (float) $item->quantity;
-                $unit = (float) ($item->unit_cost ?: $product->average_cost);
+                // A purchase must carry a cost: without one the invoice posts a
+                // zero-value document, raises stock for free and stays out of the
+                // purchase figures. Costs are decimal strings ("0.00" is truthy),
+                // so they are compared numerically: known cost, then average cost,
+                // then the recorded purchase price of the product.
+                $unit = (float) $item->unit_cost;
+
+                if ($unit <= 0) {
+                    $unit = (float) $product->average_cost;
+                }
+
+                if ($unit <= 0) {
+                    $unit = (float) $product->purchase_price;
+                }
 
                 return [
                     'id' => $index + 1,

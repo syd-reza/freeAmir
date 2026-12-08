@@ -441,7 +441,12 @@ class StoreInvoiceRequest extends FormRequest
             'transactions.*.desc' => 'nullable|string|max:500',
             'transactions.*.quantity' => ($isReturnInvoice ? 'required|numeric|min:0|max:' : 'required|numeric|min:1|max:').self::DECIMAL_18_2_MAX,
             'transactions.*.discount' => $isBeginningInventory ? 'nullable|numeric|in:0' : 'required|numeric|min:0|max:'.self::DECIMAL_18_2_MAX,
-            'transactions.*.unit' => 'required|numeric|min:0|max:'.self::DECIMAL_18_2_MAX,
+            // A purchase without a price posts a zero-value document: it raises
+            // stock at no cost and never appears in the purchase figures, so the
+            // line has to carry a price.
+            'transactions.*.unit' => $invoiceType === InvoiceType::BUY->valueName()
+                ? 'required|numeric|gt:0|max:'.self::DECIMAL_18_2_MAX
+                : 'required|numeric|min:0|max:'.self::DECIMAL_18_2_MAX,
             'transactions.*.total' => 'required|numeric|min:0|max:'.self::DECIMAL_18_2_MAX,
             'transactions.*.purchase_invoice_item_id' => 'nullable|integer|exists:invoice_items,id',
         ];
