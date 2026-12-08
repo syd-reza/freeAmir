@@ -144,6 +144,71 @@ class SubjectService
     /**
      * Calculate the total sum of transactions for a subject with all its descendants recursively.
      */
+    /**
+     * Sum the transactions of several subject subtrees at once.
+     *
+     * sumSubject() walks the tree node by node, which costs one query per
+     * subject (thousands for a full chart of accounts). This loads the tree and
+     * the balances in two queries and walks it in memory instead.
+     *
+     * @param  iterable<Subject|int>  $roots
+     * @return array<int, float> root subject id => sum of the subtree
+     */
+    public function sumSubjectTrees(iterable $roots): array
+    {
+        $rootIds = [];
+
+        foreach ($roots as $root) {
+            $id = $root instanceof Subject ? (int) $root->getKey() : (int) $root;
+
+            if ($id > 0) {
+                $rootIds[$id] = true;
+            }
+        }
+
+        if ($rootIds === []) {
+            return [];
+        }
+
+        $childrenByParent = [];
+
+        foreach (Subject::query()->get(['id', 'parent_id']) as $subject) {
+            $childrenByParent[(int) ($subject->parent_id ?? 0)][] = (int) $subject->getKey();
+        }
+
+        $totals = Transaction::query()
+            ->selectRaw('subject_id, SUM(value) as total')
+            ->groupBy('subject_id')
+            ->pluck('total', 'subject_id');
+
+        $sums = [];
+
+        foreach (array_keys($rootIds) as $rootId) {
+            $sum = 0.0;
+            $visited = [];
+            $stack = [$rootId];
+
+            while ($stack !== []) {
+                $subjectId = array_pop($stack);
+
+                if (isset($visited[$subjectId])) {
+                    continue;
+                }
+
+                $visited[$subjectId] = true;
+                $sum += (float) ($totals[$subjectId] ?? 0);
+
+                foreach ($childrenByParent[$subjectId] ?? [] as $childId) {
+                    $stack[] = $childId;
+                }
+            }
+
+            $sums[$rootId] = $sum;
+        }
+
+        return $sums;
+    }
+
     public static function sumSubject(string|int|Subject|null $code, bool $both = true, bool $debit = false, bool $approvedOnly = false): float
     {
         if (is_null($code)) {

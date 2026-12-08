@@ -168,6 +168,35 @@ class HomeServiceChartTest extends TestCase
         $this->assertSame(1000.0, $this->service()->totalWarehouseValue());
     }
 
+    public function test_profit_sums_nested_non_permanent_subjects_once(): void
+    {
+        $root = Subject::create([
+            'code' => '902',
+            'name' => 'Nested income',
+            'parent_id' => null,
+            'fiscal_year_id' => $this->fiscalYearId,
+            'type' => SubjectType::CREDITOR,
+            'is_permanent' => false,
+        ]);
+        $child = Subject::create([
+            'code' => '902001',
+            'name' => 'Nested income detail',
+            'parent_id' => $root->id,
+            'fiscal_year_id' => $this->fiscalYearId,
+            'type' => SubjectType::CREDITOR,
+            'is_permanent' => false,
+        ]);
+
+        $document = $this->makeDocument(jalali_to_gregorian(1405, 4, 1, '-'));
+        Transaction::create(['value' => 800, 'subject_id' => $child->id, 'document_id' => $document->id, 'user_id' => $this->user->id, 'desc' => 'nested income']);
+
+        $result = $this->service()->profitFromNonPermanentSubjects();
+
+        $this->assertSame(800.0, $result['profit']);
+        $this->assertSame(800.0, $result['incomeData']['Nested income']);
+        $this->assertEquals(0, $result['costData']['Nested income']);
+    }
+
     public function test_total_warehouse_value_is_zero_when_no_products_exist(): void
     {
         $this->assertSame(0.0, $this->service()->totalWarehouseValue());

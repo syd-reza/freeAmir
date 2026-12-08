@@ -352,6 +352,8 @@ class HomeService
     {
         // Get all root non-permanent subjects for the current fiscal year (applied via global scope)
         $nonPermanentSubjects = Subject::where('is_permanent', false)->whereIsRoot()->get();
+        // One pass over the subject tree instead of a query per subject.
+        $balances = $this->subjectService->sumSubjectTrees($nonPermanentSubjects);
 
         $incomeData = [];
         $costData = [];
@@ -359,7 +361,7 @@ class HomeService
 
         /** @var Subject $subject */
         foreach ($nonPermanentSubjects as $subject) {
-            $balance = $this->subjectService->sumSubject($subject);
+            $balance = $balances[(int) $subject->getKey()] ?? 0.0;
 
             if ($balance === 0) {
                 continue;
@@ -383,9 +385,18 @@ class HomeService
 
     public function totalWarehouseValue(): float
     {
+        $inventorySubjectIds = Product::whereNotNull('inventory_subject_id')->pluck('inventory_subject_id');
+
+        if ($inventorySubjectIds->isEmpty()) {
+            return 0.0;
+        }
+
+        // One pass over the subject tree instead of a query per product subject.
+        $balances = $this->subjectService->sumSubjectTrees($inventorySubjectIds->all());
+
         $total = 0.0;
-        foreach (Product::whereNotNull('inventory_subject_id')->pluck('inventory_subject_id') as $inventorySubjectId) {
-            $total += $this->subjectService->sumSubject($inventorySubjectId);
+        foreach ($inventorySubjectIds as $inventorySubjectId) {
+            $total += $balances[(int) $inventorySubjectId] ?? 0.0;
         }
 
         return $total;

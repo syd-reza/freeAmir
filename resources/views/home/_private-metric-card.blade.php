@@ -45,7 +45,6 @@
 <article
     data-private-metric="{{ $metric['metric'] }}"
     x-data="privateHomeMetric(@js(route('home.summary', ['metric' => $metric['metric']])))"
-    x-init="init()"
     @home-private-reset.window="reset()"
     class="group rounded-2xl border p-4 transition duration-300 hover:-translate-y-0.5 hover:shadow-md {{ $metricTheme['card'] }}">
     <div id="home-private-metric-card-1" class="flex items-start justify-between gap-3">

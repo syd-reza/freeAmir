@@ -16,6 +16,10 @@
     @push('scripts')
         <script>
             window.privateHomeMetric = function (url) {
+                // Kept outside the reactive state on purpose: an aborted request
+                // must not keep a connection busy while the next page loads.
+                let controller = null;
+
                 return {
                     revealed: true,
                     loaded: false,
@@ -43,13 +47,24 @@
                         }
                     },
 
+                    // The SPA router tears the component down when it swaps the
+                    // page; the pending request has to go with it.
+                    destroy() {
+                        controller?.abort();
+                        controller = null;
+                    },
+
                     async load() {
+                        controller?.abort();
+
+                        const current = controller = new AbortController();
                         this.loading = true;
                         this.error = false;
 
                         try {
                             const response = await fetch(url, {
                                 cache: 'no-store',
+                                signal: current.signal,
                                 headers: {
                                     'Accept': 'application/json',
                                     'X-Requested-With': 'XMLHttpRequest',
@@ -65,9 +80,16 @@
                             this.unit = data.unit;
                             this.loaded = true;
                         } catch (error) {
+                            if (error?.name === 'AbortError') {
+                                return;
+                            }
+
                             this.error = true;
                         } finally {
-                            this.loading = false;
+                            if (controller === current) {
+                                controller = null;
+                                this.loading = false;
+                            }
                         }
                     },
 
