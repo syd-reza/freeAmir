@@ -169,6 +169,7 @@ Route::group(['middleware' => ['auth', 'check-permission', 'ensure-feature-enabl
 
     Route::get('invoices/inactive', [Controllers\InvoiceController::class, 'inactiveInvoices'])->name('invoices.inactive');
     Route::post('invoices/inactive/approve', [Controllers\InvoiceController::class, 'approveInactiveInvoices'])->name('invoices.inactive.approve');
+    Route::post('invoices/bulk-status', [Controllers\InvoiceController::class, 'bulkChangeStatus'])->name('invoices.bulk-status');
     Route::get('invoices/export', [Controllers\InvoiceController::class, 'export'])->name('invoices.export');
     Route::post('invoices/sort-numbers', [Controllers\InvoiceController::class, 'sortNumbers'])->name('invoices.sort-numbers');
     Route::prefix('invoices')->group(function () {

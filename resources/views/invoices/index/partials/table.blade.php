@@ -31,6 +31,12 @@
         leaveTooltip(event) {
             if (this.activeTrigger &amp;&amp; !this.activeTrigger.contains(event.relatedTarget)) this.hideTooltip();
         },
+        selected: [],
+        invoiceBulkToggleAll(event) {
+            this.selected = event.target.checked
+                ? Array.from(event.target.closest('table').querySelectorAll('.bulk-invoice-checkbox')).map((checkbox) => checkbox.value)
+                : [];
+        },
     }"
     :class="'invoice-tooltips-ready [&_[data-tip]::before]:hidden [&_[data-tip]::after]:hidden'"
     @pointerover="showTooltip($event)" @pointerout="leaveTooltip($event)"
@@ -41,9 +47,50 @@
             x-text="tooltipText" :style="tooltipStyle" :dir="tooltipDirection"
             class="fixed z-[100] w-max max-w-[min(20rem,calc(100vw-1rem))] rounded-field bg-neutral px-2 py-1 text-center text-sm leading-tight text-neutral-content whitespace-pre-line break-words pointer-events-none"></div>
     </template>
+    @if ($invoiceType === 'buy')
+        @can('invoices.approve')
+            <form id="invoices-bulk-form" method="POST"
+                action="{{ route('invoices.bulk-status') }}{{ request()->getQueryString() ? '?'.request()->getQueryString() : '' }}"
+                class="flex flex-wrap items-center gap-2 border-b border-base-200 px-4 py-3">
+                @csrf
+                <span class="text-xs text-base-content/60">
+                    {{ __('Selected') }}:
+                    <span class="font-semibold text-base-content" x-text="selected.length"></span>
+                </span>
+                <button type="submit" name="command" value="selected:approve" class="btn btn-success btn-sm" :disabled="selected.length === 0">
+                    {{ __('Approve selected') }}
+                </button>
+                <button type="submit" name="command" value="selected:unapprove" class="btn btn-warning btn-sm" :disabled="selected.length === 0">
+                    {{ __('Unapprove selected') }}
+                </button>
+                <span class="mx-1 hidden h-5 w-px bg-base-300 sm:block"></span>
+                <span class="text-xs text-base-content/60">
+                    {{ __('All invoices in the current filter') }} ({{ localizeNumber($invoices->total()) }}):
+                </span>
+                <button type="submit" name="command" value="filtered:approve" class="btn btn-outline btn-success btn-sm"
+                    data-confirm-message="{{ __('Approve all invoices in the current filter?') }}">
+                    {{ __('Approve All') }}
+                </button>
+                <button type="submit" name="command" value="filtered:unapprove" class="btn btn-outline btn-warning btn-sm"
+                    data-confirm-message="{{ __('Unapprove all invoices in the current filter?') }}">
+                    {{ __('Unapprove All') }}
+                </button>
+            </form>
+        @endcan
+    @endif
+
     <table class="table w-full">
         <thead>
             <tr>
+                @if ($invoiceType === 'buy')
+                    @can('invoices.approve')
+                        <th class="w-10 px-4 py-2">
+                            <input type="checkbox" class="checkbox checkbox-sm" aria-label="{{ __('Select all') }}"
+                                @change="invoiceBulkToggleAll($event)"
+                                :checked="selected.length > 0 &amp;&amp; selected.length === {{ $invoices->count() }}">
+                        </th>
+                    @endcan
+                @endif
                 <th class="px-4 py-2">{{ __('Bookmark') }}</th>
                 <th class="px-4 py-2">{{ __('Invoice Number') }}</th>
                 <th class="px-4 py-2">{{ __('Customer') }}</th>
@@ -80,6 +127,16 @@
                     $moadianStatus = $showMoadianColumn ? \App\Enums\MoadianStatus::fromData($invoice->latestMoadianHistory?->data['status'] ?? null) : null;
                 @endphp
                 <tr class="{{ $isVoided ? 'text-gray-500' : '' }}">
+                    @if ($invoiceType === 'buy')
+                        @can('invoices.approve')
+                            <td class="px-4 py-2">
+                                <input type="checkbox" class="checkbox checkbox-sm bulk-invoice-checkbox"
+                                    form="invoices-bulk-form" name="ids[]" value="{{ $invoice->id }}"
+                                    x-model="selected"
+                                    aria-label="{{ __('Select invoice') }} {{ formatDocumentNumber($invoice->number) }}">
+                            </td>
+                        @endcan
+                    @endif
                     <td class="px-4 py-2"><x-invoice-bookmark :invoice="$invoice" /></td>
                     <td class="px-4 py-2">
                         <div id="invoices-index-partials-table-3" class="inline-flex items-center gap-1.5">

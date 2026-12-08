@@ -942,6 +942,59 @@ class InvoiceController extends Controller
         return redirect()->route('invoices.index', ['invoice_type' => InvoiceType::BUY->valueName()])->with('success', __('Inactive invoices approved successfully.'));
     }
 
+    /**
+     * Apply a status change to the selected invoices, or to every invoice that
+     * matches the current filters of the invoice list.
+     */
+    public function bulkChangeStatus(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'command' => ['required', 'in:selected:approve,selected:unapprove,filtered:approve,filtered:unapprove'],
+            'ids' => ['array'],
+            'ids.*' => ['integer', 'distinct'],
+        ]);
+
+        [$scope, $action] = explode(':', $validated['command']);
+        $status = $action === 'approve' ? 'approved' : 'unapproved';
+
+        $query = Invoice::query()->with('fiscalYear');
+
+        if ($scope === 'selected') {
+            $ids = array_map('intval', $validated['ids'] ?? []);
+
+            if ($ids === []) {
+                return back()->with('error', __('Select at least one invoice.'));
+            }
+
+            $query->whereIn('id', $ids);
+        } else {
+            $isServiceBuy = $this->isServiceBuyFilterActive($request, InvoiceType::BUY);
+            $this->applyInvoiceFilters($query, $request, InvoiceType::BUY, $isServiceBuy);
+
+            $statusFilter = InvoiceStatus::tryFromName($request->status);
+            $query->when($statusFilter !== null, fn ($builder) => $builder->where('status', $statusFilter));
+        }
+
+        $invoices = $query->get();
+
+        if ($invoices->isEmpty()) {
+            return back()->with('warning', __('No invoice matched this action.'));
+        }
+
+        $result = $this->invoiceService->bulkChangeStatus($invoices, $status);
+        $message = __('Invoices updated: :count.', ['count' => localizeNumber($result['changed'])]);
+
+        if ($result['skipped'] !== []) {
+            $message .= ' '.__('Invoices skipped because they need a manual check: :count.', [
+                'count' => localizeNumber(count($result['skipped'])),
+            ]);
+
+            return back()->with($result['changed'] > 0 ? 'success' : 'error', $message);
+        }
+
+        return back()->with('success', $message);
+    }
+
     public function conflicts(Invoice $invoice)
     {
         [$invoicesConflicts, $ancillaryConflicts, $productsConflicts] = $this->groupActionService->findAllConflictsRecursively($invoice, true);

@@ -49,6 +49,29 @@
                     });
                 });
             });
+            const bulkForm = document.getElementById('invoices-bulk-form');
+            if (bulkForm) {
+                bulkForm.addEventListener('submit', function(e) {
+                    if (this.dataset.confirmed === '1') {
+                        delete this.dataset.confirmed;
+                        return;
+                    }
+
+                    const submitter = e.submitter;
+                    if (!submitter || !submitter.dataset.confirmMessage) {
+                        return;
+                    }
+
+                    e.preventDefault();
+
+                    window.freeAmirConfirm(submitter.dataset.confirmMessage).then((confirmed) => {
+                        if (confirmed) {
+                            this.dataset.confirmed = '1';
+                            submitter.click();
+                        }
+                    });
+                });
+            }
             document.querySelectorAll('.delete-settled-form').forEach(form => {
                 form.addEventListener('submit', function(e) {
                     e.preventDefault();

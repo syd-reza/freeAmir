@@ -655,6 +655,53 @@ class InvoiceService
     }
 
     /**
+     * Apply one status change to many invoices and report what happened.
+     *
+     * An invoice whose change would show errors, or would need the user to confirm
+     * a warning, is left untouched and reported as skipped: a bulk action must never
+     * silently confirm a risky accounting change.
+     *
+     * @param  iterable<int, Invoice>  $invoices
+     * @return array{changed: int, skipped: array<int, array{invoice: Invoice, reason: string}>}
+     */
+    public function bulkChangeStatus(iterable $invoices, string $status): array
+    {
+        $changed = 0;
+        $skipped = [];
+
+        foreach ($invoices as $invoice) {
+            if ($invoice->fiscalYear?->isClosed()) {
+                $skipped[] = ['invoice' => $invoice, 'reason' => __('This fiscal year is already closed.')];
+
+                continue;
+            }
+
+            $decision = self::getChangeStatusDecision($invoice, $status);
+
+            if ($decision->hasErrors() || $decision->needsConfirmation) {
+                $blockingType = $decision->hasErrors() ? 'error' : 'warning';
+                $reason = $decision->messages->first(fn ($message) => $message->type === $blockingType)?->text
+                    ?? __('Invalid invoice status.');
+                $skipped[] = ['invoice' => $invoice, 'reason' => $reason];
+
+                continue;
+            }
+
+            try {
+                $this->changeInvoiceStatus($invoice, $status);
+                $changed++;
+            } catch (ValidationException $exception) {
+                $skipped[] = [
+                    'invoice' => $invoice,
+                    'reason' => collect($exception->errors())->flatten()->first() ?? __('Invalid invoice status.'),
+                ];
+            }
+        }
+
+        return ['changed' => $changed, 'skipped' => $skipped];
+    }
+
+    /**
      * Approve the given invoice: create document, update quantities and COG.
      */
     private function approveInvoice(Invoice $invoice): void
