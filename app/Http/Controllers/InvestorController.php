@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\FiscalYear;
 use App\Models\Investor;
 use App\Models\InvestorCapitalTransaction;
+use App\Models\Invoice;
 use App\Services\InvestorPortfolioService;
+use App\Services\InvoiceService;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -84,6 +86,7 @@ class InvestorController extends Controller
         return view('investors.show', [
             'investor' => $investor,
             'capitalProfits' => $this->portfolio->capitalProfits($investor, $fiscalStart, $fiscalEnd),
+            'invoiceCounts' => $this->invoiceCounts($investor),
         ]);
     }
 
@@ -144,11 +147,24 @@ class InvestorController extends Controller
         return redirect()->route('investors.show', $investor)->with('success', __('Capital transaction recorded successfully.'));
     }
 
-    public function destroyCapital(Investor $investor, InvestorCapitalTransaction $transaction): RedirectResponse
+    public function destroyCapital(Request $request, Investor $investor, InvestorCapitalTransaction $transaction): RedirectResponse
     {
         abort_unless((int) $transaction->investor_id === (int) $investor->id, 404);
 
+        $invoiceCount = (int) ($this->invoiceCounts($investor)[$transaction->id] ?? 0);
+
+        // Purchase invoices financed by this capital will stay without any investment,
+        // so the user must confirm this consequence before the capital is removed.
+        if ($invoiceCount > 0 && ! $request->boolean('confirm')) {
+            return redirect()->route('investors.show', $investor)->with('warning', __('This investment has :count purchase invoices. Confirm that you want to delete it anyway.', [
+                'count' => localizeNumber($invoiceCount),
+            ]));
+        }
+
         DB::transaction(function () use ($investor, $transaction) {
+            Invoice::where('investor_capital_transaction_id', $transaction->id)
+                ->update(['investor_capital_transaction_id' => null]);
+
             $investor->capital_amount = $transaction->type === 'deposit'
                 ? (float) $investor->capital_amount - (float) $transaction->amount
                 : (float) $investor->capital_amount + (float) $transaction->amount;
@@ -158,6 +174,59 @@ class InvestorController extends Controller
         });
 
         return redirect()->route('investors.show', $investor)->with('success', __('Capital transaction deleted successfully.'));
+    }
+
+    /**
+     * Cut the link between a purchase invoice and the investment that financed it.
+     */
+    public function detachInvestmentInvoice(Investor $investor, InvestorCapitalTransaction $transaction, Invoice $invoice): RedirectResponse
+    {
+        $this->ensureInvestmentInvoice($investor, $transaction, $invoice);
+
+        $invoice->investor_capital_transaction_id = null;
+        $invoice->save();
+
+        return redirect()->route('investors.capital', [$investor, $transaction])
+            ->with('success', __('Purchase invoice detached from this investment successfully.'));
+    }
+
+    /**
+     * Delete a purchase invoice that was financed by the investment.
+     */
+    public function destroyInvestmentInvoice(Request $request, Investor $investor, InvestorCapitalTransaction $transaction, Invoice $invoice): RedirectResponse
+    {
+        $this->ensureInvestmentInvoice($investor, $transaction, $invoice);
+
+        abort_unless(
+            $request->user()->can('invoices.destroy') || $request->user()->can('invoices.*'),
+            403
+        );
+
+        InvoiceService::deleteInvoice($invoice->id);
+
+        return redirect()->route('investors.capital', [$investor, $transaction])
+            ->with('success', __('Purchase invoice deleted successfully.'));
+    }
+
+    /**
+     * @return array<int, int> purchase invoice count keyed by capital transaction id
+     */
+    private function invoiceCounts(Investor $investor): array
+    {
+        return Invoice::query()
+            ->whereIn('investor_capital_transaction_id', $investor->capitalTransactions()->pluck('id'))
+            ->selectRaw('investor_capital_transaction_id, COUNT(*) as invoice_count')
+            ->groupBy('investor_capital_transaction_id')
+            ->pluck('invoice_count', 'investor_capital_transaction_id')
+            ->map(fn ($count) => (int) $count)
+            ->all();
+    }
+
+    private function ensureInvestmentInvoice(Investor $investor, InvestorCapitalTransaction $transaction, Invoice $invoice): void
+    {
+        abort_unless((int) $transaction->investor_id === (int) $investor->id, 404);
+        abort_unless((int) $invoice->investor_id === (int) $investor->id, 404);
+        abort_unless((int) $invoice->investor_capital_transaction_id === (int) $transaction->id, 404);
     }
 
     /**

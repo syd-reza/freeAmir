@@ -215,6 +215,77 @@ class InvestorPortfolioTest extends TestCase
             ->assertSee(__('Record purchase for this investment'));
     }
 
+    public function test_a_purchase_invoice_can_be_detached_from_its_investment(): void
+    {
+        $user = $this->actingAsInvestorUser(['investors-capital.*']);
+
+        $deposit = $this->deposit($this->firstInvestor, 1000, '2026-04-01');
+        $invoice = $this->purchase($this->firstInvestor, 5, 100, '2026-04-01', $deposit->id);
+
+        $this->actingAs($user)
+            ->delete(route('investors-capital.detach-invoice', [$this->firstInvestor, $deposit, $invoice]))
+            ->assertRedirect(route('investors.capital', [$this->firstInvestor, $deposit]));
+
+        $this->assertDatabaseHas('invoices', [
+            'id' => $invoice->id,
+            'investor_id' => $this->firstInvestor->id,
+            'investor_capital_transaction_id' => null,
+        ]);
+    }
+
+    public function test_a_purchase_invoice_can_be_deleted_from_its_investment_page(): void
+    {
+        $user = $this->actingAsInvestorUser(['investors-capital.*', 'invoices.destroy']);
+
+        $deposit = $this->deposit($this->firstInvestor, 1000, '2026-04-01');
+        $invoice = $this->purchase($this->firstInvestor, 5, 100, '2026-04-01', $deposit->id);
+
+        $this->actingAs($user)
+            ->delete(route('investors-capital.destroy-invoice', [$this->firstInvestor, $deposit, $invoice]))
+            ->assertRedirect(route('investors.capital', [$this->firstInvestor, $deposit]));
+
+        $this->assertDatabaseMissing('invoices', ['id' => $invoice->id]);
+    }
+
+    public function test_a_purchase_invoice_of_another_investment_cannot_be_detached(): void
+    {
+        $user = $this->actingAsInvestorUser(['investors-capital.*']);
+
+        $deposit = $this->deposit($this->firstInvestor, 1000, '2026-04-01');
+        $otherDeposit = $this->deposit($this->firstInvestor, 500, '2026-04-02');
+        $invoice = $this->purchase($this->firstInvestor, 5, 100, '2026-04-01', $otherDeposit->id);
+
+        $this->actingAs($user)
+            ->delete(route('investors-capital.detach-invoice', [$this->firstInvestor, $deposit, $invoice]))
+            ->assertNotFound();
+    }
+
+    public function test_deleting_an_investment_with_purchase_invoices_needs_confirmation(): void
+    {
+        $user = $this->actingAsInvestorUser(['investors-capital.*']);
+
+        $deposit = $this->deposit($this->firstInvestor, 1000, '2026-04-01');
+        $invoice = $this->purchase($this->firstInvestor, 5, 100, '2026-04-01', $deposit->id);
+
+        $this->actingAs($user)
+            ->delete(route('investors-capital.destroy', [$this->firstInvestor, $deposit]))
+            ->assertRedirect(route('investors.show', $this->firstInvestor))
+            ->assertSessionHas('warning');
+
+        $this->assertDatabaseHas('investor_capital_transactions', ['id' => $deposit->id]);
+
+        $this->actingAs($user)
+            ->delete(route('investors-capital.destroy', [$this->firstInvestor, $deposit]).'?confirm=1')
+            ->assertRedirect(route('investors.show', $this->firstInvestor))
+            ->assertSessionHas('success');
+
+        $this->assertDatabaseMissing('investor_capital_transactions', ['id' => $deposit->id]);
+        $this->assertDatabaseHas('invoices', [
+            'id' => $invoice->id,
+            'investor_capital_transaction_id' => null,
+        ]);
+    }
+
     public function test_another_investor_cannot_open_the_investment_page(): void
     {
         $user = User::factory()->create();
@@ -338,6 +409,23 @@ class InvestorPortfolioTest extends TestCase
         $this->assertEqualsWithDelta(300.0, $totals['sales_revenue'], 0.01);
         $this->assertEqualsWithDelta(200.0, $totals['cost_of_goods'], 0.01);
         $this->assertEqualsWithDelta(100.0, $totals['gross_profit'], 0.01);
+    }
+
+    /**
+     * Create a user in the fiscal year with the given permissions.
+     *
+     * @param  array<int, string>  $permissions
+     */
+    private function actingAsInvestorUser(array $permissions): User
+    {
+        $user = User::factory()->create();
+        $user->fiscalYears()->attach($this->fiscalYearId);
+
+        foreach (array_merge(['investors.*'], $permissions) as $permission) {
+            $user->givePermissionTo(Permission::findOrCreate($permission));
+        }
+
+        return $user;
     }
 
     private function deposit(Investor $investor, float $amount, string $date)

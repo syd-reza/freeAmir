@@ -130,10 +130,15 @@
                             <th class="px-4 py-3">{{ __('Sold quantity') }}</th>
                             <th class="px-4 py-3">{{ __('Remaining quantity') }}</th>
                             <th class="px-4 py-3">{{ __('Profit in period') }}</th>
+                            <th class="px-4 py-3">{{ __('Action') }}</th>
                         </tr>
                     </thead>
                     <tbody>
+                        @php($shownInvoiceIds = [])
+                        @php($canDeleteInvestmentInvoice = auth()->user()->can('invoices.destroy') || auth()->user()->can('invoices.*'))
                         @forelse ($investment['rows'] as $row)
+                            @php($isFirstInvoiceLot = ! in_array($row['purchase_invoice_id'], $shownInvoiceIds, true))
+                            @php($shownInvoiceIds[] = $row['purchase_invoice_id'])
                             <tr>
                                 <td class="px-4 py-3">{{ formatDate($row['date']) }}</td>
                                 <td class="px-4 py-3">{{ localizeNumber($row['purchase_invoice_number']) }}</td>
@@ -155,10 +160,30 @@
                                 <td class="px-4 py-3">
                                     <span @class(['text-error' => $row['profit_in_period'] < 0])>{{ formatNumber($row['profit_in_period']) }}</span>
                                 </td>
+                                <td class="px-4 py-3">
+                                    @if ($isFirstInvoiceLot)
+                                        <span class="tooltip" data-tip="{{ __('Delete purchase invoice') }}">
+                                            <button type="button" class="btn btn-ghost btn-circle btn-xs text-error"
+                                                aria-label="{{ __('Delete purchase invoice') }}"
+                                                onclick="openInvestmentInvoiceDialog(
+                                                    @js(route('investors-capital.detach-invoice', [$investor, $capital, $row['purchase_invoice_id']])),
+                                                    @js(route('investors-capital.destroy-invoice', [$investor, $capital, $row['purchase_invoice_id']])),
+                                                    @js(localizeNumber($row['purchase_invoice_number'])),
+                                                    @js($canDeleteInvestmentInvoice)
+                                                )">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                                    stroke-width="1.8" stroke="currentColor" aria-hidden="true" class="h-4 w-4">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                        d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+                                                </svg>
+                                            </button>
+                                        </span>
+                                    @endif
+                                </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="9" class="px-4 py-8 text-center text-base-content/50">{{ __('No purchase invoice lots have been financed by this capital yet.') }}</td>
+                                <td colspan="10" class="px-4 py-8 text-center text-base-content/50">{{ __('No purchase invoice lots have been financed by this capital yet.') }}</td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -173,6 +198,7 @@
                                 <th class="px-4 py-3">{{ localizeNumber($investment['totals']['sold_quantity']) }}</th>
                                 <th class="px-4 py-3">{{ localizeNumber($investment['totals']['remaining_quantity']) }}</th>
                                 <th class="px-4 py-3">{{ formatNumber($investment['totals']['profit_in_period']) }}</th>
+                                <th class="px-4 py-3"></th>
                             </tr>
                         </tfoot>
                     @endif
@@ -221,11 +247,53 @@
         </div>
     </div>
 
+    <dialog id="investment-invoice-dialog" class="modal">
+        <div class="modal-box max-w-xl">
+            <h3 class="text-lg font-bold">
+                {{ __('Delete purchase invoice') }}
+                <span id="investment-invoice-number"></span>
+            </h3>
+            <p class="mt-2 text-sm text-base-content/70">
+                {{ __('Do you want to delete this invoice completely, or keep it and only cut its link with this investment?') }}
+            </p>
+            <div class="modal-action">
+                <form method="dialog">
+                    <button class="btn btn-sm btn-ghost">{{ __('Cancel') }}</button>
+                </form>
+                <form method="POST" id="investment-invoice-detach-form">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn btn-sm btn-warning">{{ __('Only cut the link with this investment') }}</button>
+                </form>
+                <form method="POST" id="investment-invoice-delete-form">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn btn-sm btn-error">{{ __('Delete the invoice too') }}</button>
+                </form>
+            </div>
+        </div>
+        <form method="dialog" class="modal-backdrop">
+            <button aria-label="{{ __('Close') }}"></button>
+        </form>
+    </dialog>
+
     @pushOnce('scripts')
         <script type="module">
             jalaliDatepicker.startWatch({
                 'persianDigits': true
             });
+        </script>
+        <script>
+            function openInvestmentInvoiceDialog(detachUrl, destroyUrl, invoiceNumber, canDeleteInvoice) {
+                document.getElementById('investment-invoice-detach-form').action = detachUrl;
+
+                const destroyForm = document.getElementById('investment-invoice-delete-form');
+                destroyForm.action = destroyUrl;
+                destroyForm.classList.toggle('hidden', !canDeleteInvoice);
+
+                document.getElementById('investment-invoice-number').textContent = invoiceNumber ? `(${invoiceNumber})` : '';
+                document.getElementById('investment-invoice-dialog').showModal();
+            }
         </script>
     @endPushOnce
 </x-app-layout>

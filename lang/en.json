@@ -3776,5 +3776,13 @@
     "View details": "View details",
     "View full report": "View full report",
     "Manage invoices": "Manage invoices",
-    "View all changes": "View all changes"
+    "View all changes": "View all changes",
+    "Delete purchase invoice": "Delete purchase invoice",
+    "Do you want to delete this invoice completely, or keep it and only cut its link with this investment?": "Do you want to delete this invoice completely, or keep it and only cut its link with this investment?",
+    "Only cut the link with this investment": "Only cut the link with this investment",
+    "Delete the invoice too": "Delete the invoice too",
+    "Purchase invoice detached from this investment successfully.": "Purchase invoice detached from this investment successfully.",
+    "Purchase invoice deleted successfully.": "Purchase invoice deleted successfully.",
+    "This investment has :count purchase invoices. They will stay without any investment. Are you sure?": "This investment has :count purchase invoices. They will stay without any investment. Are you sure?",
+    "This investment has :count purchase invoices. Confirm that you want to delete it anyway.": "This investment has :count purchase invoices. Confirm that you want to delete it anyway."
 }

@@ -87,7 +87,11 @@
                                                 </a>
                                             </span>
                                         @endif
-                                        <form action="{{ route('investors-capital.destroy', [$investor, $transaction]) }}" method="POST" data-confirm="{{ __('Are you sure?') }}">
+                                        @php($invoiceCount = (int) ($invoiceCounts[$transaction->id] ?? 0))
+                                        <form action="{{ route('investors-capital.destroy', [$investor, $transaction]) }}{{ $invoiceCount > 0 ? '?confirm=1' : '' }}" method="POST"
+                                            data-confirm="{{ $invoiceCount > 0
+                                                ? __('This investment has :count purchase invoices. They will stay without any investment. Are you sure?', ['count' => localizeNumber($invoiceCount)])
+                                                : __('Are you sure?') }}">
                                             @csrf
                                             @method('DELETE')
                                             <span class="tooltip" data-tip="{{ __('Delete') }}">

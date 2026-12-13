@@ -95,7 +95,7 @@ class FiscalYearMutationGuard
             }
         }
 
-        foreach (['fiscalYear', 'invoice', 'document', 'ancillaryCost', 'customer', 'payroll', 'payrollItem', 'employee', 'monthlyAttendance', 'organizationUnit', 'workSite', 'workSites', 'workSiteContract', 'bankAccount', 'chequebook', 'cheque', 'payment', 'decree', 'salaryDecree', 'element', 'warehouse', 'product', 'comment', 'personnelRequest', 'attendanceLog'] as $relation) {
+        foreach (['fiscalYear', 'invoice', 'document', 'ancillaryCost', 'customer', 'investor', 'payroll', 'payrollItem', 'employee', 'monthlyAttendance', 'organizationUnit', 'workSite', 'workSites', 'workSiteContract', 'bankAccount', 'chequebook', 'cheque', 'payment', 'decree', 'salaryDecree', 'element', 'warehouse', 'product', 'comment', 'personnelRequest', 'attendanceLog'] as $relation) {
             if (! method_exists($subject, $relation)) {
                 continue;
             }
