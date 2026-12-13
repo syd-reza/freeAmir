@@ -278,6 +278,9 @@
     </dialog>
 
     @pushOnce('scripts')
+        @if (session()->has('investment_invoice_undo'))
+            <script type="application/json" data-investment-invoice-undo>@json(session()->pull('investment_invoice_undo'))</script>
+        @endif
         <script type="module">
             jalaliDatepicker.startWatch({
                 'persianDigits': true
@@ -294,6 +297,58 @@
                 document.getElementById('investment-invoice-number').textContent = invoiceNumber ? `(${invoiceNumber})` : '';
                 document.getElementById('investment-invoice-dialog').showModal();
             }
+
+            function showInvestmentInvoiceUndoToast() {
+                const node = document.querySelector('script[data-investment-invoice-undo]');
+
+                if (!node) return;
+
+                let data = {};
+
+                try {
+                    data = JSON.parse(node.textContent || '{}');
+                } catch (error) {
+                    data = {};
+                }
+
+                node.remove();
+
+                if (!data.url) return;
+
+                if (typeof window.freeAmirToast !== 'function') {
+                    setTimeout(showInvestmentInvoiceUndoToast, 50);
+
+                    return;
+                }
+
+                window.freeAmirToast({
+                    type: 'success',
+                    title: data.message,
+                    actionLabel: data.action_label,
+                    duration: 8000,
+                    onAction: function () {
+                        const form = document.createElement('form');
+                        form.method = 'POST';
+                        form.action = data.url;
+                        form.hidden = true;
+
+                        const fields = { _token: document.querySelector('meta[name="csrf_token"]')?.content, _method: data.method || 'PATCH' };
+
+                        Object.entries(fields).forEach(function ([name, value]) {
+                            const input = document.createElement('input');
+                            input.type = 'hidden';
+                            input.name = name;
+                            input.value = value || '';
+                            form.appendChild(input);
+                        });
+
+                        document.body.appendChild(form);
+                        form.submit();
+                    },
+                });
+            }
+
+            showInvestmentInvoiceUndoToast();
         </script>
     @endPushOnce
 </x-app-layout>

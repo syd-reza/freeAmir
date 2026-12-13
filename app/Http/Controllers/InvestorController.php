@@ -187,7 +187,32 @@ class InvestorController extends Controller
         $invoice->save();
 
         return redirect()->route('investors.capital', [$investor, $transaction])
-            ->with('success', __('Purchase invoice detached from this investment successfully.'));
+            ->with('investment_invoice_undo', [
+                'message' => __('Purchase invoice detached from this investment successfully.'),
+                'url' => route('investors-capital.attach-invoice', [$investor, $transaction, $invoice]),
+                'method' => 'PATCH',
+                'action_label' => __('Undo'),
+            ]);
+    }
+
+    /**
+     * Link a detached purchase invoice to the investment again.
+     */
+    public function attachInvestmentInvoice(Investor $investor, InvestorCapitalTransaction $transaction, Invoice $invoice): RedirectResponse
+    {
+        abort_unless((int) $transaction->investor_id === (int) $investor->id, 404);
+        abort_unless((int) $invoice->investor_id === (int) $investor->id, 404);
+
+        if ($invoice->investor_capital_transaction_id !== null) {
+            return redirect()->route('investors.capital', [$investor, $transaction])
+                ->with('warning', __('The invoice cannot be linked to this investment again.'));
+        }
+
+        $invoice->investor_capital_transaction_id = $transaction->id;
+        $invoice->save();
+
+        return redirect()->route('investors.capital', [$investor, $transaction])
+            ->with('success', __('The invoice is linked to this investment again.'));
     }
 
     /**

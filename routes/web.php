@@ -137,6 +137,7 @@ Route::group(['middleware' => ['auth', 'check-permission', 'ensure-feature-enabl
     Route::get('investors/{investor}/capital/{transaction}', [Controllers\InvestorController::class, 'showCapital'])->name('investors.capital');
     Route::post('investors/{investor}/capital', [Controllers\InvestorController::class, 'storeCapital'])->name('investors-capital.store');
     Route::delete('investors/{investor}/capital/{transaction}/invoices/{invoice}/detach', [Controllers\InvestorController::class, 'detachInvestmentInvoice'])->name('investors-capital.detach-invoice');
+    Route::patch('investors/{investor}/capital/{transaction}/invoices/{invoice}/attach', [Controllers\InvestorController::class, 'attachInvestmentInvoice'])->name('investors-capital.attach-invoice');
     Route::delete('investors/{investor}/capital/{transaction}/invoices/{invoice}', [Controllers\InvestorController::class, 'destroyInvestmentInvoice'])->name('investors-capital.destroy-invoice');
     Route::delete('investors/{investor}/capital/{transaction}', [Controllers\InvestorController::class, 'destroyCapital'])->name('investors-capital.destroy');
     Route::resource('investors', Controllers\InvestorController::class);

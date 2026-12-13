@@ -224,13 +224,49 @@ class InvestorPortfolioTest extends TestCase
 
         $this->actingAs($user)
             ->delete(route('investors-capital.detach-invoice', [$this->firstInvestor, $deposit, $invoice]))
-            ->assertRedirect(route('investors.capital', [$this->firstInvestor, $deposit]));
+            ->assertRedirect(route('investors.capital', [$this->firstInvestor, $deposit]))
+            ->assertSessionHas('investment_invoice_undo');
 
         $this->assertDatabaseHas('invoices', [
             'id' => $invoice->id,
             'investor_id' => $this->firstInvestor->id,
             'investor_capital_transaction_id' => null,
         ]);
+    }
+
+    public function test_a_detached_purchase_invoice_can_be_linked_again(): void
+    {
+        $user = $this->actingAsInvestorUser(['investors-capital.*']);
+
+        $deposit = $this->deposit($this->firstInvestor, 1000, '2026-04-01');
+        $invoice = $this->purchase($this->firstInvestor, 5, 100, '2026-04-01', $deposit->id);
+
+        $this->actingAs($user)
+            ->delete(route('investors-capital.detach-invoice', [$this->firstInvestor, $deposit, $invoice]))
+            ->assertRedirect();
+
+        $this->actingAs($user)
+            ->patch(route('investors-capital.attach-invoice', [$this->firstInvestor, $deposit, $invoice]))
+            ->assertRedirect(route('investors.capital', [$this->firstInvestor, $deposit]))
+            ->assertSessionHas('success');
+
+        $this->assertDatabaseHas('invoices', [
+            'id' => $invoice->id,
+            'investor_capital_transaction_id' => $deposit->id,
+        ]);
+    }
+
+    public function test_a_linked_purchase_invoice_cannot_be_linked_again(): void
+    {
+        $user = $this->actingAsInvestorUser(['investors-capital.*']);
+
+        $deposit = $this->deposit($this->firstInvestor, 1000, '2026-04-01');
+        $invoice = $this->purchase($this->firstInvestor, 5, 100, '2026-04-01', $deposit->id);
+
+        $this->actingAs($user)
+            ->patch(route('investors-capital.attach-invoice', [$this->firstInvestor, $deposit, $invoice]))
+            ->assertRedirect(route('investors.capital', [$this->firstInvestor, $deposit]))
+            ->assertSessionHas('warning');
     }
 
     public function test_a_purchase_invoice_can_be_deleted_from_its_investment_page(): void

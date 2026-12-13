@@ -3784,5 +3784,8 @@
     "Purchase invoice detached from this investment successfully.": "Purchase invoice detached from this investment successfully.",
     "Purchase invoice deleted successfully.": "Purchase invoice deleted successfully.",
     "This investment has :count purchase invoices. They will stay without any investment. Are you sure?": "This investment has :count purchase invoices. They will stay without any investment. Are you sure?",
-    "This investment has :count purchase invoices. Confirm that you want to delete it anyway.": "This investment has :count purchase invoices. Confirm that you want to delete it anyway."
+    "This investment has :count purchase invoices. Confirm that you want to delete it anyway.": "This investment has :count purchase invoices. Confirm that you want to delete it anyway.",
+    "Undo": "Undo",
+    "The invoice cannot be linked to this investment again.": "The invoice cannot be linked to this investment again.",
+    "The invoice is linked to this investment again.": "The invoice is linked to this investment again."
 }

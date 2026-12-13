@@ -4068,5 +4068,8 @@
     "Purchase invoice detached from this investment successfully.": "ارتباط فاکتور خرید با این سرمایه‌گذاری قطع شد.",
     "Purchase invoice deleted successfully.": "فاکتور خرید با موفقیت حذف شد.",
     "This investment has :count purchase invoices. They will stay without any investment. Are you sure?": "این سرمایه‌گذاری :count فاکتور خرید دارد. این فاکتورها بدون سرمایه‌گذاری می‌مانند. مطمئن هستید؟",
-    "This investment has :count purchase invoices. Confirm that you want to delete it anyway.": "این سرمایه‌گذاری :count فاکتور خرید دارد. برای حذف آن دوباره تأیید کنید."
+    "This investment has :count purchase invoices. Confirm that you want to delete it anyway.": "این سرمایه‌گذاری :count فاکتور خرید دارد. برای حذف آن دوباره تأیید کنید.",
+    "Undo": "بازگرداندن",
+    "The invoice cannot be linked to this investment again.": "این فاکتور را نمی‌توان دوباره به این سرمایه‌گذاری وصل کرد.",
+    "The invoice is linked to this investment again.": "فاکتور دوباره به این سرمایه‌گذاری وصل شد."
 }
