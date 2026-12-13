@@ -51,12 +51,17 @@ class ImportMotolavazemCommand extends Command
         $supplier = $this->supplier($customers, (string) $payload['supplier_name'], $dryRun);
         $this->info('Supplier: '.$payload['supplier_name']);
 
+        // The capital transaction comes first, because a purchase invoice of an
+        // investment has to point at the transaction that financed it.
+        [$createdTransactions, $skippedTransactions, $capitalIds] = $this->importPartners($payload['partners'] ?? [], $dryRun);
+
         $createdInvoices = 0;
         $skippedInvoices = 0;
 
         foreach ($payload['purchases'] as $group) {
             $key = (string) $group['key'];
             $date = jalaliInputToGregorian((string) $group['date']);
+            $capitalKey = $group['capital_key'] ?? null;
 
             $items = array_map(fn (array $item): array => [
                 'itemable_type' => 'product',
@@ -93,6 +98,8 @@ class ImportMotolavazemCommand extends Command
                     'invoice_type' => InvoiceType::BUY,
                     'number' => $number,
                     'customer_id' => $supplier->id,
+                    'investor_id' => $group['investor_id'] ?? null,
+                    'investor_capital_transaction_id' => $capitalKey !== null ? ($capitalIds[$capitalKey] ?? null) : null,
                     'warehouse_id' => (int) $payload['warehouse_id'],
                     'description' => 'خرید از اکسل حساب موتولازم ۱۴۰۵ ['.$key.']',
                 ], $items, approved: true);
@@ -105,8 +112,6 @@ class ImportMotolavazemCommand extends Command
             $createdInvoices++;
             $this->line(sprintf('created invoice %d #%d amount %s', $invoice->id, $invoice->number, formatNumber($invoice->amount)));
         }
-
-        [$createdTransactions, $skippedTransactions] = $this->importPartners($payload['partners'], $dryRun);
 
         $this->newLine();
         $this->table(['', 'Created', 'Skipped'], [
@@ -136,13 +141,13 @@ class ImportMotolavazemCommand extends Command
 
     /**
      * @param  array<int, array{name: string, rows: array<int, array<string, mixed>>}>  $partners
-     * @return array{0: int, 1: int}
+     * @return array{0: int, 1: int, 2: array<string, int>}
      */
     private function importPartners(array $partners, bool $dryRun): array
     {
         $created = 0;
         $skipped = 0;
-
+        $capitalIds = [];
         foreach ($partners as $partner) {
             if ($partner['rows'] === []) {
                 continue;
@@ -163,10 +168,13 @@ class ImportMotolavazemCommand extends Command
             foreach ($partner['rows'] as $row) {
                 $key = (string) $row['key'];
 
-                if (InvestorCapitalTransaction::query()
+                $existing = InvestorCapitalTransaction::query()
                     ->where('investor_id', $investor->id)
                     ->where('description', 'like', '%['.$key.']%')
-                    ->exists()) {
+                    ->first();
+
+                if ($existing) {
+                    $capitalIds[$key] = (int) $existing->id;
                     $skipped++;
 
                     continue;
@@ -180,13 +188,15 @@ class ImportMotolavazemCommand extends Command
 
                 $label = trim($row['title'].($row['desc'] !== '' ? ' - '.$row['desc'] : ''));
 
-                InvestorCapitalTransaction::create([
+                $transaction = InvestorCapitalTransaction::create([
                     'investor_id' => $investor->id,
                     'type' => $row['type'],
                     'amount' => (float) $row['amount'],
                     'date' => jalaliInputToGregorian((string) $row['date']),
                     'description' => mb_substr($label, 0, 180).' ['.$key.']',
                 ]);
+
+                $capitalIds[$key] = (int) $transaction->id;
             }
 
             if (! $dryRun) {
@@ -198,7 +208,7 @@ class ImportMotolavazemCommand extends Command
             }
         }
 
-        return [$created, $skipped];
+        return [$created, $skipped, $capitalIds];
     }
 
     private function alreadyImported(string $key, InvoiceType $type): bool
