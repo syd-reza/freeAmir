@@ -52,18 +52,18 @@
             capitals: @js($capitalOptions),
         }">
             <label class="fieldset w-full">
-                <span class="label text-gray-500">{{ __('Investor') }}</span>
+                <span class="label text-gray-500">{{ __('Investor') }} *</span>
                 <select name="investor_id" x-model="investorId" @change="capitalId = ''" class="select select-bordered w-full">
-                    <option value="">{{ __('None') }}</option>
+                    <option value="">{{ __('Select Investor') }}</option>
                     @foreach ($investors as $investor)
                         <option value="{{ $investor->id }}">{{ $investor->name }}</option>
                     @endforeach
                 </select>
             </label>
             <label class="fieldset w-full">
-                <span class="label text-gray-500">{{ __('Investor capital') }}</span>
+                <span class="label text-gray-500">{{ __('Investor capital') }} *</span>
                 <select name="investor_capital_transaction_id" x-model="capitalId" :disabled="!investorId" class="select select-bordered w-full">
-                    <option value="">{{ __('None') }}</option>
+                    <option value="">{{ __('Select investor capital') }}</option>
                     <template x-for="capital in capitals.filter(c => String(c.investor_id) === String(investorId))" :key="capital.id">
                         <option :value="capital.id" x-text="capital.label"></option>
                     </template>

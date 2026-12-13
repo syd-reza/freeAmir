@@ -372,12 +372,14 @@ class StoreInvoiceRequest extends FormRequest
             'invoice_type' => ['required', Rule::in($isEditing ? [$invoiceType] : InvoiceType::valueNames())],
             'customer_id' => Rule::when(! $isBeginningInventory, ['required', 'exists:customers,id', 'integer'], ['nullable']),
             'investor_id' => [
+                Rule::requiredIf($invoiceType === InvoiceType::BUY->valueName()),
                 'nullable',
                 'integer',
                 Rule::exists('investors', 'id')->where('fiscal_year_id', getActiveFiscalYear()),
             ],
             // A purchase is funded by a capital deposit, never by a withdrawal.
             'investor_capital_transaction_id' => [
+                Rule::requiredIf($invoiceType === InvoiceType::BUY->valueName()),
                 'nullable',
                 'integer',
                 Rule::exists('investor_capital_transactions', 'id')->where('type', 'deposit'),
