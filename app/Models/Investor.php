@@ -40,9 +40,12 @@ class Investor extends Model
         });
     }
 
+    /**
+     * Oldest investment first, because the history table reads top to bottom.
+     */
     public function capitalTransactions(): HasMany
     {
-        return $this->hasMany(InvestorCapitalTransaction::class)->latest('date')->latest('id');
+        return $this->hasMany(InvestorCapitalTransaction::class)->orderBy('date')->orderBy('id');
     }
 
     public function purchases(): HasMany
