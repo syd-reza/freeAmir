@@ -1,7 +1,14 @@
 <x-app-layout :title="__('Transactions') . ($currentSubject ? ' - ' . $currentSubject->name . ' (' . $currentSubject->formattedCode() . ')' : '')">
     <x-show-message-bags />
-    <div id="transactions-index-1" class="card bg-base-100 shadow-xl">
-        <div id="transactions-index-2" class="card-body">
+    <div class="flex flex-wrap items-center justify-between gap-3 px-1 pb-5">
+        <div class="min-w-0">
+            <h1 class="text-xl font-bold text-base-content">{{ __('Transactions') }}</h1>
+        </div>
+        <span class="badge badge-ghost">{{ localizeNumber($transactions->total()) }} {{ __('records') }}</span>
+    </div>
+
+    <div id="transactions-index-1" class="card mx-1 mb-6 border border-base-200 bg-base-100 shadow-sm">
+        <div id="transactions-index-2" class="card-body gap-4 p-4 sm:p-5">
             @if ($currentSubject)
                 <div id="transactions-index-3" class="p-4 bg-info/10 border border-info/20 rounded-lg">
                     <div id="transactions-index-4" class="flex items-center justify-between">
@@ -16,7 +23,7 @@
                 </div>
             @endif
 
-            <form action="{{ route('transactions.index') }}" method="GET">
+            <form action="{{ route('transactions.index') }}" method="GET" class="rounded-2xl border border-base-200 bg-base-200/50 p-3 sm:p-4">
                 <div id="transactions-index-6" class="grid grid-cols-12 gap-4 items-end">
                     <div id="transactions-index-7" class="col-span-12 lg:col-span-3" x-data="{
                         selectedName: '{{ $currentSubject ? $currentSubject->name : '' }}',
@@ -56,8 +63,8 @@
                 </div>
             </form>
 
-            <div id="transactions-index-15" class="overflow-auto">
-                <table class="table w-full mt-4">
+            <div id="transactions-index-15" class="overflow-x-auto rounded-xl border border-base-200">
+                <table class="table mt-4 w-full min-w-[68rem]">
                     <thead>
                         <th class="p-2 w-12">{{ __('Date') }}</th>
                         <th class="p-2 w-16">{{ __('Doc Number') }}</th>

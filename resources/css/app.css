@@ -120,7 +120,7 @@
 }
 
 @utility home-dashboard {
-    @apply mt-8 space-y-4;
+    @apply mt-4 space-y-4 sm:mt-6;
 }
 
 @utility home-page-title {
@@ -405,7 +405,6 @@ jdp-container .jdp-days .jdp-day.selected {
         padding: 1rem;
     }
 
-    main .grid.grid-cols-2,
     main .grid.grid-cols-3,
     main .grid.grid-cols-4,
     main .grid.grid-cols-5,
@@ -413,7 +412,7 @@ jdp-container .jdp-days .jdp-day.selected {
         grid-template-columns: minmax(0, 1fr);
     }
 
-    main :is(.col-span-2, .col-span-3, .col-span-4, .col-span-5, .col-span-6) {
+    main :is(.col-span-3, .col-span-4, .col-span-5, .col-span-6) {
         grid-column: span 1 / span 1;
     }
 
