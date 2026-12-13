@@ -3,6 +3,10 @@ import laravel from 'laravel-vite-plugin';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
+    // Docker listens on all interfaces, but the browser needs a loopback URL for assets and HMR.
+    server: process.env.LARAVEL_SAIL ? {
+        hmr: { host: '127.0.0.1' },
+    } : {},
     plugins: [
         tailwindcss(),
         laravel({

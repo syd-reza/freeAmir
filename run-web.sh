@@ -137,10 +137,12 @@ trap 'cleanup; exit 130' INT TERM HUP
 # --- start the stack ----------------------------------------------------
 echo
 echo "[run] Starting containers (first run builds the image and can take several minutes)..."
-# Build only when the image is missing: a full rebuild needs Docker Hub + npm registry,
-# which can be unreachable on this network. The image is reused when present.
-if $DK image inspect sail-8.3/app >/dev/null 2>&1; then
-    echo "[run] Image sail-8.3/app already built - starting without rebuild."
+# Avoid registry lookups (including implicit :latest tags) on an installed stack.
+mapfile -t images < <($DK compose config --images)
+if $DK image inspect "${images[@]}" >/dev/null 2>&1; then
+    echo "[run] All images available locally - starting without pulls or builds."
+    $DK compose up -d --pull never --no-build || die "docker compose up failed - see the output above."
+elif $DK image inspect sail-8.3/app >/dev/null 2>&1; then
     $DK compose up -d || die "docker compose up failed - see the output above."
 else
     $DK compose up -d --build || die "docker compose up failed - see the output above."
@@ -231,7 +233,7 @@ LOG="$(mktemp -t freeamir-vite.XXXXXX.log)"
 # A hot file left over from a dead dev server makes Laravel proxy to nothing.
 rm -f public/hot
 $DK compose exec -T --user=sail laravel.test pkill -f vite >/dev/null 2>&1
-$DK compose exec -T --user=sail laravel.test npm run dev -- --host 0.0.0.0 --port "$VITE_PORT" >"$LOG" 2>&1 &
+$DK compose exec -T --user=sail laravel.test npm --offline run dev -- --host 0.0.0.0 --port "$VITE_PORT" >"$LOG" 2>&1 &
 VPID=$!
 i=0
 while [ ! -f public/hot ] && [ "$i" -lt 60 ]; do
