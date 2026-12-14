@@ -6,11 +6,11 @@
 
         @include('home._financial-values')
 
+        @include('home._access-sections')
+
         @include('home._store-overview')
 
         @include('home._store-sales')
-
-        @include('home._access-sections')
     </main>
 
     @push('scripts')

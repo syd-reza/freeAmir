@@ -2,13 +2,13 @@
     <x-show-message-bags />
 
     {{-- Page Header --}}
-    <div id="documents-index-1" class="flex flex-col items-start justify-between gap-4 px-1 pb-5 md:flex-row md:items-center">
+    <div id="documents-index-1" class="page-header">
         <div id="documents-index-2" class="min-w-48">
             <div id="documents-index-3" class="flex items-center gap-2">
-                <h1 class="text-xl font-bold text-base-content">{{ __('Documents') }}</h1>
+                <h1 class="page-title">{{ __('Documents') }}</h1>
                 <x-user-guide-link source="accounting/document-list/accounting-documents.md" />
             </div>
-            <p class="text-sm text-base-content/50 mt-0.5">{{ __('Manage your accounting documents') }}</p>
+            <p class="page-subtitle">{{ __('Manage your accounting documents') }}</p>
         </div>
 
         <div id="documents-index-4" class="flex w-full flex-wrap items-center justify-start gap-2 md:w-auto">
@@ -41,7 +41,7 @@
 
     @php $status = request('status') ?? 'all'; @endphp
 
-    <div id="documents-index-5" class="card bg-base-100 shadow-xl">
+    <div id="documents-index-5" class="card list-panel">
         <div id="documents-index-6" class="card-body p-0">
             {{-- Card Header: title + filters --}}
             <div id="documents-index-7" class="flex flex-col items-stretch justify-between gap-3 border-b border-base-200 px-4 py-4 md:px-5 lg:flex-row lg:items-center">

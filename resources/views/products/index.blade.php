@@ -2,13 +2,13 @@
     <x-show-message-bags />
 
     {{-- Page Header --}}
-    <div id="products-index-1" class="flex flex-wrap items-center justify-between gap-4 px-1 pb-5">
+    <div id="products-index-1" class="page-header">
         <div id="products-index-2" class="min-w-48">
             <div id="products-index-3" class="flex flex-wrap items-center">
-                <h1 class="text-xl font-bold text-base-content">{{ __('Products') }}</h1>
+                <h1 class="page-title">{{ __('Products') }}</h1>
                 <x-user-guide-link source="warehouse/products/products.md" />
             </div>
-            <p class="text-sm text-base-content/50 mt-0.5">{{ __('Manage your products and inventory') }}</p>
+            <p class="page-subtitle">{{ __('Manage your products and inventory') }}</p>
         </div>
 
         <div id="products-index-4" class="flex flex-wrap items-center justify-start gap-2">
@@ -158,7 +158,7 @@
     @endcan
 
     {{-- Product List --}}
-    <div id="products-index-23" class="card bg-base-100 shadow-sm border border-base-200 mx-1 mb-6">
+    <div id="products-index-23" class="card list-panel">
         <div id="products-index-24" class="card-body p-0">
             {{-- Card Header: title + filters --}}
             <div id="products-index-25" class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-base-200">

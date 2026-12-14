@@ -2,10 +2,10 @@
     <x-show-message-bags />
 
     {{-- Page Header --}}
-    <div id="customers-index-1" class="flex flex-wrap items-center justify-between gap-4 px-1 pb-5">
+    <div id="customers-index-1" class="page-header">
         <div id="customers-index-2" class="min-w-48">
-            <h1 class="text-xl font-bold text-base-content">{{ __('Customers') }}</h1>
-            <p class="text-sm text-base-content/50 mt-0.5">{{ __('Manage your customers and their accounts') }}</p>
+            <h1 class="page-title">{{ __('Customers') }}</h1>
+            <p class="page-subtitle">{{ __('Manage your customers and their accounts') }}</p>
         </div>
 
         <div id="customers-index-3" class="flex flex-wrap items-center justify-start gap-2">
@@ -21,7 +21,7 @@
     ]" />
 
     {{-- Customer List --}}
-    <div id="customers-index-4" class="card bg-base-100 shadow-sm border border-base-200 mx-1 mb-6">
+    <div id="customers-index-4" class="card list-panel">
         <div id="customers-index-5" class="card-body p-0">
             {{-- Card Header: title + filters --}}
             <div id="customers-index-6" class="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-base-200">

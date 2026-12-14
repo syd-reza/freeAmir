@@ -1,7 +1,14 @@
 <x-app-layout :title="__('Invoices')">
     <x-show-message-bags />
-    <div id="invoices-index-1" class="card bg-base-100 shadow-xl">
-        <div id="invoices-index-2" class="card-body">
+    <div class="page-header">
+        <div class="min-w-0">
+            <h1 class="page-title">{{ __('Invoices') }}</h1>
+        </div>
+        <span class="badge badge-ghost">{{ localizeNumber($invoices->total()) }} {{ __('records') }}</span>
+    </div>
+
+    <div id="invoices-index-1" class="card list-panel">
+        <div id="invoices-index-2" class="card-body gap-4 p-4 sm:p-5">
             @switch(request('invoice_type'))
                 @case('sell')
                     @include('invoices.index.sell')

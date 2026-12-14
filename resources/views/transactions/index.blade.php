@@ -1,13 +1,13 @@
 <x-app-layout :title="__('Transactions') . ($currentSubject ? ' - ' . $currentSubject->name . ' (' . $currentSubject->formattedCode() . ')' : '')">
     <x-show-message-bags />
-    <div class="flex flex-wrap items-center justify-between gap-3 px-1 pb-5">
+    <div class="page-header">
         <div class="min-w-0">
-            <h1 class="text-xl font-bold text-base-content">{{ __('Transactions') }}</h1>
+            <h1 class="page-title">{{ __('Transactions') }}</h1>
         </div>
         <span class="badge badge-ghost">{{ localizeNumber($transactions->total()) }} {{ __('records') }}</span>
     </div>
 
-    <div id="transactions-index-1" class="card mx-1 mb-6 border border-base-200 bg-base-100 shadow-sm">
+    <div id="transactions-index-1" class="card list-panel">
         <div id="transactions-index-2" class="card-body gap-4 p-4 sm:p-5">
             @if ($currentSubject)
                 <div id="transactions-index-3" class="p-4 bg-info/10 border border-info/20 rounded-lg">

@@ -1,6 +1,6 @@
 @isset($storeSales)
     @if ($storeSales['orders_count'] > 0)
-        <section aria-labelledby="store-sales-title" class="relative mt-4 overflow-hidden rounded-3xl border border-base-300 bg-base-100 p-5 shadow-sm sm:p-6">
+        <section aria-labelledby="store-sales-title" class="relative overflow-hidden rounded-3xl border border-base-300 bg-base-100 p-5 shadow-sm sm:p-6">
             <div id="home-store-sales-1" aria-hidden="true" class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary via-info to-success"></div>
 
             <div id="home-store-sales-2" class="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
@@ -81,7 +81,7 @@
             </div>
         </section>
     @else
-        <section class="mt-4 rounded-2xl border border-dashed border-base-300 bg-base-100 p-5">
+        <section class="rounded-2xl border border-dashed border-base-300 bg-base-100 p-5">
             <h2 class="text-base font-bold text-base-content">{{ __('Site sales') }}</h2>
             <p class="mt-1 text-sm text-base-content/60">{{ __('No site orders have been synchronized yet.') }}</p>
             <a href="{{ route('store-sync.index') }}" class="btn btn-sm btn-primary mt-3">{{ __('Store sync') }}</a>
