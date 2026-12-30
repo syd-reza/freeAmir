@@ -47,6 +47,11 @@ Route::middleware(['auth', 'permission:access-super-admin-panel', 'ensure-featur
     });
 });
 
+Route::group(['middleware' => ['auth', 'ensure-investor', 'ensure-feature-enabled:email_verification'], 'prefix' => 'investor-portal', 'as' => 'investor-portal.'], function () {
+    Route::get('/', [Controllers\InvestorPortalController::class, 'dashboard'])->name('dashboard');
+    Route::get('/capital/{transaction}', [Controllers\InvestorPortalController::class, 'capital'])->name('capital');
+});
+
 Route::group(['middleware' => ['auth', 'ensure-employee', 'ensure-feature-enabled:email_verification', 'fiscal-year-open'], 'prefix' => 'employee-portal', 'as' => 'employee-portal.'], function () {
     Route::get('/employee', [Controllers\EmployeePortalController::class, 'employeeShow'])->name('employee.show');
     Route::get('/change-employee-information', [Controllers\EmployeePortalController::class, 'changeEmployeeInformation'])->name('change-employee-information');

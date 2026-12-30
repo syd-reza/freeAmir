@@ -21,8 +21,8 @@
                 @csrf
                 <x-show-message-bags />
 
-                <x-text-input class="mt-4 w-full max-w-none" :title="__('Email')" input_name="email" id_input="email"
-                    type="email" :placeholder="__('Enter your email')" x-model="email" autocomplete="username" required autofocus />
+                <x-text-input class="mt-4 w-full max-w-none" :title="__('Email or mobile')" input_name="email" id_input="email"
+                    type="text" :placeholder="__('Enter your email or mobile')" x-model="email" autocomplete="username" required autofocus />
                 <x-text-input class="mt-4 w-full max-w-none" :title="__('Password')" input_name="password" id_input="password"
                     type="password" :placeholder="__('Enter your password')" autocomplete="current-password" required />
                 <div id="auth-login-6" class="mt-3">
@@ -34,12 +34,6 @@
                     <a href="{{ route('password.request') }}" class="btn btn-sm w-full btn-ghost whitespace-nowrap sm:min-w-0 sm:flex-1 md:btn-md">{{ __('Forgot Password') }}</a>
                 </div>
             </form>
-
-                @if(config('app.registration'))
-                    <div id="auth-login-8" class="mt-3">
-                        <p class="text-center">{{ __('Don\'t have an account?') }} <a class="text-info" href="{{ route('register') }}">{{ __('Sign up') }}</a></p>
-                    </div>
-                @endif
 
                 @if (!app()->isProduction())
                     <div id="auth-login-9" class="overflow-x-auto mt-3">

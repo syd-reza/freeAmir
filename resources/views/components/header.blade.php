@@ -79,7 +79,7 @@
                             <li class="menu-title">
                                 <span class="block truncate text-xs font-semibold text-base-content">{{ $user->name }}</span>
                                 <span
-                                    class="mt-0.5 block truncate text-[11px] font-normal text-base-content/60">{{ $user->email }}</span>
+                                    class="mt-0.5 block truncate text-[11px] font-normal text-base-content/60">{{ $user->mobile ?: $user->email }}</span>
                             </li>
                             @can('api-tokens.index')
                                 <li><a href="{{ route('api-tokens.index') }}" class="whitespace-nowrap">{{ __('API Tokens') }}</a></li>

@@ -62,6 +62,7 @@ class RolesAndPermissionsSeeder extends Seeder
             'invoices',
             'investors',
             'investors-capital',
+            'investor-portal',
             'profit-settlements',
             'store-sync',
             'website-orders',
@@ -216,9 +217,7 @@ class RolesAndPermissionsSeeder extends Seeder
         $investorRole = Role::firstOrCreate(['name' => __('Investor'), 'guard_name' => 'web']);
         $investorRole->syncPermissions(
             (clone $permissions)
-                ->where(fn ($query) => $query
-                    ->where('name', 'LIKE', 'profit-settlements.%')
-                    ->orWhere('name', 'LIKE', 'home%'))
+                ->where('name', 'LIKE', 'investor-portal.%')
                 ->pluck('name')
                 ->toArray()
         );

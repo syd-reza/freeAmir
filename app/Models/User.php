@@ -27,6 +27,7 @@ class User extends Authenticatable implements MustVerifyEmail
     protected $fillable = [
         'name',
         'email',
+        'mobile',
         'password',
     ];
 
@@ -91,6 +92,16 @@ class User extends Authenticatable implements MustVerifyEmail
     public function employee(): HasOne
     {
         return $this->hasOne(Employee::class, 'user_id');
+    }
+
+    public function investor(): HasOne
+    {
+        return $this->hasOne(Investor::class);
+    }
+
+    public function isInvestor(): bool
+    {
+        return Investor::withoutGlobalScopes()->where('user_id', $this->id)->exists();
     }
 
     public function canImpersonate(): bool

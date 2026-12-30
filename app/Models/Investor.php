@@ -4,12 +4,14 @@ namespace App\Models;
 
 use App\Models\Scopes\FiscalYearScope;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Investor extends Model
 {
     protected $fillable = [
         'fiscal_year_id',
+        'user_id',
         'name',
         'phone',
         'national_id',
@@ -51,5 +53,15 @@ class Investor extends Model
     public function purchases(): HasMany
     {
         return $this->hasMany(InvestorPurchase::class)->orderBy('date')->orderBy('id');
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function fiscalYear(): BelongsTo
+    {
+        return $this->belongsTo(FiscalYear::class);
     }
 }

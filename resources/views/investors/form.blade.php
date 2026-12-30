@@ -5,6 +5,7 @@
 
     <div id="investors-form-3" class="col-span-2 md:col-span-1">
         <x-input name="phone" id="phone" title="{{ __('Phone') }}" :value="old('phone', $investor->phone ?? '')" placeholder="09xxxxxxxxx" />
+        <p class="mt-1 text-xs text-base-content/50">{{ __('The investor signs in with this mobile number. It is both the username and the password.') }}</p>
     </div>
 
     <div id="investors-form-4" class="col-span-2 md:col-span-1">

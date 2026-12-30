@@ -24,16 +24,16 @@ class CoreNavigationTest extends TestCase
         $nodes = $this->flatten($tree);
         $coreNodes = array_values(array_filter($nodes, static fn (MenuItem $item): bool => str_starts_with($item->id, 'core.')));
 
-        self::assertCount(86, $coreNodes);
-        self::assertCount(69, array_filter($coreNodes, static fn (MenuItem $item): bool => $item->route !== null));
-        self::assertCount(17, array_filter($coreNodes, static fn (MenuItem $item): bool => $item->route === null));
+        self::assertCount(88, $coreNodes);
+        self::assertCount(70, array_filter($coreNodes, static fn (MenuItem $item): bool => $item->route !== null));
+        self::assertCount(18, array_filter($coreNodes, static fn (MenuItem $item): bool => $item->route === null));
         foreach ($coreNodes as $item) {
             if ($item->route !== null) {
                 self::assertTrue(Route::has($item->route), "Core navigation route [{$item->route}] must exist.");
             }
         }
         self::assertSame([
-            'core.home', 'core.invoices', 'core.accounting', 'core.warehouse', 'core.crm', 'core.store',
+            'core.investor-portal', 'core.home', 'core.invoices', 'core.accounting', 'core.warehouse', 'core.crm', 'core.store',
             'core.investment', 'core.reports', 'core.hr', 'core.portal', 'core.management',
         ], array_map(static fn (array $node): string => $node['item']->id, $tree));
 

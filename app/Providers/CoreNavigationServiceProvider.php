@@ -109,6 +109,10 @@ class CoreNavigationServiceProvider extends ServiceProvider
             $items[] = compact('id', 'label', 'route', 'parent', 'priority', 'permissions', 'routeParameters', 'icon');
         };
 
+        // Investor portal
+        $group('core.investor-portal', 'Investor panel', null, 50, ['investor-portal.dashboard'], self::ICONS['trending-up']);
+        $link('core.investor-portal.dashboard', 'My investments', 'investor-portal.dashboard', 'core.investor-portal', 100, ['investor-portal.dashboard'], [], self::ICONS['pie']);
+
         // Main
         $link('core.home', 'Home', 'home', null, 100, ['home.*'], [], self::ICONS['home']);
 

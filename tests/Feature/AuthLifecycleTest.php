@@ -613,7 +613,7 @@ class AuthLifecycleTest extends TestCase
         $this->get(route('login'))
             ->assertOk()
             ->assertSee('name="email"', false)
-            ->assertSee('type="email"', false)
+            ->assertSee('type="text"', false)
             ->assertSee('autocomplete="username"', false)
             ->assertSee('name="password"', false)
             ->assertSee('type="password"', false)

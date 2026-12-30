@@ -6,6 +6,7 @@ use App\Models\FiscalYear;
 use App\Models\Investor;
 use App\Models\InvestorCapitalTransaction;
 use App\Models\Invoice;
+use App\Services\InvestorAccountService;
 use App\Services\InvestorPortfolioService;
 use App\Services\InvoiceService;
 use Carbon\Carbon;
@@ -17,7 +18,10 @@ use Illuminate\View\View;
 
 class InvestorController extends Controller
 {
-    public function __construct(private readonly InvestorPortfolioService $portfolio) {}
+    public function __construct(
+        private readonly InvestorPortfolioService $portfolio,
+        private readonly InvestorAccountService $accounts,
+    ) {}
 
     public function index(): View
     {
@@ -57,6 +61,8 @@ class InvestorController extends Controller
                     'description' => __('Initial capital'),
                 ]);
             }
+
+            $this->accounts->sync($investor);
         });
 
         return redirect()->route('investors.index')->with('success', __('Investor created successfully.'));
@@ -72,7 +78,10 @@ class InvestorController extends Controller
         $validated = $this->validateInvestor($request, $investor);
         unset($validated['initial_capital']);
 
-        $investor->update($validated);
+        DB::transaction(function () use ($investor, $validated) {
+            $investor->update($validated);
+            $this->accounts->sync($investor);
+        });
 
         return redirect()->route('investors.index')->with('success', __('Investor updated successfully.'));
     }
@@ -109,6 +118,7 @@ class InvestorController extends Controller
     public function destroy(Investor $investor): RedirectResponse
     {
         $investor->delete();
+        $this->accounts->deleteUnusedAccount($investor);
 
         return redirect()->route('investors.index')->with('success', __('Investor deleted successfully.'));
     }

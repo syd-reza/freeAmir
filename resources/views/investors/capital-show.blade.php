@@ -1,5 +1,9 @@
 <x-app-layout :title="__('Investment details') . ' - ' . $investor->name">
     <x-show-message-bags />
+    @php
+        $readOnly = $readOnly ?? false;
+        $filterUrl = fn () => $readOnly ? route('investor-portal.capital', $capital) : route('investors.capital', [$investor, $capital]);
+    @endphp
 
     <div id="investors-capital-show-1" class="flex flex-wrap items-center justify-between gap-4 px-1 pb-5">
         <div id="investors-capital-show-2">
@@ -9,8 +13,10 @@
             </p>
         </div>
         <div id="investors-capital-show-3" class="flex gap-2">
-            <a href="{{ route('investors.show', $investor) }}" class="btn btn-ghost btn-sm">{{ __('Back') }}</a>
-            <a href="{{ route('investors.index') }}" class="btn btn-ghost btn-sm">{{ __('Investors') }}</a>
+            <a href="{{ $readOnly ? route('investor-portal.dashboard') : route('investors.show', $investor) }}" class="btn btn-ghost btn-sm">{{ __('Back') }}</a>
+            @unless ($readOnly)
+                <a href="{{ route('investors.index') }}" class="btn btn-ghost btn-sm">{{ __('Investors') }}</a>
+            @endunless
         </div>
     </div>
 
@@ -75,7 +81,7 @@
                 {{ __('The earliest purchase of a product is settled first (FIFO).') }}
                 {{ __('Remaining inventory is calculated up to the end of the selected period.') }}
             </p>
-            <form action="{{ route('investors.capital', [$investor, $capital]) }}" method="GET" class="mt-2 flex flex-wrap items-end gap-3">
+            <form action="{{ $filterUrl() }}" method="GET" class="mt-2 flex flex-wrap items-end gap-3">
                 <div id="investors-capital-show-22" class="w-44 [&_.input]:input-sm">
                     <x-text-input data-jdp title="{{ __('Start date') }}" input_name="start_date"
                         placeholder="{{ __('Start date') }}" readonly label_class="text-sm"
@@ -90,7 +96,7 @@
                 </div>
                 <button type="submit" class="btn btn-primary btn-sm">{{ __('Apply filter') }}</button>
                 @if ($filterActive)
-                    <a href="{{ route('investors.capital', [$investor, $capital]) }}" class="btn btn-ghost btn-sm">{{ __('Clear filter') }}</a>
+                    <a href="{{ $filterUrl() }}" class="btn btn-ghost btn-sm">{{ __('Clear filter') }}</a>
                 @endif
             </form>
             <p id="investors-capital-show-31" class="mt-2 text-xs text-base-content/60">
@@ -130,7 +136,9 @@
                             <th class="px-4 py-3">{{ __('Sold quantity') }}</th>
                             <th class="px-4 py-3">{{ __('Remaining quantity') }}</th>
                             <th class="px-4 py-3">{{ __('Profit in period') }}</th>
-                            <th class="px-4 py-3">{{ __('Action') }}</th>
+                            @unless ($readOnly)
+                                <th class="px-4 py-3">{{ __('Action') }}</th>
+                            @endunless
                         </tr>
                     </thead>
                     <tbody>
@@ -160,6 +168,7 @@
                                 <td class="px-4 py-3">
                                     <span @class(['text-error' => $row['profit_in_period'] < 0])>{{ formatNumber($row['profit_in_period']) }}</span>
                                 </td>
+                                @unless ($readOnly)
                                 <td class="px-4 py-3">
                                     @if ($isFirstInvoiceLot)
                                         <span class="tooltip" data-tip="{{ __('Delete purchase invoice') }}">
@@ -180,10 +189,11 @@
                                         </span>
                                     @endif
                                 </td>
+                                @endunless
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="10" class="px-4 py-8 text-center text-base-content/50">{{ __('No purchase invoice lots have been financed by this capital yet.') }}</td>
+                                <td colspan="{{ $readOnly ? 9 : 10 }}" class="px-4 py-8 text-center text-base-content/50">{{ __('No purchase invoice lots have been financed by this capital yet.') }}</td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -198,7 +208,9 @@
                                 <th class="px-4 py-3">{{ localizeNumber($investment['totals']['sold_quantity']) }}</th>
                                 <th class="px-4 py-3">{{ localizeNumber($investment['totals']['remaining_quantity']) }}</th>
                                 <th class="px-4 py-3">{{ formatNumber($investment['totals']['profit_in_period']) }}</th>
-                                <th class="px-4 py-3"></th>
+                                @unless ($readOnly)
+                                    <th class="px-4 py-3"></th>
+                                @endunless
                             </tr>
                         </tfoot>
                     @endif
@@ -247,6 +259,7 @@
         </div>
     </div>
 
+    @unless ($readOnly)
     <dialog id="investment-invoice-dialog" class="modal">
         <div class="modal-box max-w-xl">
             <h3 class="text-lg font-bold">
@@ -276,7 +289,9 @@
             <button aria-label="{{ __('Close') }}"></button>
         </form>
     </dialog>
+    @endunless
 
+    @unless ($readOnly)
     @pushOnce('scripts')
         @if (session()->has('investment_invoice_undo'))
             <script type="application/json" data-investment-invoice-undo>@json(session()->pull('investment_invoice_undo'))</script>
@@ -351,4 +366,5 @@
             showInvestmentInvoiceUndoToast();
         </script>
     @endPushOnce
+    @endunless
 </x-app-layout>
