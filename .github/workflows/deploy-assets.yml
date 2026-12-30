@@ -1,0 +1,71 @@
+name: Build Deploy Assets
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/deploy-assets.yml'
+      - 'composer.json'
+      - 'composer.lock'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'vite.config.js'
+      - 'tailwind.config.js'
+      - 'postcss.config.js'
+      - 'resources/css/**'
+      - 'resources/js/**'
+      - 'resources/fonts/**'
+      - 'public/fonts/**'
+      - 'public/images/**'
+  workflow_dispatch: {}
+
+concurrency:
+  group: deploy-assets
+  cancel-in-progress: true
+
+jobs:
+  build-assets:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: dom, gd, curl, libxml, mbstring, zip, fileinfo, intl, sqlite3, pdo_sqlite, bcmath
+          tools: composer:v2
+          coverage: none
+
+      - name: Install Composer dependencies
+        run: composer install --no-dev --no-progress --prefer-dist --optimize-autoloader
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Build frontend assets
+        run: npm run build
+
+      - name: Package vendor and public/build
+        run: |
+          rm -f deploy-assets.zip
+          zip -qr deploy-assets.zip vendor public/build
+
+      - name: Publish deploy-assets release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete deploy-assets --yes --cleanup-tag 2>/dev/null || true
+          gh release create deploy-assets deploy-assets.zip \
+            --title "Deploy assets" \
+            --notes "Built from ${{ github.sha }}"
